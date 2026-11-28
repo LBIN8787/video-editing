@@ -1351,7 +1351,7 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
         RENDER[sc["type"]](D, sc, bt, dur)
         if sc.get("insight") and spec.get("opinion_tag", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)
             D.opinion_tag(dark=sc["type"] in ("bite", "versus") or D.skin.get("dark", False))
-    if sc.get("inset3d"):   # 카드 아래 3D 패널 — 카드는 무엇, 3D 는 어디서·어떻게 (마벨 광학 편 V4/V5, manual/05 §0-10)
+    if sc.get("inset3d"):   # 카드 아래 3D 창 — 실험(사용자 검수 전), manual/15 §6
         from . import cutaway3d
         cutaway3d.inset(D, sc, bt, dur)
     if sc["type"] != "newsdesk":   # 요약 장면 위에 '말에 맞춰 생기는 사물' (박자 motion, docs/25 §8)

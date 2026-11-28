@@ -1,7 +1,7 @@
 """3D 구조 장면 (cutaway3d) — 글씨 카드로 끝내기 아까운 '구조·공간·내부·연결' 설명을 3D 세트로 보여 준다.
 
 (2026-11-29 사용자: "단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라
- 모션그래픽 등을 추가 할 수 있도록") — 마벨 광학 편 3D(styles/3d-docu-motion, GPT 제작)를 시간 고정 영상에서
+ 모션그래픽 등을 추가 할 수 있도록") — 마벨 광학 편의 '랙에서 구리와 광 연결 비교' 3D(GPT 제작 중 사용자가 자산으로 인정한 부분)를 시간 고정 영상에서
  '대본으로 움직이는 세트'로 바꿨다. 세트·샷 목록은 styles/3d-docu-motion/sets.yaml.
 
 장면 (hybrid.json):
@@ -180,11 +180,10 @@ def s_cutaway3d(D, sc, bt, dur):
 
 
 # ---------------------------------------------------------------- 카드 아래 3D 패널 (inset3d)
-# 마벨 광학 편 V4/V5 (GPT 제작, 2026-11-28): 카드 두 장은 위쪽에 그대로 두고, 그 아래 빈 자리에 3D 를 작은 창으로 —
-# 설명의 핵심 박자에서만 창을 넓혀(V5) 광모듈·구리선을 보여 주고 다시 작은 창으로 돌아온다. 카드 = 무엇(용어·숫자),
-# 3D = 어디서·어떻게. 자리는 optics-recipe.v0.1.json placement 를 1080p 그대로.
-INSET_SMALL = {"x": 432, "y": 510, "w": 1056, "h": 412, "crop": (0, 102, 1920, 750)}     # V4: 3D 화면 위아래 제목 줄을 잘라 냄
-INSET_WIDE = {"x": 96, "y": 487, "w": 1728, "h": 450, "crop": (96, 261, 1728, 450)}      # V5: 가운데를 더 크게
+# 실험 (사용자 검수 전, manual/15 §6): 카드는 위쪽에 두고 그 아래 빈 자리에 3D 를 작은 창으로, wide 박자에서만 넓힌다.
+# 자리 값은 마벨 광학 편 합성본에서 옮겨 온 시험값일 뿐 — 그 GPT 합성 방식은 기준이 아니다 (2026-11-29 사용자).
+INSET_SMALL = {"x": 432, "y": 510, "w": 1056, "h": 412, "crop": (0, 102, 1920, 750)}     # 작은 창: 3D 화면 위아래 제목 줄을 잘라 냄
+INSET_WIDE = {"x": 96, "y": 487, "w": 1728, "h": 450, "crop": (96, 261, 1728, 450)}      # 넓힌 창: 가운데를 더 크게
 
 
 def _box(p: dict, crop) -> tuple[str, str]:
@@ -221,7 +220,7 @@ def inset(D, sc: dict, bt: list, dur: float) -> None:
         f'data-track-index="6" style="position:absolute;{va}"></video></div>']
     css = lambda s: "{" + ",".join(f'{k}:"{v.strip()}"' for k, v in (x.split(":") for x in s.split(";"))) + "}"
     D.js.append(f'tl.fromTo("#{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_in:.2f});')
-    for k, bb in enumerate(beats):   # 넓히기(V5) — wide 박자 시작에 넓어지고, 다음 박자가 wide 가 아니면 돌아옴
+    for k, bb in enumerate(beats):   # 넓히기 — wide 박자 시작에 넓어지고, 다음 박자가 wide 가 아니면 돌아옴
         if bb.get("wide") and (k == 0 or not beats[k - 1].get("wide")):
             t0 = bt[k][0]
             D.js.append(f'tl.to("#{i}",{{...{css(b)},duration:0.55,ease:"power2.inOut"}},{t0:.2f});')

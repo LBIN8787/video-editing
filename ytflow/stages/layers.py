@@ -69,7 +69,7 @@ def card_gap(rec: dict, eff: dict) -> dict | None:
         if rec.get("inset3d"):
             return None
         d3 = _three_d(" ".join(b["say"] for b in rec.get("beats") or []))[:3]
-        return {"because": ["structure"], "scenes": ["inset3d"], "three_d": d3, "inset": True} if d3 else None
+        return {"because": ["structure"], "scenes": ["cutaway3d", "inset3d(실험)"], "three_d": d3, "inset": True} if d3 else None
     if rec.get("type") not in TEXT_CARDS:
         return None
     sits = [x for b in rec.get("beats") or [] for x in b["situations"]]
@@ -262,7 +262,7 @@ def context_md(eff: dict, p: dict | None = None) -> str:
                          f"{' · '.join(g['scenes']) or '-'} | {d3} |")
             L += ["", "고르는 법 — 구조·공간·안쪽(무엇이 어디에 있고 어떻게 이어지나) → `cutaway3d` (세트·샷: `python -m ytflow cutaway3d list`) · "
                   "돈·물건이 도는 원리 → `mechanism` · 값 사이 차이·몫·이후 누적 → `spread`·`share`·`afterline` · "
-                  "말에 맞춰 생기는 사물 → `motionboard` · 원인→결과 → `map_causal`. 카드를 남기고 그 아래 창에 3D 를 → 박자에 `shot3d` + 장면에 `inset3d`.",
+                  "말에 맞춰 생기는 사물 → `motionboard` · 원인→결과 → `map_causal`. (실험) 카드를 남기고 그 아래 창에 3D → 박자 `shot3d` + 장면 `inset3d` — 기준 아님, 쓰면 D3 에서 따로 판정.",
                   "",
                   "🟡 = 사용자 검수 전 템플릿(쓰면 이 영상 D3 에서 함께 판정) · ✅ = 통과. **맞는 템플릿이 없으면** 억지로 끼우지 말고 "
                   "`python -m ytflow vislab new <id> --need \"…\" --type <structure|flow|process|scale|change|mechanism|place>` "
