@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-11-29T02:12:53",
- "source_hash": "a7cbbaec5ced",
+ "generated": "2026-11-29T02:39:28",
+ "source_hash": "db913ea81133",
  "audit": {
-  "date": "2026-11-29T02:12",
+  "date": "2026-11-29T02:27",
   "counts": {
    "fix": 1,
    "ask": 106,
-   "new": 0,
-   "resolved": 4
+   "new": 1,
+   "resolved": 1
   },
   "items": [
    {
@@ -243,7 +243,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 180,
+    "line": 181,
     "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
     "why": "실험 기록 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "3359d61da7",
@@ -254,7 +254,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 377,
+    "line": 378,
     "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
     "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "5f50c13cd0",
@@ -265,7 +265,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 550,
+    "line": 551,
     "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
     "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "e9a26d8514",
@@ -693,63 +693,19 @@
   ],
   "resolved": [
    {
-    "kind": "topic",
+    "kind": "sweep",
     "level": "fix",
-    "file": "topics/ai/topic.yaml",
+    "file": "manual/contradictions.yaml",
     "line": 0,
-    "text": "structure → 장면 mechanism",
-    "why": "그런 장면 종류(렌더 함수)가 없음",
-    "id": "132ff79fe6",
-    "new": false,
-    "since": "2026-11-29",
-    "resolved": "2026-11-29"
-   },
-   {
-    "kind": "topic",
-    "level": "fix",
-    "file": "topics/curiosity/topic.yaml",
-    "line": 0,
-    "text": "structure → 장면 mechanism",
-    "why": "그런 장면 종류(렌더 함수)가 없음",
-    "id": "7f9196c5de",
-    "new": false,
-    "since": "2026-11-29",
-    "resolved": "2026-11-29"
-   },
-   {
-    "kind": "topic",
-    "level": "fix",
-    "file": "topics/issues/topic.yaml",
-    "line": 0,
-    "text": "structure → 장면 mechanism",
-    "why": "그런 장면 종류(렌더 함수)가 없음",
-    "id": "9f06c9e0d2",
-    "new": false,
-    "since": "2026-11-29",
-    "resolved": "2026-11-29"
-   },
-   {
-    "kind": "topic",
-    "level": "fix",
-    "file": "topics/market/topic.yaml",
-    "line": 0,
-    "text": "structure → 장면 mechanism",
-    "why": "그런 장면 종류(렌더 함수)가 없음",
-    "id": "8672dcc2d6",
+    "text": "바뀐 지침 2개 모순 점검: manual/08-issues.md, manual/09-market-daily.md",
+    "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
+    "id": "5d73d67c19",
     "new": false,
     "since": "2026-11-29",
     "resolved": "2026-11-29"
    }
   ],
   "log": [
-   {
-    "date": "2026-11-27T13:20",
-    "fix": 3,
-    "ask": 109,
-    "new": 22,
-    "resolved": 17,
-    "note": ""
-   },
    {
     "date": "2026-11-27T13:25",
     "fix": 1,
@@ -821,6 +777,14 @@
     "new": 0,
     "resolved": 4,
     "note": ""
+   },
+   {
+    "date": "2026-11-29T02:27",
+    "fix": 1,
+    "ask": 106,
+    "new": 1,
+    "resolved": 1,
+    "note": ""
    }
   ],
   "fixed": []
@@ -834,28 +798,28 @@
   "pending": 0,
   "rules": 57,
   "checks": 90,
-  "sections": 233,
+  "sections": 241,
   "must": 30,
   "auto": 41,
-  "intents": 436,
+  "intents": 437,
   "misaligned": 1,
   "intents_reviewed": 7,
   "conflicts": 3,
   "code": 85,
   "terms": 143,
-  "bans": 270,
-  "feedback": 336,
+  "bans": 275,
+  "feedback": 337,
   "topics": 4,
-  "episodes": 63,
+  "episodes": 62,
   "main_situations": 18,
   "tiers": {
-   "principle": 60,
-   "standard": 216,
+   "principle": 62,
+   "standard": 219,
    "style": 38,
    "trial": 13
   },
   "overfit": 20,
-  "principle_bans": 54
+  "principle_bans": 56
  },
  "pending": [],
  "status_labels": {
@@ -2278,11 +2242,11 @@
   },
   {
    "section": "sec:05§0-10",
-   "text": "맞는 3D 세트가 없으면 억지로 다른 세트를 쓰지 않고 모션그래픽으로 간다. 자주 필요한 구조(냉각·전력·칩 적층 …)는 세트를 새로 만들 후보로 기록한다(sets.yaml 머리말).",
+   "text": "맞는 템플릿이 없으면 억지로 다른 세트를 쓰지 않는다 → 시각 연구소(manual/15): Claude 가 레퍼런스를 조사해 프레임 단위로 뜯어 만들고, 1차 검수 뒤 사용자 통과를 받아 목록에 올린다. 그 전에는 모션그래픽으로 간다.",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:635cc616",
+   "tier_key": "ban:0a6af82a",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -5432,6 +5396,95 @@
    "tier_label": "영구 원칙"
   },
   {
+   "section": "sec:15§1",
+   "text": "3. 기존 모션그래픽으로 그 이해가 충분히 된다면 새로 만들지 않는다 — 새 템플릿은 다음 영상에서도 쓸 일이 보일 때 값을 한다(넘치면 — 아래 §7).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:1885e113",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:15§2",
+   "text": "어떻게 보나: 클라우드는 YouTube 가 막힌다(우회하지 않음). 사용자 PC 에서 로그인된 Chrome(프리미엄, 광고 없음)이나 ego lite 로 재생 화면을 '정지 → 이동 → 찍기'(skills/ref-watch-ego). 영상 파일을 내려받지 않는다. 사용자가 준 파일이나 공개 라이선스 영상(CC·퍼블릭 도메인)은 파일로 쓴다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:0e5269c4",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:15§2",
+   "text": "권리: 레퍼런스는 분석용이다. 구조·기법(카메라가 언제 움직이나, 무엇을 잘라 보이나, 이름표를 어떻게 붙이나)만 가져오고, 그림·모델·캐릭터·로고·문구는 가져오지 않는다(AGENTS.md 스타일 규칙). 캡처는 Drive(%YTFLOW_DRIVE%\\refs\\lab\\<id>\\)에만, Git 에는 출처·시각·분석 글만.",
+   "themes": [
+    "motion",
+    "variety",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:654d2d50",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:15§4",
+   "text": "하나라도 못 넘으면 고쳐서 다시. 고쳐도 같은 곳에서 막히면 무엇이 막혔는지와 함께 사용자에게 묻는다(억지로 통과시키지 않는다).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:0c7ecb07",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:15§6",
+   "text": "카드와 함께 쓰는 법 (마벨 광학 편 V4/V5, GPT 제작): 카드는 무엇(용어·관계·숫자)을 계속 보여 주고, 3D 는 그 아래 창(inset3d)에서 어디서·어떻게를 보여 준다. 설명의 핵심 박자에서만 창을 넓히고(\"wide\": true) 다시 작게, 결론 문장이 나오기 전에 닫는다. 3D 가 원본 발언·확인된 사실을 대신하지 않는다 — 인터뷰·공식 자료가 근거면 그것을 먼저 보인다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:30bcf364",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
    "section": "sec:feedback§h17",
    "text": "2026-11-09 · v2 통과 — “스타일 단독 품질 합격 (단독 영상 금지 규칙은 archive 기각 사유로 반영)”",
    "themes": [
@@ -5508,7 +5561,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h180",
+   "section": "sec:feedback§h181",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -5528,7 +5581,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h292",
+   "section": "sec:feedback§h293",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -5545,7 +5598,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h377",
+   "section": "sec:feedback§h378",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -5566,7 +5619,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h377",
+   "section": "sec:feedback§h378",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -5585,7 +5638,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h377",
+   "section": "sec:feedback§h378",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -5605,7 +5658,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h492",
+   "section": "sec:feedback§h493",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -5625,7 +5678,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h550",
+   "section": "sec:feedback§h551",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -6277,7 +6330,7 @@
    "key": "05",
    "file": "manual/05-style-matching.md",
    "label": "05. 편집 스타일 고르기 — 영상마다, 장면마다",
-   "lines": 275,
+   "lines": 276,
    "versions": [
     1,
     2,
@@ -6544,12 +6597,22 @@
    "last_version": 146
   },
   {
+   "id": "doc:15",
+   "kind": "doc",
+   "key": "15",
+   "file": "manual/15-visual-lab.md",
+   "label": "15. 시각 연구소 — 필요한 3D·모션그래픽을 레퍼런스로 개발하고, 통과한 것만 쌓는다 (작업 기준, 2026-11-29 사용자)",
+   "lines": 80,
+   "versions": [],
+   "last_version": null
+  },
+  {
    "id": "doc:feedback",
    "kind": "doc",
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 561,
+   "lines": 562,
    "versions": [
     83,
     84,
@@ -6621,7 +6684,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 — 처음 온 사람(새 세션·새 모델)이 여기서 시작합니다",
-   "lines": 170,
+   "lines": 171,
    "versions": [
     1,
     2,
@@ -7746,7 +7809,7 @@
    "label": "글씨 카드에서 끝내지 않는다 — 설명이 더 필요한 박자에는 3D·모션그래픽을 더한다 (작업 기준, 2026-11-29 사용자)",
    "title": "0-10. 글씨 카드에서 끝내지 않는다 — 설명이 더 필요한 박자에는 3D·모션그래픽을 더한다 (작업 기준, 2026-11-29 사용자)",
    "line": 186,
-   "end": 198,
+   "end": 199,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -7769,8 +7832,8 @@
    "level": 2,
    "label": "화풍과 연출은 상황이 고른다 — 그림은 원화, 코드는 움직임 (2026-11-18 사용자)",
    "title": "0-8. 화풍과 연출은 상황이 고른다 — 그림은 원화, 코드는 움직임 (2026-11-18 사용자)",
-   "line": 199,
-   "end": 210,
+   "line": 200,
+   "end": 211,
    "tag_version": null,
    "versions": [
     48,
@@ -7786,8 +7849,8 @@
    "level": 2,
    "label": "영상 단위: 그래픽 팩 고르기",
    "title": "1. 영상 단위: 그래픽 팩 고르기",
-   "line": 211,
-   "end": 223,
+   "line": 212,
+   "end": 224,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -7813,8 +7876,8 @@
    "level": 2,
    "label": "장면 단위: 연출 type 고르기 (말하는 내용 → 화면)",
    "title": "2. 장면 단위: 연출 type 고르기 (말하는 내용 → 화면)",
-   "line": 224,
-   "end": 250,
+   "line": 225,
+   "end": 251,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -7862,8 +7925,8 @@
    "level": 2,
    "label": "리듬 규칙 (docs/15 근거, `check` 가 일부 자동 검사)",
    "title": "3. 리듬 규칙 (docs/15 근거, `check` 가 일부 자동 검사)",
-   "line": 251,
-   "end": 255,
+   "line": 252,
+   "end": 256,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -7876,8 +7939,8 @@
    "level": 2,
    "label": "주제별 조합 (출발점) — 주제 레포로 옮김",
    "title": "4. 주제별 조합 (출발점) — 주제 레포로 옮김 (v34)",
-   "line": 256,
-   "end": 258,
+   "line": 257,
+   "end": 259,
    "tag_version": 34,
    "versions": [
     34
@@ -7892,8 +7955,8 @@
    "level": 2,
    "label": "시험작 (같은 이야기를 다른 연출로)",
    "title": "5. 시험작 (같은 이야기를 다른 연출로)",
-   "line": 259,
-   "end": 262,
+   "line": 260,
+   "end": 263,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -7914,8 +7977,8 @@
    "level": 2,
    "label": "UI 재연·문서 강조 도구",
    "title": "6. UI 재연·문서 강조 도구 (v50, 2026-11-19)",
-   "line": 263,
-   "end": 275,
+   "line": 264,
+   "end": 276,
    "tag_version": 50,
    "versions": [
     50
@@ -10346,6 +10409,144 @@
    "last_version": null
   },
   {
+   "id": "sec:15§0",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "0",
+   "level": 2,
+   "label": "한 줄",
+   "title": "0. 한 줄",
+   "line": 5,
+   "end": 11,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:cutaway3d",
+    "term:motionboard",
+    "term:mechanism",
+    "term:style-explain-stage"
+   ]
+  },
+  {
+   "id": "sec:15§1",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "1",
+   "level": 2,
+   "label": "언제 시작하나 — 필요 판단",
+   "title": "1. 언제 시작하나 — 필요 판단",
+   "line": 12,
+   "end": 19,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:15§2",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "2",
+   "level": 2,
+   "label": "레퍼런스 조사 — 방송 과학·학습 다큐 기준",
+   "title": "2. 레퍼런스 조사 — 방송 과학·학습 다큐 기준",
+   "line": 20,
+   "end": 26,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:15§3",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "3",
+   "level": 2,
+   "label": "프레임 단위로 쪼개기 — 분해표",
+   "title": "3. 프레임 단위로 쪼개기 — 분해표",
+   "line": 27,
+   "end": 43,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:15§4",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "4",
+   "level": 2,
+   "label": "만들기와 1차 검수 (Claude 가 거르는 기준)",
+   "title": "4. 만들기와 1차 검수 (Claude 가 거르는 기준)",
+   "line": 44,
+   "end": 55,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:15§5",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "5",
+   "level": 2,
+   "label": "사용자 최종 검수 → 커밋",
+   "title": "5. 사용자 최종 검수 → 커밋",
+   "line": 56,
+   "end": 62,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:15§6",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "6",
+   "level": 2,
+   "label": "목록 — 언제 무엇을 쓰나 (이해 종류별)",
+   "title": "6. 목록 — 언제 무엇을 쓰나 (이해 종류별)",
+   "line": 63,
+   "end": 77,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:cutaway3d",
+    "term:kb",
+    "term:journey",
+    "term:choropleth",
+    "term:isotype",
+    "term:afterline",
+    "term:spread",
+    "term:share",
+    "term:motionboard",
+    "term:map_causal",
+    "term:usmap",
+    "term:analogy",
+    "term:bars",
+    "term:people",
+    "term:shape",
+    "term:mechanism",
+    "term:stage",
+    "term:style-explain-stage"
+   ]
+  },
+  {
+   "id": "sec:15§7",
+   "kind": "section",
+   "doc": "doc:15",
+   "num": "7",
+   "level": 2,
+   "label": "넘치면 / 모자라면",
+   "title": "7. 넘치면 / 모자라면",
+   "line": 78,
+   "end": 80,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
    "id": "sec:feedback§h15",
    "kind": "section",
    "doc": "doc:feedback",
@@ -10382,7 +10583,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 47,
-   "end": 177,
+   "end": 178,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10392,29 +10593,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h178",
+   "id": "sec:feedback§h179",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h178",
+   "num": "h179",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 178,
-   "end": 179,
+   "line": 179,
+   "end": 180,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h180",
+   "id": "sec:feedback§h181",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h180",
+   "num": "h181",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 180,
-   "end": 291,
+   "line": 181,
+   "end": 292,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10425,43 +10626,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h292",
+   "id": "sec:feedback§h293",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h292",
+   "num": "h293",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 292,
-   "end": 374,
+   "line": 293,
+   "end": 375,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h375",
+   "id": "sec:feedback§h376",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h375",
+   "num": "h376",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 375,
-   "end": 376,
+   "line": 376,
+   "end": 377,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h377",
+   "id": "sec:feedback§h378",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h377",
+   "num": "h378",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 377,
-   "end": 491,
+   "line": 378,
+   "end": 492,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10472,15 +10673,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h492",
+   "id": "sec:feedback§h493",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h492",
+   "num": "h493",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 492,
-   "end": 514,
+   "line": 493,
+   "end": 515,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10489,29 +10690,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h515",
+   "id": "sec:feedback§h516",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h515",
+   "num": "h516",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 515,
-   "end": 516,
+   "line": 516,
+   "end": 517,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h517",
+   "id": "sec:feedback§h518",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h517",
+   "num": "h518",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 517,
-   "end": 547,
+   "line": 518,
+   "end": 548,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10521,29 +10722,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h548",
+   "id": "sec:feedback§h549",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h548",
+   "num": "h549",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 548,
-   "end": 549,
+   "line": 549,
+   "end": 550,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h550",
+   "id": "sec:feedback§h551",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h550",
+   "num": "h551",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 550,
-   "end": 561,
+   "line": 551,
+   "end": 562,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10561,7 +10762,7 @@
    "label": "읽는 순서 (30분)",
    "title": "0. 읽는 순서 (30분)",
    "line": 5,
-   "end": 18,
+   "end": 19,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10577,8 +10778,8 @@
    "level": 2,
    "label": "네 채널 한눈에",
    "title": "1. 네 채널 한눈에",
-   "line": 19,
-   "end": 26,
+   "line": 20,
+   "end": 27,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10594,8 +10795,8 @@
    "level": 3,
    "label": "시청 동기 → 대본·편집 해석 (사용자 정의, 2026-11-14 — 모든 채널의 최상위 기준)",
    "title": "1-1. 시청 동기 → 대본·편집 해석 (사용자 정의, 2026-11-14 — 모든 채널의 최상위 기준)",
-   "line": 27,
-   "end": 40,
+   "line": 28,
+   "end": 41,
    "tag_version": null,
    "versions": [
     21
@@ -10610,8 +10811,8 @@
    "level": 2,
    "label": "한 편을 만드는 8단계 (모든 채널 공통)",
    "title": "2. 한 편을 만드는 8단계 (모든 채널 공통)",
-   "line": 41,
-   "end": 61,
+   "line": 42,
+   "end": 62,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10627,8 +10828,8 @@
    "level": 2,
    "label": "인트로 없음 — 모든 채널, 첫 문장부터 본론",
    "title": "2-1. 인트로 없음 — 모든 채널, 첫 문장부터 본론 (v24, 2026-11-14 사용자: \"모든 채널 그냥 인트로 일단 빼 주세요\")",
-   "line": 62,
-   "end": 68,
+   "line": 63,
+   "end": 69,
    "tag_version": 24,
    "versions": [
     23,
@@ -10647,8 +10848,8 @@
    "level": 3,
    "label": "진행 말투 — 이어 붙인 끝맺음 금지",
    "title": "2-2. 진행 말투 — 이어 붙인 끝맺음 금지 (v16, 사용자 판정 2026-11-12: \"'였고요' 같은 말투가 부자연스러워 진행이 깬다\")",
-   "line": 69,
-   "end": 71,
+   "line": 70,
+   "end": 72,
    "tag_version": 16,
    "versions": [
     16
@@ -10663,8 +10864,8 @@
    "level": 3,
    "label": "형식·진행·말투 — 미주일기 문법",
    "title": "2-3. 형식·진행·말투 — 미주일기 문법 (v24, 2026-11-14 사용자: \"대본이 억지스럽고 억텐 같다, 미주일기 형식이 더 자연스럽다\" · \"사소한 문장보다 형식·진행 방식·말투에 집중\")",
-   "line": 72,
-   "end": 81,
+   "line": 73,
+   "end": 82,
    "tag_version": 24,
    "versions": [
     23,
@@ -10681,8 +10882,8 @@
    "level": 3,
    "label": "길이 — 영상 종류와 그날의 대본이 정한다",
    "title": "2-4. 길이 — 영상 종류와 그날의 대본이 정한다 (v86, 2026-11-22 사용자: \"모든 영상 10분이상 강제 라고 하지는 않습니다. 해당 메뉴얼은 지워주세요\" · \"영상의 종류와 그날의 대본에 따라 달라 질 수 있어서 너무 과적합같아요\")",
-   "line": 82,
-   "end": 90,
+   "line": 83,
+   "end": 91,
    "tag_version": 86,
    "versions": [
     24,
@@ -10699,8 +10900,8 @@
    "level": 3,
    "label": "움직임 — 말하는 것이 화면에 생긴다",
    "title": "2-5. 움직임 — 말하는 것이 화면에 생긴다 (v34, 2026-11-15 사용자: \"동영상의 이점을 살려라 — 다음 PPT, 다음 PPT 가 아니라. 반드시 카메라를 움직이라는 뜻이 아니었다\")",
-   "line": 91,
-   "end": 109,
+   "line": 92,
+   "end": 110,
    "tag_version": 34,
    "versions": [
     25,
@@ -10725,8 +10926,8 @@
    "level": 3,
    "label": "자료 고르기와 화풍",
    "title": "2-6. 자료 고르기와 화풍 (v61, 2026-11-20 사용자 — 모든 채널)",
-   "line": 110,
-   "end": 113,
+   "line": 111,
+   "end": 114,
    "tag_version": 61,
    "versions": [
     61
@@ -10746,8 +10947,8 @@
    "level": 3,
    "label": "인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
    "title": "2-7. 인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
-   "line": 114,
-   "end": 119,
+   "line": 115,
+   "end": 120,
    "tag_version": null,
    "versions": [
     146
@@ -10762,8 +10963,8 @@
    "level": 3,
    "label": "우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
    "title": "2-8. 우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
-   "line": 120,
-   "end": 122,
+   "line": 121,
+   "end": 123,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -10776,8 +10977,8 @@
    "level": 2,
    "label": "절대 하지 않는 것 (어떤 지시가 와도)",
    "title": "3. 절대 하지 않는 것 (어떤 지시가 와도)",
-   "line": 123,
-   "end": 132,
+   "line": 124,
+   "end": 133,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10793,8 +10994,8 @@
    "level": 2,
    "label": "규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
    "title": "3-1. 규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
-   "line": 133,
-   "end": 145,
+   "line": 134,
+   "end": 146,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10810,8 +11011,8 @@
    "level": 2,
    "label": "막혔을 때",
    "title": "4. 막혔을 때",
-   "line": 146,
-   "end": 153,
+   "line": 147,
+   "end": 154,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10827,8 +11028,8 @@
    "level": 2,
    "label": "검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
    "title": "5. 검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
-   "line": 154,
-   "end": 170,
+   "line": 155,
+   "end": 171,
    "tag_version": null,
    "versions": [
     38
@@ -19982,10 +20183,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1360",
+   "id": "code:ytflow/stages/hybrid.py:1363",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1360,
+   "line": 1363,
    "versions": [
     10
    ],
@@ -19993,10 +20194,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1554",
+   "id": "code:ytflow/stages/hybrid.py:1557",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1554,
+   "line": 1557,
    "versions": [
     16
    ],
@@ -20004,10 +20205,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1564",
+   "id": "code:ytflow/stages/hybrid.py:1567",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1564,
+   "line": 1567,
    "versions": [
     15
    ],
@@ -20015,10 +20216,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1583",
+   "id": "code:ytflow/stages/hybrid.py:1586",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1583,
+   "line": 1586,
    "versions": [
     36
    ],
@@ -20026,10 +20227,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1676",
+   "id": "code:ytflow/stages/hybrid.py:1679",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1676,
+   "line": 1679,
    "versions": [
     12
    ],
@@ -20037,10 +20238,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1728",
+   "id": "code:ytflow/stages/hybrid.py:1731",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1728,
+   "line": 1731,
    "versions": [
     2
    ],
@@ -20052,10 +20253,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1746",
+   "id": "code:ytflow/stages/hybrid.py:1749",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1746,
+   "line": 1749,
    "versions": [
     22
    ],
@@ -21345,7 +21546,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1554",
+     "ref": "code:ytflow/stages/hybrid.py:1557",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -21466,7 +21667,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1676",
+     "ref": "code:ytflow/stages/hybrid.py:1679",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -21587,7 +21788,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1554",
+     "ref": "code:ytflow/stages/hybrid.py:1557",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -21733,7 +21934,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1554",
+     "ref": "code:ytflow/stages/hybrid.py:1557",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -21818,7 +22019,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1728",
+     "ref": "code:ytflow/stages/hybrid.py:1731",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -22008,7 +22209,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1746",
+     "ref": "code:ytflow/stages/hybrid.py:1749",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24901,7 +25102,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25022,7 +25223,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25117,7 +25318,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25436,7 +25637,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25841,7 +26042,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28096,7 +28297,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1676",
+     "ref": "code:ytflow/stages/hybrid.py:1679",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28536,7 +28737,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h377",
+     "ref": "sec:feedback§h378",
      "kind": "manual"
     }
    ],
@@ -28572,7 +28773,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h377",
+     "ref": "sec:feedback§h378",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29934,7 +30135,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -30283,7 +30484,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1554",
+     "ref": "code:ytflow/stages/hybrid.py:1557",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -30585,7 +30786,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31320,7 +31521,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31415,7 +31616,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31991,7 +32192,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -32290,7 +32491,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1728",
+     "ref": "code:ytflow/stages/hybrid.py:1731",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -33175,7 +33376,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34292,7 +34493,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1728",
+     "ref": "code:ytflow/stages/hybrid.py:1731",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35243,7 +35444,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1746",
+     "ref": "code:ytflow/stages/hybrid.py:1749",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38792,7 +38993,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39350,7 +39551,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1583",
+     "ref": "code:ytflow/stages/hybrid.py:1586",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39486,6 +39687,36 @@
    "annotated": false
   },
   {
+   "id": "intent:c7c41631",
+   "kind": "intent",
+   "quote": "필요한 상황이 나오면 직접 레퍼런스를 조사하고 작업하고 제가 통과하면 커밋하고 또 나중에 상황이 달라져서 또 다른 타입 스타일의 모션그래픽이나 3d그래픽 등등이 필요해지면 레퍼런스 조사하고 작업하고 등 좀 유동적으로 할 수 있었으면 해요 즉 클로드가 1차 필터링을 하고 제가 최종검수를 해서 커밋을 결정한다 느낌으로요 … 이는 모든 영상 공통사항이에요. 논리와 상황에 따라서 그 상황에 어울리는 필요한 레퍼런스를 알아서 조사하고 잘게 프레임단위를 쪼개서 레퍼런스를 바탕으로 작업 할 수 있었으면한다 … 이렇게 만들어진 것들을 정리해서 언제 사용할지 분류하고 필요 할 때 해당 메뉴얼과 템플릿을 활용 할 수 있도록 해주세요 (앞 말: 마벨 영상에 gpt가 설명카드 아래에 저 영상을 입힌게 있어요 / 3d그래픽 요청 때 과학다큐·학습다큐 레퍼런스, 방송국 퀄리티)",
+   "label": "필요한 상황이 나오면 직접 레퍼런스를 조사하고 작업하고 제가 통과하면 커밋하고 또 나중에 상황이 달라져서 또",
+   "versions": [],
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "ref": "fb:337",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:c7c41631"
+   ],
+   "themes": [
+    "motion",
+    "background",
+    "variety"
+   ],
+   "ann_key": "intent:c7c41631",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "term:cutaway3d",
    "kind": "term",
    "key": "cutaway3d",
@@ -39495,7 +39726,7 @@
    "code": [
     {
      "file": "ytflow/stages/cutaway3d.py",
-     "line": 166,
+     "line": 171,
      "src": "def s_cutaway3d(D, sc, bt, dur):"
     }
    ],
@@ -39526,7 +39757,9 @@
    "mentioned_in": [
     "sec:05§0-10",
     "sec:10§h50",
-    "sec:10§5"
+    "sec:10§5",
+    "sec:15§0",
+    "sec:15§6"
    ]
   },
   {
@@ -39640,7 +39873,8 @@
     "sec:10§h37",
     "sec:10§h109",
     "sec:10§5",
-    "sec:12§1"
+    "sec:12§1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-parallax-photo"
@@ -39744,7 +39978,8 @@
     "sec:10§h74",
     "sec:10§3",
     "sec:10§5",
-    "sec:12§1"
+    "sec:12§1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-draw-on",
@@ -39995,7 +40230,8 @@
     "sec:05§0-3",
     "sec:05§2",
     "sec:08§h137",
-    "sec:10§h74"
+    "sec:10§h74",
+    "sec:15§6"
    ]
   },
   {
@@ -40127,6 +40363,7 @@
     "sec:05§0-4",
     "sec:10§h83",
     "sec:10§5",
+    "sec:15§6",
     "ver:10"
    ],
    "techniques": [
@@ -40180,7 +40417,8 @@
     "sec:09§5-1",
     "sec:10§h101",
     "sec:10§5",
-    "sec:12§0-1"
+    "sec:12§0-1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-afterline"
@@ -40232,7 +40470,8 @@
     "sec:09§5-1",
     "sec:10§h83",
     "sec:10§5",
-    "sec:12§0-1"
+    "sec:12§0-1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-spread"
@@ -40285,7 +40524,8 @@
     "sec:09§5-1",
     "sec:10§h83",
     "sec:10§5",
-    "sec:12§0-1"
+    "sec:12§0-1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-share"
@@ -40339,6 +40579,8 @@
     "sec:10§h50",
     "sec:10§5",
     "sec:12§0-1",
+    "sec:15§0",
+    "sec:15§6",
     "intent:a24e7d13",
     "fb:182"
    ],
@@ -40654,6 +40896,7 @@
     "sec:10§h131",
     "sec:10§5",
     "sec:12§1",
+    "sec:15§6",
     "intent:a24e7d13",
     "fb:182"
    ],
@@ -40706,7 +40949,8 @@
    "mentioned_in": [
     "sec:05§2",
     "sec:10§h74",
-    "sec:10§5"
+    "sec:10§5",
+    "sec:15§6"
    ]
   },
   {
@@ -40885,7 +41129,8 @@
     "sec:09§4",
     "sec:10§h50",
     "sec:10§h64",
-    "sec:10§5"
+    "sec:10§5",
+    "sec:15§6"
    ]
   },
   {
@@ -41091,7 +41336,8 @@
     "sec:10§h83",
     "sec:10§h131",
     "sec:10§5",
-    "sec:12§1"
+    "sec:12§1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-bar-race",
@@ -41343,7 +41589,8 @@
     "sec:05§2",
     "sec:10§h83",
     "sec:10§5",
-    "sec:12§1"
+    "sec:12§1",
+    "sec:15§6"
    ],
    "techniques": [
     "term:tech-stagger",
@@ -41435,7 +41682,8 @@
    "mentioned_in": [
     "sec:05§2",
     "sec:10§h83",
-    "sec:10§5"
+    "sec:10§5",
+    "sec:15§6"
    ]
   },
   {
@@ -41580,6 +41828,8 @@
     "sec:05§0-10",
     "sec:10§h50",
     "sec:10§5",
+    "sec:15§0",
+    "sec:15§6",
     "intent:ea521679",
     "fb:258"
    ]
@@ -41733,10 +41983,11 @@
     "sec:10§5",
     "sec:12§0-1",
     "sec:12§1",
+    "sec:15§6",
     "sec:README§2-5",
     "ver:21",
     "code:ytflow/stages/hybrid.py:1334",
-    "code:ytflow/stages/hybrid.py:1746",
+    "code:ytflow/stages/hybrid.py:1749",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -41841,7 +42092,7 @@
    ],
    "mentioned_in": [
     "sec:10§h50",
-    "code:ytflow/stages/hybrid.py:1728",
+    "code:ytflow/stages/hybrid.py:1731",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -42803,10 +43054,10 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h492",
+    "sec:feedback§h493",
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1746",
+    "code:ytflow/stages/hybrid.py:1749",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -43332,6 +43583,8 @@
     "sec:09§6",
     "sec:10§3",
     "sec:12§0-1",
+    "sec:15§0",
+    "sec:15§6",
     "sec:README§2-6",
     "sec:README§4",
     "ver:63",
@@ -43779,7 +44032,7 @@
    "instead": [],
    "mentioned_in": [
     "sec:10§3",
-    "code:ytflow/stages/hybrid.py:1728",
+    "code:ytflow/stages/hybrid.py:1731",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -45514,7 +45767,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h377",
+    "sec:feedback§h378",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -45664,10 +45917,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h180",
-    "sec:feedback§h377",
-    "sec:feedback§h517",
-    "sec:feedback§h550",
+    "sec:feedback§h181",
+    "sec:feedback§h378",
+    "sec:feedback§h518",
+    "sec:feedback§h551",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -45890,7 +46143,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1356,
+     "line": 1359,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -45962,7 +46215,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1698,
+     "line": 1701,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -46091,10 +46344,10 @@
     "sec:10§h138",
     "sec:10§4",
     "sec:12§0-1",
-    "sec:feedback§h180",
-    "sec:feedback§h377",
-    "sec:feedback§h517",
-    "sec:feedback§h550",
+    "sec:feedback§h181",
+    "sec:feedback§h378",
+    "sec:feedback§h518",
+    "sec:feedback§h551",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -46257,7 +46510,7 @@
     "sec:09§6",
     "sec:09§h633",
     "sec:10§4",
-    "sec:feedback§h180",
+    "sec:feedback§h181",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -56065,6 +56318,38 @@
    "tier_key": "fb:753e8ee3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:337",
+   "kind": "feedback",
+   "date": "2026-11-29",
+   "quote": "필요한 상황이 나오면 직접 레퍼런스를 조사하고 작업하고 제가 통과하면 커밋하고 또 나중에 상황이 달라져서 또 다른 타입 스타일의 모션그래픽이나 3d그래픽 등등이 필요해지면 레퍼런스 조사하고 작업하고 등 좀 유동적으로 할 수 있었으면 해요 즉 클로드가 1차 필터링을 하고 제가 최종검수를 해서 커밋을 결정한다 느낌으로요 … 이는 모든 영상 공통사항이에요. 논리와 상황에 따라서 그 상황에 어울리는 필요한 레퍼런스를 알아서 조사하고 잘게 프레임단위를 쪼개서 레퍼런스를 바탕으로 작업 할 수 있었으면한다 … 이렇게 만들어진 것들을 정리해서 언제 사용할지 분류하고 필요 할 때 해당 메뉴얼과 템플릿을 활용 할 수 있도록 해주세요 (앞 말: 마벨 영상에 gpt가 설명카드 아래에 저 영상을 입힌게 있어요 / 3d그래픽 요청 때 과학다큐·학습다큐 레퍼런스, 방송국 퀄리티)",
+   "label": "필요한 상황이 나오면 직접 레퍼런스를 조사하고 작업하고 제가 통과하면 커밋하고 또 나중에 상황이 달라져서 또",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "반영: manual/15-visual-lab.md(시각 연구소), styles/lab/(registry·sources·템플릿), python -m ytflow vislab, inset3d(카드 아래 3D 창, GPT V4/V5 방식), edit-plan §5 상태 표시·vislab 안내",
+   "pending": false,
+   "themes": [
+    "motion",
+    "background",
+    "variety"
+   ],
+   "scope": "standard",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:c7c41631",
+   "tier_key": "fb:c7c41631",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
    "overfit": false,
    "single": false,
    "tier": "standard",
@@ -78038,38 +78323,6 @@
        "say": "처음으로 돌아가 보겠습니다. 머피는 광학이 데이터센터 안으로 들어온다고 했고, 헐스턴은 수요가 이보다 강할 수 없다고 했습니다. 그 말은 실적 콜의 숫자가 받칩니"
       }
      ]
-    },
-    {
-     "project": "_test-cutaway3d",
-     "scenes": 2,
-     "coverage": 1.0,
-     "fit": 0.5,
-     "rows": [
-      {
-       "s": 1,
-       "type": "cutaway3d",
-       "sit": "structure",
-       "fit": true,
-       "rec": [
-        "cutaway3d",
-        "mechanism",
-        "motionboard"
-       ],
-       "say": "AI 데이터센터에는 연결이 두 종류 있습니다."
-      },
-      {
-       "s": 2,
-       "type": "checklist",
-       "sit": "conclusion",
-       "fit": false,
-       "rec": [
-        "kinetic",
-        "card_type",
-        "recap"
-       ],
-       "say": "정리하면 랙 사이는 광, 랙 안은 아직 구리입니다."
-      }
-     ]
     }
    ]
   },
@@ -78772,7 +79025,7 @@
     "그래서 지금",
     "남은 질문"
    ],
-   "count": 5,
+   "count": 4,
    "fit": 2,
    "examples": [
     {
@@ -78883,8 +79136,8 @@
     "들어 있",
     "이어져"
    ],
-   "count": 35,
-   "fit": 11,
+   "count": 34,
+   "fit": 10,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -91006,42 +91259,6 @@
      "say": "처음으로 돌아가 보겠습니다. 머피는 광학이 데이터센터 안으로 들어온다고 했고, 헐스턴은 수요가 이보다 강할 수 없다고 했습니다. 그 말은 실적 콜의 숫자가 받칩니"
     }
    ]
-  },
-  {
-   "id": "ep:_test-cutaway3d",
-   "kind": "episode",
-   "topic": "market",
-   "label": "_test-cutaway3d",
-   "project": "_test-cutaway3d",
-   "scenes": 2,
-   "coverage": 1.0,
-   "fit": 0.5,
-   "rows": [
-    {
-     "s": 1,
-     "type": "cutaway3d",
-     "sit": "structure",
-     "fit": true,
-     "rec": [
-      "cutaway3d",
-      "mechanism",
-      "motionboard"
-     ],
-     "say": "AI 데이터센터에는 연결이 두 종류 있습니다."
-    },
-    {
-     "s": 2,
-     "type": "checklist",
-     "sit": "conclusion",
-     "fit": false,
-     "rec": [
-      "kinetic",
-      "card_type",
-      "recap"
-     ],
-     "say": "정리하면 랙 사이는 광, 랙 안은 아직 구리입니다."
-    }
-   ]
   }
  ],
  "edges": [
@@ -92106,6 +92323,46 @@
    "kind": "contains"
   },
   {
+   "s": "doc:15",
+   "t": "sec:15§0",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:15",
+   "t": "sec:15§7",
+   "kind": "contains"
+  },
+  {
    "s": "doc:feedback",
    "t": "sec:feedback§h15",
    "kind": "contains"
@@ -92122,52 +92379,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h178",
+   "t": "sec:feedback§h179",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h180",
+   "t": "sec:feedback§h181",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h292",
+   "t": "sec:feedback§h293",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h375",
+   "t": "sec:feedback§h376",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h377",
+   "t": "sec:feedback§h378",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h492",
+   "t": "sec:feedback§h493",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h515",
+   "t": "sec:feedback§h516",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h517",
+   "t": "sec:feedback§h518",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h548",
+   "t": "sec:feedback§h549",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h550",
+   "t": "sec:feedback§h551",
    "kind": "contains"
   },
   {
@@ -98184,37 +98441,37 @@
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1360",
+   "t": "code:ytflow/stages/hybrid.py:1363",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1554",
+   "t": "code:ytflow/stages/hybrid.py:1557",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1564",
+   "t": "code:ytflow/stages/hybrid.py:1567",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1583",
+   "t": "code:ytflow/stages/hybrid.py:1586",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1676",
+   "t": "code:ytflow/stages/hybrid.py:1679",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1728",
+   "t": "code:ytflow/stages/hybrid.py:1731",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1746",
+   "t": "code:ytflow/stages/hybrid.py:1749",
    "kind": "implemented_by"
   },
   {
@@ -98425,6 +98682,26 @@
   {
    "s": "intent:384da3ec",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:c7c41631",
+   "t": "fb:337",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:c7c41631",
+   "t": "theme:motion",
+   "kind": "about"
+  },
+  {
+   "s": "intent:c7c41631",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "intent:c7c41631",
+   "t": "theme:variety",
    "kind": "about"
   },
   {
@@ -100544,7 +100821,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h377",
+   "t": "sec:feedback§h378",
    "kind": "quoted_in"
   },
   {
@@ -104415,11 +104692,6 @@
   {
    "s": "topic:market",
    "t": "ep:20261128-market-deep-optics-earnings",
-   "kind": "episode"
-  },
-  {
-   "s": "topic:market",
-   "t": "ep:_test-cutaway3d",
    "kind": "episode"
   },
   {
@@ -109315,6 +109587,26 @@
   {
    "s": "fb:336",
    "t": "intent:753e8ee3",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:337",
+   "t": "theme:motion",
+   "kind": "about"
+  },
+  {
+   "s": "fb:337",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "fb:337",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "fb:337",
+   "t": "intent:c7c41631",
    "kind": "quoted_as"
   }
  ]

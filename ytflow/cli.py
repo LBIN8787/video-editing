@@ -310,6 +310,8 @@ def main(argv: list[str] | None = None) -> None:
     au.add_argument("--fixed", action="append", default=[], help="이번 검토에서 고친 것 한 줄 (여러 번)")
     au.add_argument("--checked", action="store_true", help="모순 점검을 마침 → contradictions.yaml 의 기준 커밋을 지금으로 (변경분 점검 끝)")
     au.add_argument("--full", action="store_true", help="--checked 와 함께: 전체 모순 점검도 마침 (다음은 7일 뒤)")
+    vl = sub.add_parser("vislab", help="시각 연구소: 필요한 3D·모션그래픽을 레퍼런스 조사 → 프레임 분해 → 제작 → 1차 검수 → 사용자 통과 → 목록 (manual/15) — list|new|frames|review|pass|reject")
+    vl.add_argument("args", nargs=argparse.REMAINDER)
     c3 = sub.add_parser("cutaway3d", help="3D 구조 세트(cutaway3d 장면): list = 세트·샷 목록, sheet = 샷마다 한 장 미리보기 (styles/3d-docu-motion/sets.yaml)")
     c3.add_argument("args", nargs=argparse.REMAINDER)
     ep = sub.add_parser("edit-plan", help="메인 → 주제 레포 → 이 영상: 박자마다 상황을 찾아 장면 종류·연출 기법 채우기 → 02_script/EDIT_CONTEXT.md·edit_plan.json (docs/33)")
@@ -585,6 +587,9 @@ def main(argv: list[str] | None = None) -> None:
         if a.checked:
             audit.mark_checked(a.full)
         audit.write(a.quiet, a.note, a.fixed)
+    elif a.cmd == "vislab":
+        from .stages import vislab
+        raise SystemExit(vislab.main(a.args or ["list"]))
     elif a.cmd == "cutaway3d":
         from .stages import cutaway3d
         raise SystemExit(cutaway3d.main(a.args or ["list"]))

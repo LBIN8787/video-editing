@@ -52,15 +52,16 @@ def get_set(sid: str) -> dict:
 
 
 # ---------------------------------------------------------------- 시간: 박자 → 세트 시각
-def cues(sc: dict, bt: list) -> list[tuple[float, str]]:
-    """[(장면 안 초, 샷 id)] — 박자의 shot(문자열·목록)과 at 낱말로."""
+def cues(sc: dict, bt: list, key: str = "shot") -> list[tuple[float, str]]:
+    """[(장면 안 초, 샷 id)] — 박자의 shot(문자열·목록)과 at 낱말로. 카드 아래 패널(inset3d)은 key="shot3d"."""
     from . import motion2
     out = []
     for k, (b, (t0, d)) in enumerate(zip(sc.get("beats") or [], bt)):
-        sh = b.get("shot")
+        sh = b.get(key)
         if not sh:
             continue
         items = [sh] if isinstance(sh, (str, dict)) else list(sh)
+        prev = None
         for i, it in enumerate(items):
             it = {"shot": it} if isinstance(it, str) else it
             at = it.get("at") or (b.get("at") if i == 0 and isinstance(b.get("at"), str) else None)
@@ -69,6 +70,10 @@ def cues(sc: dict, bt: list) -> list[tuple[float, str]]:
                 w = motion2.row_time(sc, k, b, t0, d, at)
                 if w is not None:
                     t = max(t0, w - 0.15)
+            if prev is not None:   # 한 박자 안에서는 적은 순서대로 (낱말 시각이 비슷한 말에 잘못 붙어도 순서는 지킴)
+                t = max(t, prev + 0.6)
+            t = min(t, t0 + d)
+            prev = t
             out.append((round(t, 3), it["shot"]))
     out.sort()
     if not out:
@@ -131,18 +136,18 @@ def frames(sid: str, cfg: dict, ts: list[float], batch: int = 12):
         br.close()
 
 
-def plate(sc: dict, bt: list, dur: float, outdir: Path) -> Path:
+def plate(sc: dict, bt: list, dur: float, outdir: Path, key: str = "shot", tag: str = "cut3d") -> Path:
     sid = sc.get("set", "dc-rack")
     sset = get_set(sid)
-    cs = cues(sc, bt)
+    cs = cues(sc, bt, key)
     bad = [s for _, s in cs if s not in sset["shots"]]
     if bad:
         raise ValueError(f"cutaway3d #{sc.get('id')}: 세트 {sid} 에 없는 샷 {bad} — 있는 샷: {', '.join(sset['shots'])}")
     ts = timemap(sset, cs, dur)
     cfg = _cfg(sc)
-    key = hashlib.sha1(json.dumps([sid, cfg["chrome"], cfg["titles"], cfg["labels"], ts,
+    h = hashlib.sha1(json.dumps([sid, cfg["chrome"], cfg["titles"], cfg["labels"], ts,
                                    (KIT / sset["file"]).stat().st_mtime_ns], ensure_ascii=False).encode()).hexdigest()[:10]
-    out = Path(outdir) / f"cut3d_{int(sc.get('id', 0)):03d}_{key}.mp4"
+    out = Path(outdir) / f"{tag}_{int(sc.get('id', 0)):03d}_{h}.mp4"
     if out.exists() and out.stat().st_size > 0:
         return out
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -172,6 +177,67 @@ def s_cutaway3d(D, sc, bt, dur):
     cs = cues(sc, bt)
     for t, _ in cs[1:]:   # 샷이 바뀌는 순간 가벼운 이동 소리
         D.sfx.append(("whoosh-short", t))
+
+
+# ---------------------------------------------------------------- 카드 아래 3D 패널 (inset3d)
+# 마벨 광학 편 V4/V5 (GPT 제작, 2026-11-28): 카드 두 장은 위쪽에 그대로 두고, 그 아래 빈 자리에 3D 를 작은 창으로 —
+# 설명의 핵심 박자에서만 창을 넓혀(V5) 광모듈·구리선을 보여 주고 다시 작은 창으로 돌아온다. 카드 = 무엇(용어·숫자),
+# 3D = 어디서·어떻게. 자리는 optics-recipe.v0.1.json placement 를 1080p 그대로.
+INSET_SMALL = {"x": 432, "y": 510, "w": 1056, "h": 412, "crop": (0, 102, 1920, 750)}     # V4: 3D 화면 위아래 제목 줄을 잘라 냄
+INSET_WIDE = {"x": 96, "y": 487, "w": 1728, "h": 450, "crop": (96, 261, 1728, 450)}      # V5: 가운데를 더 크게
+
+
+def _box(p: dict, crop) -> tuple[str, str]:
+    cx, cy, cw, ch = crop
+    k = p["w"] / cw
+    return (f"left:{p['x']}px;top:{p['y']}px;width:{p['w']}px;height:{p['h']}px",
+            f"left:{-cx * k:.1f}px;top:{-cy * k:.1f}px;width:{1920 * k:.1f}px;height:{1080 * k:.1f}px")
+
+
+def inset(D, sc: dict, bt: list, dur: float) -> None:
+    """sc["inset3d"] = {"set": "dc-rack", "labels": {...}, "small": {x,y,w,h}, "wide": {x,y,w,h}}
+    박자: {"say": …, "shot3d": "optic", "wide": true}  — shot3d 가 처음 나온 박자에 창이 열리고,
+    wide 박자 동안 넓어졌다가, inset3d.until(박자 번호) 또는 장면 끝에 닫힌다."""
+    cfg = dict(sc["inset3d"])
+    beats = sc.get("beats") or []
+    ks = [k for k, b in enumerate(beats) if b.get("shot3d")]
+    if not ks:
+        return
+    sub = {"id": sc.get("id", 0), "set": cfg.get("set", "dc-rack"), "chrome": cfg.get("chrome", "labels"),
+           "labels": cfg.get("labels") or {}, "titles": {}, "beats": beats, "_project_dir": sc.get("_project_dir")}
+    f = plate(sub, bt, dur, Path(getattr(D, "_work")) / "assets", key="shot3d", tag="inset3d")
+    small = {**INSET_SMALL, **(cfg.get("small") or {})}
+    wide = {**INSET_WIDE, **(cfg.get("wide") or {})}
+    a, va = _box(small, small["crop"])
+    b, vb = _box(wide, wide["crop"])
+    t_in = bt[ks[0]][0]
+    u = cfg.get("until")
+    t_out = bt[u][0] if isinstance(u, int) and u < len(bt) else dur - 0.7
+    i = D._id()
+    D.top = getattr(D, "top", []) + [
+        f'<div id="{i}" style="position:absolute;{a};overflow:hidden;background:#0a1017;border:2px solid #526c76;'
+        f'box-shadow:0 18px 44px rgba(0,0,0,.45);opacity:0;z-index:20">'
+        f'<video id="{i}v" class="clip" src="assets/{f.name}" muted playsinline data-start="0" data-duration="{dur:.2f}" '
+        f'data-track-index="6" style="position:absolute;{va}"></video></div>']
+    css = lambda s: "{" + ",".join(f'{k}:"{v.strip()}"' for k, v in (x.split(":") for x in s.split(";"))) + "}"
+    D.js.append(f'tl.fromTo("#{i}",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{t_in:.2f});')
+    for k, bb in enumerate(beats):   # 넓히기(V5) — wide 박자 시작에 넓어지고, 다음 박자가 wide 가 아니면 돌아옴
+        if bb.get("wide") and (k == 0 or not beats[k - 1].get("wide")):
+            t0 = bt[k][0]
+            D.js.append(f'tl.to("#{i}",{{...{css(b)},duration:0.55,ease:"power2.inOut"}},{t0:.2f});')
+            D.js.append(f'tl.to("#{i}v",{{...{css(vb)},duration:0.55,ease:"power2.inOut"}},{t0:.2f});')
+            e = k
+            while e + 1 < len(beats) and beats[e + 1].get("wide"):
+                e += 1
+            t1 = bt[e][0] + bt[e][1] + 0.1
+            D.js.append(f'tl.to("#{i}",{{...{css(a)},duration:0.55,ease:"power2.inOut"}},{t1:.2f});')
+            D.js.append(f'tl.to("#{i}v",{{...{css(va)},duration:0.55,ease:"power2.inOut"}},{t1:.2f});')
+            D.sfx.append(("whoosh-short", t0))
+    D.js.append(f'tl.to("#{i}",{{opacity:0,y:12,duration:0.6,ease:"power2.in"}},{t_out:.2f});')
+    lab = cfg.get("note", "개념 재현 · 배선과 비례 단순화")
+    if lab:   # 창 안 오른쪽 아래 (창 밖에 두면 위 카드 글자와 부딪힘 — 2026-11-29 시험 overlap_qa)
+        D.top[-1] = D.top[-1][:-len("</div>")] + (f'<div style="position:absolute;right:10px;bottom:8px;padding:2px 8px;background:rgba(6,12,19,.72);'
+                                                  f'font:600 16px sans-x,sans-serif;color:#a9bac5">{lab}</div></div>')
 
 
 def register():

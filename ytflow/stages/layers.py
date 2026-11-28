@@ -29,6 +29,7 @@ TECH_STATUS = {"have": "있음", "partial": "비슷한 것 있음", "candidate":
 # 3d그래픽이나 상황에 따라 모션그래픽 등을 추가") — manual/05 §0-10. 금지가 아니라 '다시 볼 곳' 표시.
 TEXT_CARDS = {"card_type", "checklist", "bignum", "kinetic", "recap", "statecard"}
 EXPLAIN_SITS = {"explain", "structure", "cause", "change", "ratio", "route"}
+CARD_BOARDS = {"motionboard", "versus", "compare"}   # 카드는 남기고 아래 창에 3D 를 얹을 수 있는 장면
 SETS_YAML = ROOT / "styles" / "3d-docu-motion" / "sets.yaml"
 
 
@@ -50,8 +51,25 @@ def _three_d(text: str) -> list[dict]:
     return sorted(out, key=lambda r: -len(r["hits"]))
 
 
+def _lab_mark(set_id: str) -> str:
+    """시각 연구소 목록의 상태 표시 (manual/15 §6) — 통과 ✅, 검수 대기 🟡, 그 밖 🧪."""
+    try:
+        reg = (yaml.safe_load((ROOT / "styles" / "lab" / "registry.yaml").read_text(encoding="utf-8")) or {}).get("items", {})
+    except Exception:  # noqa: BLE001
+        return ""
+    for v in reg.values():
+        if ((v.get("use") or {}).get("set")) == set_id:
+            return {"approved": "✅", "user-review": "🟡"}.get(v.get("status"), "🧪")
+    return ""
+
+
 def card_gap(rec: dict, eff: dict) -> dict | None:
     """지금 장면이 글씨 카드이고, 박자가 설명할 거리(구조·원리·원인·변화·비율·이동)를 담고 있으면 → 더할 그림 후보."""
+    if rec.get("type") in CARD_BOARDS:   # 카드 그림(설명 무대·비교)은 그대로 두고, 3D 세트가 맞으면 그 아래 창(inset3d) 후보
+        if rec.get("inset3d"):
+            return None
+        d3 = _three_d(" ".join(b["say"] for b in rec.get("beats") or []))[:3]
+        return {"because": ["structure"], "scenes": ["inset3d"], "three_d": d3, "inset": True} if d3 else None
     if rec.get("type") not in TEXT_CARDS:
         return None
     sits = [x for b in rec.get("beats") or [] for x in b["situations"]]
@@ -169,7 +187,7 @@ def plan(path: Path, eff: dict | None = None) -> dict:
         sid = top[0][0] if top else None
         s = eff["situations"].get(sid) if sid else None
         cur = sc.get("type")
-        rec = {"scene": i + 1, "type": cur, "chapter": sc.get("chapter"), "situation": sid,
+        rec = {"scene": i + 1, "type": cur, "chapter": sc.get("chapter"), "situation": sid, "inset3d": bool(sc.get("inset3d")),
                "situation_name": s.get("name") if s else None, "origin": s.get("origin") if s else None,
                "also": [k for k, _ in top[1:3]], "beats": brows}
         if s:
@@ -239,12 +257,16 @@ def context_md(eff: dict, p: dict | None = None) -> str:
             names = {k: (eff["situations"].get(k) or {}).get("name", k) for r in gaps for k in r["card_gap"]["because"]}
             for r in gaps:
                 g = r["card_gap"]
-                d3 = "; ".join(f"`{x['set']}:{x['shot']}` ({', '.join(x['hits'])})" for x in g["three_d"]) or "-"
+                d3 = "; ".join(f"{_lab_mark(x['set'])}`{x['set']}:{x['shot']}` ({', '.join(x['hits'])})" for x in g["three_d"]) or "-"
                 L.append(f"| {r['scene']} | {r['type']} | {', '.join(names[k] for k in g['because'])} | "
                          f"{' · '.join(g['scenes']) or '-'} | {d3} |")
             L += ["", "고르는 법 — 구조·공간·안쪽(무엇이 어디에 있고 어떻게 이어지나) → `cutaway3d` (세트·샷: `python -m ytflow cutaway3d list`) · "
                   "돈·물건이 도는 원리 → `mechanism` · 값 사이 차이·몫·이후 누적 → `spread`·`share`·`afterline` · "
-                  "말에 맞춰 생기는 사물 → `motionboard` · 원인→결과 → `map_causal`."]
+                  "말에 맞춰 생기는 사물 → `motionboard` · 원인→결과 → `map_causal`. 카드를 남기고 그 아래 창에 3D 를 → 박자에 `shot3d` + 장면에 `inset3d`.",
+                  "",
+                  "🟡 = 사용자 검수 전 템플릿(쓰면 이 영상 D3 에서 함께 판정) · ✅ = 통과. **맞는 템플릿이 없으면** 억지로 끼우지 말고 "
+                  "`python -m ytflow vislab new <id> --need \"…\" --type <structure|flow|process|scale|change|mechanism|place>` "
+                  "→ 레퍼런스 조사·프레임 분해·제작·1차 검수 → 사용자 통과 뒤 목록에 (manual/15). 지금 목록: `python -m ytflow vislab list`."]
     return "\n".join(L) + "\n"
 
 

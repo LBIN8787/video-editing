@@ -1,0 +1,38 @@
+# 시각 연구소 목록 — 레퍼런스로 개발한 3D·모션그래픽 템플릿과 상태 (manual/15-visual-lab.md)
+# python -m ytflow vislab list | new | frames | review | pass | reject
+#
+#   status : research(조사·분해) → build(제작) → user-review(사용자 검수 대기) → approved(통과) | rework(기각 뒤 다시)
+#   type   : 이해 종류 — structure · flow · process · scale · change · mechanism · place (manual/15 §6)
+#   use    : 결과물 — 장면 종류(type)·세트·샷, 쓰는 법 문서
+#   when / not_when : 언제 쓰나 / 쓰지 않나 (edit-plan 과 사람이 고를 때 읽음)
+#   refs   : 레퍼런스 (출처·시각·가져온 것) — 캡처는 Drive refs/lab/<id>/ 에만
+#   history: 사용자 판정 원문 (통과·기각)
+
+items:
+  dc-rack:
+    name: 데이터센터 랙 3D 세트 — 랙 사이·랙 안·트레이·GPU·광/구리 연결
+    type:
+    - structure
+    - flow
+    - change
+    status: user-review
+    use:
+      scenes:
+      - cutaway3d
+      - inset3d
+      set: dc-rack
+      doc: styles/hybrid/scenes/cutaway3d.md
+    when: 처음 듣는 데이터센터 연결 구조(스케일업·스케일아웃, 광모듈·구리, CPO)를 글씨 카드 대신
+    not_when: 칩 내부·냉각·전력 설비(사물이 없음), 숫자·날짜·지분만 말할 때
+    origin: 2026-11-28 GPT 제작 (마벨 광학 편 V2·V4·V5) — 사용자 요청 '과학다큐·학습다큐 레퍼런스, 방송국 퀄리티'. 2026-11-29 Claude 가 대본으로 움직이는 세트·카드 아래 창으로 바꿈
+    refs:
+    - name: branch-gpu
+      source: Branch Education — How do Graphics Cards Work? Exploring GPU Architecture (YouTube, Blender 3D)
+      status: 후보 — 캡처 전
+      why: 겉 → 속으로 들어가는 3D 분해(teardown), 부품마다 이름표 — structure 의 기준선
+    - name: nvidia-gtc-rack
+      source: NVIDIA GTC 키노트 공식 영상의 NVL72 랙·NVLink 스파인 3D
+      status: 후보 — 캡처 전
+      why: 랙 안 구리 스파인·트레이 배치가 실제와 맞는지 (사실 확인)
+    qa: {}
+    history: []

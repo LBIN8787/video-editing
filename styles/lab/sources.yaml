@@ -1,0 +1,42 @@
+# 레퍼런스 출처 — 이해 종류별로 먼저 볼 방송·교육 다큐와 스튜디오 (manual/15 §2)
+# 공식 채널·공식 사이트만. 분석용(구조·기법)이며 그림·모델·문구는 가져오지 않는다.
+# 목록은 출발점이다 — 대본의 대상을 검색해 더 맞는 곳이 있으면 거기서 보고, 좋았던 곳은 여기에 더한다.
+# search: 대상 낱말을 {q} 자리에 넣어 검색 (영어·한국어 둘 다)
+
+types:
+  structure:
+    name: 공간·내부 구조 (무엇이 어디에, 가려진 안쪽)
+    look_for: 잘라 낸 단면(cutaway), 겉 → 속으로 들어가는 카메라, 부품마다 이름표, 빛나는 경로
+    sources: [Branch Education, Animagraffs, Jared Owen, Lesics, PBS NOVA, Real Engineering, Asianometry, Bloomberg Originals]
+    official: 회사 공식 제품·키노트 영상(예: NVIDIA GTC 키노트의 랙·NVLink 3D) — 실제 구조·부품 배치가 맞는지 확인하는 용도(연출 문법보다 사실 확인)
+    search: ["{q} cutaway animation", "how {q} works 3D animation", "inside a {q} explained", "{q} 구조 3D 애니메이션"]
+  flow:
+    name: 경로·흐름 (신호·돈·물건이 어디서 어디로)
+    look_for: 고정 카메라 위 흐르는 입자·빛, 경로가 그려지며 따라가는 카메라, 병목에서 느려짐
+    sources: [Branch Education, Bloomberg Quicktake, WSJ, Kurzgesagt, Wendover Productions, Vox]
+    search: ["how {q} flows explained animation", "{q} supply chain animated", "{q} 흐름 설명 애니메이션"]
+  process:
+    name: 과정·조립 순서 (먼저·나중)
+    look_for: 부품이 차례로 날아와 맞춰짐(exploded view), 단계 번호, 같은 시점에서 상태만 바뀜
+    sources: [Branch Education, Lesics, Jared Owen, Asianometry, NHK WORLD-JAPAN, PBS NOVA]
+    search: ["how {q} is made animation", "{q} manufacturing process 3D", "{q} 공정 애니메이션"]
+  scale:
+    name: 규모·비례 (얼마나 큰가)
+    look_for: 아는 물건과 나란히, 줌 아웃으로 커지는 비교, 개수로 쌓기
+    sources: [Kurzgesagt, The New York Times, Reuters Graphics, RealLifeLore, MetaBallStudios]
+    search: ["{q} size comparison animation", "how big is {q} visualized", "{q} 규모 비교"]
+  change:
+    name: 전후 변화 (무엇이 바뀌었나)
+    look_for: 같은 시점·같은 틀에서 한 요소만 바뀜, 반투명 '이전' 윤곽, 점선 전망
+    sources: [Vox, Bloomberg Originals, Kurzgesagt, ZDF Terra X, Arte]
+    search: ["{q} before and after explained animation", "{q} transition explained", "{q} 변화 설명"]
+  mechanism:
+    name: 원리·인과 (왜 그렇게 되나)
+    look_for: 한 장치 위에서 원인이 결과를 밀어냄, 고리가 닫힘, 색의 뜻이 하나
+    sources: [3Blue1Brown, Kurzgesagt, TED-Ed, Vox, Veritasium, The Economist]
+    search: ["{q} explained animation", "why {q} happens visual explanation", "{q} 원리 애니메이션"]
+  place:
+    name: 장소·지리 (어디서)
+    look_for: 지도 위 카메라 이동, 지형 위 경로, 실제 위성·항공 사진과 그래픽의 겹침
+    sources: [Arte (Le Dessous des cartes), ZDF Terra X, Wendover Productions, RealLifeLore, Caspian Report, Johnny Harris]
+    search: ["{q} map animation explained", "{q} geography explained", "{q} 지도 설명"]

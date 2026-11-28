@@ -45,6 +45,13 @@ JS = r"""
     out.push({text: s.slice(0, 40), x: b.left, y: b.top, w: b.width, h: b.height, o: +o.toFixed(2),
               label: !!el.closest('.lbl,[data-role=label]') || (b.top < 50), _el: el});
   }
+  // 보이는 상자: overflow 로 잘리는 조상(창·액자) 밖은 안 보이므로 뺀다 (2026-11-29: 카드 아래 3D 창 inset3d 의 영상이 창보다 커서 오탐)
+  const clipR = (el, b) => { let x1 = b.left, y1 = b.top, x2 = b.right, y2 = b.bottom;
+    for (let e = el.parentElement; e && e.nodeType === 1 && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (/(hidden|clip)/.test(cs.overflow + cs.overflowX + cs.overflowY)) { const r = e.getBoundingClientRect();
+        x1 = Math.max(x1, r.left); y1 = Math.max(y1, r.top); x2 = Math.min(x2, r.right); y2 = Math.min(y2, r.bottom); } }
+    return {left: x1, top: y1, width: Math.max(0, x2 - x1), height: Math.max(0, y2 - y1)}; };
   // 카드·사진 상자: 바탕색·그림자가 있거나 그림인 요소 (화면 전체 바탕은 뺌)
   const boxes = [];
   for (const el of document.querySelectorAll('#root *')) {
@@ -52,7 +59,7 @@ JS = r"""
     const cs = getComputedStyle(el);
     const solid = (cs.backgroundColor && !/rgba\(\d+, \d+, \d+, 0\)|transparent/.test(cs.backgroundColor)) || cs.boxShadow !== 'none' || el.tagName === 'IMG' || el.tagName === 'VIDEO';
     if (!solid) continue;
-    const b = el.getBoundingClientRect();
+    const b = clipR(el, el.getBoundingClientRect());
     if (b.width < 40 || b.height < 30 || (b.width > 1500 && b.height > 800)) continue;
     if (op(el) < 0.15) continue;
     boxes.push({el, x: b.left, y: b.top, w: b.width, h: b.height});
