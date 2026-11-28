@@ -1,7 +1,7 @@
 {
  "project": "20261128-market-deep-optics-earnings",
- "manual_version": "147",
- "checked": "2026-11-28T10:05:58",
+ "manual_version": "148",
+ "checked": "2026-11-29T03:34:48",
  "pass": true,
  "rows": [
   {
@@ -15,7 +15,7 @@
    "gate": "G0",
    "level": "SHOULD",
    "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
-   "ok": false,
+   "ok": true,
    "detail": "manual/graph.json"
   },
   {
@@ -471,7 +471,7 @@
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
    "ok": false,
-   "detail": "8/18"
+   "detail": "9/19"
   },
   {
    "gate": "G5",
@@ -484,8 +484,8 @@
    "gate": "G5",
    "level": "참고",
    "item": "바탕 계열: 같은 채널 직전 두 편과 같은 바탕 계열인지 (바꿔도 되고 이어 써도 됨 — 카테고리 얼굴 05 §0-7 이 먼저)",
-   "ok": false,
-   "detail": "이번 cream · 직전 ['cream', 'cream']"
+   "ok": true,
+   "detail": "이번 cream · 직전 []"
   },
   {
    "gate": "G5",
@@ -506,7 +506,7 @@
    "level": "참고",
    "item": "반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나",
    "ok": true,
-   "detail": "62%"
+   "detail": "56%"
   },
   {
    "gate": "G5",
@@ -520,7 +520,7 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 882초"
+   "detail": "최장 884초"
   },
   {
    "gate": "G5",
@@ -534,7 +534,7 @@
    "level": "SHOULD",
    "item": "스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1)",
    "ok": true,
-   "detail": "4종 ['data-report', 'explain-stage', 'paper-column', 'source-cut']"
+   "detail": "5종 ['?cutaway3d', 'data-report', 'explain-stage', 'paper-column', 'source-cut']"
   },
   {
    "gate": "G5",
@@ -625,7 +625,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.1}"
+   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_minus_audio_s': 0.002}"
   },
   {
    "gate": "G6",
@@ -639,7 +639,7 @@
    "level": "참고",
    "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": true,
-   "detail": "변화 10.6/분 · 정지 0.49"
+   "detail": "변화 10.5/분 · 정지 0.49"
   },
   {
    "gate": "G6",
