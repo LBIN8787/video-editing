@@ -396,6 +396,10 @@ def main(argv: list[str] | None = None) -> None:
     vq.add_argument("channel", nargs="?", default="market", help="config/channel_ops.yaml 의 이름 (기본 market)")
     vq.add_argument("--search", action="append", default=[], metavar="검색어", help="같은 주제 큰 채널 영상(최근 14일 조회순 5편)의 댓글도 (여러 번 가능)")
     vq.add_argument("--videos", nargs="*", default=[], help="댓글을 볼 영상 ID")
+    cq = sub.add_parser("crowd-q", help="시장 궁금증 레이더: 검색 자동완성·X·커뮤니티(내 Chrome)·유튜브 댓글 → inbox/crowd-questions/<날짜>.md (docs/81)")
+    cq.add_argument("--plan", action="store_true", help="브라우저로 읽을 곳과 읽는 스크립트만 JSON 으로 출력")
+    cq.add_argument("--no-suggest", action="store_true", help="검색 자동완성 건너뛰기")
+    cq.add_argument("--yt", action="append", default=[], metavar="검색어", help="같은 주제 큰 유튜브 영상 댓글도 (viewer-q, 여러 번 가능)")
     oa = sub.add_parser("ops-act", help="채널 운영 행동 (허용된 것만, manual/11 §8): tidy 사본 정리 · playlists · retitle · rethumb · revert · resave(챕터 재처리)")
     oa.add_argument("channel", help="config/channel_ops.yaml 의 이름 (market | curiosity)")
     oa.add_argument("what", choices=["tidy", "playlists", "retitle", "rethumb", "revert", "resave"])
@@ -693,6 +697,13 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "viewer-q":
         from .stages import viewerq
         viewerq.run(a.channel, a.search, a.videos)
+    elif a.cmd == "crowd-q":
+        from .stages import crowdq
+        if a.plan:
+            import json as _j
+            print(_j.dumps(crowdq.plan(), ensure_ascii=False, indent=1))
+        else:
+            crowdq.run(not a.no_suggest, a.yt)
     elif a.cmd == "ops-act":
         from .stages import channelops
         channelops.act(a.channel, a.what, a.video, a.to, a.dry_run, a.force)
