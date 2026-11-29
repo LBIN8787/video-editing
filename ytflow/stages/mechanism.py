@@ -637,7 +637,10 @@ def checklist_pics(D, sc: dict, bt: list):
                    f'box-shadow:{SH}">{_e(text)}</div></div>', at, frm, "opacity:1,y:0", 0.45, ease)
 
     def wcard(x, y, w, icon, text, color, at, tag="", frm="opacity:0,y:-24,scale:.9"):
-        tg = (f'<div style="position:absolute;left:14px;top:10px;padding:1px 12px;border-radius:8px;background:{color};color:#fff;'
+        _c = color.lstrip("#")
+        _lum = (0.299 * int(_c[0:2], 16) + 0.587 * int(_c[2:4], 16) + 0.114 * int(_c[4:6], 16)) / 255 if len(_c) == 6 else 0
+        _tc = "#14181F" if _lum > 0.55 else "#fff"   # 밝은 딱지(어두운 무대의 연두·미색) 위 흰 글자 대비 1.25:1 (2026-11-30 마벨 편 검수)
+        tg = (f'<div style="position:absolute;left:14px;top:10px;padding:1px 12px;border-radius:8px;background:{color};color:{_tc};'
               f'font-family:heavy,sans-x;font-size:24px">{_e(tag)}</div>') if tag else ""
         return div(f'<div id="ID" style="position:absolute;left:{x - w / 2:.0f}px;top:{y - 70:.0f}px;width:{w}px;min-height:140px;box-sizing:border-box;'
                    f'padding:44px 22px 16px;border-radius:14px;background:{CARDGRAD};border:4px solid {color};box-shadow:{SH};'
