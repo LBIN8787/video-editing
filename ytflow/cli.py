@@ -335,6 +335,9 @@ def main(argv: list[str] | None = None) -> None:
     pf = sub.add_parser("preflight", help="업로드 전 종합 검수: 글씨·그래픽 겹침, 자막 밀림, 자막↔내레이션·화면↔소리 싱크, 대본 검사, 프레임 모음 (manual/09 §9-1)")
     pf.add_argument("project")
     pf.add_argument("--looked", action="store_true", help="프레임 모음(05_edit/preflight_frames.jpg)을 직접 본 뒤")
+    it = sub.add_parser("intl", help="해외 시청자: 영어 제목·설명·자막 만들기(05_edit/youtube_en.json·subs_en.srt), --apply 면 올린 영상에 붙이기 (manual/19 §7)")
+    it.add_argument("project")
+    it.add_argument("--apply", action="store_true", help="이미 올린 영상(youtube_publish.json)에 영어 제목·설명·자막을 붙임")
     sq = sub.add_parser("sync-qa", help="완성 영상의 자막·목소리·화면 싱크를 받아쓰기로 재기 → 05_edit/sync_qa.json")
     sq.add_argument("project")
     vi = sub.add_parser("voice-import", help="긴 내레이션 음성(ElevenLabs 웹·커넥터 mp3)을 대본 박자별로 잘라 03_voice 에 넣기")
@@ -687,6 +690,9 @@ def main(argv: list[str] | None = None) -> None:
             ytpublish.run(a.project, at=a.at, privacy=a.privacy, dry_run=a.dry_run, thumb=a.thumb, resume=a.resume, update_meta=a.update_meta, delete=a.delete)
         else:
             ytpublish.request_github(a.project, at=a.at, privacy=a.privacy, thumb=a.thumb, resume=a.resume, update_meta=a.update_meta, delete=a.delete)
+    elif a.cmd == "intl":
+        from .stages import intl
+        intl.apply_project(a.project) if a.apply else intl.make(a.project)
     elif a.cmd == "ops":
         from .stages import channelops
         channelops.run(a.channels or None, do_fetch=not a.report_only, do_report=not a.no_report)

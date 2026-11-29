@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-30T00:42:16",
- "source_hash": "e2eb73d49967",
+ "generated": "2026-11-30T03:33:15",
+ "source_hash": "42517797480d",
  "audit": {
   "date": "2026-11-29T13:21",
   "counts": {
@@ -796,36 +796,36 @@
   ]
  },
  "stats": {
-  "manual_version": 158,
-  "versions": 158,
+  "manual_version": 164,
+  "versions": 164,
   "reviews": 66,
   "rejects": 35,
   "passes": 31,
   "pending": 0,
   "rules": 57,
   "checks": 90,
-  "sections": 290,
+  "sections": 302,
   "must": 30,
   "auto": 41,
-  "intents": 458,
+  "intents": 468,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
   "code": 85,
   "terms": 144,
-  "bans": 372,
-  "feedback": 356,
+  "bans": 379,
+  "feedback": 365,
   "topics": 4,
   "episodes": 63,
   "main_situations": 18,
   "tiers": {
-   "principle": 76,
-   "standard": 290,
-   "style": 51,
+   "principle": 77,
+   "standard": 295,
+   "style": 52,
    "trial": 12
   },
-  "overfit": 25,
-  "principle_bans": 70
+  "overfit": 26,
+  "principle_bans": 71
  },
  "pending": [],
  "status_labels": {
@@ -1152,16 +1152,16 @@
      "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 `tint` 없이 무채색 — 렌더러가 시장 편은 `tint` 를 `grid` 로 바꿈), 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경"
     },
     {
+     "section": "sec:09§5-00-1",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **체크리스트 오른쪽은 비워 두지 않는다** (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 `g_skip: true`로 끄되, **끈 자리에는 그 체크리스트 전체가 말하는 것을 그림 하나(`pics` 한 개)로 보여 주고, 줄을 읽을 때마다 그 그림이 "
+    },
+    {
      "section": "sec:09§5-0-2",
      "theme": "emphasis",
      "pol": "-",
      "text": "- **원본 찾기:** 자막이 요청 제한(429)에 막히면 우회하지 않고, 그 영상의 소리만 받아 음성 인식으로 발언 시각을 찾는다(받은 소리는 작업 폴더에만, 공유·커밋 안 함). 사생활·소문이 섞인 방송은 쓰지 않는다."
-    },
-    {
-     "section": "sec:09§7",
-     "theme": "emphasis",
-     "pol": "-",
-     "text": "- **썸네일 후보는 서로 다른 스타일로 (작업 기준, 2026-11-22 사용자: \"저 b썸네일 스타일은 더 사용하지 마시고 썸네일도 여러 각기다른 스타일을 제시하세요\")** — 왜: 같은 배치에 사진만 바꾼 후보는 '테스트 및 비교'에서 배울 것이 없고, 고르는 사람에게도 차이가 안 보인다. 후보 3~4장은 배치부터 다르게: 사진형(`photo`, 어두"
     }
    ]
   },
@@ -4238,13 +4238,13 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "체크리스트 오른쪽은 비워 두지 않는다 (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끄되, 끈 자리에는 줄마다 그 줄을 그림으로 보여 주는 pics를 넣는다(줄의 낱말을 말하는 순간 등장 — 숫자 변화는 growth·drop, 몫은 waffle·share, 날짜는 pins·timeline, 조건은 cond, 목록은 lamps, 받침·어긋",
+   "text": "체크리스트 오른쪽은 비워 두지 않는다 (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끄되, 끈 자리에는 그 체크리스트 전체가 말하는 것을 그림 하나(pics 한 개)로 보여 주고, 줄을 읽을 때마다 그 그림이 한 칸씩 채워지게 한다. 그림 종류는 체크리스트의 뜻으로 고른다 — 받침과 어긋남·숫자와 단서는 두 칸 표(twocol), 받침과",
    "themes": [
     "emphasis"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:d3f92e01",
+   "tier_key": "ban:a14da2c1",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -4257,11 +4257,11 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "넘치면: 발언이 길어도 원본끼리 바로 붙이지 않는다. 발언 사이에는 반드시 의문에 답하는 설명이 온다. 해설 시간이 원본보다 길게 유지된다(견본: 발언 6분 / 전체 15분).",
+   "text": "넘치면: 발언이 길어도 원본끼리 바로 붙이지 않는다. 발언 사이에는 반드시 의문에 답하는 설명이 온다. 해설 시간이 원본보다 길게 유지된다(견본: 발언",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:f15f788b",
+   "tier_key": "ban:3d2596a2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -7444,6 +7444,132 @@
    "tier_label": "작업 기준"
   },
   {
+   "section": "sec:19§1",
+   "text": "사실 규칙 | 숫자는 출처 확인, 시점은 날짜로, 우리 계산은 '가설', 투자 권유 금지, 인사이트는 원문 확인된 사람·매체만 | 09 §3-4·§3-6, README §2-8",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:edbbb64b",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:19§1",
+   "text": "말투·목소리 | 차분한 분석형 '~습니다'(해요체·'~데요' 금지), ElevenLabs Teo(초안은 무료 목소리) | 11-27 사용자, 09 §5",
+   "themes": [
+    "sound",
+    "script",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:457d0385",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:19§2",
+   "text": "장르 (17 §2) | 미스터리(누가 맞나의 궁금증, 결론은 기에서) | 큰 날·결정의 시간 → 긴장 / 산업·자본의 규모 → 웅장함 / 기술의 숨은 작동 → 경이 / 말과 숫자가 반대 → 풍자. 공포·비극은 쓰지 않음(17 §5 ㉡㉤) | 컷 속도·침묵·강조색의 세기(17 §6). 시장 팩 밖의 바탕은 들여오지 않음",
+   "themes": [
+    "background",
+    "emphasis"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:ba585579",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:19§2",
+   "text": "시의성 (18 §2-1) | 시의형(몇 주 유효) | 거물의 새 발언·큰 날 → 속보형(고리를 줄여 제때) | 기에 날짜, 결의 판가름 날짜. 시점은 날짜로(상대 날짜 금지)",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e69b43f7",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:19§6",
+   "text": "렌더 전에 두 파일을 쓴다. 없으면 렌더하지 않는다(deep-watch-make 3-2).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:1dfecc69",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:19§7",
+   "text": "사실 규칙은 같다: 번역에서 단정 수위를 올리지 않는다(조건부는 조건부로), '가설'은 'hypothesis'로 표시.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:cbdfafd5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:19§8",
+   "text": "검수자: Fable(종합 검수, 11 §1-1). 만든 세션과 다른 눈이어야 한다. 자기가 만든 것을 자기가 통과시키지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:1b3eba3f",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
    "section": "sec:feedback§h17",
    "text": "2026-11-09 · v2 통과 — “스타일 단독 품질 합격 (단독 영상 금지 규칙은 archive 기각 사유로 반영)”",
    "themes": [
@@ -7520,7 +7646,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h196",
+   "section": "sec:feedback§h205",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -7540,7 +7666,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h311",
+   "section": "sec:feedback§h320",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -7557,7 +7683,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h409",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -7578,7 +7704,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h409",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -7597,7 +7723,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h409",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -7617,7 +7743,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h515",
+   "section": "sec:feedback§h524",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -7637,7 +7763,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h573",
+   "section": "sec:feedback§h582",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -8490,9 +8616,11 @@
     151,
     152,
     153,
-    154
+    154,
+    158,
+    159
    ],
-   "last_version": 154
+   "last_version": 159
   },
   {
    "id": "doc:10",
@@ -8629,9 +8757,10 @@
    "lines": 150,
    "versions": [
     155,
-    157
+    157,
+    158
    ],
-   "last_version": 157
+   "last_version": 158
   },
   {
    "id": "doc:17",
@@ -8659,12 +8788,27 @@
    "last_version": 157
   },
   {
+   "id": "doc:19",
+   "kind": "doc",
+   "key": "19",
+   "file": "manual/19-market-base.md",
+   "label": "19. 시장 채널의 기본 베이스 — 축별 기준, 편집의 기승전결, 주제별 튜닝",
+   "lines": 176,
+   "versions": [
+    160,
+    161,
+    162,
+    163
+   ],
+   "last_version": 163
+  },
+  {
    "id": "doc:feedback",
    "kind": "doc",
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 584,
+   "lines": 593,
    "versions": [
     83,
     84,
@@ -8735,9 +8879,15 @@
     154,
     155,
     156,
-    157
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163
    ],
-   "last_version": 157
+   "last_version": 163
   },
   {
    "id": "doc:README",
@@ -10977,7 +11127,6 @@
    "last_version": 147,
    "terms": [
     "term:zoomshot",
-    "term:share",
     "term:timeline",
     "term:skin-dark-doc",
     "term:skin-newsprint",
@@ -13398,6 +13547,206 @@
    "last_version": null
   },
   {
+   "id": "sec:19§1",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "1",
+   "level": 2,
+   "label": "시장 채널의 정체성 — 바뀌지 않는 것",
+   "title": "1. 시장 채널의 정체성 — 바뀌지 않는 것",
+   "line": 18,
+   "end": 33,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:skin-dark-doc",
+    "term:skin-slate"
+   ]
+  },
+  {
+   "id": "sec:19§2",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "2",
+   "level": 2,
+   "label": "축마다 — 시장의 기본값, 고르는 기준, 편집에 미치는 것",
+   "title": "2. 축마다 — 시장의 기본값, 고르는 기준, 편집에 미치는 것",
+   "line": 34,
+   "end": 52,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-explain-stage"
+   ]
+  },
+  {
+   "id": "sec:19§3",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "3",
+   "level": 2,
+   "label": "축이 모이면 — 시장 기본 베이스(편집 기준)",
+   "title": "3. 축이 모이면 — 시장 기본 베이스(편집 기준)",
+   "line": 53,
+   "end": 66,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:zoomshot",
+    "term:style-explain-stage"
+   ]
+  },
+  {
+   "id": "sec:19§4",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "4",
+   "level": 2,
+   "label": "편집의 기승전결 — 대본의 기승전결과 짝",
+   "title": "4. 편집의 기승전결 — 대본의 기승전결과 짝",
+   "line": 67,
+   "end": 79,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:bite",
+    "term:zoomshot",
+    "term:versus",
+    "term:bars",
+    "term:style-explain-stage",
+    "term:transition"
+   ]
+  },
+  {
+   "id": "sec:19§5",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "5",
+   "level": 2,
+   "label": "주제별 튜닝 — 베이스에서 바뀌는 칸만",
+   "title": "5. 주제별 튜닝 — 베이스에서 바뀌는 칸만",
+   "line": 80,
+   "end": 93,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:cutaway3d",
+    "term:zoomshot",
+    "term:share",
+    "term:style-explain-stage",
+    "term:tech-share"
+   ]
+  },
+  {
+   "id": "sec:19§6",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "6",
+   "level": 2,
+   "label": "영상마다 남기는 기획 기록 — 근거 없이 뽑지 않는다",
+   "title": "6. 영상마다 남기는 기획 기록 — 근거 없이 뽑지 않는다",
+   "line": 94,
+   "end": 107,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:19§7",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "7",
+   "level": 2,
+   "label": "해외 시청자 (2026-11-30 사용자: \"해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요\")",
+   "title": "7. 해외 시청자 (2026-11-30 사용자: \"해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요\")",
+   "line": 108,
+   "end": 117,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:19§8",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "8",
+   "level": 2,
+   "label": "Fable 종합 검수 — 정답이 아니라 풀이 과정을 본다",
+   "title": "8. Fable 종합 검수 — 정답이 아니라 풀이 과정을 본다",
+   "line": 118,
+   "end": 128,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:bite"
+   ]
+  },
+  {
+   "id": "sec:19§h129",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "h129",
+   "level": 3,
+   "label": "A. 제작 축 열 개로 판정 (§2 표 = 18 §1)",
+   "title": "A. 제작 축 열 개로 판정 (§2 표 = 18 §1)",
+   "line": 129,
+   "end": 134,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:19§h135",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "h135",
+   "level": 3,
+   "label": "B. 모든 축에 걸쳐 보는 점검 (축이 아님)",
+   "title": "B. 모든 축에 걸쳐 보는 점검 (축이 아님)",
+   "line": 135,
+   "end": 143,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:19§h144",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "h144",
+   "level": 3,
+   "label": "C. 편집의 기승전결 (§4)",
+   "title": "C. 편집의 기승전결 (§4)",
+   "line": 144,
+   "end": 155,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:19§9",
+   "kind": "section",
+   "doc": "doc:19",
+   "num": "9",
+   "level": 2,
+   "label": "풀이 과정 기록 — 단계마다 남기는 것 (2026-11-30)",
+   "title": "9. 풀이 과정 기록 — 단계마다 남기는 것 (2026-11-30)",
+   "line": 156,
+   "end": 176,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:tech-split-screen"
+   ]
+  },
+  {
    "id": "sec:feedback§h15",
    "kind": "section",
    "doc": "doc:feedback",
@@ -13434,7 +13783,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 48,
-   "end": 193,
+   "end": 202,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13444,29 +13793,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h194",
+   "id": "sec:feedback§h203",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h194",
+   "num": "h203",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 194,
-   "end": 195,
+   "line": 203,
+   "end": 204,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h196",
+   "id": "sec:feedback§h205",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h196",
+   "num": "h205",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 196,
-   "end": 310,
+   "line": 205,
+   "end": 319,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13477,43 +13826,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h311",
+   "id": "sec:feedback§h320",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h311",
+   "num": "h320",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 311,
-   "end": 397,
+   "line": 320,
+   "end": 406,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h398",
+   "id": "sec:feedback§h407",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h398",
+   "num": "h407",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 398,
-   "end": 399,
+   "line": 407,
+   "end": 408,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h400",
+   "id": "sec:feedback§h409",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h400",
+   "num": "h409",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 400,
-   "end": 514,
+   "line": 409,
+   "end": 523,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13524,15 +13873,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h515",
+   "id": "sec:feedback§h524",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h515",
+   "num": "h524",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 515,
-   "end": 537,
+   "line": 524,
+   "end": 546,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13541,29 +13890,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h538",
+   "id": "sec:feedback§h547",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h538",
+   "num": "h547",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 538,
-   "end": 539,
+   "line": 547,
+   "end": 548,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h540",
+   "id": "sec:feedback§h549",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h540",
+   "num": "h549",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 540,
-   "end": 570,
+   "line": 549,
+   "end": 579,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13573,29 +13922,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h571",
+   "id": "sec:feedback§h580",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h571",
+   "num": "h580",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 571,
-   "end": 572,
+   "line": 580,
+   "end": 581,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h573",
+   "id": "sec:feedback§h582",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h573",
+   "num": "h582",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 573,
-   "end": 584,
+   "line": 582,
+   "end": 593,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -21140,6 +21489,140 @@
    ],
    "themes": [
     "emphasis"
+   ],
+   "commit": {
+    "sha": "71449260e14d80fc86b7a9162e36122f06ee8ba9",
+    "subject": "매뉴얼 v158: 자동판 품질 저하 바로잡기 — 11-26 시장 세션의 빠진 코드·규칙 합침(원문+번역 자막 bite_pairs·쟁점판·썸네일 합친 판·같은 인물 다른 사진·3D 표시 위치·검토용 비공개는 재생목록 빼기), 체크리스트 끈 자리에 줄마다 그림, 장 표지 사진 표지·짧은 겹침, 시장 설명 화면 무채색, 판단·제작·검수 지시문",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "prompts/thumbnail.md",
+     "styles/3d-docu-motion/sets/dc-rack.html",
+     "ytflow/stages/cutaway3d.py",
+     "ytflow/stages/cutedit.py",
+     "ytflow/stages/edit10.py",
+     "ytflow/stages/graphics.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/syncqa.py",
+     "ytflow/stages/thumbnail.py",
+     "ytflow/stages/ytpublish.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:159",
+   "kind": "version",
+   "v": 159,
+   "date": "2026-11-30",
+   "label": "v159",
+   "summary": "장면표에 장면마다 연출 의도·근거·문제·보완·검수 체크·결과 칸(이전 영상은 근거의 견본으로만, 끼워 맞추지 않음) · 장면표 없이 렌더하지 않음 · 검수는 3초 간격 큰 프레임으로 장면별 체크 · 체크리스트 그림은 하나(뜻으로 고름: 두 칸 표·저울·달력 핀) — v158 '줄마다' 바로잡기",
+   "applied": [],
+   "themes": [
+    "intent"
+   ],
+   "commit": {
+    "sha": "6adc6cdf3f412bf58fa1fb9f06a3ce9c9a23fcad",
+    "subject": "매뉴얼 v159: 장면별 연출 의도·근거·문제·보완·검수 체크 장면표, 체크리스트 그림은 하나(v158 바로잡기), 3초 간격 프레임 검수",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:160",
+   "kind": "version",
+   "v": 160,
+   "date": "2026-11-30",
+   "label": "v160",
+   "summary": "시장 채널 기본 베이스(19장): 정체성·열 축별 기본값과 고르는 기준·축이 모인 편집 베이스·편집의 기승전결·주제별 튜닝(인물 인사이트·대결·구조 자금·실적 앞·기술 이어 뻗기·큰 날·주간)·영상마다 intent.md 베이스 대조표·slop 신호 · 해외 시청자(영어 제목·설명 현지화, 영어 자막 트랙, intl 명령)",
+   "applied": [],
+   "themes": [
+    "emphasis",
+    "intent"
+   ],
+   "commit": {
+    "sha": "76df67595de78ca983ba22cb76fbb8a7a0c82a57",
+    "subject": "매뉴얼 v160: 시장 채널 기본 베이스(19장 — 축별 기준·편집의 기승전결·주제별 튜닝·기획 기록) + 해외 시청자(intl: 영어 제목·설명 현지화·영어 자막)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md",
+     "ytflow/cli.py",
+     "ytflow/stages/intl.py",
+     "ytflow/stages/ytpublish.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:161",
+   "kind": "version",
+   "v": 161,
+   "date": "2026-11-30",
+   "label": "v161",
+   "summary": "Fable 종합 검수 = 풀이 과정 검수: 채널 베이스→축 선택→편집의 기승전결→장면 사슬(대사·의도·근거·화면·구현·프레임)을 고리마다, 일곱 축(채널 적합·사슬 일치·품질·개선 타당성·남은 개선·모순·사실) ✓/△/✗+근거, fable_review.md, ✗ 하나면 보류",
+   "applied": [],
+   "themes": [
+    "intent"
+   ],
+   "commit": {
+    "sha": "7c4c028c6dbaa57bb6e68319ccad809f8f77c7af",
+    "subject": "매뉴얼 v161: Fable 종합 검수 — 풀이 과정(사슬) 검수, 일곱 축 판정·근거, fable_review.md",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:162",
+   "kind": "version",
+   "v": 162,
+   "date": "2026-11-30",
+   "label": "v162",
+   "summary": "Fable 검수를 제작 축 열 개 위에서: 축마다 선택·구현·품질 + 모든 축에 걸친 점검(기획↔구현·개선 타당성·남은 개선·모순·사실·자체 검수) + 편집의 기승전결 — '사슬 일치' 축과 '사슬'이라는 검수 말 삭제(인과 사슬은 연출 요소)",
+   "applied": [],
+   "themes": [],
+   "commit": {
+    "sha": "b506944a03682f4d29f33273aa8128056e45d081",
+    "subject": "매뉴얼 v162: Fable 검수를 제작 축 열 개 위에서 — 사슬 일치 축 삭제(사용자 11-30)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:163",
+   "kind": "version",
+   "v": 163,
+   "date": "2026-11-30",
+   "label": "v163",
+   "summary": "축과 연출 요소: 축은 모든 영상의 공통 바탕, 연출 요소(사슬·저울·3D…)는 축 → 이 편의 의도·근거(풀이 과정) → 결과로 피어남. 풀이 과정 없이 고르면 이전 정답이 복사됨 — Fable 점검에 '피어났나, 복사됐나'",
+   "applied": [],
+   "themes": [
+    "background",
+    "intent"
+   ],
+   "commit": {
+    "sha": "489fad2c6376dd3aa1593ee2031a08aa6cb2444c",
+    "subject": "매뉴얼 v163: 연출 요소는 축과 풀이 과정에서 피어난다(정답 복사 금지), Fable 점검 추가",
+    "date": "2026-11-30",
+    "other_files": []
+   }
+  },
+  {
+   "id": "ver:164",
+   "kind": "version",
+   "v": 164,
+   "date": "2026-11-30",
+   "label": "v164",
+   "summary": "풀이 과정 기록 아홉 가지(19 §9): 주제 판단·가정 미확인·대본 설계·원본 발언·편집 설계·연출 요소 결정·검증·판본·포장 + 템플릿 process-notes.md, 판단·제작·검수 지시문, Fable 입력",
+   "applied": [],
+   "themes": [
+    "script"
    ]
   },
   {
@@ -23823,6 +24306,39 @@
     },
     {
      "ref": "sec:09§6",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:83de0357",
+   "kind": "intent",
+   "quote": "인터뷰 설명 설명 설명 설명 인터뷰 느낌",
+   "label": "인터뷰 설명 설명 설명 설명 인터뷰 느낌",
+   "versions": [],
+   "date": null,
+   "sources": [
+    {
+     "ref": "sec:19§3",
+     "kind": "manual"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:83de0357"
+   ],
+   "themes": [],
+   "ann_key": "intent:83de0357",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:19§3",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31846,7 +32362,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h400",
+     "ref": "sec:feedback§h409",
      "kind": "manual"
     }
    ],
@@ -31882,7 +32398,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h400",
+     "ref": "sec:feedback§h409",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -43047,6 +43563,24 @@
      "status": "unreviewed",
      "note": "",
      "by": ""
+    },
+    {
+     "ref": "doc:09",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:16",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:feedback",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
     }
    ],
    "status": "unreviewed",
@@ -43519,6 +44053,74 @@
    "annotated": false
   },
   {
+   "id": "intent:2365198a",
+   "kind": "intent",
+   "quote": "사슬일치는 축이라기엔 연출의 요소에 속하죠 사슬 자체가 모든 영상에 베이스로 들어가는게 아니잖아요 그리고 장르축 주제축 이런 축도 이전에 나누었잖아요 이도 고려해주세요",
+   "label": "사슬일치는 축이라기엔 연출의 요소에 속하죠 사슬 자체가 모든 영상에 베이스로 들어가는게 아니잖아요 그리고 장",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:363",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:2365198a"
+   ],
+   "themes": [],
+   "ann_key": "intent:2365198a",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:42d6cc90",
+   "kind": "intent",
+   "quote": "이를 토대로 검수자인 fable은 가장 복합적이고 어려운 판단을 해야합니다. 이 시장채널과 어울리는지 장면표나 기획서 등 주제와 설계와 의도와 구현이 일치하는지 퀄리티는 충분한지 개선점은 타당한지 더 개선의 요소는 없는지 모순은 없는지 등 종합적으로 다축에서 검수해야 합니다. 그리고 결국 검수를 하려면 이에 대한 근거 의도가 필요하기에 이를 구체화하고 대조시키기 위해 제가 이를 작성시키는 것 입니다. 마치 정답만 때려맞춰서  맞추는거랑 풀이과정을 체크하면서 정답을 맞추는 느낌 입니다. Rl처럼 말이죠",
+   "label": "이를 토대로 검수자인 fable은 가장 복합적이고 어려운 판단을 해야합니다. 이 시장채널과 어울리는지 장면표",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:362",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:19§8",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "검수자인 fable은 가장 복합적이고 어려운 판단을 해야합니다. 이 시장채널과 어울리는지 장면표나 기획서 등 주제와 설계와 의도와 구현이 일치하는지 퀄리티는 충분한지 개선점은 타당한지 더 개선의 요소는 없는지 모순은 없는지 등 종합적으로 다축에서 검수해야 합니다. 그리고 결국 검수를 하려면 이에 대한 근거 의도가 필요하기에 이를 구체화하고 대조시키기 위해 제가 이를 작성시키는 것 입니다. 마치 정답만 때려맞춰서 맞추는거랑 풀이과정을 체크하면서 정답을 맞추는 느낌 입니다. Rl처럼 말이죠"
+   ],
+   "member_ids": [
+    "intent:42d6cc90",
+    "intent:30159a61"
+   ],
+   "themes": [
+    "intent"
+   ],
+   "ann_key": "intent:42d6cc90",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:19§8",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:48a6d7b2",
    "kind": "intent",
    "quote": "아니면 영상 작업한 세션을 찾아서 분석하면 되는 것 아닌가요? 이후 합칠 순 없나요?",
@@ -43543,6 +44145,43 @@
    "not_meant": [],
    "note": "",
    "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:5477e014",
+   "kind": "intent",
+   "quote": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "label": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "fb:357",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:5477e014"
+   ],
+   "themes": [],
+   "ann_key": "intent:5477e014",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -43613,6 +44252,50 @@
    "annotated": false
   },
   {
+   "id": "intent:8549c648",
+   "kind": "intent",
+   "quote": "애초에 크게는 이 시장채널의 특징과 구조를 베이스로 이 시장채널에서 다루는 주제에 따라 약간씩 상황에 맞춘 튜닝이 될 수 있어야 합니다. 제 시장 채널의 기본베이스와 이를 대조하세요 기본적으로 각 축별 특징과 기준을 정리하고 이를 토대로 이 축들이 모이면 어떤 기준과 베이스가 되는지 어떻게 편집해야하는지 기초적인 축별 특징과 기준을 세우고 대조하세요 또한 대본의 기승전결이 있듯이 편집의 기승전결 그리고 대본을 토대로 어떻게 연출할 것인지 근거없이 slop으로 뽑지 말고 의도와 기획을 명확히 기록하세요. 또한 해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요.",
+   "label": "애초에 크게는 이 시장채널의 특징과 구조를 베이스로 이 시장채널에서 다루는 주제에 따라 약간씩 상황에 맞춘 ",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:361",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:19§7",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요"
+   ],
+   "member_ids": [
+    "intent:8549c648",
+    "intent:1056c8fc"
+   ],
+   "themes": [
+    "emphasis",
+    "script",
+    "intent"
+   ],
+   "ann_key": "intent:8549c648",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:19§7",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:89fe5803",
    "kind": "intent",
    "quote": "광학도 이제보니 정지화면이 너무 많아요",
@@ -43623,18 +44306,104 @@
     {
      "ref": "fb:351",
      "kind": "feedback"
+    },
+    {
+     "ref": "sec:19§3",
+     "kind": "manual"
     }
    ],
-   "variants": [],
+   "variants": [
+    "정지화면이 너무 많아요"
+   ],
    "member_ids": [
-    "intent:89fe5803"
+    "intent:89fe5803",
+    "intent:351640d0"
    ],
    "themes": [],
    "ann_key": "intent:89fe5803",
    "meaning": "",
    "not_meant": [],
    "note": "",
+   "readings": [
+    {
+     "ref": "sec:19§3",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:93ac296b",
+   "kind": "intent",
+   "quote": "사슬같은건 그 영상이나 그 채널의 템플릿 처럼 작은 안의 구성 연출요소이지 공통축이 아니니까요 이 공통적인 편집축에 부합하면 자언스레 사슬같은 연출이 피어나는거고 이게 피어나려면 명확한 의도와 근거 등 제가 기획이나 장면표 이런걸 작성하도록 즉 풀이과정을 작성하게 시킨거구요 이게 없으면 그냥 사슬이 정답이 될 수 있으니까요 풀이과정이 적합하면 사슬이 피어나는거지 사슬이 곧 축은 절대 아니니까요",
+   "label": "사슬같은건 그 영상이나 그 채널의 템플릿 처럼 작은 안의 구성 연출요소이지 공통축이 아니니까요 이 공통적인 ",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:364",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:93ac296b"
+   ],
+   "themes": [
+    "intent"
+   ],
+   "ann_key": "intent:93ac296b",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
    "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:9b618482",
+   "kind": "intent",
+   "quote": "기획서 장면표 뭐 이런거 말고도 풀이과정으로 적을게 더 있다면 적어주세요 결국 이 풀이과정과 정답을 보면서 검수해야 하는거고 고려할게 많은 복합적 판단이라서 제가 fable을 배치한겁니다. / 진행하세요",
+   "label": "기획서 장면표 뭐 이런거 말고도 풀이과정으로 적을게 더 있다면 적어주세요 결국 이 풀이과정과 정답을 보면서 ",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:365",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:19§9",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "으로 적을게 더 있다면 적어주세요 결국 이 풀이과정과 정답을 보면서 검수해야 하는거고 고려할게 많은 복합적 판단이라서 제가 fable을 배치한겁니다.",
+    "기획서 장면표 뭐 이런거 말고도"
+   ],
+   "member_ids": [
+    "intent:9b618482",
+    "intent:ea797fd4",
+    "intent:c78738b9"
+   ],
+   "themes": [
+    "script"
+   ],
+   "ann_key": "intent:9b618482",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:19§9",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -43676,6 +44445,32 @@
    "annotated": false
   },
   {
+   "id": "intent:a2506254",
+   "kind": "intent",
+   "quote": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "label": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:360",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:a2506254"
+   ],
+   "themes": [],
+   "ann_key": "intent:a2506254",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:be42e015",
    "kind": "intent",
    "quote": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
@@ -43711,6 +44506,61 @@
      "by": ""
     }
    ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:f3915733",
+   "kind": "intent",
+   "quote": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "label": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:359",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:f3915733"
+   ],
+   "themes": [],
+   "ann_key": "intent:f3915733",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:fd56bdec",
+   "kind": "intent",
+   "quote": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하라 하지 않았나요? 그리고 이를 위해서 여러 타입과 축을 나눈게 제 의도인데 각 상황에 맞추어 편집하게 하는 것인데 지금 보면 상황에 맞추기 보단 이전에 한걸 끼워맞추기 급급합니다. 각 장면의 연출의도와 개선점과 보완점을 적고 체크하고 검수 할 수 있도록 하세요",
+   "label": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:358",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:fd56bdec"
+   ],
+   "themes": [
+    "background",
+    "intent"
+   ],
+   "ann_key": "intent:fd56bdec",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
    "status": "unreviewed",
    "annotated": false
   },
@@ -43785,7 +44635,8 @@
     "sec:10§5",
     "sec:15§0",
     "sec:15§6",
-    "sec:16§1"
+    "sec:16§1",
+    "sec:19§5"
    ]
   },
   {
@@ -43845,6 +44696,8 @@
     "sec:12§1",
     "sec:16§1",
     "sec:16§3",
+    "sec:19§4",
+    "sec:19§8",
     "ver:20",
     "check:312"
    ],
@@ -44216,7 +45069,10 @@
     "sec:16§0",
     "sec:16§1",
     "sec:16§3",
-    "sec:16§4"
+    "sec:16§4",
+    "sec:19§3",
+    "sec:19§4",
+    "sec:19§5"
    ],
    "techniques": [
     "term:tech-zoom-into",
@@ -44559,13 +45415,13 @@
    "mentioned_in": [
     "sec:05§0-10",
     "sec:05§2",
-    "sec:09§5-00-1",
     "sec:09§5-1",
     "sec:10§h83",
     "sec:10§5",
     "sec:12§0-1",
     "sec:15§6",
-    "sec:16§1"
+    "sec:16§1",
+    "sec:19§5"
    ],
    "techniques": [
     "term:tech-share"
@@ -44819,7 +45675,8 @@
     "sec:14§2",
     "sec:16§1",
     "sec:16§4",
-    "sec:17§2-9"
+    "sec:17§2-9",
+    "sec:19§4"
    ],
    "techniques": [
     "term:tech-split-screen"
@@ -45390,7 +46247,8 @@
     "sec:12§1",
     "sec:15§6",
     "sec:16§1",
-    "sec:16§3"
+    "sec:16§3",
+    "sec:19§4"
    ],
    "techniques": [
     "term:tech-bar-race",
@@ -46757,6 +47615,7 @@
     "sec:16§1",
     "sec:16§3",
     "sec:17§1",
+    "sec:19§1",
     "sec:README§2-6"
    ]
   },
@@ -47058,7 +47917,8 @@
     "sec:09§6",
     "sec:10§h161",
     "sec:16§1",
-    "sec:17§1"
+    "sec:17§1",
+    "sec:19§1"
    ]
   },
   {
@@ -47159,7 +48019,7 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h515",
+    "sec:feedback§h524",
     "ver:21",
     "ver:34",
     "code:ytflow/stages/hybrid.py:1793",
@@ -47693,6 +48553,10 @@
     "sec:16§1",
     "sec:17§3-1",
     "sec:18§2-4",
+    "sec:19§2",
+    "sec:19§3",
+    "sec:19§4",
+    "sec:19§5",
     "sec:README§2-6",
     "sec:README§4",
     "ver:63",
@@ -49606,6 +50470,7 @@
     "sec:16§3",
     "sec:17§5",
     "sec:17§6",
+    "sec:19§9",
     "ver:26",
     "ver:37",
     "ver:135",
@@ -49897,7 +50762,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h400",
+    "sec:feedback§h409",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -49949,6 +50814,7 @@
     "sec:10§4",
     "sec:13§6",
     "sec:18§2-2",
+    "sec:19§5",
     "intent:e74799a0",
     "fb:80"
    ]
@@ -50049,10 +50915,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h196",
-    "sec:feedback§h400",
-    "sec:feedback§h540",
-    "sec:feedback§h573",
+    "sec:feedback§h205",
+    "sec:feedback§h409",
+    "sec:feedback§h549",
+    "sec:feedback§h582",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -50477,10 +51343,11 @@
     "sec:10§4",
     "sec:12§0-1",
     "sec:16§0",
-    "sec:feedback§h196",
-    "sec:feedback§h400",
-    "sec:feedback§h540",
-    "sec:feedback§h573",
+    "sec:19§4",
+    "sec:feedback§h205",
+    "sec:feedback§h409",
+    "sec:feedback§h549",
+    "sec:feedback§h582",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -50643,7 +51510,7 @@
     "sec:09§6",
     "sec:09§h728",
     "sec:10§4",
-    "sec:feedback§h196",
+    "sec:feedback§h205",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -61036,6 +61903,271 @@
    "repo_label": "메인(공통)",
    "intent": "intent:48a6d7b2",
    "tier_key": "fb:48a6d7b2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:357",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "label": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:5477e014",
+   "tier_key": "fb:5477e014",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:358",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하라 하지 않았나요? 그리고 이를 위해서 여러 타입과 축을 나눈게 제 의도인데 각 상황에 맞추어 편집하게 하는 것인데 지금 보면 상황에 맞추기 보단 이전에 한걸 끼워맞추기 급급합니다. 각 장면의 연출의도와 개선점과 보완점을 적고 체크하고 검수 할 수 있도록 하세요",
+   "label": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "background",
+    "intent"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:fd56bdec",
+   "tier_key": "fb:fd56bdec",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "id": "fb:359",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "label": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:f3915733",
+   "tier_key": "fb:f3915733",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:360",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "label": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:a2506254",
+   "tier_key": "fb:a2506254",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:361",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "애초에 크게는 이 시장채널의 특징과 구조를 베이스로 이 시장채널에서 다루는 주제에 따라 약간씩 상황에 맞춘 튜닝이 될 수 있어야 합니다. 제 시장 채널의 기본베이스와 이를 대조하세요 기본적으로 각 축별 특징과 기준을 정리하고 이를 토대로 이 축들이 모이면 어떤 기준과 베이스가 되는지 어떻게 편집해야하는지 기초적인 축별 특징과 기준을 세우고 대조하세요 또한 대본의 기승전결이 있듯이 편집의 기승전결 그리고 대본을 토대로 어떻게 연출할 것인지 근거없이 slop으로 뽑지 말고 의도와 기획을 명확히 기록하세요. 또한 해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요.",
+   "label": "애초에 크게는 이 시장채널의 특징과 구조를 베이스로 이 시장채널에서 다루는 주제에 따라 약간씩 상황에 맞춘 ",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "emphasis",
+    "script",
+    "intent"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:8549c648",
+   "tier_key": "fb:8549c648",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:362",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "이를 토대로 검수자인 fable은 가장 복합적이고 어려운 판단을 해야합니다. 이 시장채널과 어울리는지 장면표나 기획서 등 주제와 설계와 의도와 구현이 일치하는지 퀄리티는 충분한지 개선점은 타당한지 더 개선의 요소는 없는지 모순은 없는지 등 종합적으로 다축에서 검수해야 합니다. 그리고 결국 검수를 하려면 이에 대한 근거 의도가 필요하기에 이를 구체화하고 대조시키기 위해 제가 이를 작성시키는 것 입니다. 마치 정답만 때려맞춰서  맞추는거랑 풀이과정을 체크하면서 정답을 맞추는 느낌 입니다. Rl처럼 말이죠",
+   "label": "이를 토대로 검수자인 fable은 가장 복합적이고 어려운 판단을 해야합니다. 이 시장채널과 어울리는지 장면표",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "intent"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:42d6cc90",
+   "tier_key": "fb:42d6cc90",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:363",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "사슬일치는 축이라기엔 연출의 요소에 속하죠 사슬 자체가 모든 영상에 베이스로 들어가는게 아니잖아요 그리고 장르축 주제축 이런 축도 이전에 나누었잖아요 이도 고려해주세요",
+   "label": "사슬일치는 축이라기엔 연출의 요소에 속하죠 사슬 자체가 모든 영상에 베이스로 들어가는게 아니잖아요 그리고 장",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:2365198a",
+   "tier_key": "fb:2365198a",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:364",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "사슬같은건 그 영상이나 그 채널의 템플릿 처럼 작은 안의 구성 연출요소이지 공통축이 아니니까요 이 공통적인 편집축에 부합하면 자언스레 사슬같은 연출이 피어나는거고 이게 피어나려면 명확한 의도와 근거 등 제가 기획이나 장면표 이런걸 작성하도록 즉 풀이과정을 작성하게 시킨거구요 이게 없으면 그냥 사슬이 정답이 될 수 있으니까요 풀이과정이 적합하면 사슬이 피어나는거지 사슬이 곧 축은 절대 아니니까요",
+   "label": "사슬같은건 그 영상이나 그 채널의 템플릿 처럼 작은 안의 구성 연출요소이지 공통축이 아니니까요 이 공통적인 ",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "intent"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:93ac296b",
+   "tier_key": "fb:93ac296b",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:365",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "기획서 장면표 뭐 이런거 말고도 풀이과정으로 적을게 더 있다면 적어주세요 결국 이 풀이과정과 정답을 보면서 검수해야 하는거고 고려할게 많은 복합적 판단이라서 제가 fable을 배치한겁니다. / 진행하세요",
+   "label": "기획서 장면표 뭐 이런거 말고도 풀이과정으로 적을게 더 있다면 적어주세요 결국 이 풀이과정과 정답을 보면서 ",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "script"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:9b618482",
+   "tier_key": "fb:9b618482",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -97819,6 +98951,66 @@
    "kind": "contains"
   },
   {
+   "s": "doc:19",
+   "t": "sec:19§1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§7",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§8",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§h129",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§h135",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§h144",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:19",
+   "t": "sec:19§9",
+   "kind": "contains"
+  },
+  {
    "s": "doc:feedback",
    "t": "sec:feedback§h15",
    "kind": "contains"
@@ -97835,52 +99027,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h194",
+   "t": "sec:feedback§h203",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h196",
+   "t": "sec:feedback§h205",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h311",
+   "t": "sec:feedback§h320",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h398",
+   "t": "sec:feedback§h407",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h400",
+   "t": "sec:feedback§h409",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h515",
+   "t": "sec:feedback§h524",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h538",
+   "t": "sec:feedback§h547",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h540",
+   "t": "sec:feedback§h549",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h571",
+   "t": "sec:feedback§h580",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h573",
+   "t": "sec:feedback§h582",
    "kind": "contains"
   },
   {
@@ -102450,6 +103642,110 @@
    ]
   },
   {
+   "s": "ver:158",
+   "t": "doc:09",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:158",
+   "t": "doc:16",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:158",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:159",
+   "t": "doc:09",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:159",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:160",
+   "t": "doc:19",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:160",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:161",
+   "t": "doc:19",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:161",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:162",
+   "t": "doc:19",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:162",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:163",
+   "t": "doc:19",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:163",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -103930,6 +105226,41 @@
    "kind": "about"
   },
   {
+   "s": "ver:159",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "ver:160",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "ver:160",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "ver:161",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "ver:163",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "ver:163",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "ver:164",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -104505,6 +105836,46 @@
    "kind": "about"
   },
   {
+   "s": "intent:8549c648",
+   "t": "fb:361",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:8549c648",
+   "t": "sec:19§7",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:8549c648",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "intent:8549c648",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "intent:8549c648",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "intent:42d6cc90",
+   "t": "fb:362",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:42d6cc90",
+   "t": "sec:19§8",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:42d6cc90",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
    "s": "intent:d2bff480",
    "t": "sec:09§2-00",
    "kind": "quoted_in"
@@ -104588,6 +105959,16 @@
    "s": "intent:87380da4",
    "t": "sec:09§5-00",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:93ac296b",
+   "t": "fb:364",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:93ac296b",
+   "t": "theme:intent",
+   "kind": "about"
   },
   {
    "s": "intent:98f66bf6",
@@ -104752,6 +106133,21 @@
   {
    "s": "intent:0c6a73ee",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "fb:358",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "theme:intent",
    "kind": "about"
   },
   {
@@ -105685,6 +107081,21 @@
    "kind": "about"
   },
   {
+   "s": "intent:9b618482",
+   "t": "fb:365",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:9b618482",
+   "t": "sec:19§9",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:9b618482",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
    "s": "intent:bbab729f",
    "t": "ver:8",
    "kind": "interpreted_in"
@@ -106062,6 +107473,11 @@
   {
    "s": "intent:dde4140f",
    "t": "sec:09§5-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:2365198a",
+   "t": "fb:363",
    "kind": "quoted_in"
   },
   {
@@ -106766,7 +108182,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h400",
+   "t": "sec:feedback§h409",
    "kind": "quoted_in"
   },
   {
@@ -108055,6 +109471,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:f3915733",
+   "t": "fb:359",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:f0ca1667",
    "t": "ver:36",
    "kind": "interpreted_in"
@@ -108263,6 +109684,11 @@
    "s": "intent:3a39b622",
    "t": "theme:depth",
    "kind": "about"
+  },
+  {
+   "s": "intent:a2506254",
+   "t": "fb:360",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:bf4d0411",
@@ -108487,6 +109913,16 @@
   {
    "s": "intent:d6c12d25",
    "t": "fb:252",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:5477e014",
+   "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:5477e014",
+   "t": "fb:357",
    "kind": "quoted_in"
   },
   {
@@ -109340,8 +110776,18 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:89fe5803",
+   "t": "sec:19§3",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:5d6cc885",
    "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:83de0357",
+   "t": "sec:19§3",
    "kind": "quoted_in"
   },
   {
@@ -115867,6 +117313,91 @@
   {
    "s": "fb:356",
    "t": "intent:48a6d7b2",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:357",
+   "t": "intent:5477e014",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:358",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "fb:358",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "fb:358",
+   "t": "intent:fd56bdec",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:359",
+   "t": "intent:f3915733",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:360",
+   "t": "intent:a2506254",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:361",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "fb:361",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "fb:361",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "fb:361",
+   "t": "intent:8549c648",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:362",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "fb:362",
+   "t": "intent:42d6cc90",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:363",
+   "t": "intent:2365198a",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:364",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "fb:364",
+   "t": "intent:93ac296b",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:365",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "fb:365",
+   "t": "intent:9b618482",
    "kind": "quoted_as"
   }
  ]
