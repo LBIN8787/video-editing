@@ -1,7 +1,7 @@
 # 주제 판단 — 20261130-market-deep-dale-fed-bounce (S1, 2026-11-30 08:25 Opus)
 
 - 고른 주제 · 하위 유형(19 §5): 인사이트형 — 맞서는 판단 맞대기(데일 vs 솔로웨이), 같은 질문에 두 사람이 직접 결론
-- 질문(제목과 같은 말): 연준이 12월에 또 올리는데 — 이번 반등은 바닥의 시작인가, 더 큰 하락 전 쉼표인가
+- 질문(제목과 같은 말): 연준이 12월에 또 올린다는데 — 이번 반등은 바닥의 시작인가, 더 큰 하락 전 쉼표인가
 - 주인공과 결론 원본:
   - 다리우스 데일(42 Macro 창업자·CEO) — "we're going to transition from a riskoff inflation market regime to a risk on … retracing market regime in the next 1 2 months … Semiconductors will obviously rip. Korea Taiwan …" (https://youtu.be/Ibnrc4b8H2Y?t=2679) — 이 질문에 직접 답한 구간인가: **예** (진행자가 '2027년까지 무엇을 좋아하나' 물은 마지막 답, 영상 전체가 '현금 100% → 다음은')
   - 개러스 솔로웨이(인베리언트 창업자) — "so you'll get a technical bounce, but once we bounce, let's say 10% or so … start looking on the short side" (https://youtu.be/h7PnOQTAWiU?t=1321) · "70 80% declines … I actually still think that will happen" (?t=0) — **예** (진행자가 '이번 주 반등하면 다음은' 물은 답)

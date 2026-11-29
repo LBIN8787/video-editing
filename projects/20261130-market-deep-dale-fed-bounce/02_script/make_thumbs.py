@@ -129,7 +129,7 @@ C_BOX = ("gs_1320.jpg", (560, 0, 1280, 720))
 
 
 def thumb_a():
-    return person(*A_BOX, "다리우스 데일 \"현금 100%\"", "연준 또 올리는데", "이번 반등은 바닥?", "바닥?", GOLD, CR)
+    return person(*A_BOX, "다리우스 데일 \"현금 100%\"", "연준 또 올린다는데", "이번 반등은 바닥?", "바닥?", GOLD, CR)
 
 
 def thumb_b():

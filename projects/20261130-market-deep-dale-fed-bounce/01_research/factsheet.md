@@ -1,6 +1,6 @@
 # 팩트시트 — 데일 "현금 100%" vs 솔로웨이 "10% 반등 뒤 숏": 연준이 또 올리는데 이번 반등은 바닥인가
 
-작성 2026-11-30 (한국). 미국 날짜와 한국 날짜를 따로 적음(§3-6). ✅ 1차·공공 · ⚠️ 보도 · 💭 인사이트(원본 ?t=초) · 💬 해석 · 🧮 이 채널 계산.
+작성 2026-11-30 08:00 KST (= 11-29 18:00 ET). 미국 날짜(ET)와 한국 날짜(KST)를 따로 적음(§3-6) — 미국 11/27(금) 장 마감 = 한국 11/28 03:00, FOMC 결정 12/9 14:00 ET = 한국 12/10 04:00. ✅ 1차·공공 · ⚠️ 보도 · 💭 인사이트(원본 ?t=초) · 💬 해석 · 🧮 이 채널 계산.
 
 ## 자료 지도 (날짜 순)
 | 날짜(미국) | 자료 | 의미 |
@@ -20,24 +20,12 @@
 - 국내: '연준 금리인상 사이클 언제 끝날까'(매경 월가월부 19만 회)·'미국 금리 인상을 넘어 폭등'(경제충전기 24만 회) — 인상 = 폭락의 일반론. 댓글 '22년 인상기 대폭락 → 26년 하반기 인상 시작 대폭락'(공감 17).
 - 해외: 10월 PCE 뒤 '12월 인상이 사실상 확정'(⚠️ CME FedWatch 94~98%·폴리마켓 95% 보도 — https://www.babypips.com/news/headline-the-feds-favorite-inflation-gauge-just-locked-in-a-december-hike-2026-11-27 · https://cryptobriefing.com/polymarket-94-odds-december-fed-rate-hike/ — CME 화면 직접 확인 전)
 
-## 인사이트 (원본 확인 — 자막 원문)
-### 💭 다리우스 데일 (42 Macro 창업자·CEO, David Lin 인터뷰 11-26 공개)
-- D1 12월·3월 인상: "our base case currently is that the Fed hikes in December, they're probably going to have to hike again in March for credibility sake." (?t=224)
-- D2 인상 폭: "that rate's not going up 500 basis points. 50 would be in our opinion … the modal outcome" — 2022년(0→5.25%)과 다름 (?t=1583~1601)
-- D3 그 뒤: 2027 하반기~2028 '놀랍고 강한 완화' → 주가 배수 확장 (?t=294~329)
-- D4 첫 인하를 기다려야 하나: "no the markets will move well well in advance of that" (?t=1889~1906)
-- D5 지금 자리: KISS 모델 "100% cash for a few … weeks"(?t=856), 신호가 확인될 때까지 — "we want to be the second investor in a confirmed trade" (?t=1477)
-- D6 틀리는 경우(본인): 데이터센터 투자 둔화 확률 "greater than 40% … as high as 60%"(?t=2299~2318), 중간선거 데이터센터 투표 53건 중 52건 제동(?t=2355), "we don't think we've seen the whites of the eyes yet … this thing can unravel" (?t=2408~2425)
-- D7 결론·한국: "we're going to transition from a riskoff inflation market regime to a risk on um probably retracing market regime uh in the next 1 2 months … Semiconductors will obviously rip. Uh Korea Taiwan …" — 단 "if we're right on our fundamental research view", 신호 전엔 안 함 (?t=2679~2735)
-- 10년물 적정값 "north of 5.9%. It's somewhere around 5.88%" (?t=404~420) · 하이퍼스케일러 부채 8,000억~1조 달러 발행 예상(그가 들은 말)
-
-### 💭 개러스 솔로웨이 (인베리언트 창업 전략가, David Lin 인터뷰 11-22 공개 — 11/20 금요일 저점 직후)
-- S1 장기: "we did see 70 80% declines on stocks in that period. And I actually still think that will happen, but … nothing goes down in a straight line" (?t=0)
-- S2 지금: VIX 40·엔비디아 6주 -50% → 기술적 반등을 노려 "net long and pretty heavily long" (?t=501·?t=1286~1303)
-- S3 다음: "you'll get a technical bounce, but once we bounce, let's say 10% or so, then … start looking on the short side" (?t=1321~1339)
-- S4 연준: "you'll get a raise in December, maybe one more. And if the stock market is down, let's say 20% and the economy has weakened, then they're done … start cutting in later … 2027" (?t=1141)
-- S5 경기: AI 설비투자가 빠지면 "we're looking at a recession in 2027 potentially, and that means lower inflation" (?t=808~825)
-- (뺀 것) 엔비디아·SEC 조사 시점에 대한 그의 '내부자 서사' 추측(?t=234~269) — 근거 없는 추측이라 쓰지 않음
+## 인사이트
+| 누구 | 어디·언제 | 판단 | 근거 | 원본 |
+|---|---|---|---|---|
+| 다리우스 데일 (42 Macro 창업자·CEO) ✅ | David Lin 인터뷰, 2026-11-26 공개(11-25 녹화, ET) | 연준 12월·3월 인상(추가 50bp 가 최빈값, 서너 번 더도 가능) · 시장은 첫 인하보다 한참 먼저 움직임 · 2027 하반기~2028 강한 완화 → 주가 배수 확장 · 1~2개월 안 위험선호 전환 시 반도체·한국·대만 급등 — 단 신호 확인 전엔 안 함(KISS 현금 100%) · 데이터센터 둔화 확률 40~60%, 시장 예상보다 빠르면 '풀린다' | 10월 PCE 3개월 연율 4.6%·근원 3.6% · 성장 사이클 순풍(민간 핵심 명목 9.8%) · 데이터센터 = 2026 성장의 30~40%(추정) · 중간선거 데이터센터 투표 53건 중 52건 제동 · 2027·28 S&P 이익 전망이 사이클 꼭대기 근처 | https://youtu.be/Ibnrc4b8H2Y (3:30~3:50, 26:45~27:02, 31:29~31:57, 4:48~5:30, 24:24~24:58, 37:59~38:39, 39:59~40:37, 44:46~45:35) |
+| 반박: 개러스 솔로웨이 (인베리언트 창업자, 트레이더·전략가) ✅ | David Lin 인터뷰(ITC 컨퍼런스 현장), 2026-11-22 공개(ET) | 기술주 70~80% 하락은 여전히 온다(일직선은 아님) · 지금은 기술적 반등을 노려 매수, 10%쯤 반등하면 숏 · AI 설비투자가 빠지면 2027 침체 · 연준 12월 + 아마 한 번 더, 주가 20% 빠지면 끝, 2027 후반 인하 | VIX 40·엔비디아 6주 -50% · 엔비디아 선행 P/E 7.3배(그의 숫자) · AI 지출 약 1조 달러가 성장률을 받침 | https://youtu.be/h7PnOQTAWiU (0:00~0:15, 21:34~22:20, 13:28~13:59, 19:06~19:18) |
+| (참고) 시장 가격 | CME FedWatch·폴리마켓(보도, 2026-11-26~27) | 12월 0.25%p 인상 94~98% | 10월 PCE | 보도 인용 — 화면 직접 확인 전 |
 
 ## 주장 해부
 - 같은 것(두 사람): ① 지금은 반등 자리 ② 연준은 12월 + 한 번 더(데일 3월) ③ 그 뒤 2027년엔 완화(솔로웨이 '2027 후반 인하', 데일 '2027 하반기 강한 완화')
@@ -52,10 +40,14 @@
 - C4 💬 데일의 진행자가 말한 '2022년 S&P -30%'는 종가 기준 -25.4% (영상에는 진행자 말이라 쓰지 않음)
 
 ## 영상 소스
-- 원본: 데일·솔로웨이 모두 David Lin 공식 채널(인터뷰 진행자 채널, 본인 출연) — 권리: 방송·인터뷰 채널 → 발언 구간 인용, 출처 표시(manual/09 §3-5). `config/rights_blocklist.yaml` 확인.
-- 데일 본인 채널(42 Macro)·솔로웨이 본인 채널: 같은 말의 공식 원본은 못 찾음 — David Lin 인터뷰가 원본
+| 키 | 원본 | 권리 | 구간 | 비고 |
+|---|---|---|---|---|
+| dale_* (8) | David Lin 공식 채널 https://youtu.be/Ibnrc4b8H2Y (2026-11-26) — 데일 본인 출연 인터뷰 | broadcast(인터뷰 채널) — 해설이 원본보다 길게, 주장 하나 = 한 구간(09 §5-00-1 2번) | 위 인사이트 표 | 전체 받아 faster-whisper(small.en) 단어 시각, 영어 줄은 유튜브 자막과 대조해 바로잡음 |
+| solo_* (4) | David Lin 공식 채널 https://youtu.be/h7PnOQTAWiU (2026-11-22) — 솔로웨이 본인 출연 | broadcast(인터뷰 채널) | 위 표 | 같은 방법 |
+- 찾아본 곳: 42 Macro 공식 채널·솔로웨이 본인 채널(VerifiedInvesting)에 같은 말의 원본은 찾지 못함 — David Lin 인터뷰가 원본. `config/rights_blocklist.yaml` 에 해당 없음.
 
 ## 확인 못 해 뺀 것
+- '10월 PCE 가 예상보다 높게 나왔다'(장면 1 앞 내레이션): 근거는 데일 영상 첫 문장 진행자 "came in harder than expected" 와 보도(근원 3.3% vs 예상 3.2%, BigGo 보도) — 시장 예상치 원 자료(로이터·블룸버그 조사)는 확인 못 함
 - CME FedWatch 화면 직접 확인 못 함 → 확률은 '보도 기준'으로만
 - 데일 "called market crash"(영상 제목) — 9월 말 '위험회피' 신호 전환은 본인 말(?t=584~603)이고 진행자가 '10월 초부터 S&P 고점 대비 약 12%'(?t=819)라고 함 — '폭락을 맞혔다'는 제목 표현은 쓰지 않고 '9월 말 현금으로 옮겼다'까지만
 - 데일 '나스닥이 오늘 약세장 진입'(11/25) — 종가 기준 고점 대비 -14.5%라 맞지 않음(장중·나스닥100 기준일 수 있음) → 쓰지 않음
