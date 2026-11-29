@@ -261,7 +261,8 @@ def chapter_quiet(D, sc: dict):
         f'<div style="font-family:gr,sans;font-size:30px;letter-spacing:.3em;color:{acc};opacity:.85">{_e(str(sc.get("num", "")).zfill(2))}</div>'
         f'<div style="margin:22px auto 0;width:60px;height:2px;background:{acc};opacity:.7"></div>'
         f'<div style="margin-top:30px;font-family:sans-x;font-size:{f.size}px;color:{D.ink};white-space:nowrap">{_e(sc["title"])}</div></div>')
-    D.js.append(f'tl.fromTo("#{i}",{{opacity:0,y:14}},{{opacity:1,y:0,duration:1.0,ease:"power2.out"}},0.3);')
+    # 2026-11-30 사용자: 검은 화면에서 멈추는 전환이 어색함 → 제목이 0.3초 뒤 1초에 걸쳐 나오던 것을 곧바로(0.05초, 0.5초)
+    D.js.append(f'tl.fromTo("#{i}",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},0.05);')
 
 
 # ---------------------------------------------------------------- lower third

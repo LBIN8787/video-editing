@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-30T00:07:10",
- "source_hash": "c6fce93a64a4",
+ "generated": "2026-11-30T00:42:16",
+ "source_hash": "e2eb73d49967",
  "audit": {
   "date": "2026-11-29T13:21",
   "counts": {
@@ -796,40 +796,38 @@
   ]
  },
  "stats": {
-  "manual_version": 157,
-  "versions": 157,
+  "manual_version": 158,
+  "versions": 158,
   "reviews": 66,
   "rejects": 35,
   "passes": 31,
-  "pending": 1,
+  "pending": 0,
   "rules": 57,
   "checks": 90,
   "sections": 290,
   "must": 30,
   "auto": 41,
-  "intents": 451,
+  "intents": 458,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
   "code": 85,
-  "terms": 145,
-  "bans": 371,
-  "feedback": 350,
+  "terms": 144,
+  "bans": 372,
+  "feedback": 356,
   "topics": 4,
   "episodes": 63,
   "main_situations": 18,
   "tiers": {
-   "principle": 75,
-   "standard": 289,
+   "principle": 76,
+   "standard": 290,
    "style": 51,
-   "trial": 13
+   "trial": 12
   },
-  "overfit": 27,
-  "principle_bans": 69
+  "overfit": 25,
+  "principle_bans": 70
  },
- "pending": [
-  "[2026-11-29 · 20261125-knowledge-fear 기각] 우선 저 영상은 불합격 삭제입니다. 나중에 다시한다면 아예 템플릿을 갈아엎을 수도 잇어여"
- ],
+ "pending": [],
  "status_labels": {
   "aligned": "정렬됨",
   "over": "과잉 해석",
@@ -1072,7 +1070,7 @@
      "section": "sec:09§5-00-1",
      "theme": "background",
      "pol": "-",
-     "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명·장 표지·발언 화면은 먹색 기본, 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다. 체크리스트 오른쪽 자동 아이콘이 뜻 없이 겹치면 `g_skip: true`로 끈다(README §2-6)."
+     "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 `tint` 없이 무채색 — 렌더러가 시장 편은 `tint` 를 `grid` 로 바꿈), 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경"
     },
     {
      "section": "sec:09§7",
@@ -1151,7 +1149,7 @@
      "section": "sec:09§5-00-1",
      "theme": "emphasis",
      "pol": "-",
-     "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명·장 표지·발언 화면은 먹색 기본, 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다. 체크리스트 오른쪽 자동 아이콘이 뜻 없이 겹치면 `g_skip: true`로 끈다(README §2-6)."
+     "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 `tint` 없이 무채색 — 렌더러가 시장 편은 `tint` 를 `grid` 로 바꿈), 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경"
     },
     {
      "section": "sec:09§5-0-2",
@@ -4220,23 +4218,42 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "8. 바탕 톤은 빅테크 빚 편과 같게. 설명·장 표지·발언 화면은 먹색 기본, 체크리스트·막대·비교는 dark-doc이다. 큰 글자 키네틱과 베이지 newsprint는 쓰지 않는다. 체크리스트 오른쪽 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끈다(README §2-6).",
+   "text": "8. 바탕 톤은 빅테크 빚 편과 같게. 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 tint 없이 무채색 — 렌더러가 시장 편은 tint 를 grid 로 바꿈), 체크리스트·막대·비교는 dark-doc이다. 큰 글자 키네틱과 베이지 newsprint는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요\".",
    "themes": [
     "background",
     "emphasis"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:c201e123",
-   "tier_auto": "trial",
-   "why": "스타일 말인데 영상 한 편의 반응에서 금지·MUST 가 됨",
-   "overfit": true,
+   "tier_key": "ban:bd759670",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
    "single": true,
-   "tier": "trial",
+   "tier": "principle",
    "tier_by": "자동 추정",
    "tier_note": "",
    "tier_fixed": false,
-   "tier_label": "실험 기록"
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:09§5-00-1",
+   "text": "체크리스트 오른쪽은 비워 두지 않는다 (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끄되, 끈 자리에는 줄마다 그 줄을 그림으로 보여 주는 pics를 넣는다(줄의 낱말을 말하는 순간 등장 — 숫자 변화는 growth·drop, 몫은 waffle·share, 날짜는 pins·timeline, 조건은 cond, 목록은 lamps, 받침·어긋",
+   "themes": [
+    "emphasis"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d3f92e01",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
   },
   {
    "section": "sec:09§5-00-1",
@@ -4983,7 +5000,7 @@
    "tier_label": "영구 원칙"
   },
   {
-   "section": "sec:09§h706",
+   "section": "sec:09§h713",
    "text": "ElevenLabs 는 직접 API 로만 (MCP 생성 금지, 2026-11-22 사용자): 같은 문장(33자, Teo·eleven_v4)을 실측: 직접 API 15 크레딧(응답 헤더 Character-Cost) vs MCP creative_generate_speech 1테이크 33 크레딧·기본 2테이크 66 크레딧(estimate_only) — MCP 가 1테이크도 2.2배, 기본값이면 4.4배 (AGENTS 목소리 규칙, docs/08-voice.md).",
    "themes": [
     "sound"
@@ -5002,7 +5019,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:09§h706",
+   "section": "sec:09§h713",
    "text": "ElevenLabs 를 쓸 수 없는 날은 edge 초안으로 만들되 올리지 않는다 (v43, §2-1 — 공개본은 Teo). 크레딧이 모자라면 그날 편을 미루거나 voice-import 로 Teo 테이크를 만든다.",
    "themes": [],
    "absolute": false,
@@ -6006,18 +6023,18 @@
   },
   {
    "section": "sec:16§1",
-   "text": "영상의 얼굴(바꾸지 않는 것, 09 §6): 팩 slate·설명은 어두운 무대(dark), 체크리스트·막대·비교는 dark-doc, 장 표지는 누아르(noir) ↔ 듀오톤 사진. 글꼴은 제목·큰 숫자 = 블랙한산스, 본문·라벨 = 나눔고딕 Bold/ExtraBold, 자막 = 나눔고딕. 카메라 고정(zoom: off, 개념 설명 docu 만 예외). 스캔·반짝이 끔. 큰 글자 키네틱·베이지 newsprint·코르크판·큰 숫자 카드는 쓰지 않는다(09 §5-00-",
+   "text": "영상의 얼굴(바꾸지 않는 것, 09 §6): 팩 slate·설명은 어두운 무대(dark), 체크리스트·막대·비교는 dark-doc, 장 표지는 사진 표지(그 장 주인공의 원본 화면·주제 사진 + 큰 장 번호, 2026-11-30 사용자: 누아르보다 사진 표지). 글꼴은 제목·큰 숫자 = 블랙한산스, 본문·라벨 = 나눔고딕 Bold/ExtraBold, 자막 = 나눔고딕. 카메라 고정(zoom: off, 개념 설명 docu 만 예외). 스캔·반짝이 끔. 큰 글자 키",
    "themes": [
     "motion",
     "emphasis"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:b15c8776",
+   "tier_key": "ban:1637652b",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
-   "overfit": true,
-   "single": false,
+   "overfit": false,
+   "single": true,
    "tier": "style",
    "tier_by": "자동 추정",
    "tier_note": "",
@@ -7503,7 +7520,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h190",
+   "section": "sec:feedback§h196",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -7523,7 +7540,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h305",
+   "section": "sec:feedback§h311",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -7540,7 +7557,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h394",
+   "section": "sec:feedback§h400",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -7561,7 +7578,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h394",
+   "section": "sec:feedback§h400",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -7580,7 +7597,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h394",
+   "section": "sec:feedback§h400",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -7600,7 +7617,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h509",
+   "section": "sec:feedback§h515",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -7620,7 +7637,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h567",
+   "section": "sec:feedback§h573",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -8420,7 +8437,7 @@
    "key": "09",
    "file": "manual/09-market-daily.md",
    "label": "09. 이어 읽는 시장 — 매일 운영 매뉴얼 (v19, 2026-11-13 · v36 인사이트·영상 소스 · v42 기술 분석·CEO 소식 2026-11-17)",
-   "lines": 726,
+   "lines": 733,
    "versions": [
     19,
     24,
@@ -8647,7 +8664,7 @@
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 578,
+   "lines": 584,
    "versions": [
     83,
     84,
@@ -10847,7 +10864,7 @@
    "label": "매체·인물의 인터뷰·방송을 영상 소스로",
    "title": "3-5. 매체·인물의 인터뷰·방송을 영상 소스로 (v36, 2026-11-17 사용자 요청)",
    "line": 320,
-   "end": 356,
+   "end": 357,
    "tag_version": 36,
    "versions": [
     36
@@ -10867,8 +10884,8 @@
    "level": 3,
    "label": "시간대 착각 방지 (영구 원칙, 2026-11-22 사용자: \"특히나 시장같은 경우는 시간대를 착각 할 수도 있는데 이런 경우가 없도록 하세요\")",
    "title": "3-6. 시간대 착각 방지 (영구 원칙, 2026-11-22 사용자: \"특히나 시장같은 경우는 시간대를 착각 할 수도 있는데 이런 경우가 없도록 하세요\")",
-   "line": 357,
-   "end": 366,
+   "line": 358,
+   "end": 367,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -10881,8 +10898,8 @@
    "level": 2,
    "label": "대본 — 브리핑 (시간 기준 없음 — 아래 구성요소를 모두 채움, README §2-4)",
    "title": "4. 대본 — 브리핑 (시간 기준 없음 — 아래 구성요소를 모두 채움, README §2-4)",
-   "line": 367,
-   "end": 384,
+   "line": 368,
+   "end": 385,
    "tag_version": null,
    "versions": [
     34
@@ -10912,8 +10929,8 @@
    "level": 2,
    "label": "대본 — 심층 (시간 기준 없음 — 구성요소를 모두 채우고 길이는 자료·인사이트의 양이 정함)",
    "title": "5. 대본 — 심층 (시간 기준 없음 — 구성요소를 모두 채우고 길이는 자료·인사이트의 양이 정함)",
-   "line": 385,
-   "end": 387,
+   "line": 386,
+   "end": 388,
    "tag_version": null,
    "versions": [
     26,
@@ -10929,8 +10946,8 @@
    "level": 3,
    "label": "분석 영상의 기본 구성 = 드러켄밀러 편 틀 — 인터뷰 원본 + 그 사람의 인사이트를 해설 (작업 기준, 2026-11-26 사용자: \"앞으로 영상의 구성을 드러켄밀러 편처럼 구성해주세요 편집스타일은 이번 보강을 곁들이고 분석영상 자체의 구성을 말하는 것 입니다. 인터뷰와 그 영상소스 그리고 그 사람의 인사이트를 분석하거 해설하는 느낌으로 말이죠\")",
    "title": "5-00. 분석 영상의 기본 구성 = 드러켄밀러 편 틀 — 인터뷰 원본 + 그 사람의 인사이트를 해설 (작업 기준, 2026-11-26 사용자: \"앞으로 영상의 구성을 드러켄밀러 편처럼 구성해주세요 편집스타일은 이번 보강을 곁들이고 분석영상 자체의 구성을 말하는 것 입니다. 인터뷰와 그 영상소스 그리고 그 사람의 인사이트를 분석하거 해설하는 느낌으로 말이죠\")",
-   "line": 388,
-   "end": 483,
+   "line": 389,
+   "end": 488,
    "tag_version": null,
    "versions": [
     136,
@@ -10951,8 +10968,8 @@
    "level": 3,
    "label": "인터뷰 중심 분석 영상 만드는 순서 — 견본: 다모다란 편 2판 (작업 기준, 2026-11-27 사용자: \"이 영상을 만든대로 메뉴얼 작성하세요\")",
    "title": "5-00-1. 인터뷰 중심 분석 영상 만드는 순서 — 견본: 다모다란 편 2판 (작업 기준, 2026-11-27 사용자: \"이 영상을 만든대로 메뉴얼 작성하세요\")",
-   "line": 484,
-   "end": 512,
+   "line": 489,
+   "end": 519,
    "tag_version": null,
    "versions": [
     147
@@ -10960,6 +10977,8 @@
    "last_version": 147,
    "terms": [
     "term:zoomshot",
+    "term:share",
+    "term:timeline",
     "term:skin-dark-doc",
     "term:skin-newsprint",
     "term:style-explain-stage",
@@ -10974,8 +10993,8 @@
    "level": 3,
    "label": "원리에서 결론이 따라 나오게 — 외우게 하지 않는다 (작업 기준, 2026-11-22 사용자)",
    "title": "5-0. 원리에서 결론이 따라 나오게 — 외우게 하지 않는다 (작업 기준, 2026-11-22 사용자)",
-   "line": 513,
-   "end": 521,
+   "line": 520,
+   "end": 528,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10991,8 +11010,8 @@
    "level": 3,
    "label": "만약에 검수 — 빠진 변수·다른 경우·숨은 가정 (작업 기준, 2026-11-22 사용자: \"제가 매번 만략에 만약에 등 경우의수나 다른 변수요인 등을 찾듯이 시장 대본을 구성 할 때는 이점을 항상 고려하고 검수해주세요. 특히나 심층분석은 이게 중요합니다. 사소한 디테일이나 빼먹은 요인 if가정 말이죠\")",
    "title": "5-0-1. 만약에 검수 — 빠진 변수·다른 경우·숨은 가정 (작업 기준, 2026-11-22 사용자: \"제가 매번 만략에 만약에 등 경우의수나 다른 변수요인 등을 찾듯이 시장 대본을 구성 할 때는 이점을 항상 고려하고 검수해주세요. 특히나 심층분석은 이게 중요합니다. 사소한 디테일이나 빼먹은 요인 if가정 말이죠\")",
-   "line": 522,
-   "end": 537,
+   "line": 529,
+   "end": 544,
    "tag_version": null,
    "versions": [
     96
@@ -11007,8 +11026,8 @@
    "level": 3,
    "label": "큰 주제는 1부(개념)·2부(인사이트)로 (작업 기준, 2026-11-22 사용자: \"2부로 만들어도 되니까 이 메모리호황을 보는 인사이트와 그 인터뷰내용과 명확한 논리근거 그 반대근거 등등 여러 인사이트로 확장해주세요\" · \"즉 지금은 약간 개념설명이고 이 개념을 바탕으로 진짜 인사이트와 각각의 근거까지 이어가자 입니다\" · \"이런 심층분석은 이 주제에 대한 다른 사람들의 인사이트 여러 인사이트로 볼 수 있어야 합니다. 그리고 가능한 이 발언이 담긴 영상소스를 넣어달라 했구요\")",
    "title": "5-0-2. 큰 주제는 1부(개념)·2부(인사이트)로 (작업 기준, 2026-11-22 사용자: \"2부로 만들어도 되니까 이 메모리호황을 보는 인사이트와 그 인터뷰내용과 명확한 논리근거 그 반대근거 등등 여러 인사이트로 확장해주세요\" · \"즉 지금은 약간 개념설명이고 이 개념을 바탕으로 진짜 인사이트와 각각의 근거까지 이어가자 입니다\" · \"이런 심층분석은 이 주제에 대한 다른 사람들의 인사이트 여러 인사이트로 볼 수 있어야 합니다. 그리고 가능한 이 발언이 담긴 영상소스를 넣어달라 했구요\")",
-   "line": 538,
-   "end": 546,
+   "line": 545,
+   "end": 553,
    "tag_version": null,
    "versions": [
     114
@@ -11023,8 +11042,8 @@
    "level": 3,
    "label": "나열하지 말고 풀어서 — 설명은 움직이는 장면으로",
    "title": "5-1. 나열하지 말고 풀어서 — 설명은 움직이는 장면으로 (v63, 2026-11-20)",
-   "line": 547,
-   "end": 581,
+   "line": 554,
+   "end": 588,
    "tag_version": 63,
    "versions": [
     63,
@@ -11057,8 +11076,8 @@
    "level": 2,
    "label": "화면 문법 (시장 카테고리 개성, `05 §0-7`)",
    "title": "6. 화면 문법 (시장 카테고리 개성, `05 §0-7`)",
-   "line": 582,
-   "end": 605,
+   "line": 589,
+   "end": 612,
    "tag_version": null,
    "versions": [
     27,
@@ -11093,8 +11112,8 @@
    "level": 2,
    "label": "제목·썸네일 (`prompts/thumbnail.md` + 시장판)",
    "title": "7. 제목·썸네일 (`prompts/thumbnail.md` + 시장판)",
-   "line": 606,
-   "end": 615,
+   "line": 613,
+   "end": 622,
    "tag_version": null,
    "versions": [
     27
@@ -11114,8 +11133,8 @@
    "level": 3,
    "label": "썸네일 방식 (2026-11-19 사용자: \"앞으로 썸네일 생성 전에 어떤 키워드가 핫한지 바탕으로 작성해줘 제목도\" · \"썸네일 방식 커밋하세요\")",
    "title": "7-1. 썸네일 방식 (2026-11-19 사용자: \"앞으로 썸네일 생성 전에 어떤 키워드가 핫한지 바탕으로 작성해줘 제목도\" · \"썸네일 방식 커밋하세요\")",
-   "line": 616,
-   "end": 651,
+   "line": 623,
+   "end": 658,
    "tag_version": null,
    "versions": [
     51,
@@ -11137,8 +11156,8 @@
    "level": 2,
    "label": "렌더 전 점검",
    "title": "8. 렌더 전 점검",
-   "line": 652,
-   "end": 654,
+   "line": 659,
+   "end": 661,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11151,8 +11170,8 @@
    "level": 2,
    "label": "렌더 뒤 확인 (사람 눈 — 빠뜨리지 않기)",
    "title": "9. 렌더 뒤 확인 (사람 눈 — 빠뜨리지 않기)",
-   "line": 655,
-   "end": 662,
+   "line": 662,
+   "end": 669,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11165,8 +11184,8 @@
    "level": 3,
    "label": "업로드 전 종합 검수 — 통과해야 올린다 (작업 기준, 2026-11-21 사용자: \"업로드 하기 전 항상 글씨겹침 그래픽끼리 겹침 자막밀림 자막과 나레이션 싱크 화면과 자막이 일치하는지 등 종합적으로 검수하세요 이는 메뉴얼에 반영하세요\")",
    "title": "9-1. 업로드 전 종합 검수 — 통과해야 올린다 (작업 기준, 2026-11-21 사용자: \"업로드 하기 전 항상 글씨겹침 그래픽끼리 겹침 자막밀림 자막과 나레이션 싱크 화면과 자막이 일치하는지 등 종합적으로 검수하세요 이는 메뉴얼에 반영하세요\")",
-   "line": 663,
-   "end": 670,
+   "line": 670,
+   "end": 677,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11179,8 +11198,8 @@
    "level": 2,
    "label": "업로드 (자동: `yt-pack` → `upload` → `yt-publish`)",
    "title": "10. 업로드 (자동: `yt-pack` → `upload` → `yt-publish`)",
-   "line": 671,
-   "end": 683,
+   "line": 678,
+   "end": 690,
    "tag_version": null,
    "versions": [
     34
@@ -11195,8 +11214,8 @@
    "level": 2,
    "label": "기록·되돌아보기",
    "title": "11. 기록·되돌아보기",
-   "line": 684,
-   "end": 687,
+   "line": 691,
+   "end": 694,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11209,8 +11228,8 @@
    "level": 2,
    "label": "예외 대응",
    "title": "12. 예외 대응",
-   "line": 688,
-   "end": 697,
+   "line": 695,
+   "end": 704,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11223,8 +11242,8 @@
    "level": 2,
    "label": "법·정책",
    "title": "13. 법·정책",
-   "line": 698,
-   "end": 705,
+   "line": 705,
+   "end": 712,
    "tag_version": null,
    "versions": [
     34
@@ -11232,43 +11251,43 @@
    "last_version": 34
   },
   {
-   "id": "sec:09§h706",
+   "id": "sec:09§h713",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h706",
+   "num": "h713",
    "level": 2,
    "label": "목소리 (2026-11-13 결정)",
    "title": "목소리 (2026-11-13 결정)",
-   "line": 706,
-   "end": 714,
+   "line": 713,
+   "end": 721,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:09§h715",
+   "id": "sec:09§h722",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h715",
+   "num": "h722",
    "level": 2,
    "label": "유튜브 올리기·관리 자동화 (2026-11-13, docs/24)",
    "title": "유튜브 올리기·관리 자동화 (2026-11-13, docs/24)",
-   "line": 715,
-   "end": 720,
+   "line": 722,
+   "end": 727,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:09§h721",
+   "id": "sec:09§h728",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h721",
+   "num": "h728",
    "level": 2,
    "label": "요약 + 움직이는 그림 (2026-11-13 사용자 확정 방향, docs/25 §8)",
    "title": "요약 + 움직이는 그림 (2026-11-13 사용자 확정 방향, docs/25 §8)",
-   "line": 721,
-   "end": 726,
+   "line": 728,
+   "end": 733,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -12678,7 +12697,6 @@
     "term:outro",
     "term:skin-dark-doc",
     "term:skin-newsprint",
-    "term:skin-noir",
     "term:skin-slate",
     "term:style-explain-stage",
     "term:tech-split-screen"
@@ -13416,7 +13434,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 48,
-   "end": 187,
+   "end": 193,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13426,29 +13444,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h188",
+   "id": "sec:feedback§h194",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h188",
+   "num": "h194",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 188,
-   "end": 189,
+   "line": 194,
+   "end": 195,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h190",
+   "id": "sec:feedback§h196",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h190",
+   "num": "h196",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 190,
-   "end": 304,
+   "line": 196,
+   "end": 310,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13459,43 +13477,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h305",
+   "id": "sec:feedback§h311",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h305",
+   "num": "h311",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 305,
-   "end": 391,
+   "line": 311,
+   "end": 397,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h392",
+   "id": "sec:feedback§h398",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h392",
+   "num": "h398",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 392,
-   "end": 393,
+   "line": 398,
+   "end": 399,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h394",
+   "id": "sec:feedback§h400",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h394",
+   "num": "h400",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 394,
-   "end": 508,
+   "line": 400,
+   "end": 514,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13506,15 +13524,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h509",
+   "id": "sec:feedback§h515",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h509",
+   "num": "h515",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 509,
-   "end": 531,
+   "line": 515,
+   "end": 537,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13523,29 +13541,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h532",
+   "id": "sec:feedback§h538",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h532",
+   "num": "h538",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 532,
-   "end": 533,
+   "line": 538,
+   "end": 539,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h534",
+   "id": "sec:feedback§h540",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h534",
+   "num": "h540",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 534,
-   "end": 564,
+   "line": 540,
+   "end": 570,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13555,29 +13573,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h565",
+   "id": "sec:feedback§h571",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h565",
+   "num": "h571",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 565,
-   "end": 566,
+   "line": 571,
+   "end": 572,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h567",
+   "id": "sec:feedback§h573",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h567",
+   "num": "h573",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 567,
-   "end": 578,
+   "line": 573,
+   "end": 584,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -21107,6 +21125,24 @@
    }
   },
   {
+   "id": "ver:158",
+   "kind": "version",
+   "v": 158,
+   "date": "2026-11-30",
+   "label": "v158",
+   "summary": "자동판 품질 저하 바로잡기: 11-26 시장 세션의 빠진 규칙·코드 합침(쟁점판·원문+번역 자막·썸네일 합친 판·같은 인물 다른 사진) · 체크리스트 끈 자리에 줄마다 그림 · 장 표지 사진 표지·짧은 겹침 · 시장 설명 화면 무채색 · 판단(주인공이 이 주제의 결론을 직접 말했나)·제작(기준 영상 셋과 나란히)·검수(고칠 것 남으면 보류)",
+   "applied": [
+    {
+     "date": "2026-11-29",
+     "project": "20261125-knowledge-fear",
+     "reason": "우선 저 영상은 불합격 삭제입니다. 나중에 다시한다면 아예 템플릿을 갈아엎을 수도 잇어여"
+    }
+   ],
+   "themes": [
+    "emphasis"
+   ]
+  },
+  {
    "id": "rev:1",
    "kind": "review",
    "date": "2026-11-09",
@@ -22495,7 +22531,7 @@
    "themes": [],
    "repo": "main",
    "repo_label": "메인(공통)",
-   "status": "pending",
+   "status": "applied",
    "tier_key": "rev:5eb35f7c",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -22999,10 +23035,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/edit10.py:79",
+   "id": "code:ytflow/stages/edit10.py:81",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 79,
+   "line": 81,
    "versions": [
     12
    ],
@@ -23010,10 +23046,10 @@
    "src": "if k == \"push\":   # 소리는 장이 바뀔 때만, 작게 (v12)"
   },
   {
-   "id": "code:ytflow/stages/edit10.py:81",
+   "id": "code:ytflow/stages/edit10.py:83",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 81,
+   "line": 83,
    "versions": [
     27
    ],
@@ -23024,10 +23060,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/edit10.py:95",
+   "id": "code:ytflow/stages/edit10.py:97",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 95,
+   "line": 97,
    "versions": [
     12
    ],
@@ -23038,10 +23074,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/edit10.py:96",
+   "id": "code:ytflow/stages/edit10.py:98",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 96,
+   "line": 98,
    "versions": [
     31
    ],
@@ -23052,10 +23088,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/edit10.py:169",
+   "id": "code:ytflow/stages/edit10.py:171",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 169,
+   "line": 171,
    "versions": [
     31
    ],
@@ -23066,10 +23102,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/edit10.py:247",
+   "id": "code:ytflow/stages/edit10.py:249",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 247,
+   "line": 249,
    "versions": [
     14
    ],
@@ -23077,10 +23113,10 @@
    "src": "# ---------------------------------------------------------------- 상황별 바탕 (v14, 2026-11-11 사용자 판정)"
   },
   {
-   "id": "code:ytflow/stages/edit10.py:272",
+   "id": "code:ytflow/stages/edit10.py:274",
    "kind": "code",
    "file": "ytflow/stages/edit10.py",
-   "line": 272,
+   "line": 274,
    "versions": [
     27
    ],
@@ -23212,10 +23248,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # v10: 장 표지는 그 장의 자료 사진을 깐 표지가 기본"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1334",
+   "id": "code:ytflow/stages/hybrid.py:1336",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1334,
+   "line": 1336,
    "versions": [
     34
    ],
@@ -23226,10 +23262,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1352",
+   "id": "code:ytflow/stages/hybrid.py:1354",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1352,
+   "line": 1354,
    "versions": [
     36
    ],
@@ -23237,10 +23273,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1370",
+   "id": "code:ytflow/stages/hybrid.py:1372",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1370,
+   "line": 1372,
    "versions": [
     10
    ],
@@ -23248,10 +23284,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1564",
+   "id": "code:ytflow/stages/hybrid.py:1596",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1564,
+   "line": 1596,
    "versions": [
     16
    ],
@@ -23259,10 +23295,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1574",
+   "id": "code:ytflow/stages/hybrid.py:1606",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1574,
+   "line": 1606,
    "versions": [
     15
    ],
@@ -23270,10 +23306,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1593",
+   "id": "code:ytflow/stages/hybrid.py:1625",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1593,
+   "line": 1625,
    "versions": [
     36
    ],
@@ -23281,10 +23317,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1686",
+   "id": "code:ytflow/stages/hybrid.py:1723",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1686,
+   "line": 1723,
    "versions": [
     12
    ],
@@ -23292,10 +23328,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1738",
+   "id": "code:ytflow/stages/hybrid.py:1775",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1738,
+   "line": 1775,
    "versions": [
     2
    ],
@@ -23307,10 +23343,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1756",
+   "id": "code:ytflow/stages/hybrid.py:1793",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1756,
+   "line": 1793,
    "versions": [
     22
    ],
@@ -24600,7 +24636,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1564",
+     "ref": "code:ytflow/stages/hybrid.py:1596",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24709,19 +24745,19 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:79",
+     "ref": "code:ytflow/stages/edit10.py:81",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:95",
+     "ref": "code:ytflow/stages/edit10.py:97",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1686",
+     "ref": "code:ytflow/stages/hybrid.py:1723",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24781,7 +24817,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:247",
+     "ref": "code:ytflow/stages/edit10.py:249",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24842,7 +24878,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1564",
+     "ref": "code:ytflow/stages/hybrid.py:1596",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24988,7 +25024,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1564",
+     "ref": "code:ytflow/stages/hybrid.py:1596",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25073,7 +25109,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1738",
+     "ref": "code:ytflow/stages/hybrid.py:1775",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25263,7 +25299,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1756",
+     "ref": "code:ytflow/stages/hybrid.py:1793",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25857,13 +25893,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:81",
+     "ref": "code:ytflow/stages/edit10.py:83",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:272",
+     "ref": "code:ytflow/stages/edit10.py:274",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26555,7 +26591,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1334",
+     "ref": "code:ytflow/stages/hybrid.py:1336",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26661,7 +26697,7 @@
      "kind": "manual"
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:272",
+     "ref": "code:ytflow/stages/edit10.py:274",
      "kind": "code"
     }
    ],
@@ -26718,13 +26754,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:81",
+     "ref": "code:ytflow/stages/edit10.py:83",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:272",
+     "ref": "code:ytflow/stages/edit10.py:274",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26816,13 +26852,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:81",
+     "ref": "code:ytflow/stages/edit10.py:83",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:272",
+     "ref": "code:ytflow/stages/edit10.py:274",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26940,13 +26976,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:96",
+     "ref": "code:ytflow/stages/edit10.py:98",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:169",
+     "ref": "code:ytflow/stages/edit10.py:171",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27208,7 +27244,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1334",
+     "ref": "code:ytflow/stages/hybrid.py:1336",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27489,7 +27525,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1334",
+     "ref": "code:ytflow/stages/hybrid.py:1336",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28150,13 +28186,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28271,13 +28307,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28366,13 +28402,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28621,100 +28657,24 @@
    "kind": "intent",
    "quote": "흠 이번영상도 나쁘지는 않은데 영상에 소스영상들이 없는게 아쉬워 만약 당일날 소스영상을 올리기 힘들다면 나중에 언급 할 때 소스영상을 찾아서 넣어줬으면 해",
    "label": "흠 이번영상도 나쁘지는 않은데 영상에 소스영상들이 없는게 아쉬워 만약 당일날 소스영상을 올리기 힘들다면 나중",
-   "versions": [
-    36
-   ],
+   "versions": [],
    "date": "2026-11-18",
    "sources": [
     {
      "ref": "fb:31",
      "kind": "feedback"
-    },
-    {
-     "ref": "sec:09§3-5",
-     "kind": "manual"
     }
    ],
-   "variants": [
-    "당일날 소스영상을 올리기 힘들다면 나중에 언급 할 때 소스영상을 찾아서 넣어줬으면 해"
-   ],
+   "variants": [],
    "member_ids": [
-    "intent:58536619",
-    "intent:9e0e4e5d"
+    "intent:58536619"
    ],
    "themes": [],
    "ann_key": "intent:58536619",
    "meaning": "",
    "not_meant": [],
    "note": "",
-   "readings": [
-    {
-     "ref": "ver:36",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "sec:09§3-4",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "sec:09§3-5",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "doc:03",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "code:ytflow/stages/checklist.py:293",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "code:ytflow/stages/hybrid.py:176",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:304",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:310",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:312",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    }
-   ],
+   "readings": [],
    "status": "unreviewed",
    "annotated": false
   },
@@ -29090,13 +29050,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -30979,19 +30939,19 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:79",
+     "ref": "code:ytflow/stages/edit10.py:81",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:95",
+     "ref": "code:ytflow/stages/edit10.py:97",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1686",
+     "ref": "code:ytflow/stages/hybrid.py:1723",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31434,19 +31394,19 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:79",
+     "ref": "code:ytflow/stages/edit10.py:81",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:95",
+     "ref": "code:ytflow/stages/edit10.py:97",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1686",
+     "ref": "code:ytflow/stages/hybrid.py:1723",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31886,7 +31846,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h394",
+     "ref": "sec:feedback§h400",
      "kind": "manual"
     }
    ],
@@ -31922,7 +31882,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h394",
+     "ref": "sec:feedback§h400",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -33278,13 +33238,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -33633,7 +33593,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1564",
+     "ref": "code:ytflow/stages/hybrid.py:1596",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -33929,13 +33889,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34664,13 +34624,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34759,13 +34719,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35335,13 +35295,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35640,7 +35600,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1738",
+     "ref": "code:ytflow/stages/hybrid.py:1775",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36519,13 +36479,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -37642,7 +37602,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1738",
+     "ref": "code:ytflow/stages/hybrid.py:1775",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38593,7 +38553,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1756",
+     "ref": "code:ytflow/stages/hybrid.py:1793",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38737,7 +38697,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1334",
+     "ref": "code:ytflow/stages/hybrid.py:1336",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39901,13 +39861,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:96",
+     "ref": "code:ytflow/stages/edit10.py:98",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/edit10.py:169",
+     "ref": "code:ytflow/stages/edit10.py:171",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -41740,6 +41700,101 @@
    "annotated": false
   },
   {
+   "id": "intent:ec9e268b",
+   "kind": "intent",
+   "quote": "인터뷰등 소스영상은 원문 영어랑 번역 한글을 같이 달아주세요",
+   "label": "인터뷰등 소스영상은 원문 영어랑 번역 한글을 같이 달아주세요",
+   "versions": [
+    36
+   ],
+   "date": "2026-11-26",
+   "sources": [
+    {
+     "ref": "sec:09§3-5",
+     "kind": "manual"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:ec9e268b"
+   ],
+   "themes": [],
+   "ann_key": "intent:ec9e268b",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "ver:36",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:09§3-4",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:09§3-5",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:03",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/checklist.py:293",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/hybrid.py:176",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:304",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:310",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:312",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:f21fdc93",
    "kind": "intent",
    "quote": "리만가설은 제가 선택한게 아닙니다. 음 그냥 한반 예시로 이 채널과 연관없이 다른방식으로 만들어보라 한건데 잘못 들어갔나봐요 주제는 fomo로 해주세요",
@@ -42101,13 +42156,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -42659,13 +42714,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1352",
+     "ref": "code:ytflow/stages/hybrid.py:1354",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1593",
+     "ref": "code:ytflow/stages/hybrid.py:1625",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -42967,7 +43022,9 @@
    "kind": "intent",
    "quote": "우선 저 영상은 불합격 삭제입니다. 나중에 다시한다면 아예 템플릿을 갈아엎을 수도 잇어여",
    "label": "우선 저 영상은 불합격 삭제입니다. 나중에 다시한다면 아예 템플릿을 갈아엎을 수도 잇어여",
-   "versions": [],
+   "versions": [
+    158
+   ],
    "date": "2026-11-29",
    "sources": [
     {
@@ -42984,7 +43041,14 @@
    "meaning": "",
    "not_meant": [],
    "note": "",
-   "readings": [],
+   "readings": [
+    {
+     "ref": "ver:158",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -43455,6 +43519,60 @@
    "annotated": false
   },
   {
+   "id": "intent:48a6d7b2",
+   "kind": "intent",
+   "quote": "아니면 영상 작업한 세션을 찾아서 분석하면 되는 것 아닌가요? 이후 합칠 순 없나요?",
+   "label": "아니면 영상 작업한 세션을 찾아서 분석하면 되는 것 아닌가요? 이후 합칠 순 없나요?",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:356",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:48a6d7b2"
+   ],
+   "themes": [
+    "depth"
+   ],
+   "ann_key": "intent:48a6d7b2",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:5647a640",
+   "kind": "intent",
+   "quote": "영상의 검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요",
+   "label": "영상의 검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:353",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:5647a640"
+   ],
+   "themes": [],
+   "ann_key": "intent:5647a640",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:5df77e08",
    "kind": "intent",
    "quote": "음 시장채널에서 원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠? 뭔가 이전영상들이랑 묘하게 다른거같은데 / 빅테크 ai센터 빚내서 짓는다 아모다란 2030최태원 이 영상들이랑 같은 메뉴얼로 작성했다기엔 갑자기 퀄리티가 확 떨어진거같아요 / 솔직히 주제도 갑자기 이전과 너무 달라진거같아요 광학까지는 괜찮았는데 이번 영상부터 퀄리티가 너무 떨어졌어요 이전 피드백들 추가로 조사해서 무엇이 차이를 만들었는지 추적하세요",
@@ -43465,14 +43583,156 @@
     {
      "ref": "fb:350",
      "kind": "feedback"
+    },
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?"
+   ],
+   "member_ids": [
+    "intent:5df77e08",
+    "intent:a27be476"
+   ],
+   "themes": [],
+   "ann_key": "intent:5df77e08",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:89fe5803",
+   "kind": "intent",
+   "quote": "광학도 이제보니 정지화면이 너무 많아요",
+   "label": "광학도 이제보니 정지화면이 너무 많아요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:351",
+     "kind": "feedback"
     }
    ],
    "variants": [],
    "member_ids": [
-    "intent:5df77e08"
+    "intent:89fe5803"
    ],
    "themes": [],
-   "ann_key": "intent:5df77e08",
+   "ann_key": "intent:89fe5803",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:9d232b9e",
+   "kind": "intent",
+   "quote": "기존 사진표지가 나은거같아요",
+   "label": "기존 사진표지가 나은거같아요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "fb:354",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:9d232b9e"
+   ],
+   "themes": [],
+   "ann_key": "intent:9d232b9e",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:be42e015",
+   "kind": "intent",
+   "quote": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
+   "label": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "fb:352",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:be42e015"
+   ],
+   "themes": [
+    "background"
+   ],
+   "ann_key": "intent:be42e015",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:ffc43a92",
+   "kind": "intent",
+   "quote": "애초에 제가 영상 올리라하면 커밋하는거로 알고있거든요",
+   "label": "애초에 제가 영상 올리라하면 커밋하는거로 알고있거든요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:355",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:ffc43a92"
+   ],
+   "themes": [],
+   "ann_key": "intent:ffc43a92",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -43490,7 +43750,7 @@
    "code": [
     {
      "file": "ytflow/stages/cutaway3d.py",
-     "line": 171,
+     "line": 172,
      "src": "def s_cutaway3d(D, sc, bt, dur):"
     }
    ],
@@ -44064,7 +44324,7 @@
    "code": [
     {
      "file": "ytflow/stages/edit10.py",
-     "line": 101,
+     "line": 103,
      "src": "def s_recap(D, sc, bt, dur):"
     }
    ],
@@ -44108,7 +44368,7 @@
    "code": [
     {
      "file": "ytflow/stages/edit10.py",
-     "line": 132,
+     "line": 134,
      "src": "def s_isotype(D, sc, bt, dur):"
     }
    ],
@@ -44299,6 +44559,7 @@
    "mentioned_in": [
     "sec:05§0-10",
     "sec:05§2",
+    "sec:09§5-00-1",
     "sec:09§5-1",
     "sec:10§h83",
     "sec:10§5",
@@ -45052,6 +45313,7 @@
     "sec:05§0-6",
     "sec:05§2",
     "sec:08§h137",
+    "sec:09§5-00-1",
     "sec:09§5-1",
     "sec:09§6",
     "sec:10§h101",
@@ -45786,8 +46048,8 @@
     "sec:17§6",
     "sec:README§2-5",
     "ver:21",
-    "code:ytflow/stages/hybrid.py:1334",
-    "code:ytflow/stages/hybrid.py:1756",
+    "code:ytflow/stages/hybrid.py:1336",
+    "code:ytflow/stages/hybrid.py:1793",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -45893,7 +46155,7 @@
    ],
    "mentioned_in": [
     "sec:10§h50",
-    "code:ytflow/stages/hybrid.py:1738",
+    "code:ytflow/stages/hybrid.py:1775",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -46718,36 +46980,6 @@
    ]
   },
   {
-   "id": "term:skin-noir",
-   "kind": "term",
-   "key": "skin-noir",
-   "aliases": [
-    "noir"
-   ],
-   "code": [
-    {
-     "file": "skins/noir/skin.yaml",
-     "line": 1,
-     "src": "누아르 사건 보드 — 거의 검은 바탕, 회백색 글씨, 강조는 빨강 하나뿐, 자료 화면은 강한 흑백 (docs/57 §2-1, 오신트형 구조만)"
-    }
-   ],
-   "scenes": [],
-   "used_by": [],
-   "name": "누아르 사건 보드 (noir)",
-   "cat": "skin",
-   "plain": "누아르 사건 보드 — 거의 검은 바탕, 회백색 글씨, 강조는 빨강 하나뿐, 자료 화면은 강한 흑백 (docs/57 §2-1, 오신트형 구조만)",
-   "how": "색·글꼴·배경 토큰 묶음 skins/noir/skin.yaml — 연출은 그대로, 겉모습만 바뀜",
-   "enable": "edit.yaml 의 skin: noir, 또는 장면의 look",
-   "anim": "layers",
-   "label": "누아르 사건 보드 (noir)",
-   "cat_label": "그래픽 팩",
-   "related": [],
-   "instead": [],
-   "mentioned_in": [
-    "sec:16§1"
-   ]
-  },
-  {
    "id": "term:skin-paper-sketch",
    "kind": "term",
    "key": "skin-paper-sketch",
@@ -46927,10 +47159,10 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h509",
+    "sec:feedback§h515",
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1756",
+    "code:ytflow/stages/hybrid.py:1793",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -47913,7 +48145,7 @@
    "instead": [],
    "mentioned_in": [
     "sec:10§3",
-    "code:ytflow/stages/hybrid.py:1738",
+    "code:ytflow/stages/hybrid.py:1775",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -49665,7 +49897,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h394",
+    "sec:feedback§h400",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -49778,7 +50010,7 @@
     },
     {
      "file": "ytflow/stages/edit10.py",
-     "line": 271,
+     "line": 273,
      "src": "def _beat_camera(D, sc: dict, bt: list, dur: float) -> None:"
     },
     {
@@ -49817,10 +50049,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h190",
-    "sec:feedback§h394",
-    "sec:feedback§h534",
-    "sec:feedback§h567",
+    "sec:feedback§h196",
+    "sec:feedback§h400",
+    "sec:feedback§h540",
+    "sec:feedback§h573",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -49828,7 +50060,7 @@
     "rev:12",
     "rev:13",
     "rev:14",
-    "code:ytflow/stages/edit10.py:81",
+    "code:ytflow/stages/edit10.py:83",
     "code:ytflow/stages/hybrid.py:147",
     "code:ytflow/stages/hybrid.py:1287",
     "intent:ea14e9be"
@@ -49849,7 +50081,7 @@
    "code": [
     {
      "file": "ytflow/stages/edit10.py",
-     "line": 96,
+     "line": 98,
      "src": "if not getattr(D, \"no_zoom\", False):   # v31 확대·축소 없음"
     },
     {
@@ -49884,9 +50116,9 @@
     "ver:12",
     "ver:31",
     "code:ytflow/stages/directions.py:656",
-    "code:ytflow/stages/edit10.py:95",
-    "code:ytflow/stages/edit10.py:96",
-    "code:ytflow/stages/edit10.py:169",
+    "code:ytflow/stages/edit10.py:97",
+    "code:ytflow/stages/edit10.py:98",
+    "code:ytflow/stages/edit10.py:171",
     "code:ytflow/stages/hybrid.py:1289"
    ],
    "techniques": [
@@ -50043,7 +50275,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1359,
+     "line": 1361,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -50081,7 +50313,7 @@
     "sec:05§0-10",
     "sec:09§5-1",
     "sec:09§6",
-    "sec:09§h721",
+    "sec:09§h728",
     "sec:11§2-4",
     "sec:README§2-5",
     "sec:README§3-1",
@@ -50115,7 +50347,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1708,
+     "line": 1745,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -50213,7 +50445,7 @@
     },
     {
      "file": "ytflow/stages/edit10.py",
-     "line": 62,
+     "line": 64,
      "src": "# ---- 나가기 (마지막 장면 제외) — 다음 장면의 전환과 이어지게"
     }
    ],
@@ -50245,10 +50477,10 @@
     "sec:10§4",
     "sec:12§0-1",
     "sec:16§0",
-    "sec:feedback§h190",
-    "sec:feedback§h394",
-    "sec:feedback§h534",
-    "sec:feedback§h567",
+    "sec:feedback§h196",
+    "sec:feedback§h400",
+    "sec:feedback§h540",
+    "sec:feedback§h573",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -50409,9 +50641,9 @@
     "sec:06§G6",
     "sec:08§4",
     "sec:09§6",
-    "sec:09§h721",
+    "sec:09§h728",
     "sec:10§4",
-    "sec:feedback§h190",
+    "sec:feedback§h196",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -60632,6 +60864,178 @@
    "repo_label": "시장",
    "intent": "intent:5df77e08",
    "tier_key": "fb:5df77e08",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:351",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "광학도 이제보니 정지화면이 너무 많아요",
+   "label": "광학도 이제보니 정지화면이 너무 많아요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:89fe5803",
+   "tier_key": "fb:89fe5803",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:352",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
+   "label": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "background"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:be42e015",
+   "tier_key": "fb:be42e015",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "id": "fb:353",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "영상의 검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요",
+   "label": "영상의 검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:5647a640",
+   "tier_key": "fb:5647a640",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:354",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "기존 사진표지가 나은거같아요",
+   "label": "기존 사진표지가 나은거같아요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:9d232b9e",
+   "tier_key": "fb:9d232b9e",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:355",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "애초에 제가 영상 올리라하면 커밋하는거로 알고있거든요",
+   "label": "애초에 제가 영상 올리라하면 커밋하는거로 알고있거든요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:ffc43a92",
+   "tier_key": "fb:ffc43a92",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "id": "fb:356",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "아니면 영상 작업한 세션을 찾아서 분석하면 되는 것 아닌가요? 이후 합칠 순 없나요?",
+   "label": "아니면 영상 작업한 세션을 찾아서 분석하면 되는 것 아닌가요? 이후 합칠 순 없나요?",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "depth"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:48a6d7b2",
+   "tier_key": "fb:48a6d7b2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -96806,17 +97210,17 @@
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h706",
+   "t": "sec:09§h713",
    "kind": "contains"
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h715",
+   "t": "sec:09§h722",
    "kind": "contains"
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h721",
+   "t": "sec:09§h728",
    "kind": "contains"
   },
   {
@@ -97431,52 +97835,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h188",
+   "t": "sec:feedback§h194",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h190",
+   "t": "sec:feedback§h196",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h305",
+   "t": "sec:feedback§h311",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h392",
+   "t": "sec:feedback§h398",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h394",
+   "t": "sec:feedback§h400",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h509",
+   "t": "sec:feedback§h515",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h532",
+   "t": "sec:feedback§h538",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h534",
+   "t": "sec:feedback§h540",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h565",
+   "t": "sec:feedback§h571",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h567",
+   "t": "sec:feedback§h573",
    "kind": "contains"
   },
   {
@@ -102405,6 +102809,12 @@
    "kind": "approved_in"
   },
   {
+   "s": "rev:66",
+   "t": "ver:158",
+   "kind": "applied_in",
+   "how": "changelog"
+  },
+  {
    "s": "rev:1",
    "t": "theme:variety",
    "kind": "about"
@@ -103515,6 +103925,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:158",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -103716,37 +104131,37 @@
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/edit10.py:79",
-   "kind": "implemented_by"
-  },
-  {
-   "s": "ver:27",
    "t": "code:ytflow/stages/edit10.py:81",
    "kind": "implemented_by"
   },
   {
+   "s": "ver:27",
+   "t": "code:ytflow/stages/edit10.py:83",
+   "kind": "implemented_by"
+  },
+  {
    "s": "ver:12",
-   "t": "code:ytflow/stages/edit10.py:95",
+   "t": "code:ytflow/stages/edit10.py:97",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/edit10.py:96",
+   "t": "code:ytflow/stages/edit10.py:98",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/edit10.py:169",
+   "t": "code:ytflow/stages/edit10.py:171",
    "kind": "implemented_by"
   },
   {
    "s": "ver:14",
-   "t": "code:ytflow/stages/edit10.py:247",
+   "t": "code:ytflow/stages/edit10.py:249",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/edit10.py:272",
+   "t": "code:ytflow/stages/edit10.py:274",
    "kind": "implemented_by"
   },
   {
@@ -103801,47 +104216,47 @@
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/stages/hybrid.py:1334",
+   "t": "code:ytflow/stages/hybrid.py:1336",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1352",
+   "t": "code:ytflow/stages/hybrid.py:1354",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1370",
+   "t": "code:ytflow/stages/hybrid.py:1372",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1564",
+   "t": "code:ytflow/stages/hybrid.py:1596",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1574",
+   "t": "code:ytflow/stages/hybrid.py:1606",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1593",
+   "t": "code:ytflow/stages/hybrid.py:1625",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1686",
+   "t": "code:ytflow/stages/hybrid.py:1723",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1738",
+   "t": "code:ytflow/stages/hybrid.py:1775",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1756",
+   "t": "code:ytflow/stages/hybrid.py:1793",
    "kind": "implemented_by"
   },
   {
@@ -104132,6 +104547,11 @@
   {
    "s": "intent:5df77e08",
    "t": "fb:350",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:5df77e08",
+   "t": "sec:09§5-00-1",
    "kind": "quoted_in"
   },
   {
@@ -105886,17 +106306,7 @@
   },
   {
    "s": "intent:58536619",
-   "t": "ver:36",
-   "kind": "interpreted_in"
-  },
-  {
-   "s": "intent:58536619",
    "t": "fb:31",
-   "kind": "quoted_in"
-  },
-  {
-   "s": "intent:58536619",
-   "t": "sec:09§3-5",
    "kind": "quoted_in"
   },
   {
@@ -106356,7 +106766,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h394",
+   "t": "sec:feedback§h400",
    "kind": "quoted_in"
   },
   {
@@ -107185,6 +107595,21 @@
    "kind": "about"
   },
   {
+   "s": "intent:be42e015",
+   "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:be42e015",
+   "t": "fb:352",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:be42e015",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
    "s": "intent:64077955",
    "t": "sec:09§5-0-2",
    "kind": "quoted_in"
@@ -107476,6 +107901,11 @@
   },
   {
    "s": "intent:5eb35f7c",
+   "t": "ver:158",
+   "kind": "interpreted_in"
+  },
+  {
+   "s": "intent:5eb35f7c",
    "t": "rev:66",
    "kind": "quoted_in"
   },
@@ -107581,7 +108011,7 @@
   },
   {
    "s": "intent:93f69885",
-   "t": "code:ytflow/stages/edit10.py:272",
+   "t": "code:ytflow/stages/edit10.py:274",
    "kind": "quoted_in"
   },
   {
@@ -107748,6 +108178,16 @@
    "s": "intent:9a705bde",
    "t": "fb:295",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:48a6d7b2",
+   "t": "fb:356",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:48a6d7b2",
+   "t": "theme:depth",
+   "kind": "about"
   },
   {
    "s": "intent:355d192f",
@@ -108205,6 +108645,16 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:ec9e268b",
+   "t": "ver:36",
+   "kind": "interpreted_in"
+  },
+  {
+   "s": "intent:ec9e268b",
+   "t": "sec:09§3-5",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:a21b07e5",
    "t": "ver:31",
    "kind": "interpreted_in"
@@ -108370,6 +108820,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:5647a640",
+   "t": "fb:353",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:1c96b1c4",
    "t": "ver:38",
    "kind": "interpreted_in"
@@ -108428,6 +108883,11 @@
    "s": "intent:dc0efbcf",
    "t": "theme:variety",
    "kind": "about"
+  },
+  {
+   "s": "intent:ffc43a92",
+   "t": "fb:355",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:8fab3ca0",
@@ -108875,6 +109335,11 @@
    "kind": "about"
   },
   {
+   "s": "intent:89fe5803",
+   "t": "fb:351",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:5d6cc885",
    "t": "sec:09§5-00-1",
    "kind": "quoted_in"
@@ -108968,6 +109433,16 @@
    "s": "intent:6748eb95",
    "t": "theme:depth",
    "kind": "about"
+  },
+  {
+   "s": "intent:9d232b9e",
+   "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:9d232b9e",
+   "t": "fb:354",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:b1011a9a",
@@ -115352,6 +115827,46 @@
   {
    "s": "fb:350",
    "t": "intent:5df77e08",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:351",
+   "t": "intent:89fe5803",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:352",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "fb:352",
+   "t": "intent:be42e015",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:353",
+   "t": "intent:5647a640",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:354",
+   "t": "intent:9d232b9e",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:355",
+   "t": "intent:ffc43a92",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:356",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "fb:356",
+   "t": "intent:48a6d7b2",
    "kind": "quoted_as"
   }
  ]

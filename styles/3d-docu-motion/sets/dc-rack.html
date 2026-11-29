@@ -356,8 +356,8 @@ function title(t){const r=title0(t).slice(),o=(CFG.titles||{})[segOf(t)];if(o){i
 function overlay(t,vp){
  ctx.drawImage(cosmetic,0,0);
  const [num,sec,main,subline,ink]=title(t);
- if(CHROME!=='none'&&CHROME!=='labels'&&sec){ctx.font='700 21px '+regular;ctx.fillStyle='rgba(6,12,19,.84)';ctx.fillRect(35,31,82+ctx.measureText(sec).width,39);label(ctx,num,44,58,17,ink,mono,700);
- stroke(ctx,[75,51],[96,51],ink,1.2);label(ctx,sec,104,59,21,ink,regular,700);}
+ if(CHROME!=='none'&&CHROME!=='labels'&&sec){ctx.save();ctx.translate(0,CFG.tagDy||0);ctx.font='700 21px '+regular;ctx.fillStyle='rgba(6,12,19,.84)';ctx.fillRect(35,31,82+ctx.measureText(sec).width,39);label(ctx,num,44,58,17,ink,mono,700);
+ stroke(ctx,[75,51],[96,51],ink,1.2);label(ctx,sec,104,59,21,ink,regular,700);ctx.restore();}
  if(CHROME==='full'){stroke(ctx,[35,602],[102,602],ink,2);label(ctx,main,35,648,38,themes.white,regular,700);
  if(subline)label(ctx,subline,37,684,22,'#afbdc4',regular,600);
  else label(ctx,'개념 재현',37,684,21,'#afbdc4',regular,600);}

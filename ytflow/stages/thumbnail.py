@@ -331,7 +331,7 @@ def _face_box(im: Image.Image):
     return max(fs, key=lambda f: f[2] * f[3]) if len(fs) else None
 
 
-def _person_crop(im: Image.Image, w: int, h: int, face_h: float = 0.46) -> Image.Image:
+def _person_crop(im: Image.Image, w: int, h: int, face_h: float = 0.46, face_x: float = 0.5) -> Image.Image:
     """얼굴이 칸 높이의 face_h 가 되고, 얼굴 가운데가 칸의 (0.5, 0.40) 에 오도록 자름. 얼굴을 못 찾으면 위쪽 가운데."""
     f = _face_box(im)
     if f is None:
@@ -340,7 +340,7 @@ def _person_crop(im: Image.Image, w: int, h: int, face_h: float = 0.46) -> Image
     s = max(face_h * h / fh, w / im.width, h / im.height)
     im2 = im.resize((math.ceil(im.width * s), math.ceil(im.height * s)), Image.LANCZOS)
     cx, cy = (fx + fw / 2) * s, (fy + fh / 2) * s
-    x = int(min(max(cx - w * 0.5, 0), im2.width - w))
+    x = int(min(max(cx - w * face_x, 0), im2.width - w))
     y = int(min(max(cy - h * 0.40, 0), im2.height - h))
     return im2.crop((x, y, x + w, y + h))
 
@@ -348,35 +348,54 @@ def _person_crop(im: Image.Image, w: int, h: int, face_h: float = 0.46) -> Image
 def _person(project: Project, spec: dict, v: dict) -> tuple[Image.Image, list]:
     """인물 썸네일: 오른쪽 얼굴 크게(컬러) + 이름표, 왼쪽 검은 바탕 큰 두 줄 (+ 따옴표 한 마디)."""
     base = Image.new("RGBA", (W, H), (12, 14, 20, 255))
-    pw = int(W * v.get("photo_width", 0.56))
-    im = _person_crop(_image(project, spec, v["image"]), pw, H, v.get("face_h", 0.46))
+    blend = bool(v.get("blend"))   # 2026-11-26 사용자: "인물반 글씨반 말고 둘이 합쳐서" → 사진을 화면 전체에, 글씨는 사진 위에 (왼쪽만 어둡게)
+    pw = W if blend else int(W * v.get("photo_width", 0.56))
+    right = blend and v.get("text_side") == "right"   # 인물이 사진 왼쪽에 있을 때: 글씨를 오른쪽에 (사진은 뒤집지 않음 — 뒤집어 깔고 다시 뒤집음)
+    src = _image(project, spec, v["image"])
+    if blend and v.get("fixed"):   # 미리 16:9 로 잘라 둔 사진: 얼굴 찾기·밀기 없이 그대로 깖 (얼굴 인식이 빗나가는 사진용)
+        im, v = _cover(ImageOps.mirror(src) if right else src, W, H, 0.5, 0.5), dict(v, face_x=0.5)
+    else:
+        im = _person_crop(ImageOps.mirror(src) if right else src, pw, H, v.get("face_h", 0.46))
     im = ImageEnhance.Contrast(im).enhance(1.08)
-    base.paste(im, (W - pw, 0))
+    # blend: 얼굴(칸 가운데)을 오른쪽 face_x 로 밀어 붙이고, 빈 왼쪽은 어두운 바탕 → 그 위 글씨
+    base.paste(im, (int(W * (v.get("face_x", 0.66) - 0.5)), 0) if blend else (W - pw, 0))
     g = Image.new("L", (W, H), 0)   # 사진 왼쪽 가장자리를 검은 바탕으로 부드럽게
     gd = ImageDraw.Draw(g)
-    for i in range(260):
-        gd.line([(W - pw + i, 0), (W - pw + i, H)], fill=int(255 * (1 - i / 260) ** 1.5))
-    gd.rectangle([0, 0, W - pw, H], fill=255)
+    if blend:   # 왼쪽 60% 를 반투명으로 어둡게 — 사진이 비치되 글씨는 읽힘
+        span = int(W * v.get("shade_w", 0.62))
+        sx = int(W * (v.get("face_x", 0.66) - 0.5))   # 밀어 붙인 사진의 왼쪽 끝 — 경계선이 안 보이게 그 근처는 완전히 어둡게 이어 줌
+        for i in range(span):
+            edge = 255 if i < sx else (255 * max(0.0, 1 - (i - sx) / 220) ** 1.4)
+            gd.line([(i, 0), (i, H)], fill=int(max(v.get("shade", 205) * (1 - i / span) ** 1.2, edge)))
+    else:
+        for i in range(260):
+            gd.line([(W - pw + i, 0), (W - pw + i, H)], fill=int(255 * (1 - i / 260) ** 1.5))
+        gd.rectangle([0, 0, W - pw, H], fill=255)
     base = Image.composite(Image.new("RGBA", (W, H), (12, 14, 20, 255)), base, g)
+    if right:
+        base = ImageOps.mirror(base)
     d = ImageDraw.Draw(base)
     boxes = []
     per = v.get("person") or {}
     if per.get("name"):   # 이름표: 얼굴 아래, 재생 시간 자리(오른쪽 아래) 피해서
         fn, fr = _font(GOTHIC_X, 46), _font(GOTHIC_X, 30)
-        nx, ny = W - pw + 60, H - 170
+        nx, ny = (int(W * 0.56) + 60 if blend else W - pw + 60), (H - 210 if blend else H - 170)   # 합친 판: 재생 시간 자리(TIMESTAMP_BOX) 위로
         nw = max(fn.getlength(per["name"]), fr.getlength(per.get("role", ""))) + 40
+        if right:   # 이름표는 인물 쪽(왼쪽) 아래
+            nx = int(W * 0.44) - 60 - int(nw)
         d.rounded_rectangle([nx, ny, nx + nw, ny + 104], 10, fill=(12, 14, 20, 235))
         d.rectangle([nx, ny, nx + 8, ny + 104], fill=RED)
         d.text((nx + 22, ny + 8), per["name"], font=fn, fill=(255, 255, 255))
         d.text((nx + 22, ny + 62), per.get("role", ""), font=fr, fill=(210, 214, 222))
         boxes.append((nx, ny, nx + nw, ny + 104))
-    tx, y = 50, v.get("text_y", 120)
+    tx, y = (int(W * 0.44) if right else 50), v.get("text_y", 120)
     if v.get("top"):
         ft = _font(GOTHIC_X, 38)
         d.rounded_rectangle([tx - 6, y - 66, tx + ft.getlength(v["top"]) + 26, y - 14], 10, fill=RED)
         d.text((tx + 10, y - 62), v["top"], font=ft, fill=(255, 255, 255))
         boxes.append((tx, y - 66, tx + ft.getlength(v["top"]) + 26, y - 14))
-    boxes += _text_block(d, v["lines"], v.get("hl", []), tx, y, W - pw + 120, v.get("size", 132))
+    fnt = {"bhs": BHS, "myeongjo": MYEONGJO_X}.get(v.get("font", ""), GOTHIC_X)   # 글씨체 고르기 (기본 나눔고딕 ExtraBold)
+    boxes += _text_block(d, v["lines"], v.get("hl", []), tx, y, (W - tx - 40 if right else int(W * 0.62) if blend else W - pw + 120), v.get("size", 132), font=fnt)
     if v.get("quote"):
         fq = _font(GOTHIC_X, 56)   # 휴대폰 목록(가로 168px)에서도 6px 넘게
         q = f"\u201c{v['quote']}\u201d"
@@ -981,6 +1000,63 @@ def repeat_penalty(v: dict, recent: list[dict]) -> tuple[float, list[str]]:
     return d, why
 
 
+def _layout_sig(v: dict) -> str:
+    """구도 이름: 배치 + 합친 판 여부 (같은 인물을 다시 다룰 때 같은 구도인지 보는 데 씀)."""
+    return f"{v.get('layout', 'photo')}{'+blend' if v.get('blend') else ''}"
+
+
+def _img_hash(base: Path, f: str) -> str:
+    import hashlib
+    q = base / f if f else None
+    try:
+        return hashlib.sha1(q.read_bytes()).hexdigest()[:16] if q and q.is_file() else ""
+    except OSError:
+        return ""
+
+
+def person_uploads(project: Project) -> list[dict]:
+    """채널 전체(시리즈 무관)에서 이 편보다 먼저 실제로 올린 인물 썸네일 — 인물·사진(파일 이름·내용)·구도.
+    2026-11-26 사용자: "똑같은 인물에 대해서 이를 다룰때 똑같은 구도 똑같은 사진으로 썸네일을 작성하지 않도록 주의하세요"."""
+    out: list[dict] = []
+    for d in sorted(project.path.parent.glob("2*"), reverse=True):
+        if d.name == project.path.name:
+            continue
+        pub, hy = d / "05_edit" / "youtube_publish.json", d / "02_script" / "hybrid.json"
+        if not (pub.exists() and hy.exists()):
+            continue
+        try:
+            pj = json.loads(pub.read_text(encoding="utf-8"))
+            used = re.search(r"thumbnail_([A-Z])", pj.get("thumbnail", "")).group(1)
+            used = _rethumbs().get(pj.get("video_id", ""), used)
+            v = next(t for t in json.loads(hy.read_text(encoding="utf-8"))["package"]["thumbnails"] if t["id"] == used)
+        except Exception:
+            continue
+        per = (v.get("person") or {}).get("name", "")
+        if not per:
+            continue
+        f = ((v.get("image") or {}).get("file")) or ""
+        out.append({"project": d.name, "person": per, "image": Path(f).name, "hash": _img_hash(d, f), "layout": _layout_sig(v)})
+    return out
+
+
+def same_person_penalty(project: Project, v: dict, hist: list[dict]) -> tuple[float, list[str]]:
+    """같은 인물을 전에 썸네일에 썼으면: 같은 사진(이름이나 내용이 같음)은 크게 깎고(−6, 얼굴 가점을 넘게), 같은 구도는 −2.
+    같은 사람이라도 다른 장면의 얼굴(다른 인터뷰·다른 표정)과 다른 배치로 — 목록에서 '본 영상'으로 보이지 않게."""
+    per = (v.get("person") or {}).get("name", "")
+    if not per:
+        return 0.0, []
+    f = ((v.get("image") or {}).get("file")) or ""
+    img, h, sig = Path(f).name, _img_hash(project.path, f), _layout_sig(v)
+    for r in hist:
+        if r["person"] != per:
+            continue
+        if (img and img == r["image"]) or (h and h == r["hash"]):
+            return -6.0, [f"같은 인물({per})을 같은 사진으로 이미 씀({r['project']}) −6 — 다른 장면·다른 사진으로"]
+        if sig == r["layout"]:
+            return -2.0, [f"같은 인물({per})을 같은 구도({sig})로 이미 씀({r['project']}) −2 — 배치를 바꾸기(합친 판·반반·맞대기)"]
+    return 0.0, []
+
+
 _PCT = re.compile(r"([가-힣]+|[A-Za-z&]{2,}(?:\([A-Z]+\))?)\s+[\d,]+(?:\.\d+)?\s*(?:달러|원|포인트|p)?\s*\(\s*([-−+]?\d+(?:\.\d+)?)%")
 
 
@@ -1011,9 +1087,14 @@ def pick(project: Project, pkg: dict, qa: dict) -> dict:
     sr = series(project)
     scores = {v["id"]: score(v, qa.get(v["id"], {}), hot, title, sr) for v in pkg["thumbnails"]}
     recent = recent_uploads(project)
+    phist = person_uploads(project)
     for v in pkg["thumbnails"]:
         s_, w_ = scores[v["id"]]
         d, why = repeat_penalty(v, recent)
+        d2, why2 = same_person_penalty(project, v, phist)
+        d, why = d + d2, why + why2
+        for w in why2:
+            print(f"[thumbnail] ⚠ {v['id']}: {w}")
         if d:
             scores[v["id"]] = (round(s_ + d, 2), w_ + why)
     forced = pkg.get("thumb_pick")

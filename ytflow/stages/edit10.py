@@ -23,7 +23,9 @@ def kind_of(spec: dict, sc_id: int) -> str:
     sc = next((s for s in spec["scenes"] if s["id"] == sc_id), None)
     if sc and sc.get("tr"):
         return sc["tr"]
-    return "push" if sc and sc.get("type") == "chapter" else "fade"
+    # 2026-11-30 사용자: "검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요" — 장 표지로 밀기(push)는 회색 판이 스치고
+    # 빈 검은 화면이 1초 넘게 남았음 → 장 표지도 짧은 겹침(fade). 밀기가 필요하면 장면에 "tr": "push"
+    return "fade"
 
 
 def apply(D, spec: dict, sc: dict, bt: list, dur: float):

@@ -114,8 +114,9 @@ def _launch(p):
 
 
 def _cfg(sc: dict) -> dict:
+    # tagDy: 왼쪽 위 구간 표시를 아래로 — 하이브리드 영상은 같은 자리에 장 표시가 있음 (2026-11-29 마벨 편 1차 검수에서 겹침)
     return {"chrome": sc.get("chrome", "lite"), "titles": sc.get("titles") or {}, "labels": sc.get("labels") or {},
-            "scale": 1.5, "font": FONT.as_uri() if FONT.exists() else None}
+            "scale": 1.5, "font": FONT.as_uri() if FONT.exists() else None, "tagDy": sc.get("tag_dy", 0)}
 
 
 def frames(sid: str, cfg: dict, ts: list[float], batch: int = 12):
@@ -145,7 +146,7 @@ def plate(sc: dict, bt: list, dur: float, outdir: Path, key: str = "shot", tag: 
         raise ValueError(f"cutaway3d #{sc.get('id')}: 세트 {sid} 에 없는 샷 {bad} — 있는 샷: {', '.join(sset['shots'])}")
     ts = timemap(sset, cs, dur)
     cfg = _cfg(sc)
-    h = hashlib.sha1(json.dumps([sid, cfg["chrome"], cfg["titles"], cfg["labels"], ts,
+    h = hashlib.sha1(json.dumps([sid, cfg["chrome"], cfg["titles"], cfg["labels"], cfg["tagDy"], ts,
                                    (KIT / sset["file"]).stat().st_mtime_ns], ensure_ascii=False).encode()).hexdigest()[:10]
     out = Path(outdir) / f"{tag}_{int(sc.get('id', 0)):03d}_{h}.mp4"
     if out.exists() and out.stat().st_size > 0:
@@ -170,6 +171,7 @@ def plate(sc: dict, bt: list, dur: float, outdir: Path, key: str = "shot", tag: 
 
 def s_cutaway3d(D, sc, bt, dur):
     work = Path(getattr(D, "_work"))
+    sc.setdefault("tag_dy", 40)   # 장 표시(chapter_tag) 아래로
     f = plate(sc, bt, dur, work / "assets")
     D.video(f.name, dur, "full", push=0.0)
     D.label(sc.get("label", "개념 재현 · 배선과 비례 단순화"), dark=True)
