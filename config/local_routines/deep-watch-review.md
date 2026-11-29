@@ -27,6 +27,7 @@
 
 ## 2. 통과 → 즉시 비공개 업로드 (예약·공개 안 함, 2026-11-29)
 0. 예약 시각은 정하지 않습니다(사용자가 본 뒤 고름). 비어 있는 다음 아침 07:00(`projects/*/05_edit/youtube_publish.json` 에 그날 publishAt 이 없는 날)을 '추천 예약 시각'으로 보고에만 적습니다.
+0-1. **해외 시청자 (manual/19 §7, 2026-11-30 사용자: "해외 유튜브 시청자들도 이를 볼 수 있도록 조취를 취하고 자동자막같은거도 설정해주세요"):** `python -m ytflow intl <프로젝트>` 로 영어 제목·설명(`05_edit/youtube_en.json`)과 영어 자막(`subs_en.srt`)을 만들고, 숫자·이름·날짜가 한국어판과 같은지, 조건부가 단정으로 바뀌지 않았는지 훑어본다. 올릴 때 yt-publish 가 함께 붙인다(이미 올린 영상은 `intl --apply`).
 1. `python -m ytflow yt-publish <프로젝트> --dry-run --at none --privacy private` 로 제목·재생목록('심층 분석')을 보고, privacy 가 private 이고 publishAt 이 null 인지 확인.
 2. `python -m ytflow yt-publish <프로젝트> --at none --privacy private` — 비공개, 예약 없음.
 2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적습니다. 사용자가 예약을 요청하면 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"` 로 바꿉니다(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침). 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적습니다.
