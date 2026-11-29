@@ -24,6 +24,7 @@
 | 3 | **30분마다 Gmail 감시** — `[save알림]` 메일(**스팸함 포함**, `in:anywhere`)을 읽어 `inbox/save/<YYYYMMDD>.md` 에 `- <내용> (알림 MM-dd HH:mm)` 로 덧붙임 (이미 적힌 알림은 건너뜀). **2026-11-20 부터 멈춤 — 같은 알림이 docs/36 §8 의 `inbox/newsletters` 5개 카테고리로 들어감** | (일시정지) `📈 SAVE 알림 메일 감시` |
 | 4 | `daily` 가 `01_research/save_check.md` 표로 옮기고 상태 '확인함 (사용자 메모: …)' | 아침 07:00 자동 제작 |
 
+- **검수 (2026-11-29, docs/80 §1):** 본문의 `[app_name]`·`[notification_title]` 은 매직 텍스트 이름이 아니어서 글자 그대로 나감(`[notification]` 만 바뀜). 수집에는 지장 없음 — `…` 목록에서 '알림 앱 이름'·'알림 제목'으로 바꾸기 권장. 새 매크로(`[뉴스알림]`·`[링크메모]`·`[주제메모]`)는 docs/80.
 - **확인한 것 (2026-11-14 13:17 KST):** MacroDroid 시험 알림이 본인 Gmail 받은편지함(INBOX)에 `[save알림]` 제목으로 도착. 스팸함을 거치지 않았다.
 - 날짜 규칙: **한국 06:00 이후 알림은 다음 날 파일**(`tools/save-forward/Code.gs` 의 `kstDay_` 와 같음).
 - **`tools/save-forward/Code.gs`(Google Apps Script) 는 참고·백업용으로만 두고 켜지 않는다.** 30분 감시와 Apps Script 를 같이 켜면 같은 알림이 두 줄로 쌓인다. `script.google.com` 설치나 `GH_TOKEN` 발급을 사용자에게 다시 요청하지 않는다.

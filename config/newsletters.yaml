@@ -67,6 +67,11 @@ sources:
   # 휴대폰 MacroDroid → 본인 Gmail 로 오는 `[save알림]` 메일. 본문은 `[app_name] | [notification_title] | 소식` 한 줄이라
   # 원문 링크가 없음(headline: true). 보낸 사람이 본인 주소라 match 없이 제목으로만 알아본다.
   - {id: save, name: SAVE 알림 (오선 단신), subject: "(?i)save알림", headline: true, brands: [market, ai, curiosity, history, issues], cadence: 수시, arrives: 수시, status: subscribed}
+  # ── 휴대폰 MacroDroid 매크로 (2026-11-29, docs/80-phone-macros.md) — 보낸 사람이 본인이라 제목으로만 알아봄 ──
+  # 다른 뉴스·증권 앱 알림: 본문 `[not_app_name] | [not_title] | [notification]` 한 줄 → SAVE 와 같은 링크 없는 단신
+  - {id: newsalert, name: 휴대폰 뉴스 앱 알림, subject: "(?i)뉴스알림", headline: true, brands: [market, ai, issues, curiosity, history], cadence: 수시, arrives: 수시, status: subscribed}
+  # 내가 휴대폰에서 남긴 메모: 한 줄 메모 + 복사한 링크(있으면). #시장 #AI #호기심 #역사 #시사 로 칸 지정, #레퍼 는 편집 레퍼런스
+  - {id: memo, name: 내 휴대폰 메모, subject: "(?i)링크메모|주제메모", memo: true, brands: [market, ai, curiosity, history, issues], cadence: 수시, arrives: 수시, status: subscribed}
 
 # 소재마다 채널을 나눌 때 쓰는 낱말 (뉴스레터의 brands 가 여러 개일 때만). 소문자로 비교
 route:
