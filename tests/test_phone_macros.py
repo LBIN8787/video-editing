@@ -45,7 +45,7 @@ def items(subject, body):
 
 class PhoneSourceTests(unittest.TestCase):
     def test_subjects_route_to_sources(self):
-        for subject, sid in [("[뉴스알림]", "newsalert"), ("[링크메모]", "memo"), ("[주제메모]", "memo"), ("[save알림]", "save")]:
+        for subject, sid in [("[뉴스알림]", "newsalert"), ("[링크메모]", "memo"), ("[주제메모]", "memo"), ("[X알림]", "xalert"), ("[유튜브알림]", "ytalert"), ("[save알림]", "save")]:
             self.assertEqual(sid, (n.which(msg(subject, "x"), C) or {}).get("id"), subject)
 
     def test_no_personal_match_in_config(self):
@@ -55,7 +55,7 @@ class PhoneSourceTests(unittest.TestCase):
 
     def test_phone_query_lists_every_tag(self):
         q = g.phone_query(C)
-        for t in ("save알림", "뉴스알림", "링크메모", "주제메모"):
+        for t in ("save알림", "뉴스알림", "X알림", "유튜브알림", "링크메모", "주제메모"):
             self.assertIn(f'subject:"[{t}]"', q)
         self.assertNotIn("-in:sent", q)   # 본인이 보낸 메일이라 빼면 안 된다
 
@@ -95,6 +95,10 @@ class MemoTests(unittest.TestCase):
         self.assertEqual(1, len(out))
         self.assertEqual(("curiosity", ""), (out[0]["brand"], out[0]["url"]))
         self.assertEqual("왜 사람들은 줄 서는 식당을 더 믿을까", out[0]["title"])
+
+    def test_shared_text_from_share_menu(self):
+        out = items("[링크메모]", "젠슨 황 기조연설 원본 #시장\n[shared_text]")
+        self.assertEqual(("market", "젠슨 황 기조연설 원본", ""), (out[0]["brand"], out[0]["title"], out[0]["url"]))
 
     def test_link_without_memo_dropped(self):
         self.assertEqual([], items("[링크메모]", "[lv=메모]\nhttps://example.com/article"))

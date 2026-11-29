@@ -70,6 +70,10 @@ sources:
   # ── 휴대폰 MacroDroid 매크로 (2026-11-29, docs/80-phone-macros.md) — 보낸 사람이 본인이라 제목으로만 알아봄 ──
   # 다른 뉴스·증권 앱 알림: 본문 `[not_app_name] | [not_title] | [notification]` 한 줄 → SAVE 와 같은 링크 없는 단신
   - {id: newsalert, name: 휴대폰 뉴스 앱 알림, subject: "(?i)뉴스알림", headline: true, brands: [market, ai, issues, curiosity, history], cadence: 수시, arrives: 수시, status: subscribed}
+  # X 앱 알림 — CEO·투자자·기관 공식 계정의 '게시물 알림'(종 모양)만 켠다 (config/ceo_watch.yaml 사람들). X API 유료 대신
+  - {id: xalert, name: 휴대폰 X 계정 알림, subject: "(?i)X알림", headline: true, brands: [market, ai, issues], cadence: 수시, arrives: 수시, status: subscribed}
+  # 유튜브 앱 알림 — 구독한 기업·기관 공식 채널(원본 인터뷰·발표 소스)과 벤치마크 채널의 새 영상
+  - {id: ytalert, name: 휴대폰 유튜브 새 영상 알림, subject: "(?i)유튜브알림", headline: true, brands: [market, ai, curiosity, history, issues], cadence: 수시, arrives: 수시, status: subscribed}
   # 내가 휴대폰에서 남긴 메모: 한 줄 메모 + 복사한 링크(있으면). #시장 #AI #호기심 #역사 #시사 로 칸 지정, #레퍼 는 편집 레퍼런스
   - {id: memo, name: 내 휴대폰 메모, subject: "(?i)링크메모|주제메모", memo: true, brands: [market, ai, curiosity, history, issues], cadence: 수시, arrives: 수시, status: subscribed}
 

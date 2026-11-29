@@ -377,7 +377,7 @@ def headlines_from(msg: dict, src: dict, c: dict) -> list[dict]:
 # 본문은 `[lv=메모]` 한 줄 + `[clipboard]`(복사해 둔 링크) 처럼 옵니다. 링크가 있으면 링크마다 한 행,
 # 없으면 링크 없는 단신 한 행. `#시장 #AI #호기심 #역사 #시사` 로 카테고리를 직접 고르고,
 # `#레퍼` 는 편집 레퍼런스(구조·기법만 참고)로 표시합니다.
-MACRO_LEFTOVER = re.compile(r"\[(?:lv|v|gv)=[^\]]*\]|\[(?:clipboard|notification|not_title|not_app_name|app_name|notification_title)\]")
+MACRO_LEFTOVER = re.compile(r"\[(?:lv|v|gv)=[^\]]*\]|\[(?:clipboard|shared_text|notification|not_title|not_app_name|app_name|notification_title)\]")
 TAG_BRAND = {"시장": "market", "주식": "market", "ai": "ai", "호기심": "curiosity", "심리": "curiosity",
              "과학": "curiosity", "역사": "history", "시사": "issues"}
 TAG = re.compile(r"#([0-9A-Za-z가-힣]+)")
