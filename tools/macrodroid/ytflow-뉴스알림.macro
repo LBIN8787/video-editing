@@ -1,0 +1,47 @@
+{
+ "macroExportVersion": 1,
+ "macro": {
+  "m_name": "ytflow 뉴스알림 전달",
+  "m_enabled": true,
+  "m_completed": true,
+  "m_GUID": 0,
+  "aiGenerated": 1,
+  "m_category": "ytflow",
+  "m_description": "뉴스·증권 앱의 속보 알림을 본인 Gmail 로 [뉴스알림] 제목으로 보낸다. 광고·이벤트 알림은 뺀다. 앱은 트리거에서 더 고를 수 있다.",
+  "m_triggerList": [
+   {
+    "m_classType": "NotificationTrigger",
+    "m_SIGUID": 0,
+    "m_option": 0,
+    "m_packageNameList": [
+     "com.fusionmedia.investing"
+    ],
+    "m_applicationNameList": [
+     "Investing.com"
+    ],
+    "separateTitleAndMessage": true,
+    "matchOptionTitle": 0,
+    "matchOptionMessage": 3,
+    "messageContent": "광고|이벤트|쿠폰|혜택|프로모션|할인|sale|promo|Premium|프리미엄",
+    "enableRegex": true,
+    "ignoreCase": true,
+    "m_ignoreOngoing": true,
+    "m_supressMultiples": true
+   }
+  ],
+  "m_actionList": [
+   {
+    "m_classType": "SendEmailAction",
+    "m_SIGUID": 0,
+    "m_emailAddress": "YOUR_GMAIL@gmail.com",
+    "m_subject": "[뉴스알림]",
+    "m_body": "{not_app_name} | {not_title} | {notification}",
+    "sendOption": 0,
+    "useHtml": false
+   }
+  ]
+ },
+ "globalVariables": [],
+ "userIcons": null,
+ "aiFeedback": "ytflow 소재 수집용 (docs/80). 받는 주소를 본인 Gmail 로 확인하세요."
+}
