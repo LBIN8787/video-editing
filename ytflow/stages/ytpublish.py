@@ -79,6 +79,8 @@ def kind_of(pr: Project) -> str:
 def publish_at(s: dict, at: str | None, now: dt.datetime | None = None) -> str | None:
     """예약 시각(UTC ISO) — at 이 있으면 그것, 없으면 오늘 publish_time(KST). 이미 지났으면 None(바로 공개)."""
     now = now or dt.datetime.now(dt.timezone.utc)
+    if str(at).lower() == "none":   # 예약 없이 올림 (2026-11-29 사용자: 끝나면 바로 비공개로 올리고, 본 뒤 예약으로 바꿈)
+        return None
     if at:
         t = dt.datetime.fromisoformat(at)
         t = t if t.tzinfo else t.replace(tzinfo=KST)
@@ -283,7 +285,7 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     if update_meta:
         if not old.get("video_id"):
             raise SystemExit("[yt-publish] --update-meta: 아직 올린 영상이 없습니다 (youtube_publish.json 의 video_id)")
-        return _update_meta(pr, old, rec_p, dry_run, privacy)
+        return _update_meta(pr, old, rec_p, dry_run, privacy, at)
     if old.get("video_id") and not dry_run:
         if not resume:
             raise SystemExit(f"[yt-publish] 이미 올림: {rec_p} (못 한 단계만 다시: --resume / 새로 올리려면 이 파일을 지우세요)")
@@ -328,13 +330,30 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     return rec
 
 
-def _update_meta(pr: Project, rec: dict, rec_p: Path, dry_run: bool = False, privacy: str | None = None) -> dict:
-    """이미 올린 영상의 제목·설명란·태그를 youtube.md(제목 1번)로 다시 맞춘다 (2026-11-15 사용자: 올린 뒤 제목 C 선택)."""
+def _update_meta(pr: Project, rec: dict, rec_p: Path, dry_run: bool = False, privacy: str | None = None,
+                 at: str | None = None) -> dict:
+    """이미 올린 영상의 제목·설명란·태그를 youtube.md(제목 1번)로 다시 맞춘다 (2026-11-15 사용자: 올린 뒤 제목 C 선택).
+    at 을 주면 비공개로 올려 둔 영상을 그 시각 예약 공개로 바꾼다 (2026-11-29 사용자: 본 뒤 예약으로 바꿔 달라고 함)."""
     p, vid = pack(pr), rec["video_id"]
+    when = publish_at({}, at) if at and str(at).lower() != "none" else None
+    if at and str(at).lower() != "none" and not when:
+        raise SystemExit(f"[yt-publish] 예약 시각이 지났거나 5분 안입니다: {at}")
     if dry_run:
-        print(f"[yt-publish] 제목·설명란·태그 바꾸기 미리 보기 (바꾸지 않음): {vid} → {p['title']}" + (f" · 공개 상태 → {privacy}" if privacy else ""))
-        return {"video_id": vid, "title": p["title"], "privacy": privacy}
+        print(f"[yt-publish] 제목·설명란·태그 바꾸기 미리 보기 (바꾸지 않음): {vid} → {p['title']}"
+              + (f" · 공개 상태 → {privacy}" if privacy else "") + (f" · 예약 공개 → {when}" if when else ""))
+        return {"video_id": vid, "title": p["title"], "privacy": privacy, "publishAt": when}
     tok = _token(settings(pr).get("credentials"))
+    if when:   # 비공개 → 예약 공개 (예약은 privacyStatus private + publishAt)
+        cur_s, _ = _req(tok, "GET", f"{API}/videos?part=status&id={vid}")
+        if not cur_s.get("items"):
+            raise SystemExit(f"[yt-publish] 영상을 찾지 못함: {vid}")
+        st = cur_s["items"][0]["status"]
+        st.update(privacyStatus="private", publishAt=when)
+        st.pop("uploadStatus", None), st.pop("failureReason", None), st.pop("rejectionReason", None)
+        _req(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": st})
+        rec.setdefault("privacy_history", []).append(rec.get("privacy"))
+        rec.update(privacy="private", publishAt=when)
+        privacy = None
     if privacy:   # 공개 상태 바꾸기 (2026-11-15 사용자: 기존 영상을 일부 공개로) — 예약 공개는 지움
         cur_s, _ = _req(tok, "GET", f"{API}/videos?part=status&id={vid}")
         if not cur_s.get("items"):
