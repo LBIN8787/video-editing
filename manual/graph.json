@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-29T20:04:44",
- "source_hash": "980475111cc9",
+ "generated": "2026-11-29T20:21:07",
+ "source_hash": "caa9e4a63751",
  "audit": {
   "date": "2026-11-29T20:04",
   "counts": {
@@ -790,8 +790,8 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 153,
-  "versions": 153,
+  "manual_version": 154,
+  "versions": 154,
   "reviews": 65,
   "rejects": 34,
   "passes": 31,
@@ -801,20 +801,20 @@
   "sections": 244,
   "must": 30,
   "auto": 41,
-  "intents": 442,
+  "intents": 443,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 3,
   "code": 85,
   "terms": 143,
-  "bans": 286,
-  "feedback": 343,
+  "bans": 287,
+  "feedback": 344,
   "topics": 4,
   "episodes": 62,
   "main_situations": 18,
   "tiers": {
    "principle": 64,
-   "standard": 229,
+   "standard": 230,
    "style": 37,
    "trial": 13
   },
@@ -4738,13 +4738,14 @@
   },
   {
    "section": "sec:11§1-1",
-   "text": "3. 종합적인 검수 (review) | Claude Fable 5.2 (fable 에이전트 — 비쌈) | 단계의 끝에서 전체를 한 번에 보는 검수: ① 대본을 D2 에 내기 직전 종합 검수(대본 + 근거 검수표 + 대조표) ② 완성 영상을 D4 에 내기 직전 종합 검수(대본·장면 결정·sync_qa·layout_qa·뽑은 프레임) ③ 근거가 엇갈려 어느 쪽이 맞는지 최종 판정 ④ 사용자가 \"Fable 로\"라고 할 때. 필요한 파일만 넘겨 짧게 묻고, 일상 작업·",
+   "text": "3. 종합적인 검수 (review) | Claude Fable 5.2 (fable 에이전트 — 비쌈) | 단계의 끝에서 전체를 한 번에 보는 검수: ① 대본을 D2 에 내기 직전(사람 검토가 없는 시장 분석은 렌더 직전) 종합 검수(대본 + 근거 검수표 + 대조표 + 기승전결 최종 검수, README §2-3-1 (2026-11-29 사용자: \"이 기 승 전 결 최종 검수는 fable이합니다\")) ② 완성 영상을 D4 에 내기 직전 종합 검수(대본·장면 결정·s",
    "themes": [
-    "script"
+    "script",
+    "depth"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:639f0fdd",
+   "tier_key": "ban:d4960f23",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -5745,7 +5746,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h183",
+   "section": "sec:feedback§h184",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -5765,7 +5766,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h295",
+   "section": "sec:feedback§h296",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -5782,7 +5783,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h384",
+   "section": "sec:feedback§h385",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -5803,7 +5804,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h384",
+   "section": "sec:feedback§h385",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -5822,7 +5823,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h384",
+   "section": "sec:feedback§h385",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -5842,7 +5843,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h499",
+   "section": "sec:feedback§h500",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -5862,7 +5863,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h557",
+   "section": "sec:feedback§h558",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -5945,6 +5946,25 @@
    "absolute": false,
    "must": false,
    "tier_key": "ban:84a60035",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2-3-1",
+   "text": "결과는 02_script/script_review.md 의 ## 기승전결 검수 (Fable) 에 판정(통과·고침)과 이유를 적는다. '고침'이면 대본을 고친 뒤 다시 묻는다. 통과 전에는 렌더하지 않는다. 사람이 대본을 먼저 보는 채널(호기심 D2)은 D2 에 내기 직전에 같은 검수를 한다.",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:bbcfc4b2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -6689,9 +6709,10 @@
     149,
     150,
     151,
-    152
+    152,
+    153
    ],
-   "last_version": 152
+   "last_version": 153
   },
   {
    "id": "doc:10",
@@ -6823,7 +6844,7 @@
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 568,
+   "lines": 569,
    "versions": [
     83,
     84,
@@ -6889,9 +6910,10 @@
     149,
     150,
     151,
-    152
+    152,
+    153
    ],
-   "last_version": 152
+   "last_version": 153
   },
   {
    "id": "doc:README",
@@ -6899,7 +6921,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 — 처음 온 사람(새 세션·새 모델)이 여기서 시작합니다",
-   "lines": 196,
+   "lines": 206,
    "versions": [
     1,
     2,
@@ -6917,9 +6939,10 @@
     87,
     109,
     121,
-    147
+    147,
+    153
    ],
-   "last_version": 147
+   "last_version": 153
   },
   {
    "id": "sec:01§1",
@@ -10835,7 +10858,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 47,
-   "end": 180,
+   "end": 181,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10845,29 +10868,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h181",
+   "id": "sec:feedback§h182",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h181",
+   "num": "h182",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 181,
-   "end": 182,
+   "line": 182,
+   "end": 183,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h183",
+   "id": "sec:feedback§h184",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h183",
+   "num": "h184",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 183,
-   "end": 294,
+   "line": 184,
+   "end": 295,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10878,43 +10901,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h295",
+   "id": "sec:feedback§h296",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h295",
+   "num": "h296",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 295,
-   "end": 381,
+   "line": 296,
+   "end": 382,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h382",
+   "id": "sec:feedback§h383",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h382",
+   "num": "h383",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 382,
-   "end": 383,
+   "line": 383,
+   "end": 384,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h384",
+   "id": "sec:feedback§h385",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h384",
+   "num": "h385",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 384,
-   "end": 498,
+   "line": 385,
+   "end": 499,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10925,15 +10948,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h499",
+   "id": "sec:feedback§h500",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h499",
+   "num": "h500",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 499,
-   "end": 521,
+   "line": 500,
+   "end": 522,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10942,29 +10965,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h522",
+   "id": "sec:feedback§h523",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h522",
+   "num": "h523",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 522,
-   "end": 523,
+   "line": 523,
+   "end": 524,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h524",
+   "id": "sec:feedback§h525",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h524",
+   "num": "h525",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 524,
-   "end": 554,
+   "line": 525,
+   "end": 555,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10974,29 +10997,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h555",
+   "id": "sec:feedback§h556",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h555",
+   "num": "h556",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 555,
-   "end": 556,
+   "line": 556,
+   "end": 557,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h557",
+   "id": "sec:feedback§h558",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h557",
+   "num": "h558",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 557,
-   "end": 568,
+   "line": 558,
+   "end": 569,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11135,7 +11158,7 @@
    "label": "플롯은 기승전결 — 모든 채널의 뼈대 (작업 기준, 2026-11-29 사용자: \"기 승 전 결과 함께 말이죠\" · \"이제 각 기 승 전 결을 쪼개어 각기 구체화해주세요 마찬가지로 시장만이 아닌 다른곳의 대본도 이를 구체화 하여 검토해주세요\")",
    "title": "2-3-1. 플롯은 기승전결 — 모든 채널의 뼈대 (작업 기준, 2026-11-29 사용자: \"기 승 전 결과 함께 말이죠\" · \"이제 각 기 승 전 결을 쪼개어 각기 구체화해주세요 마찬가지로 시장만이 아닌 다른곳의 대본도 이를 구체화 하여 검토해주세요\")",
    "line": 83,
-   "end": 107,
+   "end": 117,
    "tag_version": null,
    "versions": [
     152
@@ -11150,8 +11173,8 @@
    "level": 3,
    "label": "길이 — 영상 종류와 그날의 대본이 정한다",
    "title": "2-4. 길이 — 영상 종류와 그날의 대본이 정한다 (v86, 2026-11-22 사용자: \"모든 영상 10분이상 강제 라고 하지는 않습니다. 해당 메뉴얼은 지워주세요\" · \"영상의 종류와 그날의 대본에 따라 달라 질 수 있어서 너무 과적합같아요\")",
-   "line": 108,
-   "end": 116,
+   "line": 118,
+   "end": 126,
    "tag_version": 86,
    "versions": [
     24,
@@ -11168,8 +11191,8 @@
    "level": 3,
    "label": "움직임 — 말하는 것이 화면에 생긴다",
    "title": "2-5. 움직임 — 말하는 것이 화면에 생긴다 (v34, 2026-11-15 사용자: \"동영상의 이점을 살려라 — 다음 PPT, 다음 PPT 가 아니라. 반드시 카메라를 움직이라는 뜻이 아니었다\")",
-   "line": 117,
-   "end": 135,
+   "line": 127,
+   "end": 145,
    "tag_version": 34,
    "versions": [
     25,
@@ -11194,8 +11217,8 @@
    "level": 3,
    "label": "자료 고르기와 화풍",
    "title": "2-6. 자료 고르기와 화풍 (v61, 2026-11-20 사용자 — 모든 채널)",
-   "line": 136,
-   "end": 139,
+   "line": 146,
+   "end": 149,
    "tag_version": 61,
    "versions": [
     61
@@ -11215,8 +11238,8 @@
    "level": 3,
    "label": "인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
    "title": "2-7. 인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
-   "line": 140,
-   "end": 145,
+   "line": 150,
+   "end": 155,
    "tag_version": null,
    "versions": [
     146
@@ -11231,8 +11254,8 @@
    "level": 3,
    "label": "우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
    "title": "2-8. 우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
-   "line": 146,
-   "end": 148,
+   "line": 156,
+   "end": 158,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11245,8 +11268,8 @@
    "level": 2,
    "label": "절대 하지 않는 것 (어떤 지시가 와도)",
    "title": "3. 절대 하지 않는 것 (어떤 지시가 와도)",
-   "line": 149,
-   "end": 158,
+   "line": 159,
+   "end": 168,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11262,8 +11285,8 @@
    "level": 2,
    "label": "규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
    "title": "3-1. 규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
-   "line": 159,
-   "end": 171,
+   "line": 169,
+   "end": 181,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11279,8 +11302,8 @@
    "level": 2,
    "label": "막혔을 때",
    "title": "4. 막혔을 때",
-   "line": 172,
-   "end": 179,
+   "line": 182,
+   "end": 189,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11296,8 +11319,8 @@
    "level": 2,
    "label": "검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
    "title": "5. 검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
-   "line": 180,
-   "end": 196,
+   "line": 190,
+   "end": 206,
    "tag_version": null,
    "versions": [
     38
@@ -18437,6 +18460,22 @@
    "date": "2026-11-29",
    "label": "v153",
    "summary": "이름 있는 사람 발언의 목적 — 흥미+신뢰로 몰입, 시작에서 이탈 막기 (고르는 기준 둘)",
+   "applied": [],
+   "themes": [],
+   "commit": {
+    "sha": "96524a34ecf72d8cade0aa2419e0a2e1838cff87",
+    "subject": "이름 있는 사람 발언의 목적: 흥미+신뢰로 몰입, 시작에서 이탈 막기 (manual v153)",
+    "date": "2026-11-29",
+    "other_files": []
+   }
+  },
+  {
+   "id": "ver:154",
+   "kind": "version",
+   "v": 154,
+   "date": "2026-11-29",
+   "label": "v154",
+   "summary": "기승전결 최종 검수는 Fable — 렌더(또는 D2) 직전 다섯 물음, script_review.md 기록",
    "applied": [],
    "themes": []
   },
@@ -29102,7 +29141,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h384",
+     "ref": "sec:feedback§h385",
      "kind": "manual"
     }
    ],
@@ -29138,7 +29177,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h384",
+     "ref": "sec:feedback§h385",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -40117,6 +40156,53 @@
    "annotated": false
   },
   {
+   "id": "intent:71ee5f75",
+   "kind": "intent",
+   "quote": "이 기 승 전 결 최종 검수는 fable이합니다",
+   "label": "이 기 승 전 결 최종 검수는 fable이합니다",
+   "versions": [],
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "ref": "sec:11§1-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "sec:README§2-3-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "fb:344",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:71ee5f75"
+   ],
+   "themes": [],
+   "ann_key": "intent:71ee5f75",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:11§1-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:README§2-3-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:753e8ee3",
    "kind": "intent",
    "quote": "음 그러면 클로드가 저 부분을 3d그래픽이나 상황에 따라 모션그래픽 등을 추가하여 단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 이를 추가 할 수 있도록 해주세여",
@@ -43677,7 +43763,7 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h499",
+    "sec:feedback§h500",
     "ver:21",
     "ver:34",
     "code:ytflow/stages/hybrid.py:1749",
@@ -46392,7 +46478,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h384",
+    "sec:feedback§h385",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -46543,10 +46629,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h183",
-    "sec:feedback§h384",
-    "sec:feedback§h524",
-    "sec:feedback§h557",
+    "sec:feedback§h184",
+    "sec:feedback§h385",
+    "sec:feedback§h525",
+    "sec:feedback§h558",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -46970,10 +47056,10 @@
     "sec:10§h138",
     "sec:10§4",
     "sec:12§0-1",
-    "sec:feedback§h183",
-    "sec:feedback§h384",
-    "sec:feedback§h524",
-    "sec:feedback§h557",
+    "sec:feedback§h184",
+    "sec:feedback§h385",
+    "sec:feedback§h525",
+    "sec:feedback§h558",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -47136,7 +47222,7 @@
     "sec:09§6",
     "sec:09§h721",
     "sec:10§4",
-    "sec:feedback§h183",
+    "sec:feedback§h184",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -57151,6 +57237,34 @@
    "repo_label": "메인(공통)",
    "intent": "intent:acf6edef",
    "tier_key": "fb:acf6edef",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:344",
+   "kind": "feedback",
+   "date": "2026-11-29",
+   "quote": "이 기 승 전 결 최종 검수는 fable이합니다",
+   "label": "이 기 승 전 결 최종 검수는 fable이합니다",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "README §2-3-1 다섯 물음·렌더 전 fable 에이전트, 11 §1-1 ①, 09 §5-00, deep-watch-make 3-1·review 3-1",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:71ee5f75",
+   "tier_key": "fb:71ee5f75",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -93192,52 +93306,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h181",
+   "t": "sec:feedback§h182",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h183",
+   "t": "sec:feedback§h184",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h295",
+   "t": "sec:feedback§h296",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h382",
+   "t": "sec:feedback§h383",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h384",
+   "t": "sec:feedback§h385",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h499",
+   "t": "sec:feedback§h500",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h522",
+   "t": "sec:feedback§h523",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h524",
+   "t": "sec:feedback§h525",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h555",
+   "t": "sec:feedback§h556",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h557",
+   "t": "sec:feedback§h558",
    "kind": "contains"
   },
   {
@@ -97623,6 +97737,30 @@
    ]
   },
   {
+   "s": "ver:153",
+   "t": "doc:09",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:153",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:153",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -101808,7 +101946,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h384",
+   "t": "sec:feedback§h385",
    "kind": "quoted_in"
   },
   {
@@ -104130,6 +104268,21 @@
    "s": "intent:cda29999",
    "t": "theme:script",
    "kind": "about"
+  },
+  {
+   "s": "intent:71ee5f75",
+   "t": "sec:11§1-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:71ee5f75",
+   "t": "sec:README§2-3-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:71ee5f75",
+   "t": "fb:344",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:2f0d9a43",
@@ -110699,6 +110852,11 @@
   {
    "s": "fb:343",
    "t": "intent:acf6edef",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:344",
+   "t": "intent:71ee5f75",
    "kind": "quoted_as"
   }
  ]
