@@ -116,5 +116,40 @@ class MemoTests(unittest.TestCase):
         self.assertIn("(알림 11-29 12:55)", md)
 
 
+class ScheduledCollectorTests(unittest.TestCase):
+    """기존 정기 수집(05:40·07:50·17:40)이 지시문을 바꾸지 않아도 휴대폰 메일을 줍는지."""
+
+    def test_main_query_includes_phone_mail(self):
+        q = g.gmail_query(C)
+        self.assertNotIn("-in:sent", q)
+        for t in ("save알림", "뉴스알림", "X알림", "유튜브알림", "링크메모", "주제메모"):
+            self.assertIn(f'subject:"[{t}]"', q)
+        self.assertIn("label:뉴스레터", q)
+
+    def test_ingest_exports_takes_self_sent_phone_mail(self):
+        import time
+        now_ms = str(int(time.time() * 1000))
+        mails = [
+            {"id": "18c0a1", "internal_date": now_ms, "labels": ["SENT", "INBOX"], "sender": f"Me <{ME}>",
+             "subject": "[X알림]", "bulk": False, "plain": "X | 리사 수 (@LisaSu) | AMD, 새 MI 가속기 출하 시작 발표"},
+            {"id": "18c0a2", "internal_date": now_ms, "labels": ["SENT", "INBOX"], "sender": f"Me <{ME}>",
+             "subject": "[링크메모]", "bulk": False, "plain": "TSMC 2나노 수율 보도 원문 #시장\nhttps://example.com/news/tsmc-2nm"},
+            {"id": "18c0a3", "internal_date": now_ms, "labels": ["INBOX"], "sender": "Stranger <x@unknown.example>",
+             "subject": "아무 메일", "bulk": False, "plain": "광고"},
+        ]
+        with TemporaryDirectory() as raw, TemporaryDirectory() as out:
+            for m in mails:
+                (Path(raw) / f"{m['id']}.json").write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+            with patch.object(n, "OUT", Path(out)),                  patch.object(n.urllib.request, "urlopen", side_effect=AssertionError("HTTP forbidden")):
+                summary = g.ingest_exports(Path(raw), C, "Label_news")
+            self.assertEqual(2, summary["new_messages"])
+            text = "".join(p.read_text(encoding="utf-8") for p in Path(out).glob("*.md"))
+            self.assertIn("AMD, 새 MI 가속기 출하 시작 발표", text)
+            self.assertIn("example.com/news/tsmc-2nm", text)
+            self.assertNotIn(ME, text)
+            self.assertNotIn("광고", text)
+            self.assertEqual({"18c0a1", "18c0a2"}, set(summary["label_message_ids"]))   # 처리한 메일은 라벨로 정리
+
+
 if __name__ == "__main__":
     unittest.main()
