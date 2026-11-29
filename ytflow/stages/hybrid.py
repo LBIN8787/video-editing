@@ -1016,15 +1016,22 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
         D.video(sc["_clipfile"], dur, "photo", push=0.04)
     i = D._id()
     # 사진 위 글자가 읽히도록: 뒤를 살짝 흐리게 + 가운데 종이 카드
-    D.items.append(f'<div id="{i}" style="position:absolute;inset:0;background:{"rgba(0,0,0,.25)" if getattr(D, "calm", False) else "rgba(238,231,218,.35)"};backdrop-filter:blur(3px)"></div>')
+    # 장면에 "dark": true 면 차분한 모드처럼 어두운 판 — 시장 결-5 '검은 카드에 답 한 줄'(manual/16 §1, 2026-11-30 Fable 마벨 편 검수: 밝은 종이 바탕)
+    calm = getattr(D, "calm", False) or bool(sc.get("dark"))
+    D.items.append(f'<div id="{i}" style="position:absolute;inset:0;background:{"rgba(0,0,0,.25)" if calm else "rgba(238,231,218,.35)"};backdrop-filter:blur(3px)"></div>')
     D.js.append(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.8}},0.6);')
-    j = D._id()
-    calm = getattr(D, "calm", False)   # 차분한 모드: 어두운 반투명 판·흰 글자·곧은 가는 선 (밝은 종이에 밝은 글자가 묻히던 문제, 2026-11-21)
+    j = D._id()   # 차분한 모드: 어두운 반투명 판·흰 글자·곧은 가는 선 (밝은 종이에 밝은 글자가 묻히던 문제, 2026-11-21)
     card = ("background:rgba(12,14,18,.62);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)" if calm
             else "background:#FBF8F1;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:rotate(-0.8deg)")
     D.items.append(f'<div id="{j}" style="position:absolute;left:{W / 2 - 600:.0f}px;top:360px;width:1200px;height:380px;{card}"></div>')
     D.js.append(f'tl.fromTo("#{j}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.6,ease:"power2.out"}},0.7);')
-    D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), D.ink, at=0.9)
+    D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), "#F2EFE8" if sc.get("dark") else D.ink, at=0.9)
+    if sc.get("dark"):   # 답 한 줄이 가장 크게 — 면책 줄은 작고 옅게 (2026-11-30 Fable: 빨간 면책 줄이 답보다 큼)
+        D.text(W / 2, 640, sc.get("sub", ""), FT("note"), 30, "#A9AEB6", at=1.8)
+        _u = D._id()
+        D.items.append(f'<div id="{_u}" style="position:absolute;left:{W / 2 - 200:.0f}px;top:560px;width:400px;height:3px;background:{D.red};transform-origin:center"></div>')
+        D.js.append(f'tl.fromTo("#{_u}",{{scaleX:0}},{{scaleX:1,duration:0.7,ease:"power2.out"}},1.4);')
+        return
     if calm:
         _u = D._id()
         D.items.append(f'<div id="{_u}" style="position:absolute;left:{W / 2 - 200:.0f}px;top:560px;width:400px;height:3px;background:{D.red};transform-origin:center"></div>')
