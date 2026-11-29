@@ -27,7 +27,7 @@
 - **안 만들면:** 작업 폴더 맨 위에 빈 파일 `ROUTINE_STOP`, `LOCAL_RESULT.md` 첫 줄 `심층 감시 <HH:MM>: 안 만듦 — <이유 한 줄>`. tracker 가 바뀌었으면 그것만 커밋해 main 에 push. 끝.
 - **만들면:** 작업 폴더 맨 위 `DEEP_WATCH.json` (git 에 넣지 않음):
   ```json
-  {"project": "<YYYYMMDD>-market-deep-<영문-주제>", "kind": "인사이트형|쌓임형|사건형|원본형|어닝콜|기술|사업",
+  {"project": "<YYYYMMDD>-market-deep-<영문-주제>", "kind": "인사이트형|쌓임형|질문형|사건형|원본형|어닝콜|기술|사업",
    "person": "주인공 (사건형이면 '월가 n명' 등)", "quote": "제목에 쓸 따옴표 발언 (원문 확인 필요 여부 표시)",
    "question": "이 편의 질문 하나", "new_angle": "엮어야 보이는 것", "korea_tie": "끝을 묶을 한국 종목·계좌",
    "sources": [{"what": "원본 영상·공시·녹취록", "url": "...", "date": "공개 날짜"}],

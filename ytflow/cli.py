@@ -392,6 +392,10 @@ def main(argv: list[str] | None = None) -> None:
     op.add_argument("channels", nargs="*", help="config/channel_ops.yaml 의 이름 (없으면 전부: market curiosity)")
     op.add_argument("--no-report", action="store_true", help="수집만")
     op.add_argument("--report-only", action="store_true", help="수집 없이 지난 수치로 보고서만")
+    vq = sub.add_parser("viewer-q", help="시청자 질문 장부: 우리·같은 주제 큰 채널 댓글 모으기 → inbox/viewer-questions/<날짜>.md (manual/09 §3-0-4)")
+    vq.add_argument("channel", nargs="?", default="market", help="config/channel_ops.yaml 의 이름 (기본 market)")
+    vq.add_argument("--search", action="append", default=[], metavar="검색어", help="같은 주제 큰 채널 영상(최근 14일 조회순 5편)의 댓글도 (여러 번 가능)")
+    vq.add_argument("--videos", nargs="*", default=[], help="댓글을 볼 영상 ID")
     oa = sub.add_parser("ops-act", help="채널 운영 행동 (허용된 것만, manual/11 §8): tidy 사본 정리 · playlists · retitle · rethumb · revert · resave(챕터 재처리)")
     oa.add_argument("channel", help="config/channel_ops.yaml 의 이름 (market | curiosity)")
     oa.add_argument("what", choices=["tidy", "playlists", "retitle", "rethumb", "revert", "resave"])
@@ -686,6 +690,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "ops":
         from .stages import channelops
         channelops.run(a.channels or None, do_fetch=not a.report_only, do_report=not a.no_report)
+    elif a.cmd == "viewer-q":
+        from .stages import viewerq
+        viewerq.run(a.channel, a.search, a.videos)
     elif a.cmd == "ops-act":
         from .stages import channelops
         channelops.act(a.channel, a.what, a.video, a.to, a.dry_run, a.force)
