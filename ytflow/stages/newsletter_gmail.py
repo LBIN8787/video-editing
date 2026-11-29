@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parseaddr
 from html.parser import HTMLParser
@@ -42,6 +43,19 @@ def gmail_query(config: dict) -> str:
                       for sender in source.get("match", [])})
     terms = " ".join(f'from:"{sender}"' for sender in senders)
     return f'newer_than:2d in:anywhere -in:trash -in:sent {{label:뉴스레터 {terms}}}'
+
+
+def phone_query(config: dict) -> str:
+    """휴대폰 MacroDroid 가 본인에게 보내는 메일(보낸 사람 = 본인, 제목으로만 알아봄)의 검색식.
+
+    뉴스레터 검색식은 `-in:sent` 라 본인이 보낸 메일이 빠진다. 이 메일들은 docs/36 §8-3 처럼
+    본문을 raw JSON 으로 받아 `python -m ytflow newsletters ingest … --no-resolve` 로 넣는다.
+    """
+    tags = sorted({t for source in config["sources"] if not source.get("match") and source.get("subject")
+                   and source.get("status") != "blocked"
+                   for t in re.findall(r"[0-9A-Za-z가-힣]+알림|[0-9A-Za-z가-힣]+메모", source["subject"])})
+    terms = " OR ".join(f'subject:"[{t}]"' for t in tags)
+    return f"newer_than:2d in:anywhere -in:trash ({terms})"
 
 
 def sender_matches(sender: str, matchers: list[str]) -> bool:
@@ -108,6 +122,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("query")
+    commands.add_parser("phone-query")
     ingest = commands.add_parser("ingest")
     ingest.add_argument("directory", type=Path)
     ingest.add_argument("summary", type=Path)
@@ -116,6 +131,8 @@ def main() -> None:
     config = newsletters.cfg()
     if args.command == "query":
         print(gmail_query(config))
+    elif args.command == "phone-query":
+        print(phone_query(config))
     else:
         summary = ingest_exports(args.directory, config, args.label_id)
         args.summary.write_text(json.dumps(summary), encoding="utf-8")

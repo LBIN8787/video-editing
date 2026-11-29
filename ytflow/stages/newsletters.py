@@ -140,9 +140,16 @@ def unwrap(url: str) -> str:
                 break
     p = urllib.parse.urlsplit(url)
     # xy: FinancialJuice 피드가 모든 기사 주소에 붙이는 피드 출처 표식(?xy=rss) — 사람마다 다른 값이 아니라 공개 표식
+    yt = (p.hostname or "").lower().removeprefix("www.").removeprefix("m.") in ("youtube.com", "youtu.be")
     keep = [(k, v) for k, v in urllib.parse.parse_qsl(p.query)
-            if k.lower() != "xy" and not k.lower().startswith(("utm_", "mc_", "ref", "_hs", "mkt_"))]
+            if k.lower() != "xy" and not k.lower().startswith(("utm_", "mc_", "ref", "_hs", "mkt_"))
+            and k.lower() not in SHARE_TRACK and not (yt and k.lower() in YT_TRACK)]
     return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(keep), ""))
+
+
+# 휴대폰 '공유'가 붙이는 추적 꼬리 (2026-11-29, MacroDroid 링크 메모). 공유한 사람을 가리키는 값이라 버린다.
+SHARE_TRACK = {"si", "fbclid", "gclid", "igsh", "igshid", "mibextid"}
+YT_TRACK = {"pp", "feature", "app"}
 
 
 # Ingestion never dereferences email links. Even HEAD can trigger an action.
@@ -320,7 +327,7 @@ def route(title: str, src: dict, c: dict) -> str:
 # ── 링크 없는 단신 (SAVE 알림) — 한 줄이 소재 하나 ──
 # MacroDroid 가 보내는 본문은 `[app_name] | [notification_title] | 소식` 한 줄입니다.
 PIPE_TEMPLATE = re.compile(r"^\s*\[[^\]]*\]\s*\|")
-PLACEHOLDER = re.compile(r"\[(?:app_name|notification_title|package_name|text)\]")
+PLACEHOLDER = re.compile(r"\[(?:app_name|notification_title|package_name|text|not_title|not_app_name|notification)\]")
 NO_LINK_REUSE = "알림 단신: 원문 링크 없음 — 1차 출처로 직접 확인"
 
 
@@ -329,6 +336,10 @@ def headline_line(line: str) -> str:
     t = line.strip()
     if PIPE_TEMPLATE.match(t):
         t = t.rsplit("|", 1)[-1].strip()
+    elif t.count(" | ") >= 2:   # 실제 값이 찬 `앱 | 알림 제목 | 알림 내용` (휴대폰 뉴스 앱, 2026-11-29)
+        _app, title, text = (x.strip() for x in t.split(" | ", 2))
+        long_title = len(title) >= 12 and not PLACEHOLDER.search(title) and title not in text
+        t = f"{title} — {text}" if long_title else text
     if not t or PLACEHOLDER.search(t):
         return ""
     return _clean(t)
@@ -362,12 +373,53 @@ def headlines_from(msg: dict, src: dict, c: dict) -> list[dict]:
     return out
 
 
+# ── 휴대폰 메모 (MacroDroid `[링크메모]`·`[주제메모]`, 2026-11-29) — 메일 하나 = 메모 하나 ──
+# 본문은 `[lv=메모]` 한 줄 + `[clipboard]`(복사해 둔 링크) 처럼 옵니다. 링크가 있으면 링크마다 한 행,
+# 없으면 링크 없는 단신 한 행. `#시장 #AI #호기심 #역사 #시사` 로 카테고리를 직접 고르고,
+# `#레퍼` 는 편집 레퍼런스(구조·기법만 참고)로 표시합니다.
+MACRO_LEFTOVER = re.compile(r"\[(?:lv|v|gv)=[^\]]*\]|\[(?:clipboard|notification|not_title|not_app_name|app_name|notification_title)\]")
+TAG_BRAND = {"시장": "market", "주식": "market", "ai": "ai", "호기심": "curiosity", "심리": "curiosity",
+             "과학": "curiosity", "역사": "history", "시사": "issues"}
+TAG = re.compile(r"#([0-9A-Za-z가-힣]+)")
+MEMO_REUSE = "내 메모: 단서만 — 숫자·발언은 1차 출처로 다시 확인"
+REF_REUSE = "편집 레퍼런스: 구조·기법만 참고 (대사·캐릭터·로고·썸네일 복제 금지)"
+
+
+def memos_from(msg: dict, src: dict, c: dict) -> list[dict]:
+    body = MACRO_LEFTOVER.sub("", msg.get("body", ""))
+    tags = [t.lower() for t in TAG.findall(body)]
+    urls = list(dict.fromkeys(u.rstrip(".,;") for u in LINK_BARE.findall(body)))
+    text = TAG.sub("", LINK_BARE.sub("", body))
+    title = _clean(" ".join(text.split()))
+    if len(title) < 4 or EMAIL_ADDRESS.search(title):
+        return []   # 메모 없는 링크는 무엇인지 알 수 없어 넣지 않는다 (MacroDroid 에서 한 줄 메모 필수)
+    ref = "레퍼" in tags
+    brand = next((TAG_BRAND[t] for t in tags if t in TAG_BRAND), None) or route(title, src, c)
+    base = {"title": title, "brand": brand, "source": src["id"], "source_name": src["name"],
+            "msg": msg.get("id", ""), "date": msg.get("date", ""), "alarm": alarm_stamp(msg.get("date", ""))}
+    out = []
+    for u in urls:
+        try:
+            u = unwrap(u)
+        except ValueError:
+            continue
+        if MANAGEMENT.search(urllib.parse.unquote(u)) or not public_link(u):
+            continue   # 사람마다 다른 주소·로그인 주소는 공개 목록에 싣지 않는다
+        k = "media" if ref else kind(u, c)
+        out.append({**base, "url": u, "kind": k, "reuse": REF_REUSE if ref else reuse(u, c)})
+    if not out:   # 링크가 없거나 실을 수 없는 링크뿐 → 주제 메모 한 줄
+        out.append({**base, "url": "", "kind": "news", "reuse": REF_REUSE if ref else MEMO_REUSE})
+    return out
+
+
 def items_from(msg: dict, c: dict, do_resolve: bool = True) -> list[dict]:
     src = which(msg, c)
     if not src or NOISE_SUBJ.search(msg.get("subject", "")):
         return []
     if src.get("headline"):   # SAVE 알림 — 본문이 링크 없는 한 줄
         return headlines_from(msg, src, c)
+    if src.get("memo"):       # 휴대폰 링크·주제 메모
+        return memos_from(msg, src, c)
     own = [m.lower() for m in src.get("match", [])]
     out, urls = [], set()
     for title, url in extract(msg.get("body", "")):
