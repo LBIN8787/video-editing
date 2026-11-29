@@ -1360,6 +1360,13 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
     if sc.get("layers"):   # 한 장면 안에서 스타일 겹치기 (directions.apply_layers)
         from . import directions
         directions.apply_layers(D, project, spec, sc, bt, dur, a)
+    if sc.get("recon"):   # 실제 일을 그렸지만 기록에 없는 세부가 있는 장면 → 화면 오른쪽 위 '재구성' (2026-11-29 사용자 "재구성을 띄우세요", manual/04 §0-8)
+        label = sc["recon"] if isinstance(sc["recon"], str) else "재구성"
+        if not hasattr(D, "top"):
+            D.top = []
+        D.top.append(f'<div style="position:absolute;right:56px;top:44px;padding:6px 16px;border-radius:6px;'
+                     f'background:rgba(0,0,0,.45);color:#F2EEE6;font-family:\'NanumGothic\',sans-serif;font-weight:700;'
+                     f'font-size:26px;letter-spacing:1px;z-index:50">{_e(label)}</div>')
     if spec.get("edit_v10", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)
         from . import edit10
         edit10.apply(D, spec, sc, bt, dur)
