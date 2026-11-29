@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "generated": "2026-11-29T20:49:30",
- "source_hash": "0adf3b6314c1",
+ "generated": "2026-11-29T21:07:05",
+ "source_hash": "4687c40d5ba2",
  "audit": {
-  "date": "2026-11-29T20:21",
+  "date": "2026-11-29T20:50",
   "counts": {
    "fix": 1,
-   "ask": 106,
-   "new": 0,
+   "ask": 108,
+   "new": 2,
    "resolved": 0
   },
   "items": [
@@ -220,6 +220,17 @@
    {
     "kind": "overfit",
     "level": "ask",
+    "file": "manual/16-plot-to-screen.md",
+    "line": 38,
+    "text": "영상의 얼굴(바꾸지 않는 것, 09 §6): 팩 slate·설명은 어두운 무대(dark), 체크리스트·막대·비교는 dark-doc, 장 표지는 누아르(noir) ↔ 듀오톤 사진. 글꼴은 제목·큰 숫자 = 블랙한산스, 본문·라벨 = 나눔고딕 Bold/ExtraBold, 자막 = 나눔고딕.",
+    "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
+    "id": "820f2232b5",
+    "new": true,
+    "since": "2026-11-29"
+   },
+   {
+    "kind": "overfit",
+    "level": "ask",
     "file": "manual/feedback-by-repo.md",
     "line": 17,
     "text": "2026-11-09 · v2 통과 — “스타일 단독 품질 합격 (단독 영상 금지 규칙은 archive 기각 사유로 반영)”",
@@ -243,7 +254,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 184,
+    "line": 186,
     "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
     "why": "실험 기록 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "3359d61da7",
@@ -254,7 +265,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 385,
+    "line": 387,
     "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
     "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "5f50c13cd0",
@@ -265,7 +276,7 @@
     "kind": "overfit",
     "level": "ask",
     "file": "manual/feedback-by-repo.md",
-    "line": 558,
+    "line": 560,
     "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
     "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
     "id": "e9a26d8514",
@@ -678,29 +689,10 @@
     "id": "b49d5720b7",
     "new": false,
     "since": "2026-11-21"
-   },
-   {
-    "kind": "untiered",
-    "level": "ask",
-    "file": "manual/feedback.yaml",
-    "line": 0,
-    "text": "그리고 보는 사람들에게 좀 유대감? 내 이야기구나 하고 몰입 가능하게끔 하는게 좋아보여요",
-    "why": "이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중",
-    "id": "fb79d9208b",
-    "new": false,
-    "since": "2026-11-21"
    }
   ],
   "resolved": [],
   "log": [
-   {
-    "date": "2026-11-29T02:10",
-    "fix": 5,
-    "ask": 106,
-    "new": 0,
-    "resolved": 0,
-    "note": ""
-   },
    {
     "date": "2026-11-29T02:12",
     "fix": 1,
@@ -772,41 +764,49 @@
     "new": 0,
     "resolved": 0,
     "note": ""
+   },
+   {
+    "date": "2026-11-29T20:50",
+    "fix": 1,
+    "ask": 108,
+    "new": 2,
+    "resolved": 0,
+    "note": ""
    }
   ],
   "fixed": []
  },
  "stats": {
-  "manual_version": 155,
-  "versions": 155,
+  "manual_version": 156,
+  "versions": 156,
   "reviews": 65,
   "rejects": 34,
   "passes": 31,
   "pending": 0,
   "rules": 57,
   "checks": 90,
-  "sections": 250,
+  "sections": 289,
   "must": 30,
   "auto": 41,
-  "intents": 445,
+  "intents": 447,
   "misaligned": 1,
   "intents_reviewed": 8,
-  "conflicts": 3,
+  "conflicts": 5,
   "code": 85,
-  "terms": 144,
-  "bans": 294,
-  "feedback": 346,
+  "terms": 145,
+  "bans": 365,
+  "feedback": 348,
   "topics": 4,
   "episodes": 62,
   "main_situations": 18,
   "tiers": {
-   "principle": 64,
-   "standard": 236,
-   "style": 38,
+   "principle": 73,
+   "standard": 287,
+   "style": 49,
    "trial": 13
   },
-  "overfit": 21,
-  "principle_bans": 58
+  "overfit": 27,
+  "principle_bans": 67
  },
  "pending": [],
  "status_labels": {
@@ -819,6 +819,109 @@
  },
  "conflicts": [
   {
+   "theme": "motion",
+   "plus": [
+    {
+     "section": "sec:17§2-1",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 장면 단위로 느긋하게 간다. 카메라는 인물을 따라간다. 이야기는 삽화나 재현이다(재현 표시). 배경음을 켠다면 인물의 감정을 따라가는 잔잔한 선율을 쓰고, 전에서 멈춘다."
+    },
+    {
+     "section": "sec:17§2-2",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 밝기를 조금 낮춘 따뜻한 톤이다. 컷이 느리고 한 화면에 오래 머문다. 카메라는 실물 사진의 디테일로 천천히, 한 번만 간다. 전의 순간은 소리를 빼고(침묵) 원문 한 줄만 둔다. 배경음을 켠다면 피아노·현악처럼 단순한 결을 쓰고, 전에서 비운다."
+    },
+    {
+     "section": "sec:17§2-3",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 어둡고 대비가 큰 화면, 빈 공간을 쓴다. 컷은 느렸다가 전에서 끊는다. 카메라는 아주 느리게 다가가고, 갑작스런 확대·깜짝 효과는 쓰지 않는다. 효과음은 쓰지 않는다(놀래키기 금지). 침묵이 기본이다. 배경음을 켠다면 낮은 지속음을 쓰고, 목소리를 덮지 않게 한다."
+    },
+    {
+     "section": "sec:17§2-5",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 넓은 화면과 지도를 쓴다. 카메라는 천천히 멀어지며(줌 아웃·경로를 따라감) 크기를 보인다. 이동이 이야기일 때만 쓰고, 한 장의 핵심 순간에 쓴다. 숫자는 시청자가 아는 것과 나란히 크게 둔다. 컷은 넓고 길다. 배경음을 켠다면 넓은 현악·타악 결을 쓴다. 16 §0 대로 전 직전에 끊고, 전체가 한눈에 들어오는 순간 다시 들어온"
+    },
+    {
+     "section": "sec:17§2-6",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 시각 도장(분 단위)과 시간 줄을 쓴다. 컷이 점점 짧아진다. 카메라는 고정이고 속도는 컷이 만든다. 전에서 정적. 배경음을 켠다면 박자감 있는 낮은 결을 쓰고, 전에서 끊는다."
+    },
+    {
+     "section": "sec:17§2-7",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 채도를 낮춘다(주제 팩의 듀오톤 안에서). 컷이 느리다. 카메라는 거의 고정이다. 강조색을 거의 쓰지 않는다. 전에서 침묵. 배경음을 켠다면 낮고 느린 단음을 쓴다."
+    },
+    {
+     "section": "sec:17§2-8",
+     "theme": "motion",
+     "pol": "+",
+     "text": "- **화면과 소리:** 밝고 깨끗한 화면을 쓴다. 확대(겹을 벗기는 줌)는 내용이 한 겹 들어갈 때만 쓴다. 3D·모션그래픽을 쓴다. 배경음을 켠다면 가볍고 맑은 결을 쓴다."
+    },
+    {
+     "section": "sec:17§6",
+     "theme": "motion",
+     "pol": "+",
+     "text": "| 장르 | 빛·색의 무게 | 컷 속도 | 카메라(이유가 있을 때만) | 침묵 | 배경음을 켠다면(기본 끔) |"
+    }
+   ],
+   "minus": [
+    {
+     "section": "sec:01§5",
+     "theme": "motion",
+     "pol": "-",
+     "text": "| market | [움직임 + 숫자] + [`new_angle` — 자료를 엮어야 보이는 것] (헤드라인으로 이미 알려진 사실을 질문으로 바꾼 제목은 쓰지 않음, 03 §0-2) | \"엔비디아 하루 -9%, 실적이 아니라 '이것' 때문이었다\" (사실일 때만) |"
+    },
+    {
+     "section": "sec:04§0-5",
+     "theme": "motion",
+     "pol": "-",
+     "text": "| **화면은 정적이지 않게, 움직임은 이유 있게** — 그림이 동사를 연기하고 말에 맞춰 내용이 생기고 바뀐다. 카메라는 이야기를 따라갈 때(인물을 따라감·시간·공간 이동·증거로 다가감) 움직이고, **억지로 정적이지 않게 하려는 흔들기·박자마다 옮기기는 하지 않는다** (2026-11-23 사용자: \"카메라 고정이 기본이라기보단 억지로 정적이지 않게 하"
+    },
+    {
+     "section": "sec:05§0-0",
+     "theme": "motion",
+     "pol": "-",
+     "text": "- **매체 질문** — 장면마다 \"이 장면을 PPT 한 장이나 글 한 문단으로 바꿔도 똑같이 전달되는가?\" 그렇다면 동영상의 힘(시간에 따라 생기고·움직이고·바뀜, 귀와 눈의 분업, 되돌아갈 수 없으니 한 화면 한 생각)을 쓰지 않은 장면이다 — 무엇이 생기고·움직이고·바뀌어야 하는지 다시 본다."
+    },
+    {
+     "section": "sec:05§0-5",
+     "theme": "motion",
+     "pol": "-",
+     "text": "v10(§0-4)의 전환·카메라·소리를 **아래로 낮춥니다** (코드 `edit10.py`, 기본값):"
+    },
+    {
+     "section": "sec:05§0-5",
+     "theme": "motion",
+     "pol": "-",
+     "text": "| 장면 안 카메라 | 박자마다 방향을 바꾸며 다가감·옆으로 흔듦 | **의미 없는 흔들기·박자마다 이동은 하지 않음** — 억지로 정적이지 않게 하려고 흔든 것이 v11 기각의 이유 (2026-11-23 사용자: \"카메라 고정이 기본이라기보단 억지로 정적이지 않게 하려고 화면을 흔들어서 제가 명령한 거예요\"). 화면이 정적이지 않은 것은 내용이 생기고 바"
+    },
+    {
+     "section": "sec:09§6",
+     "theme": "motion",
+     "pol": "-",
+     "text": "- **확대·축소 쓰지 않음 (v31, 2026-11-15 사용자: \"자꾸 화면을 확대하고 축소하고 웅웅거리는 거 쓰지 말아 주세요\")** — 시장 채널은 장면 안 느린 확대, `fx` tilt·dolly, 차트 확대, 사진 밀기(ken burns), 박자 카메라를 모두 끈다 (hybrid.json `\"zoom\": \"off\"` 가 기본, 렌더러 `D.no_"
+    },
+    {
+     "section": "sec:09§6",
+     "theme": "motion",
+     "pol": "-",
+     "text": "- 배경음 기본 없음. **카메라는 억지로 흔들지 않는다 (v30, 2026-11-15 사용자: \"정적이라고 했다고 정지 화면에서 굳이 억지로 화면을 웅웅거리며 미세하게 움직이지 않아도 됩니다\")** — v27 박자 카메라는 기본 끔(`\"camera\": \"beat\"` 로만 켬). '정적'의 뜻은 화면이 흔들리지 않는다는 것이 아니라 **말하는 내용이 화면에"
+    },
+    {
+     "section": "sec:12§0-1",
+     "theme": "motion",
+     "pol": "-",
+     "text": "- 기록을 바탕으로 다시 그린 장면은 '재구성'이라고 화면에 표시합니다(§1). 실제 사건 당사자의 얼굴은 그리지 않고, 얼굴을 알아볼 수 있는 실제 인물 사진·영상을 질환·중독·범죄·우울 같은 부정적 맥락의 당사자처럼 쓰지 않으며, AI 로 만든 인물을 실제 기록처럼 쓰지 않습니다(영구 원칙)."
+    }
+   ]
+  },
+  {
    "theme": "sound",
    "plus": [
     {
@@ -826,6 +929,48 @@
      "theme": "sound",
      "pol": "+",
      "text": "- **내레이션 끊김·반복도 본다 (작업 기준, 2026-11-22 사용자: \"나레이션 중간에 끊기거나 한번 더 반복되거나 뭐 이런거도 검토해줘\"):** 완성본 소리를 받아써서 대본과 글자 단위로 맞추고 ① 대본에 있는데 안 들리는 말(빠짐·박자 끝 잘림) ② 대본에 없는데 들리는 말(같은 말 반복·덧붙음) ③ 문장 중간의 긴 침묵(문장 끝 쉼은 제외)을 "
+    },
+    {
+     "section": "sec:17§2",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- 배경음은 기본 끔이고 사용자가 정한다(05 §0-5). 장르는 '켠다면 어떤 결인가'만 제안한다."
+    },
+    {
+     "section": "sec:17§2-1",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 장면 단위로 느긋하게 간다. 카메라는 인물을 따라간다. 이야기는 삽화나 재현이다(재현 표시). 배경음을 켠다면 인물의 감정을 따라가는 잔잔한 선율을 쓰고, 전에서 멈춘다."
+    },
+    {
+     "section": "sec:17§2-2",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 밝기를 조금 낮춘 따뜻한 톤이다. 컷이 느리고 한 화면에 오래 머문다. 카메라는 실물 사진의 디테일로 천천히, 한 번만 간다. 전의 순간은 소리를 빼고(침묵) 원문 한 줄만 둔다. 배경음을 켠다면 피아노·현악처럼 단순한 결을 쓰고, 전에서 비운다."
+    },
+    {
+     "section": "sec:17§2-3",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 어둡고 대비가 큰 화면, 빈 공간을 쓴다. 컷은 느렸다가 전에서 끊는다. 카메라는 아주 느리게 다가가고, 갑작스런 확대·깜짝 효과는 쓰지 않는다. 효과음은 쓰지 않는다(놀래키기 금지). 침묵이 기본이다. 배경음을 켠다면 낮은 지속음을 쓰고, 목소리를 덮지 않게 한다."
+    },
+    {
+     "section": "sec:17§2-5",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 넓은 화면과 지도를 쓴다. 카메라는 천천히 멀어지며(줌 아웃·경로를 따라감) 크기를 보인다. 이동이 이야기일 때만 쓰고, 한 장의 핵심 순간에 쓴다. 숫자는 시청자가 아는 것과 나란히 크게 둔다. 컷은 넓고 길다. 배경음을 켠다면 넓은 현악·타악 결을 쓴다. 16 §0 대로 전 직전에 끊고, 전체가 한눈에 들어오는 순간 다시 들어온"
+    },
+    {
+     "section": "sec:17§2-6",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 시각 도장(분 단위)과 시간 줄을 쓴다. 컷이 점점 짧아진다. 카메라는 고정이고 속도는 컷이 만든다. 전에서 정적. 배경음을 켠다면 박자감 있는 낮은 결을 쓰고, 전에서 끊는다."
+    },
+    {
+     "section": "sec:17§2-7",
+     "theme": "sound",
+     "pol": "+",
+     "text": "- **화면과 소리:** 채도를 낮춘다(주제 팩의 듀오톤 안에서). 컷이 느리다. 카메라는 거의 고정이다. 강조색을 거의 쓰지 않는다. 전에서 침묵. 배경음을 켠다면 낮고 느린 단음을 쓴다."
     }
    ],
    "minus": [
@@ -870,6 +1015,12 @@
      "theme": "sound",
      "pol": "-",
      "text": "3. 비트마다 시작 상태 → 바뀌는 동작 → 끝 상태 → 소리 없이 읽히나. **문장은 쓰지 않습니다.**"
+    },
+    {
+     "section": "sec:17§2-9",
+     "theme": "sound",
+     "pol": "-",
+     "text": "- **화면과 소리:** 원문과 결과를 나란히 맞댄다(`versus`). 화면 톤은 주제 기본을 쓴다. 웃음 효과음은 쓰지 않는다. 배경음은 기본 끔이다."
     }
    ]
   },
@@ -927,10 +1078,71 @@
      "text": "**쓰지 않는 모양:** 남색 바탕 숫자 대비(`versus` + `theme: dark`) · 노란 딱지 · 귀여운 3D 점토 캐릭터(유아틱) — 모두 2026-11-22 사용자 기각."
     },
     {
-     "section": "sec:README§2-6",
+     "section": "sec:17§4",
      "theme": "background",
      "pol": "-",
-     "text": "- **바탕 톤은 채널 안에서 비슷하게 (스타일 기본값, 2026-11-27 사용자: \"영상 배경톤도 이전에 올린 영상 빅테크빚내서 투자였나 그 영상처럼 공통 메뉴얼로 해주세요 배경색 비슷비슷하게 가려고 합니다\"):** 한 채널의 영상들이 목록에서 같은 채널로 보이도록 바탕 톤을 맞춘다. 시장 채널의 기준 영상은 〈빅테크 AI 데이터센터, 이제 빚으로 짓는"
+     "text": "8. **호기심 × 수수께끼 추적:** 이 채널은 기에서 답의 방향을 준다(04 §4-1 기-4). 수수께끼 추적으로 쓰더라도 방향(\"통념과 다릅니다\")은 기에서 주고 아껴 두는 것은 이유뿐이다. 화면은 호기심의 얼굴(밝은 바탕·삽화)을 그대로 쓰고 어두운 사건 파일 바탕은 쓰지 않는다."
+    }
+   ]
+  },
+  {
+   "theme": "emphasis",
+   "plus": [
+    {
+     "section": "sec:17§2-7",
+     "theme": "emphasis",
+     "pol": "+",
+     "text": "- **화면과 소리:** 채도를 낮춘다(주제 팩의 듀오톤 안에서). 컷이 느리다. 카메라는 거의 고정이다. 강조색을 거의 쓰지 않는다. 전에서 침묵. 배경음을 켠다면 낮고 느린 단음을 쓴다."
+    }
+   ],
+   "minus": [
+    {
+     "section": "sec:04§0-5",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "| **화면 글자는 하나만**, 자막이 말하는 문장을 다시 쓰지 않음 — 연도·숫자·이름·핵심어만 (검사: `stage/text`) | 자막과 같은 글은 읽을 거리만 늘림. 쪽지·소제목·말풍선 질문 나열 금지 |"
+    },
+    {
+     "section": "sec:05§h38",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **아래 자막과 같은 문장을 화면 위에 다시 쓰지 않는다.** `words` 는 문장이 아니라 핵심 단어만, 그 말을 하는 순간 한 번 띄웠다 사라진다."
+    },
+    {
+     "section": "sec:05§h43",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "자리 겹침 주의: 오른쪽 위 출처 라벨은 기본 끔(스타일 기본값, 2026-11-22 사용자: \"오른쪽 위에 설명? 흰색? 저게 너무 길고 가끔 화면을 가려\" — 출처는 설명란 📚 출처, 차분한 모드만 작은 글씨; 켜려면 spec `source_label: \"box\"`), 왼쪽 아래는 이름 자막(lower), 아래 가운데는 자막. 겹치기 요소는 `side`"
+    },
+    {
+     "section": "sec:06§G5",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "| SHOULD | 핵심 단어 띄우기에 문장을 쓰지 않음 — 자막과 같은 문장을 위에 반복하지 않음 (v3, 05 §0-1) | ✅ |"
+    },
+    {
+     "section": "sec:09§5-00-1",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- 방송사 화면처럼 자체 자막 띠가 있으면 `clip.vf: \"scale=1664:936,pad=1920:1080:128:0:color=0x15171c\"`로 화면을 위쪽에 줄여 두고, 아래 띠를 우리 자막 자리로 쓴다. 이때 이름표·영어 줄은 끈다(`show_lower: false`, `show_en: false`). 방송 화면이 이미 이름을 보여 주기 때"
+    },
+    {
+     "section": "sec:09§5-00-1",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명·장 표지·발언 화면은 먹색 기본, 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다. 체크리스트 오른쪽 자동 아이콘이 뜻 없이 겹치면 `g_skip: true`로 끈다(README §2-6)."
+    },
+    {
+     "section": "sec:09§5-0-2",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **원본 찾기:** 자막이 요청 제한(429)에 막히면 우회하지 않고, 그 영상의 소리만 받아 음성 인식으로 발언 시각을 찾는다(받은 소리는 작업 폴더에만, 공유·커밋 안 함). 사생활·소문이 섞인 방송은 쓰지 않는다."
+    },
+    {
+     "section": "sec:09§7",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **썸네일 후보는 서로 다른 스타일로 (작업 기준, 2026-11-22 사용자: \"저 b썸네일 스타일은 더 사용하지 마시고 썸네일도 여러 각기다른 스타일을 제시하세요\")** — 왜: 같은 배치에 사진만 바꾼 후보는 '테스트 및 비교'에서 배울 것이 없고, 고르는 사람에게도 차이가 안 보인다. 후보 3~4장은 배치부터 다르게: 사진형(`photo`, 어두"
     }
    ]
   },
@@ -948,6 +1160,12 @@
      "theme": "variety",
      "pol": "+",
      "text": "**글씨 모양 — 확정 스타일 (스타일 기본값, 2026-11-26 사용자: \"이 폰트대로 해주세요 이제\" · 2026-11-27 \"기존 썸네일 메뉴얼을 확인해주세요 인지부하 없이 직관적으로 무얼 말하려는지 명확히\"):** 글꼴은 Noto Sans KR Black이고 자간은 -4~-5%로 좁힌다. 굵은 검은 외곽선은 쓰지 않고 부드러운 그림자만 둔다. 글씨"
+    },
+    {
+     "section": "sec:17§2-5",
+     "theme": "variety",
+     "pol": "+",
+     "text": "- **화면과 소리:** 넓은 화면과 지도를 쓴다. 카메라는 천천히 멀어지며(줌 아웃·경로를 따라감) 크기를 보인다. 이동이 이야기일 때만 쓰고, 한 장의 핵심 순간에 쓴다. 숫자는 시청자가 아는 것과 나란히 크게 둔다. 컷은 넓고 길다. 배경음을 켠다면 넓은 현악·타악 결을 쓴다. 16 §0 대로 전 직전에 끊고, 전체가 한눈에 들어오는 순간 다시 들어온"
     }
    ],
    "minus": [
@@ -5785,6 +6003,1298 @@
    "tier_label": "스타일 기본값"
   },
   {
+   "section": "sec:17§1",
+   "text": "시장 | 이어 읽는 시장, 03·09 | 돈의 흐름을 알아 이기고 싶다 | 공시·실적·녹취록·13F·연준·이름 있는 사람의 원본 발언 | 숫자는 출처 확인, 투자 권유 금지, 시점은 날짜로(09 §3-6), 우리 계산은 '가설' | slate·어두운 무대·누아르, 블랙한산스+나눔고딕 | 차분한 분석형(11 §3-2) | 내 계좌·앞으로(한국 종목은 이어질 때만)",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:bb443026",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§1",
+   "text": "시사 | 이슈의 구조, 08 | 세상이 어떻게 돌아가는지 알고 싶다 | 당국·기관 원문, 양쪽 입장, 당사자 발언, 실제 현장 자료 | 기준 시각, 양쪽 같은 무게, 개인 사생활·소문 금지, 미확인은 미확인 | dark-doc·증거판·듀오톤(붉은색), 나눔명조+나눔고딕 | 분석형 | 누구의 무엇이 바뀌나",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:44344eae",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§1",
+   "text": "역사 | 시사 안의 역사·세계사(08 §0-3·§0-4) | 그때 왜 그랬는지, 지금과 무엇이 이어지나 | 당대 기록·사진·유물·독립 연구 | 확인 범위와 해석을 나눔, 재현은 재현이라고 밝힘, 소수설을 정설처럼 말하지 않음 | 실제 자료가 주인공, 사료 종이·증거판 | 분석형(이야기 서술 가능) | 이 답을 알면 무엇이 다르게 보이나",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:6b17245e",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§1",
+   "text": "AI·기술 | AI 최전선, 02·11 §3-1 | AI 를 더 잘 다루고 싶다 | 직접 실행 화면, 공식 발표·문서·가격표, 독립 검증 | 직접 확인한 것만 \"됩니다\", 회사 주장과 검증을 나눔, 과장 금지 | midnight·앱 창·화면 녹화·터미널, 나눔고딕+고정폭 | 분석형 | 내 시간·돈이 얼마나 달라지나",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:8257f95e",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§1",
+   "text": "새 주제 타입(예: 책 채널 실험 ch-books)은 이 표에 한 줄을 더하는 것으로 시작한다. 재료·사실 규칙·화면의 얼굴이 정해지기 전에는 장르를 고르지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e0360c35",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "감정은 사실에서 나와야 한다. 효과·말투·음악으로 감정을 만들지 않는다(억텐 금지, README §2-3). 장르를 위해 사실을 더하거나 빼거나 비틀지 않는다.",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:af1556df",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "감정 곡선은 네 자리의 일을 대신하지 않는다. 어느 장르든 기에는 질문 하나와 판돈이 있고, 결의 첫머리는 그 질문에 같은 말로 한 문장 답한다(§3 머리). 여운·머묾·침묵은 답 뒤에 온다. 설명된 일을 미해결처럼 남기지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:b61463cc",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "내레이션의 말투·어미는 주제 타입 그대로다(시장은 차분한 분석형 '~습니다'). 장르가 바꾸는 것은 속도, 쉼, 문장 길이뿐이다. 목소리 연기로 감정을 만들지 않는다.",
+   "themes": [
+    "sound",
+    "script",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:566197f8",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "실제 피해자·유족이 있는 사건은 공포·스릴러로 소비하지 않는다. 그런 사건은 비극·감동으로, 존중을 담아 다룬다.",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:01fc9a8e",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "글꼴은 장르 때문에 계열을 늘리지 않는다. 채널 팩 안에서 굵기·크기·자간·여백으로 무게를 바꾼다(16 §0, 09 §6).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:7192a988",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "배경음은 기본 끔이고 사용자가 정한다(05 §0-5). 장르는 '켠다면 어떤 결인가'만 제안한다.",
+   "themes": [
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:443bbddb",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§2",
+   "text": "카메라는 의미 없이 흔들지 않는다(05 §0-5). 장르는 움직임의 속도와 이유만 바꾼다.",
+   "themes": [
+    "motion"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:9384d7c0",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§2-1",
+   "text": "재료: 결정하는 한 사람, 그의 욕망과 장애물, 장면이 남은 기록(편지·일기·증언·사진). 호기심 주제의 창작 인물은 누구나 겪는 장면으로만 세우고 실화처럼 말하지 않는다(설명란 표시).",
+   "themes": [
+    "intent"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:8171acee",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-1",
+   "text": "사실 위험: 실존 인물의 속마음·대화를 지어내지 않는다(12 §0-1). 기록에 있는 말과 행동으로만 감정을 만든다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:670aa044",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-2",
+   "text": "승: 디테일을 하나씩 쌓는다. 감정을 말로 설명하지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d4455ae3",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-2",
+   "text": "내레이션: 느리게, 짧은 문장, 쉼을 길게. 형용사로 울리지 않는다(\"슬픈\", \"감동적인\" 금지).",
+   "themes": [
+    "motion"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e5712df1",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-2",
+   "text": "사실 위험: 미담을 부풀리지 않는다. 확인 안 된 일화(인터넷 미담)는 쓰지 않는다. 실존 유족·당사자의 사생활을 드러내지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:f310509e",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§2-3",
+   "text": "화면과 소리: 어둡고 대비가 큰 화면, 빈 공간을 쓴다. 컷은 느렸다가 전에서 끊는다. 카메라는 아주 느리게 다가가고, 갑작스런 확대·깜짝 효과는 쓰지 않는다. 효과음은 쓰지 않는다(놀래키기 금지). 침묵이 기본이다. 배경음을 켠다면 낮은 지속음을 쓰고, 목소리를 덮지 않게 한다.",
+   "themes": [
+    "motion",
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:87dccf49",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§2-3",
+   "text": "초자연·괴담을 사실처럼 말하지 않는다. 당대 사람들이 그렇게 믿었다고 말한다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:073380d1",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-3",
+   "text": "실제 피해자가 있는 근현대 사건(참사·범죄)은 이 장르로 다루지 않는다.",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:780e3a72",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-3",
+   "text": "놀래키는 화면(점프 스케어)은 쓰지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:883f457a",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-4",
+   "text": "사실 위험: 진상을 지어내기, 소수설을 정설처럼 말하기, 우연을 음모로 만들기. 단서마다 '기록이 말하는 것 / 말하지 않는 것'을 나눈다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e403ea72",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-4",
+   "text": "실패 신호: 단서 없이 분위기만 끈다. 가설이 하나라 추리가 없다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:c472d922",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-5",
+   "text": "사실 위험: 숫자를 부풀리지 않는다(당대 기록의 과장 병력 등은 '기록상'이라고 밝히고 연구 추정과 나란히 둔다). 전쟁·정복을 미화하지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:3bba685a",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-6",
+   "text": "사실 위험: 시각은 기록으로 확인된 것만 쓴다(09 §3-6 시간대). 결과를 아는 사건을 모르는 척 부풀리지 않는다. 시장에서는 공포를 팔지 않는다(투자 권유·공포 마케팅 금지).",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:53cc255b",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§2-7",
+   "text": "화면과 소리: 채도를 낮춘다(주제 팩의 듀오톤 안에서). 컷이 느리다. 카메라는 거의 고정이다. 강조색을 거의 쓰지 않는다. 전에서 침묵. 배경음을 켠다면 낮고 느린 단음을 쓴다.",
+   "themes": [
+    "motion",
+    "sound",
+    "emphasis"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d1a41b9e",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§2-7",
+   "text": "사실 위험: 비난할 사람을 지어내지 않는다(책임은 기록이 말하는 데까지). 피해 장면을 자극적으로 보이지 않는다. 유족·피해자 존중.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d9940cc1",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-8",
+   "text": "사실 위험: 놀라움을 위해 연구 범위를 넘지 않는다(\"뇌가 ~한다\" 단정 금지, 연구가 보인 범위로).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:60c02324",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§2-9",
+   "text": "화면과 소리: 원문과 결과를 나란히 맞댄다(versus). 화면 톤은 주제 기본을 쓴다. 웃음 효과음은 쓰지 않는다. 배경음은 기본 끔이다.",
+   "themes": [
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:8497e463",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§2-9",
+   "text": "사실 위험: 실존 인물·집단을 조롱하지 않는다(대상은 결정과 결과). 진영 편들기 금지(시사 양쪽 같은 무게).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:82719d5d",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§2-10",
+   "text": "화면과 소리: 따뜻하고 약간 바랜 톤(주제 팩 안에서)을 쓴다. 그때와 지금을 나란히 둔다. 배경음을 켠다면 그 시대의 결을 쓰되, 저작권 있는 곡은 쓰지 않는다.",
+   "themes": [
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:1e6c9641",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§2-10",
+   "text": "사실 위험: 그 시절을 미화하지 않는다. 연도·상품명은 확인한다. 상표·광고 화면은 인용 범위로.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d0fd4d28",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-2",
+   "text": "실패 신호: 단서 없이 분위기만 끈다. 가설이 하나뿐이라 추적이 없다. 결에서 새 단서를 꺼낸다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e04d7f56",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-3",
+   "text": "사실 위험: 실존 인물의 속마음·대화를 지어내지 않는다(12 §0-1). 창작 인물은 호기심 주제에서만 쓰고 설명란에 밝힌다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:03ba9388",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-4",
+   "text": "실패 신호: 개념 정의로 연다. 원리가 질문보다 먼저 나온다. 사례가 원리를 확인하지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:5643b4b8",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-5",
+   "text": "실패 신호: 연표 낭독. 원인과 결과를 나누지 않는다(함께 일어났을 뿐인데 '그래서'로 잇는다).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:ba52aea9",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-6",
+   "text": "사실 위험: 팬 영상이 되지 않게 반대 시각·틀린 경우를 같은 무게로 둔다. 사생활은 다루지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:a3d7a225",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§3-8",
+   "text": "전: 뜻밖의 사실 한 줄. 없으면 생략한다(짧은 형식이라 억지로 만들지 않는다).",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:f74ddbb2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§3-8",
+   "text": "실패 신호: 사건을 나열만 하고 수수께끼에 답하지 않는다. 한쪽 입장만 길다. 전을 억지로 만든다.",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:6f661180",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§4",
+   "text": "✅ 기본으로 쓴다 · ○ 잘 맞는다 · △ 조심해서(방법을 지킬 때만) · — 쓰지 않는다",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:f9ad0a95",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§4",
+   "text": "1. 시장 × 수수께끼 추적: 시장 분석은 '결론 먼저'가 작업 기준이다(09 §5-00, 11-26 사용자). 수수께끼 추적을 쓰면 *무엇이 일어났나*(이상한 숫자·움직임)와 이름 있는 사람의 판단은 기에서 바로 보이고, 추적하는 것은 *왜 그렇게 되었나*뿐이다. 자극적 음모 서사, '세력' 단정은 쓰지 않는다.",
+   "themes": [
+    "motion",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:3181202d",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§4",
+   "text": "5. 호기심 × 인물 탐구: 이 채널은 창작 인물로 이야기하고 실존 연구자는 사진 한 번(04 §0-7)이다. 실존 인물의 생각을 따라가는 편은 지금 채널 성격과 맞지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:f4736a8b",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§4",
+   "text": "8. 호기심 × 수수께끼 추적: 이 채널은 기에서 답의 방향을 준다(04 §4-1 기-4). 수수께끼 추적으로 쓰더라도 방향(\"통념과 다릅니다\")은 기에서 주고 아껴 두는 것은 이유뿐이다. 화면은 호기심의 얼굴(밝은 바탕·삽화)을 그대로 쓰고 어두운 사건 파일 바탕은 쓰지 않는다.",
+   "themes": [
+    "background",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:cea58034",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "✅ 잘 맞고 자주 쓴다 · ○ 맞는다 · △ 조심해서(방법을 지킬 때만) · — 쓰지 않는다",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:c9fced93",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "긴장·스릴러 | ○ 큰 날·결정의 시간(공포 마케팅 금지, '그래서 앞으로'에 답할 때 — §4 사건 재구성과 같은 조건) | ✅ 협상·표결·위기의 시간. 인명 피해가 난 참사·범죄는 제외(→ 비극) | ○ 결정의 하루 | — | ○ 출시·장애 대응",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:8348dcbe",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "이유가 적히지 않은 — (AI × 공포·비극, 호기심 × 긴장, 시사 × 경이, 시장·시사 × 향수)는 '아직 본보기와 기준이 없다'는 뜻이고 금지가 아니다. 쓰려면 사용자에게 묻고 실험 기록으로 남긴다(18 §7 의 조사 → 판단 → 검수 → 사용자 최종 결정). 금지는 ㉡ 처럼 이유가 적힌 것뿐이다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:992536a0",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "㉡ 시장 × 공포: 공포는 투자 공포 마케팅이 된다(투자 권유 금지·없는 공포 금지, 09 §7). 위험은 긴장·스릴러나 분석으로 다룬다.",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:de24d1b4",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "㉢ 시사 × 공포: 실제 피해자가 있는 근현대 사건·범죄·참사는 공포로 다루지 않는다(§2 공통 선). 제도·구조가 만든 위험은 비극이나 긴장으로 다룬다.",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:43ed1842",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "㉤ 시장 × 비극: 손실·파산을 구경거리로 만들지 않는다. 개인 투자자의 손실 사례는 다루지 않고 구조(왜 그렇게 됐나)로 다룬다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:ba1cc75d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§5",
+   "text": "㉦ 시사 × 감동·비극: 살아 있는 당사자·유족이 있다. 본인이나 공적 기록이 공개한 것만 쓰고, 사인(私人)은 신원이 드러나지 않게 하며, 피해 장면을 자극적으로 보이지 않는다. 수사·재판이 끝나지 않은 일은 '다른 선택이 가능했다'를 책임 단정으로 쓰지 않고, 양쪽 같은 무게를 지킨다(08).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:3c1a3ec9",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "16 의 박자표는 주제 타입(채널)의 기본값이다. 구성은 리듬·돌아오는 화면·전의 화면을(아래 첫 표), 장르는 빛·색의 무게·컷 속도·침묵·배경음을 켤 때의 결을(아래 둘째 표) 바꾼다. 그 밖은 16 을 그대로 쓴다. 바탕·톤·강조색은 주제 팩 안에서 고른다. 팩에 없는 것(호기심의 어두운 바탕, 시장의 삽화·칠판·베이지)은 장르·구성을 이유로 들여오지 않는다. 카메라와 숫자 표시도 주제 규칙이 먼저다. 시장은 차트·숫자·뉴스·인용 장면이 고정이므로(09 §",
+   "themes": [
+    "motion",
+    "sound",
+    "background",
+    "emphasis"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:cb5f7339",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "인물 서사 | 장면 단위로 느긋하게 | 삽화·재현(표시 방법은 주제 타입 규칙: 호기심은 설명란, 역사·시사는 화면) | 인물의 행동을 따라갈 때만(호기심 stage 는 기본 끔, 16 §2) | 처음 장면의 장소·소품 | 같은 구도로 돌아와 다르게 보임",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:21b59336",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "장르 | 빛·색의 무게 | 컷 속도 | 카메라(이유가 있을 때만) | 침묵 | 배경음을 켠다면(기본 끔)",
+   "themes": [
+    "motion",
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:5fdd5c39",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "풍자·아이러니 | 주제 기본 | 보통, 맞대기 | 고정 | 반대 결과 앞 짧게 | 기본 끔",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:156da163",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "팩에 없는 바탕·화풍은 장르를 이유로 들여오지 않는다(위 첫 표 머리). 예: 호기심 편이 공포 장르여도 어두운 사건 파일 바탕을 쓰지 않고, 삽화의 빛을 낮춘다. 시장 편이 감동 장르여도 삽화·베이지를 쓰지 않는다.",
+   "themes": [
+    "background",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:55e85ab8",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:17§6",
+   "text": "배경음은 어느 장르든 기본 끔이고 사용자가 정한다(05 §0-5). 이 표의 마지막 칸은 사용자가 켜기로 한 편에서 쓴다.",
+   "themes": [
+    "sound"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:3476215a",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:18§2-1",
+   "text": "속보형 | 지금 아니면 늦는다(큰 날, 거물의 새 발언 — 원본형의 때 공개 2~9일, 09 §2-00) | 기에 날짜·시점을 분명히, 제작은 빠르게(고리 수를 줄여서라도 제때. 줄이는 것은 범위이지 확인이 아니다. 확인 못 한 것은 빼거나 미확인이라고 말한다), 결의 판가름 날짜가 가깝다 | 분석·논쟁·브리핑·긴장. 미스터리처럼 느리게 쌓는 장르는 맞지 않는다",
+   "themes": [
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:7ab6bd49",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-1",
+   "text": "상시형 | 언제 봐도 된다(원리·역사·심리) | 시점 표현은 날짜로(03 §0-5), '오늘·이번 주' 금지, 이어 뻗기·재생목록의 뿌리가 됨 | 설명·원리, 역사, 호기심 전부",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:cb876a4d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-2",
+   "text": "해설 (expository) | 내레이터가 논증을 이끈다 | 시장·시사 해설 대부분, 호기심 3인칭 내레이터 | 기·결의 한 문장을 내레이터가 말한다. 말투는 11 §3-2·README §2-3 | 해설이 원본보다 길어도 되지만, 원본의 주장을 대신 말하지 않는다(09 §5-00-1 4번)",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:5f4383a2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-2",
+   "text": "당사자 목소리 (인터뷰 중심) | 그 사람의 말이 이야기를 끈다 | 인물 탐구·인터뷰 중심 분석(드러켄밀러·다모다란) | 발언 구간이 주장 하나 전체(README §2-7), 장마다 발언이 먼저 | 원본끼리 이어 붙이지 않는다(인용 비중)",
+   "themes": [
+    "sound",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:17b93412",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-2",
+   "text": "시적 (poetic, 구간만) | 사실 자료의 이미지와 리듬으로 여운을 둔다 | 감동·웅장함·향수의 마디, 결의 여운 | 결이나 장 사이의 짧은 구간 | 정보 대신 쓰지 않는다. 한 편의 주 모드로는 쓰지 않는다",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e74f63f5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-2",
+   "text": "수행(performative, 화자 개인의 경험·감정이 중심) 모드는 쓰지 않는다. 얼굴 없는 채널이고 화자가 개인이 아니다(README). 사용자가 본인 촬영으로 할 때(말하는 사람 쇼츠)만 쓴다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:7735918c",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-3",
+   "text": "역순(끝에서 처음으로 한 칸씩)은 쓰지 않는다. 얼굴 없는 해설 영상에서는 무엇이 언제인지 놓치기 쉽다. 쓰려면 사용자에게 먼저 묻는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:e63f8dd5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-4",
+   "text": "실제 기록 | 문서·사진·유물·공시 원문 | 역사·시사·시장 / 관찰·성찰 / 미스터리·비극 | 역사는 재현 그림(표시, 08 §0-4). 시사는 재현으로 대신하지 않고 문서·지도로 세우거나 '자료가 없다'고 말한다(17 §4 ⑦)",
+   "themes": [
+    "variety"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:47e10066",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-4",
+   "text": "원본 발언 영상 | 인터뷰·방송·연설·어닝콜 | 당사자 목소리 / 인물 탐구·분석·논쟁 | 해설로 바꾸고 '보도'로 출처를 밝힘(§5). 인용 카드가 이어지는 편은 만들지 않는다",
+   "themes": [
+    "sound",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:c1c5a0fd",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§2-6",
+   "text": "입문 | 처음 듣는 사람 | 어려운 말 풀이(glossary)와 숫자마다 비교 기준(compare_to)을 넉넉히, 원리 고리를 승의 첫 고리로 하나 더(기에 배경을 깔지 않는다)",
+   "themes": [
+    "background"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:11398f97",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§4",
+   "text": "AI 도구 | 속보형~시의형 | 경이(직접 확인한 결과에서만, 과장 금지) | 실용 | 체험 | 주제 순 | 화면 녹화 | 단편 롱폼 / 쇼츠 | 따라오는",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:4869bc69",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§4",
+   "text": "분석·실용 편은 장르를 약하게 써도 된다. 감정 곡선 한 줄만 적고 화면·소리는 주제 기본 그대로 둔다. 감정을 세우려고 사실에 없는 긴장을 만들지 않는다(17 §2 공통 선).",
+   "themes": [
+    "sound",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:763ddb35",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§6",
+   "text": "채널 기본 뼈대(§4)에서 바꾼 축은 축마다 이유를 카드에 적는다. 여러 축을 한꺼번에 바꿔 결과가 어느 축 때문인지 가릴 수 없는 편은 실험 기록(README §3-1)으로 남기고 매뉴얼 기준으로 옮기지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:02b39f55",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§7",
+   "text": "채널 방향·틈새 실험 조사(브랜치에만 두고 main 에 합치지 않는다)",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:d066883d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:18§7",
+   "text": "2. 판단: 도입안과 '도입하지 않을 것'을 이유와 함께 정한다(목적·넘치면/모자라면, 05 §0-0).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:6981f508",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
    "section": "sec:feedback§h17",
    "text": "2026-11-09 · v2 통과 — “스타일 단독 품질 합격 (단독 영상 금지 규칙은 archive 기각 사유로 반영)”",
    "themes": [
@@ -5861,7 +7371,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h186",
+   "section": "sec:feedback§h188",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -5881,7 +7391,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h298",
+   "section": "sec:feedback§h300",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -5898,7 +7408,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h387",
+   "section": "sec:feedback§h389",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -5919,7 +7429,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h387",
+   "section": "sec:feedback§h389",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -5938,7 +7448,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h387",
+   "section": "sec:feedback§h389",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -5958,7 +7468,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h502",
+   "section": "sec:feedback§h504",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -5978,7 +7488,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h560",
+   "section": "sec:feedback§h562",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -6608,9 +8118,10 @@
     32,
     38,
     121,
-    152
+    152,
+    155
    ],
-   "last_version": 152
+   "last_version": 155
   },
   {
    "id": "doc:03",
@@ -6660,9 +8171,10 @@
     117,
     120,
     121,
-    152
+    152,
+    155
    ],
-   "last_version": 152
+   "last_version": 155
   },
   {
    "id": "doc:05",
@@ -6763,9 +8275,10 @@
     87,
     121,
     148,
-    152
+    152,
+    155
    ],
-   "last_version": 152
+   "last_version": 155
   },
   {
    "id": "doc:09",
@@ -6910,7 +8423,7 @@
    "key": "13",
    "file": "manual/13-script.md",
    "label": "13. 대본 매뉴얼 — 대본이 언제나 1순위 (v82, 2026-11-21)",
-   "lines": 164,
+   "lines": 166,
    "versions": [
     82,
     88,
@@ -6961,7 +8474,29 @@
    "key": "16",
    "file": "manual/16-plot-to-screen.md",
    "label": "16. 기승전결 → 화면 — 박자마다 연출·카메라·바탕·배경음·그래픽·글꼴",
-   "lines": 148,
+   "lines": 150,
+   "versions": [
+    155
+   ],
+   "last_version": 155
+  },
+  {
+   "id": "doc:17",
+   "kind": "doc",
+   "key": "17",
+   "file": "manual/17-topic-genre.md",
+   "label": "17. 주제 타입 × 장르 타입 × 구성 타입 — 무엇을, 어떤 감정으로, 어떤 틀로",
+   "lines": 458,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "doc:18",
+   "kind": "doc",
+   "key": "18",
+   "file": "manual/18-axes-skeleton.md",
+   "label": "18. 제작 축과 뼈대 카드 — 축을 골라 조합하면 한 편의 뼈대가 나온다",
+   "lines": 176,
    "versions": [],
    "last_version": null
   },
@@ -6971,7 +8506,7 @@
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 571,
+   "lines": 573,
    "versions": [
     83,
     84,
@@ -7039,9 +8574,10 @@
     151,
     152,
     153,
-    154
+    154,
+    155
    ],
-   "last_version": 154
+   "last_version": 155
   },
   {
    "id": "doc:README",
@@ -7049,7 +8585,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 — 처음 온 사람(새 세션·새 모델)이 여기서 시작합니다",
-   "lines": 207,
+   "lines": 210,
    "versions": [
     1,
     2,
@@ -7069,9 +8605,10 @@
     121,
     147,
     153,
-    154
+    154,
+    155
    ],
-   "last_version": 154
+   "last_version": 155
   },
   {
    "id": "sec:01§1",
@@ -10610,7 +12147,7 @@
    "label": "영상 유형별 중심축 — 고정 틀이 아니라 출발점",
    "title": "6. 영상 유형별 중심축 — 고정 틀이 아니라 출발점",
    "line": 126,
-   "end": 141,
+   "end": 143,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10626,8 +12163,8 @@
    "level": 2,
    "label": "대본 자체 검사 (D2 에 내기 전 에이전트가)",
    "title": "7. 대본 자체 검사 (D2 에 내기 전 에이전트가)",
-   "line": 142,
-   "end": 154,
+   "line": 144,
+   "end": 156,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10643,8 +12180,8 @@
    "level": 2,
    "label": "대본 검토 반복 (D2)",
    "title": "8. 대본 검토 반복 (D2)",
-   "line": 155,
-   "end": 161,
+   "line": 157,
+   "end": 163,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -10657,8 +12194,8 @@
    "level": 2,
    "label": "그다음 — 연출은 대본에 맞춘다",
    "title": "9. 그다음 — 연출은 대본에 맞춘다",
-   "line": 162,
-   "end": 164,
+   "line": 164,
+   "end": 166,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -10957,8 +12494,8 @@
    "level": 2,
    "label": "자리마다 화면이 하는 일 (모든 채널)",
    "title": "0. 자리마다 화면이 하는 일 (모든 채널)",
-   "line": 17,
-   "end": 37,
+   "line": 19,
+   "end": 39,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -10976,8 +12513,8 @@
    "level": 2,
    "label": "시장 — 이어 읽는 시장 (09 §5-00 박자)",
    "title": "1. 시장 — 이어 읽는 시장 (09 §5-00 박자)",
-   "line": 38,
-   "end": 62,
+   "line": 40,
+   "end": 64,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11011,8 +12548,8 @@
    "level": 2,
    "label": "호기심 — 한 겹 더 보면 (04 §4-1 박자)",
    "title": "2. 호기심 — 한 겹 더 보면 (04 §4-1 박자)",
-   "line": 63,
-   "end": 89,
+   "line": 65,
+   "end": 91,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11032,8 +12569,8 @@
    "level": 2,
    "label": "시사 — 이슈의 구조 (08 §3 박자)",
    "title": "3. 시사 — 이슈의 구조 (08 §3 박자)",
-   "line": 90,
-   "end": 113,
+   "line": 92,
+   "end": 115,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11061,8 +12598,8 @@
    "level": 2,
    "label": "AI — AI 최전선 (02 §3 박자)",
    "title": "4. AI — AI 최전선 (02 §3 박자)",
-   "line": 114,
-   "end": 141,
+   "line": 116,
+   "end": 143,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11087,8 +12624,597 @@
    "level": 2,
    "label": "검수",
    "title": "5. 검수",
-   "line": 142,
-   "end": 148,
+   "line": 144,
+   "end": 150,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§1",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "1",
+   "level": 2,
+   "label": "주제 타입 — 무엇을 다루나",
+   "title": "1. 주제 타입 — 무엇을 다루나",
+   "line": 21,
+   "end": 34,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:skin-clean-white",
+    "term:skin-dark-doc",
+    "term:skin-midnight",
+    "term:skin-slate"
+   ]
+  },
+  {
+   "id": "sec:17§2",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2",
+   "level": 2,
+   "label": "장르 타입 — 시청자가 무엇을 느끼나 (감정·톤)",
+   "title": "2. 장르 타입 — 시청자가 무엇을 느끼나 (감정·톤)",
+   "line": 35,
+   "end": 67,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-1",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-1",
+   "level": 3,
+   "label": "스토리 (드라마·서사)",
+   "title": "2-1. 스토리 (드라마·서사)",
+   "line": 68,
+   "end": 81,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-2",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-2",
+   "level": 3,
+   "label": "감동 (휴먼·눈물)",
+   "title": "2-2. 감동 (휴먼·눈물)",
+   "line": 82,
+   "end": 98,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-3",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-3",
+   "level": 3,
+   "label": "공포·호러 (서늘함)",
+   "title": "2-3. 공포·호러 (서늘함)",
+   "line": 99,
+   "end": 118,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-4",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-4",
+   "level": 3,
+   "label": "미스터리 (궁금증·추리)",
+   "title": "2-4. 미스터리 (궁금증·추리)",
+   "line": 119,
+   "end": 132,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-5",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-5",
+   "level": 3,
+   "label": "웅장함 (에픽·스케일)",
+   "title": "2-5. 웅장함 (에픽·스케일)",
+   "line": 133,
+   "end": 146,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-6",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-6",
+   "level": 3,
+   "label": "긴장·스릴러 (서스펜스)",
+   "title": "2-6. 긴장·스릴러 (서스펜스)",
+   "line": 147,
+   "end": 160,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-7",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-7",
+   "level": 3,
+   "label": "비극 (무게·안타까움)",
+   "title": "2-7. 비극 (무게·안타까움)",
+   "line": 161,
+   "end": 174,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-8",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-8",
+   "level": 3,
+   "label": "경이 (놀라움·원더)",
+   "title": "2-8. 경이 (놀라움·원더)",
+   "line": 175,
+   "end": 188,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-9",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-9",
+   "level": 3,
+   "label": "풍자·아이러니 (쓴웃음)",
+   "title": "2-9. 풍자·아이러니 (쓴웃음)",
+   "line": 189,
+   "end": 202,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:versus"
+   ]
+  },
+  {
+   "id": "sec:17§2-10",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-10",
+   "level": 3,
+   "label": "향수 (그리움)",
+   "title": "2-10. 향수 (그리움)",
+   "line": 203,
+   "end": 216,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§2-11",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "2-11",
+   "level": 3,
+   "label": "장르를 섞을 때",
+   "title": "2-11. 장르를 섞을 때",
+   "line": 217,
+   "end": 223,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3",
+   "level": 2,
+   "label": "구성 타입 — 어떤 순서와 틀로 짜나 (형식)",
+   "title": "3. 구성 타입 — 어떤 순서와 틀로 짜나 (형식)",
+   "line": 224,
+   "end": 227,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3-1",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-1",
+   "level": 3,
+   "label": "분석·논쟁 (대결형)",
+   "title": "3-1. 분석·논쟁 (대결형)",
+   "line": 228,
+   "end": 238,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-explain-stage"
+   ]
+  },
+  {
+   "id": "sec:17§3-2",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-2",
+   "level": 3,
+   "label": "수수께끼 추적 (미스터리 구성)",
+   "title": "3-2. 수수께끼 추적 (미스터리 구성)",
+   "line": 239,
+   "end": 258,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3-3",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-3",
+   "level": 3,
+   "label": "인물 서사 (스토리 구성)",
+   "title": "3-3. 인물 서사 (스토리 구성)",
+   "line": 259,
+   "end": 272,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-story-board"
+   ]
+  },
+  {
+   "id": "sec:17§3-4",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-4",
+   "level": 3,
+   "label": "설명·원리 (해설)",
+   "title": "3-4. 설명·원리 (해설)",
+   "line": 273,
+   "end": 285,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3-5",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-5",
+   "level": 3,
+   "label": "사건 재구성 (다큐·타임라인)",
+   "title": "3-5. 사건 재구성 (다큐·타임라인)",
+   "line": 286,
+   "end": 298,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-map-journey"
+   ]
+  },
+  {
+   "id": "sec:17§3-6",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-6",
+   "level": 3,
+   "label": "인물 탐구 (한 사람의 생각)",
+   "title": "3-6. 인물 탐구 (한 사람의 생각)",
+   "line": 299,
+   "end": 312,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3-7",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-7",
+   "level": 3,
+   "label": "실용·따라 하기 (하우투)",
+   "title": "3-7. 실용·따라 하기 (하우투)",
+   "line": 313,
+   "end": 322,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§3-8",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "3-8",
+   "level": 3,
+   "label": "브리핑·빠른 정리",
+   "title": "3-8. 브리핑·빠른 정리",
+   "line": 323,
+   "end": 337,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:17§4",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "4",
+   "level": 2,
+   "label": "조합표 ① — 주제 타입 × 구성 타입",
+   "title": "4. 조합표 ① — 주제 타입 × 구성 타입",
+   "line": 338,
+   "end": 364,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:skin-mystery-archive",
+    "term:style-mystery-archive"
+   ]
+  },
+  {
+   "id": "sec:17§5",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "5",
+   "level": 2,
+   "label": "조합표 ② — 주제 타입 × 장르 타입 (감정·톤)",
+   "title": "5. 조합표 ② — 주제 타입 × 장르 타입 (감정·톤)",
+   "line": 365,
+   "end": 409,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:tech-split-screen"
+   ]
+  },
+  {
+   "id": "sec:17§6",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "6",
+   "level": 2,
+   "label": "화면(16)에 더하는 것 — 구성은 순서·돌아오는 화면, 장르는 빛·속도·소리",
+   "title": "6. 화면(16)에 더하는 것 — 구성은 순서·돌아오는 화면, 장르는 빛·속도·소리",
+   "line": 410,
+   "end": 443,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:stage",
+    "term:tech-split-screen"
+   ]
+  },
+  {
+   "id": "sec:17§7",
+   "kind": "section",
+   "doc": "doc:17",
+   "num": "7",
+   "level": 2,
+   "label": "고르는 순서와 검수",
+   "title": "7. 고르는 순서와 검수",
+   "line": 444,
+   "end": 458,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§1",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "1",
+   "level": 2,
+   "label": "아홉 개 축 한눈에",
+   "title": "1. 아홉 개 축 한눈에",
+   "line": 16,
+   "end": 39,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§2",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2",
+   "level": 2,
+   "label": "새 축 여섯",
+   "title": "2. 새 축 여섯",
+   "line": 40,
+   "end": 41,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§2-1",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-1",
+   "level": 3,
+   "label": "시의성 — 언제까지 유효한가",
+   "title": "2-1. 시의성 — 언제까지 유효한가",
+   "line": 42,
+   "end": 48,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-issue-dark-montage"
+   ]
+  },
+  {
+   "id": "sec:18§2-2",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-2",
+   "level": 3,
+   "label": "화자 모드 — 누가 어떤 자리에서 말하나 (Nichols 의 모드를 우리 말로)",
+   "title": "2-2. 화자 모드 — 누가 어떤 자리에서 말하나 (Nichols 의 모드를 우리 말로)",
+   "line": 49,
+   "end": 62,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-presenter-shorts",
+    "term:tech-share"
+   ]
+  },
+  {
+   "id": "sec:18§2-3",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-3",
+   "level": 3,
+   "label": "시간 구조 — 사건을 어떤 순서로 보여 주나",
+   "title": "2-3. 시간 구조 — 사건을 어떤 순서로 보여 주나",
+   "line": 63,
+   "end": 76,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§2-4",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-4",
+   "level": 3,
+   "label": "재료 — 화면을 무엇으로 채우나 (12 §0-1 의 네 자리를 재료로)",
+   "title": "2-4. 재료 — 화면을 무엇으로 채우나 (12 §0-1 의 네 자리를 재료로)",
+   "line": 77,
+   "end": 88,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-explain-stage",
+    "term:style-story-board"
+   ]
+  },
+  {
+   "id": "sec:18§2-5",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-5",
+   "level": 3,
+   "label": "포맷 — 어떤 단위로 내나",
+   "title": "2-5. 포맷 — 어떤 단위로 내나",
+   "line": 89,
+   "end": 96,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§2-6",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "2-6",
+   "level": 3,
+   "label": "시청자 깊이 — 누구를 기준으로 설명하나",
+   "title": "2-6. 시청자 깊이 — 누구를 기준으로 설명하나",
+   "line": 97,
+   "end": 107,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§3",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "3",
+   "level": 2,
+   "label": "조합에서 나오는 것 — 뼈대",
+   "title": "3. 조합에서 나오는 것 — 뼈대",
+   "line": 108,
+   "end": 122,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§4",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "4",
+   "level": 2,
+   "label": "채널마다 기본 뼈대 (출발점 — 영상마다 바꿀 수 있음)",
+   "title": "4. 채널마다 기본 뼈대 (출발점 — 영상마다 바꿀 수 있음)",
+   "line": 123,
+   "end": 139,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null,
+   "terms": [
+    "term:style-issue-dark-montage"
+   ]
+  },
+  {
+   "id": "sec:18§5",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "5",
+   "level": 2,
+   "label": "축끼리 맞지 않는 짝 (조합 검사)",
+   "title": "5. 축끼리 맞지 않는 짝 (조합 검사)",
+   "line": 140,
+   "end": 152,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§6",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "6",
+   "level": 2,
+   "label": "뼈대 카드 — 영상마다 쓰는 것",
+   "title": "6. 뼈대 카드 — 영상마다 쓰는 것",
+   "line": 153,
+   "end": 161,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:18§7",
+   "kind": "section",
+   "doc": "doc:18",
+   "num": "7",
+   "level": 2,
+   "label": "레퍼런스가 없을 때 — 조사 → 판단 → 검수 → 사용자 최종 결정",
+   "title": "7. 레퍼런스가 없을 때 — 조사 → 판단 → 검수 → 사용자 최종 결정",
+   "line": 162,
+   "end": 176,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11130,7 +13256,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 47,
-   "end": 183,
+   "end": 185,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11140,29 +13266,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h184",
+   "id": "sec:feedback§h186",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h184",
+   "num": "h186",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 184,
-   "end": 185,
+   "line": 186,
+   "end": 187,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h186",
+   "id": "sec:feedback§h188",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h186",
+   "num": "h188",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 186,
-   "end": 297,
+   "line": 188,
+   "end": 299,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11173,28 +13299,14 @@
    ]
   },
   {
-   "id": "sec:feedback§h298",
+   "id": "sec:feedback§h300",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h298",
+   "num": "h300",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 298,
-   "end": 384,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:feedback§h385",
-   "kind": "section",
-   "doc": "doc:feedback",
-   "num": "h385",
-   "level": 2,
-   "label": "호기심 — `topics/curiosity`",
-   "title": "호기심 — `topics/curiosity`",
-   "line": 385,
+   "line": 300,
    "end": 386,
    "tag_version": null,
    "versions": [],
@@ -11205,11 +13317,25 @@
    "kind": "section",
    "doc": "doc:feedback",
    "num": "h387",
+   "level": 2,
+   "label": "호기심 — `topics/curiosity`",
+   "title": "호기심 — `topics/curiosity`",
+   "line": 387,
+   "end": 388,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
+   "id": "sec:feedback§h389",
+   "kind": "section",
+   "doc": "doc:feedback",
+   "num": "h389",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 387,
-   "end": 501,
+   "line": 389,
+   "end": 503,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11220,15 +13346,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h502",
+   "id": "sec:feedback§h504",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h502",
+   "num": "h504",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 502,
-   "end": 524,
+   "line": 504,
+   "end": 526,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11237,29 +13363,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h525",
+   "id": "sec:feedback§h527",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h525",
+   "num": "h527",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 525,
-   "end": 526,
+   "line": 527,
+   "end": 528,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h527",
+   "id": "sec:feedback§h529",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h527",
+   "num": "h529",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 527,
-   "end": 557,
+   "line": 529,
+   "end": 559,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11269,29 +13395,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h558",
+   "id": "sec:feedback§h560",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h558",
+   "num": "h560",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 558,
-   "end": 559,
+   "line": 560,
+   "end": 561,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h560",
+   "id": "sec:feedback§h562",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h560",
+   "num": "h562",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 560,
-   "end": 571,
+   "line": 562,
+   "end": 573,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11430,7 +13556,7 @@
    "label": "플롯은 기승전결 — 모든 채널의 뼈대 (작업 기준, 2026-11-29 사용자: \"기 승 전 결과 함께 말이죠\" · \"이제 각 기 승 전 결을 쪼개어 각기 구체화해주세요 마찬가지로 시장만이 아닌 다른곳의 대본도 이를 구체화 하여 검토해주세요\")",
    "title": "2-3-1. 플롯은 기승전결 — 모든 채널의 뼈대 (작업 기준, 2026-11-29 사용자: \"기 승 전 결과 함께 말이죠\" · \"이제 각 기 승 전 결을 쪼개어 각기 구체화해주세요 마찬가지로 시장만이 아닌 다른곳의 대본도 이를 구체화 하여 검토해주세요\")",
    "line": 83,
-   "end": 118,
+   "end": 121,
    "tag_version": null,
    "versions": [
     152
@@ -11445,8 +13571,8 @@
    "level": 3,
    "label": "길이 — 영상 종류와 그날의 대본이 정한다",
    "title": "2-4. 길이 — 영상 종류와 그날의 대본이 정한다 (v86, 2026-11-22 사용자: \"모든 영상 10분이상 강제 라고 하지는 않습니다. 해당 메뉴얼은 지워주세요\" · \"영상의 종류와 그날의 대본에 따라 달라 질 수 있어서 너무 과적합같아요\")",
-   "line": 119,
-   "end": 127,
+   "line": 122,
+   "end": 130,
    "tag_version": 86,
    "versions": [
     24,
@@ -11463,8 +13589,8 @@
    "level": 3,
    "label": "움직임 — 말하는 것이 화면에 생긴다",
    "title": "2-5. 움직임 — 말하는 것이 화면에 생긴다 (v34, 2026-11-15 사용자: \"동영상의 이점을 살려라 — 다음 PPT, 다음 PPT 가 아니라. 반드시 카메라를 움직이라는 뜻이 아니었다\")",
-   "line": 128,
-   "end": 146,
+   "line": 131,
+   "end": 149,
    "tag_version": 34,
    "versions": [
     25,
@@ -11489,8 +13615,8 @@
    "level": 3,
    "label": "자료 고르기와 화풍",
    "title": "2-6. 자료 고르기와 화풍 (v61, 2026-11-20 사용자 — 모든 채널)",
-   "line": 147,
-   "end": 150,
+   "line": 150,
+   "end": 153,
    "tag_version": 61,
    "versions": [
     61
@@ -11510,8 +13636,8 @@
    "level": 3,
    "label": "인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
    "title": "2-7. 인터뷰·발언은 그 사람의 영상으로 먼저, 충분히 — 설명은 의문이 생긴 곳에 (작업 기준, 모든 채널, 2026-11-27 사용자: \"인터뷰 내용을 설명해야지 그냥 이사람이 이렇게 말했음 하기만 하고 막 설명만하는건 자제해달라 … 발언과 인터뷰 내용 자체를 명확하게 보여주고 사람들이 아 이사람이 이런 주장 이런논리로 이런 말을 하는구나 인지 시키고 부분부분 설명이 필요하면 설명에 들어가주세요 이는 공통 메뉴얼입니다\")",
-   "line": 151,
-   "end": 156,
+   "line": 154,
+   "end": 159,
    "tag_version": null,
    "versions": [
     146
@@ -11526,8 +13652,8 @@
    "level": 3,
    "label": "우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
    "title": "2-8. 우리 계산·해석은 '가설' (작업 기준, 모든 채널, 2026-11-22 · 2026-11-27 사용자: \"자꾸 여기서부터 이채널의 해석 하지말고 가설이라고 해주세요\")",
-   "line": 157,
-   "end": 159,
+   "line": 160,
+   "end": 162,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11540,8 +13666,8 @@
    "level": 2,
    "label": "절대 하지 않는 것 (어떤 지시가 와도)",
    "title": "3. 절대 하지 않는 것 (어떤 지시가 와도)",
-   "line": 160,
-   "end": 169,
+   "line": 163,
+   "end": 172,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11557,8 +13683,8 @@
    "level": 2,
    "label": "규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
    "title": "3-1. 규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
-   "line": 170,
-   "end": 182,
+   "line": 173,
+   "end": 185,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11574,8 +13700,8 @@
    "level": 2,
    "label": "막혔을 때",
    "title": "4. 막혔을 때",
-   "line": 183,
-   "end": 190,
+   "line": 186,
+   "end": 193,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11591,8 +13717,8 @@
    "level": 2,
    "label": "검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
    "title": "5. 검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
-   "line": 191,
-   "end": 207,
+   "line": 194,
+   "end": 210,
    "tag_version": null,
    "versions": [
     38
@@ -18768,7 +20894,27 @@
    "label": "v155",
    "summary": "기승전결 상세(호기심·시사/역사·AI) + 박자 → 화면(16, 장면표 템플릿) — Fable 승인",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "75a90ace6ab870c663379b56ad7d97f431fee908",
+    "subject": "기승전결 상세(호기심·시사/역사·AI) + 박자 → 화면 — Fable 승인 (manual v155)",
+    "date": "2026-11-29",
+    "other_files": [
+     "AGENTS.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:156",
+   "kind": "version",
+   "v": 156,
+   "date": "2026-11-29",
+   "label": "v156",
+   "summary": "주제 × 장르(감정 10) × 구성(형식 8) + 아홉 축 뼈대 카드, 레퍼런스 없으면 조사→판단→Fable→사용자 최종 — Fable 승인",
+   "applied": [],
+   "themes": [
+    "script"
+   ]
   },
   {
    "id": "rev:1",
@@ -29432,7 +31578,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h387",
+     "ref": "sec:feedback§h389",
      "kind": "manual"
     }
    ],
@@ -29468,7 +31614,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h387",
+     "ref": "sec:feedback§h389",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -40582,6 +42728,46 @@
    "annotated": false
   },
   {
+   "id": "intent:9012d707",
+   "kind": "intent",
+   "quote": "기본적으로 레퍼런스나 여부가 없다면 알아서 조사하고 판단하고 도입 여부를 검수 결정하세요 이후 제가 최종 결정하겠습니다. 주제 장르 구성 말고도 다른 축이 있다면 이를 반영하세요 영상 제작에 있어서 이 축들을 조합하여서 영상을 제작하는 뼈대를 잡을 수 있도록 합니다.",
+   "label": "기본적으로 레퍼런스나 여부가 없다면 알아서 조사하고 판단하고 도입 여부를 검수 결정하세요 이후 제가 최종 결",
+   "versions": [],
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "ref": "fb:348",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:18§7",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "기본적으로 레퍼런스나 여부가 없다면 알아서 조사하고 판단하고 도입 여부를 검수 결정하세요 이후 제가 최종 결정하겠습니다."
+   ],
+   "member_ids": [
+    "intent:9012d707",
+    "intent:29fa39f3"
+   ],
+   "themes": [],
+   "ann_key": "intent:9012d707",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:18§7",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:acf6edef",
    "kind": "intent",
    "quote": "참고로 제가 이름있는 사람의 발언을 사용하는 이유는 궁극적으로 시청자들의 흥미를 끌기위함과 동시에 신뢰를 주기 위함입니다. 즉 우선 집중과 신뢰를 주어 몰입시키는 장치입니다. 이를 시작에 넣는 이유도 흥미를 불어넣어 이탈을 막기 위함이구요",
@@ -40773,6 +42959,46 @@
    "not_meant": [],
    "note": "",
    "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:db8f3f27",
+   "kind": "intent",
+   "quote": "스토리나 미스테리 등 장르별 타입별로 이를 상세화하세요 … 주제타입과 장르타입을 구체화하세요 · 예시로 같은 역사주제지만 장르타입이 어떤건 스토리일수도 어떤건 감동일수도 어떤건 공포 호러 미스테리 등 일수도 어떤건 웅장함 일 수도 있습니다. 장르타입을 구체화해달란 뜻은 이런 의미입니다.",
+   "label": "스토리나 미스테리 등 장르별 타입별로 이를 상세화하세요 … 주제타입과 장르타입을 구체화하세요 · 예시로 같은",
+   "versions": [],
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "ref": "fb:347",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:17§2",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "예시로 같은 역사주제지만 장르타입이 어떤건 스토리일수도 어떤건 감동일수도 어떤건 공포 호러 미스테리 등 일수도 어떤건 웅장함 일 수도 있습니다. 장르타입을 구체화해달란 뜻은 이런 의미입니다."
+   ],
+   "member_ids": [
+    "intent:db8f3f27",
+    "intent:e5539d78"
+   ],
+   "themes": [],
+   "ann_key": "intent:db8f3f27",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:17§2",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -41885,7 +44111,8 @@
     "sec:10§5",
     "sec:14§2",
     "sec:16§1",
-    "sec:16§4"
+    "sec:16§4",
+    "sec:17§2-9"
    ],
    "techniques": [
     "term:tech-split-screen"
@@ -43110,6 +45337,7 @@
     "sec:15§6",
     "sec:16§0",
     "sec:16§2",
+    "sec:17§6",
     "sec:README§2-5",
     "ver:21",
     "code:ytflow/stages/hybrid.py:1334",
@@ -43743,7 +45971,8 @@
     "sec:05§0-6",
     "sec:05§1",
     "sec:10§h161",
-    "sec:16§2"
+    "sec:16§2",
+    "sec:17§1"
    ]
   },
   {
@@ -43819,6 +46048,7 @@
     "sec:10§h161",
     "sec:16§1",
     "sec:16§3",
+    "sec:17§1",
     "sec:README§2-6"
    ]
   },
@@ -43964,7 +46194,38 @@
     "sec:05§0-6",
     "sec:05§1",
     "sec:10§h161",
-    "sec:16§4"
+    "sec:16§4",
+    "sec:17§1"
+   ]
+  },
+  {
+   "id": "term:skin-mystery-archive",
+   "kind": "term",
+   "key": "skin-mystery-archive",
+   "aliases": [
+    "mystery-archive"
+   ],
+   "code": [
+    {
+     "file": "skins/mystery-archive/skin.yaml",
+     "line": 1,
+     "src": "미스터리 사건 파일 — 깨끗한 어두운 바탕 + 사료 한자 무늬, 강조색 하나(진홍 주황) (styles/mystery-archive)"
+    }
+   ],
+   "scenes": [],
+   "used_by": [],
+   "name": "미스터리 사건 파일 (mystery-archive)",
+   "cat": "skin",
+   "plain": "미스터리 사건 파일 — 깨끗한 어두운 바탕 + 사료 한자 무늬, 강조색 하나(진홍 주황) (styles/mystery-archive)",
+   "how": "색·글꼴·배경 토큰 묶음 skins/mystery-archive/skin.yaml — 연출은 그대로, 겉모습만 바뀜",
+   "enable": "edit.yaml 의 skin: mystery-archive, 또는 장면의 look",
+   "anim": "layers",
+   "label": "미스터리 사건 파일 (mystery-archive)",
+   "cat_label": "그래픽 팩",
+   "related": [],
+   "instead": [],
+   "mentioned_in": [
+    "sec:17§4"
    ]
   },
   {
@@ -44117,7 +46378,8 @@
     "sec:05§1",
     "sec:09§6",
     "sec:10§h161",
-    "sec:16§1"
+    "sec:16§1",
+    "sec:17§1"
    ]
   },
   {
@@ -44218,7 +46480,7 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h502",
+    "sec:feedback§h504",
     "ver:21",
     "ver:34",
     "code:ytflow/stages/hybrid.py:1749",
@@ -44750,6 +47012,8 @@
     "sec:15§0",
     "sec:15§6",
     "sec:16§1",
+    "sec:17§3-1",
+    "sec:18§2-4",
     "sec:README§2-6",
     "sec:README§4",
     "ver:63",
@@ -44996,7 +47260,9 @@
    "mentioned_in": [
     "sec:08§h137",
     "sec:08§4",
-    "sec:10§3"
+    "sec:10§3",
+    "sec:18§2-1",
+    "sec:18§4"
    ]
   },
   {
@@ -45151,7 +47417,8 @@
     "sec:05§2",
     "sec:05§5",
     "sec:10§3",
-    "sec:16§3"
+    "sec:16§3",
+    "sec:17§3-5"
    ]
   },
   {
@@ -45242,7 +47509,9 @@
    "cat_label": "편집 스타일",
    "related": [],
    "instead": [],
-   "mentioned_in": []
+   "mentioned_in": [
+    "sec:17§4"
+   ]
   },
   {
    "id": "term:style-news-desk",
@@ -45383,7 +47652,9 @@
    "cat_label": "편집 스타일",
    "related": [],
    "instead": [],
-   "mentioned_in": []
+   "mentioned_in": [
+    "sec:18§2-2"
+   ]
   },
   {
    "id": "term:style-screen-demo",
@@ -45738,6 +48009,8 @@
     "sec:10§1",
     "sec:10§h20",
     "sec:16§2",
+    "sec:17§3-3",
+    "sec:18§2-4",
     "code:ytflow/stages/story_kit.py:1"
    ]
   },
@@ -46651,6 +48924,8 @@
     "sec:14§4",
     "sec:16§1",
     "sec:16§3",
+    "sec:17§5",
+    "sec:17§6",
     "ver:26",
     "ver:37",
     "ver:135",
@@ -46942,7 +49217,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h387",
+    "sec:feedback§h389",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -46993,6 +49268,7 @@
     "sec:10§3",
     "sec:10§4",
     "sec:13§6",
+    "sec:18§2-2",
     "intent:e74799a0",
     "fb:80"
    ]
@@ -47093,10 +49369,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h186",
-    "sec:feedback§h387",
-    "sec:feedback§h527",
-    "sec:feedback§h560",
+    "sec:feedback§h188",
+    "sec:feedback§h389",
+    "sec:feedback§h529",
+    "sec:feedback§h562",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -47521,10 +49797,10 @@
     "sec:10§4",
     "sec:12§0-1",
     "sec:16§0",
-    "sec:feedback§h186",
-    "sec:feedback§h387",
-    "sec:feedback§h527",
-    "sec:feedback§h560",
+    "sec:feedback§h188",
+    "sec:feedback§h389",
+    "sec:feedback§h529",
+    "sec:feedback§h562",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -47687,7 +49963,7 @@
     "sec:09§6",
     "sec:09§h721",
     "sec:10§4",
-    "sec:feedback§h186",
+    "sec:feedback§h188",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -57796,6 +60072,62 @@
    "tier_key": "fb:e22ce623",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:347",
+   "kind": "feedback",
+   "date": "2026-11-29",
+   "quote": "스토리나 미스테리 등 장르별 타입별로 이를 상세화하세요 … 주제타입과 장르타입을 구체화하세요 · 예시로 같은 역사주제지만 장르타입이 어떤건 스토리일수도 어떤건 감동일수도 어떤건 공포 호러 미스테리 등 일수도 어떤건 웅장함 일 수도 있습니다. 장르타입을 구체화해달란 뜻은 이런 의미입니다.",
+   "label": "스토리나 미스테리 등 장르별 타입별로 이를 상세화하세요 … 주제타입과 장르타입을 구체화하세요 · 예시로 같은",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "manual/17: 장르=감정·톤 10개, 구성(형식) 축 분리. Fable F 9·G 10곳 반영 = 승인",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:db8f3f27",
+   "tier_key": "fb:db8f3f27",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:348",
+   "kind": "feedback",
+   "date": "2026-11-29",
+   "quote": "기본적으로 레퍼런스나 여부가 없다면 알아서 조사하고 판단하고 도입 여부를 검수 결정하세요 이후 제가 최종 결정하겠습니다. 주제 장르 구성 말고도 다른 축이 있다면 이를 반영하세요 영상 제작에 있어서 이 축들을 조합하여서 영상을 제작하는 뼈대를 잡을 수 있도록 합니다.",
+   "label": "기본적으로 레퍼런스나 여부가 없다면 알아서 조사하고 판단하고 도입 여부를 검수 결정하세요 이후 제가 최종 결",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "manual/18 아홉 축·뼈대 카드, §7 조사→판단→Fable→사용자 최종, AGENTS 규칙. Fable H 11·I 3곳 반영 = 승인",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:9012d707",
+   "tier_key": "fb:9012d707",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
    "overfit": false,
    "single": false,
    "tier": "standard",
@@ -93849,6 +96181,201 @@
    "kind": "contains"
   },
   {
+   "s": "doc:17",
+   "t": "sec:17§1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-7",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-8",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-9",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-10",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§2-11",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-7",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§3-8",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:17",
+   "t": "sec:17§7",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-1",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-2",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§2-6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§3",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§4",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§5",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§6",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:18",
+   "t": "sec:18§7",
+   "kind": "contains"
+  },
+  {
    "s": "doc:feedback",
    "t": "sec:feedback§h15",
    "kind": "contains"
@@ -93865,22 +96392,17 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h184",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:feedback",
    "t": "sec:feedback§h186",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h298",
+   "t": "sec:feedback§h188",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h385",
+   "t": "sec:feedback§h300",
    "kind": "contains"
   },
   {
@@ -93890,12 +96412,12 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h502",
+   "t": "sec:feedback§h389",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h525",
+   "t": "sec:feedback§h504",
    "kind": "contains"
   },
   {
@@ -93905,12 +96427,17 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h558",
+   "t": "sec:feedback§h529",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
    "t": "sec:feedback§h560",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:feedback",
+   "t": "sec:feedback§h562",
    "kind": "contains"
   },
   {
@@ -98352,6 +100879,54 @@
    ]
   },
   {
+   "s": "ver:155",
+   "t": "doc:02",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:04",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:08",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:16",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -99811,6 +102386,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:156",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -100786,6 +103366,16 @@
    "kind": "about"
   },
   {
+   "s": "intent:db8f3f27",
+   "t": "fb:347",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:db8f3f27",
+   "t": "sec:17§2",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:0b99f9ff",
    "t": "sec:README§2-7",
    "kind": "quoted_in"
@@ -100964,6 +103554,16 @@
    "s": "intent:e22ce623",
    "t": "theme:script",
    "kind": "about"
+  },
+  {
+   "s": "intent:9012d707",
+   "t": "fb:348",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:9012d707",
+   "t": "sec:18§7",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:7f2de7b8",
@@ -102592,7 +105192,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h387",
+   "t": "sec:feedback§h389",
    "kind": "quoted_in"
   },
   {
@@ -111543,6 +114143,16 @@
   {
    "s": "fb:346",
    "t": "intent:e22ce623",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:347",
+   "t": "intent:db8f3f27",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:348",
+   "t": "intent:9012d707",
    "kind": "quoted_as"
   }
  ]
