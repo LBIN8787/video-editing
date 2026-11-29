@@ -623,16 +623,24 @@ def s_board(D, sc: dict, bt: list, dur: float):
                         # 화살표 끝은 상자(카드·글자) 가장자리에서 멈춤 — 방향에 따라 반폭·반높이 (2026-11-20 겹침 점검: '어디로?' 글자 안까지 들어감)
                         ra = min(abs(ux) * a_["w"] / 2 + abs(uy) * a_["h"] / 2, math.hypot(a_["w"], a_["h"]) / 2) + 22
                         rb = min(abs(ux) * b_["w"] / 2 + abs(uy) * b_["h"] / 2, math.hypot(b_["w"], b_["h"]) / 2) + 26
+                        # 2026-11-30 사용자: "카드장면에서 화살표가 너무 뭉개지고 이상한데" — 카드가 가까우면 가장자리에서 자른 뒤 남는
+                        # 길이가 거의 없거나 앞뒤가 뒤집혀(ra+rb > L) 짧은 갈고리가 됐고, 휘는 정도를 중심 거리(L)로 잡아 더 꼬였다.
+                        # → 남는 길이(gap)로 휘기·머리 크기를 정하고, 짧으면 곧게, 너무 짧으면 그리지 않는다(카드 순서로 읽힘).
+                        gap = L - ra - rb
+                        if gap < 34:
+                            continue
                         sx, sy, ex, ey = a_["x"] + ux * ra, a_["y"] + uy * ra, b_["x"] - ux * rb, b_["y"] - uy * rb
-                        bend = el.get("bend", 0.12)
-                        cx, cy = (sx + ex) / 2 - uy * L * bend, (sy + ey) / 2 + ux * L * bend
+                        bend = el.get("bend", 0.12) if gap >= 150 else 0.0
+                        cx, cy = (sx + ex) / 2 - uy * gap * bend, (sy + ey) / 2 + ux * gap * bend
                         col = "#B5302B" if el.get("color") == "red" else "#20242C"
                         _path_draw(D, f"M{sx:.0f} {sy:.0f} Q{cx:.0f} {cy:.0f} {ex:.0f} {ey:.0f}", col, 6, t, 0.45, "xink")
                         hx, hy = ex - cx, ey - cy
                         hl = math.hypot(hx, hy) or 1
                         hx, hy = hx / hl, hy / hl
-                        p1 = (ex - hx * 24 - hy * 14, ey - hy * 24 + hx * 14)
-                        p2 = (ex - hx * 24 + hy * 14, ey - hy * 24 - hx * 14)
+                        hs = min(24.0, gap * 0.4)
+                        hw = hs * 0.6
+                        p1 = (ex - hx * hs - hy * hw, ey - hy * hs + hx * hw)
+                        p2 = (ex - hx * hs + hy * hw, ey - hy * hs - hx * hw)
                         _path_draw(D, f"M{p1[0]:.0f} {p1[1]:.0f} L{ex:.0f} {ey:.0f} L{p2[0]:.0f} {p2[1]:.0f}", col, 6, t + 0.4, 0.12, "xink")
                         if el.get("label"):   # 곡선 꼭대기 바깥쪽
                             mx, my = 0.25 * sx + 0.5 * cx + 0.25 * ex, 0.25 * sy + 0.5 * cy + 0.25 * ey
