@@ -1,11 +1,11 @@
 {
- "date": "2026-11-29T22:04",
+ "date": "2026-11-29T13:21",
  "manual_version": 157,
  "counts": {
   "fix": 1,
-  "ask": 116,
-  "new": 1,
-  "resolved": 2
+  "ask": 117,
+  "new": 0,
+  "resolved": 0
  },
  "items": [
   {
@@ -129,7 +129,7 @@
    "text": "배경음 | 기본으로 깔림 | 사용자가 상황에 따라 조절 (2026-11-20 사용자: \"배경음은 상황에 따라서 내가 조절할게\") — 규칙으로 정하지 않음. 에이전트는 넣지 않은 상태로 넘기고, 사용자가 넣으라 하면 대본에 \"bgm\". 판단 시점은 완성본을 본 뒤(2026-11-29 사용",
    "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
    "id": "fff6bd9ba8",
-   "new": true,
+   "new": false,
    "since": "2026-11-29"
   },
   {
@@ -1321,68 +1321,30 @@
    "since": "2026-11-27"
   },
   {
-   "kind": "sweep",
-   "level": "fix",
-   "file": "manual/contradictions.yaml",
+   "kind": "contra",
+   "level": "ask",
+   "file": "manual/09-market-daily.md:334 §3-5 권리표 · 09:139",
    "line": 0,
-   "text": "바뀐 지침 18개 모순 점검: AGENTS.md, manual/02-ai.md, manual/04-curiosity.md, manual/05-style-matching.md, manual/08-issues.md, manual/09-market-daily.md …",
-   "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
-   "id": "af9a1d54f4",
+   "text": "c-20261129-02: manual/09-market-daily.md:334 §3-5 권리표 · 09:139 ↔ manual/09-market-daily.md 2부 = 인사이트 · §5-00-1 2번 · 09:464 — 방송사 원본 인용 길이 (권리)",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "3b055e14c8",
+   "new": false,
+   "since": "2026-11-29"
+  },
+  {
+   "kind": "stale",
+   "level": "fix",
+   "file": "manual/graph.json",
+   "line": 0,
+   "text": "매뉴얼 그래프가 옛것",
+   "why": "python -m ytflow manual-graph",
+   "id": "9e7e585dd5",
    "new": false,
    "since": "2026-11-29"
   }
  ],
- "resolved": [
-  {
-   "kind": "overfit",
-   "level": "ask",
-   "file": "manual/05-style-matching.md",
-   "line": 111,
-   "text": "배경음 | 기본으로 깔림 | 사용자가 상황에 따라 조절 (2026-11-20 사용자: \"배경음은 상황에 따라서 내가 조절할게\") — 규칙으로 정하지 않음. 에이전트는 넣지 않은 상태로 넘기고, 사용자가 넣으라 하면 대본에 \"bgm\". 한 편의 '빼라'(예: 2026-11-20 nextl",
-   "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
-   "id": "450123c940",
-   "new": false,
-   "since": "2026-11-21",
-   "resolved": "2026-11-29"
-  },
-  {
-   "kind": "contra",
-   "level": "ask",
-   "file": "styles/mystery-archive/STYLE.md §1·§4 · AGENTS 표",
-   "line": 0,
-   "text": "c-20261128-02: styles/mystery-archive/STYLE.md §1·§4 · AGENTS 표 ↔ manual/05-style-matching.md:119 — 미스터리 템플릿의 배경음 기본",
-   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
-   "id": "6ba0bb3605",
-   "new": false,
-   "since": "2026-11-28",
-   "resolved": "2026-11-29"
-  }
- ],
+ "resolved": [],
  "log": [
-  {
-   "date": "2026-11-20T23:11",
-   "fix": 3,
-   "ask": 38,
-   "new": 18,
-   "resolved": 5,
-   "note": ""
-  },
-  {
-   "date": "2026-11-20T23:13",
-   "fix": 1,
-   "ask": 36,
-   "new": 1,
-   "resolved": 5,
-   "note": ""
-  },
-  {
-   "date": "2026-11-21T13:56",
-   "fix": 1,
-   "ask": 76,
-   "new": 60,
-   "resolved": 20,
-   "note": "정기 검토"
-  },
   {
    "date": "2026-11-24T01:54",
    "fix": 2,
@@ -1606,7 +1568,33 @@
    "new": 1,
    "resolved": 2,
    "note": ""
+  },
+  {
+   "date": "2026-11-29T13:19",
+   "fix": 1,
+   "ask": 116,
+   "new": 1,
+   "resolved": 1,
+   "note": ""
+  },
+  {
+   "date": "2026-11-29T13:20",
+   "fix": 1,
+   "ask": 117,
+   "new": 2,
+   "resolved": 1,
+   "note": ""
+  },
+  {
+   "date": "2026-11-29T13:21",
+   "fix": 1,
+   "ask": 117,
+   "new": 0,
+   "resolved": 0,
+   "note": "정기 검토"
   }
  ],
- "fixed_by_agent": []
+ "fixed_by_agent": [
+  "모순 점검(변경분 19개): AGENTS 미스터리 템플릿 배경음 문구를 05 §0-5(기본 없음, 켤 때 −18dB)에 맞춤 · 방송사 인용 길이 엇갈림은 장부 c-20261129-02 로 질문"
+ ]
 }

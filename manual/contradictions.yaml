@@ -7,7 +7,7 @@
 # 낡은 쪽이 분명하면(더 새 버전·날짜의 매뉴얼 규칙이 대체) 바로 고치고 resolved 로 적습니다. 사용자 원문(feedback·reviews·인용)은 고치지 않습니다.
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 last_sweep: '2026-11-27'
-last_commit: 1f16eb0af3db347773d0241ef001eb8ef510800b
+last_commit: 9aa7e55ed75c9bc831dbdd5a82e773ff4809125b
 items:
 - id: c-20261120-01
   found: '2026-11-20'
@@ -954,3 +954,29 @@ items:
   fix: 미스터리 템플릿에서는 배경음을 기본으로 깔아도 되나요, 아니면 05 처럼 빼고 넘길까요?
   status: resolved
   resolution: '2026-11-29 사용자: "배경음은 완성본을 보고 제가 판단합니다" — 기본은 넣지 않은 완성본, 사용자가 보고 판단. −18dB 는 켤 때의 기준(05 §0-5·mystery-archive STYLE 머리)'
+- id: c-20261129-01
+  found: '2026-11-29'
+  topic: 미스터리 템플릿 배경음 — AGENTS 표에 남은 곳
+  a:
+    file: AGENTS.md 표 '미스터리 역사 사건 파일 템플릿'
+    text: 배경음악 목소리보다 약 18dB 아래
+  b:
+    file: manual/05-style-matching.md §0-5 · styles/mystery-archive/STYLE.md 머리
+    text: 기본은 넣지 않은 완성본, −18dB 는 켤 때 기준 (2026-11-29 사용자)
+  current: b
+  why: 정기 검토 2026-11-29 모순 점검(변경분) — c-20261128-02 해소 때 AGENTS 표가 빠짐
+  fix: AGENTS 표를 '배경음은 기본 없음(완성본을 보고 사용자가 켬, 켤 때 약 18dB 아래)'로 고침
+  status: resolved
+- id: c-20261129-02
+  found: '2026-11-29'
+  topic: 방송사 원본 인용 길이 (권리)
+  a:
+    file: manual/09-market-daily.md:334 §3-5 권리표 · 09:139
+    text: broadcast 방송사·언론사 — 한 장면 20초 이내, 한 편 합계 60초 안팎
+  b:
+    file: manual/09-market-daily.md 2부 = 인사이트 · §5-00-1 2번 · 09:464
+    text: 한 구간 = 주장 하나 전체 — 11-27 에 20초·60초 기준을 대신함 (견본 20~40초)
+  current: unknown
+  why: 정기 검토 2026-11-29 모순 점검(변경분) — 권리표(영구 원칙 쪽)는 그대로인데 2부 문장은 '대신함'이라고 적음. 방송사 원본에도 '주장 하나 전체'가 적용되는지 불분명
+  fix: 방송사·언론사 원본도 '주장 하나 전체'(20초 넘어도 됨)로 할까요, 아니면 방송사는 §3-5 대로 20초·60초를 두고 '주장 하나 전체'는 본인·회사 공식 원본에만 적을까요?
+  status: open
