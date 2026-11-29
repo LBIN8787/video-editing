@@ -1,11 +1,11 @@
 # 체크리스트 — 20261128-market-deep-optics-earnings
 
-매뉴얼 v158 · 2026-11-30T05:42:01 · **통과**
+매뉴얼 v164 · 2026-11-30T08:03:33 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
 | G0 | MUST | 기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음) | ✅ |  |
-| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ✅ | manual/graph.json |
+| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ⚠️ | manual/graph.json |
 | G1 | MUST | topic_brief.json 있음 | ✅ | 01_research/topic_brief.json (schemas/topic_brief.schema.json) |
 | G1 | MUST | 브랜드(ai/market/curiosity) | ✅ | market |
 | G1 | MUST | 욕망·시청자 질문 | ✅ | AI 데이터센터의 다음 병목은 연결인가 — 12월 1일 마벨·크리도 실적에서 무엇을 보면 되나 |
@@ -95,7 +95,7 @@
 | G6 | 참고 | 무대 화면: 한꺼번에 보이는 것·글자·멈춘 박자 (한 화면 한 생각인지 눈으로, 04 §0-5) | ✅ | {} |
 | G6 | MUST | 싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초) | ✅ | {'within_0_5s': 1.0, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_m |
 | G6 | SHOULD | 납품 점검(음량 등) | ✅ | completed |
-| G6 | 참고 | 움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5) | ✅ | 변화 10.8/분 · 정지 0.49 |
+| G6 | 참고 | 움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5) | ✅ | 변화 12.0/분 · 정지 0.49 |
 | G6 | SHOULD | 최종 목소리 ElevenLabs | ✅ |  |
 | G7 | MUST | 제목 후보 3개 + 이유 | ✅ |  |
 | G7 | MUST | 썸네일 A/B/C + 점검 ok | ✅ |  |
