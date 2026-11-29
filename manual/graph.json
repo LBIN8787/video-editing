@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-30T00:42:16",
- "source_hash": "e2eb73d49967",
+ "generated": "2026-11-30T03:05:02",
+ "source_hash": "cca41254ab4c",
  "audit": {
   "date": "2026-11-29T13:21",
   "counts": {
@@ -796,8 +796,8 @@
   ]
  },
  "stats": {
-  "manual_version": 158,
-  "versions": 158,
+  "manual_version": 159,
+  "versions": 159,
   "reviews": 66,
   "rejects": 35,
   "passes": 31,
@@ -807,14 +807,14 @@
   "sections": 290,
   "must": 30,
   "auto": 41,
-  "intents": 458,
+  "intents": 462,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
   "code": 85,
   "terms": 144,
   "bans": 372,
-  "feedback": 356,
+  "feedback": 360,
   "topics": 4,
   "episodes": 63,
   "main_situations": 18,
@@ -1152,16 +1152,16 @@
      "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 `tint` 없이 무채색 — 렌더러가 시장 편은 `tint` 를 `grid` 로 바꿈), 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경"
     },
     {
+     "section": "sec:09§5-00-1",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **체크리스트 오른쪽은 비워 두지 않는다** (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 `g_skip: true`로 끄되, **끈 자리에는 그 체크리스트 전체가 말하는 것을 그림 하나(`pics` 한 개)로 보여 주고, 줄을 읽을 때마다 그 그림이 "
+    },
+    {
      "section": "sec:09§5-0-2",
      "theme": "emphasis",
      "pol": "-",
      "text": "- **원본 찾기:** 자막이 요청 제한(429)에 막히면 우회하지 않고, 그 영상의 소리만 받아 음성 인식으로 발언 시각을 찾는다(받은 소리는 작업 폴더에만, 공유·커밋 안 함). 사생활·소문이 섞인 방송은 쓰지 않는다."
-    },
-    {
-     "section": "sec:09§7",
-     "theme": "emphasis",
-     "pol": "-",
-     "text": "- **썸네일 후보는 서로 다른 스타일로 (작업 기준, 2026-11-22 사용자: \"저 b썸네일 스타일은 더 사용하지 마시고 썸네일도 여러 각기다른 스타일을 제시하세요\")** — 왜: 같은 배치에 사진만 바꾼 후보는 '테스트 및 비교'에서 배울 것이 없고, 고르는 사람에게도 차이가 안 보인다. 후보 3~4장은 배치부터 다르게: 사진형(`photo`, 어두"
     }
    ]
   },
@@ -4238,13 +4238,13 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "체크리스트 오른쪽은 비워 두지 않는다 (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끄되, 끈 자리에는 줄마다 그 줄을 그림으로 보여 주는 pics를 넣는다(줄의 낱말을 말하는 순간 등장 — 숫자 변화는 growth·drop, 몫은 waffle·share, 날짜는 pins·timeline, 조건은 cond, 목록은 lamps, 받침·어긋",
+   "text": "체크리스트 오른쪽은 비워 두지 않는다 (작업 기준, 2026-11-30 사용자: \"원래는 여기에 옆에 그림으로 표현하지 않았나요? 왜 이번에는 없죠?\"): 자동 아이콘이 뜻 없이 겹치면 g_skip: true로 끄되, 끈 자리에는 그 체크리스트 전체가 말하는 것을 그림 하나(pics 한 개)로 보여 주고, 줄을 읽을 때마다 그 그림이 한 칸씩 채워지게 한다. 그림 종류는 체크리스트의 뜻으로 고른다 — 받침과 어긋남·숫자와 단서는 두 칸 표(twocol), 받침과",
    "themes": [
     "emphasis"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:d3f92e01",
+   "tier_key": "ban:a14da2c1",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -4257,11 +4257,11 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "넘치면: 발언이 길어도 원본끼리 바로 붙이지 않는다. 발언 사이에는 반드시 의문에 답하는 설명이 온다. 해설 시간이 원본보다 길게 유지된다(견본: 발언 6분 / 전체 15분).",
+   "text": "넘치면: 발언이 길어도 원본끼리 바로 붙이지 않는다. 발언 사이에는 반드시 의문에 답하는 설명이 온다. 해설 시간이 원본보다 길게 유지된다(견본: 발언",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:f15f788b",
+   "tier_key": "ban:3d2596a2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -7520,7 +7520,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h196",
+   "section": "sec:feedback§h200",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -7540,7 +7540,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h311",
+   "section": "sec:feedback§h315",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -7557,7 +7557,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h404",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -7578,7 +7578,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h404",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -7597,7 +7597,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h400",
+   "section": "sec:feedback§h404",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -7617,7 +7617,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h515",
+   "section": "sec:feedback§h519",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -7637,7 +7637,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h573",
+   "section": "sec:feedback§h577",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -8490,9 +8490,10 @@
     151,
     152,
     153,
-    154
+    154,
+    158
    ],
-   "last_version": 154
+   "last_version": 158
   },
   {
    "id": "doc:10",
@@ -8629,9 +8630,10 @@
    "lines": 150,
    "versions": [
     155,
-    157
+    157,
+    158
    ],
-   "last_version": 157
+   "last_version": 158
   },
   {
    "id": "doc:17",
@@ -8664,7 +8666,7 @@
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 584,
+   "lines": 588,
    "versions": [
     83,
     84,
@@ -8735,9 +8737,10 @@
     154,
     155,
     156,
-    157
+    157,
+    158
    ],
-   "last_version": 157
+   "last_version": 158
   },
   {
    "id": "doc:README",
@@ -10977,7 +10980,6 @@
    "last_version": 147,
    "terms": [
     "term:zoomshot",
-    "term:share",
     "term:timeline",
     "term:skin-dark-doc",
     "term:skin-newsprint",
@@ -13434,7 +13436,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 48,
-   "end": 193,
+   "end": 197,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13444,29 +13446,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h194",
+   "id": "sec:feedback§h198",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h194",
+   "num": "h198",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 194,
-   "end": 195,
+   "line": 198,
+   "end": 199,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h196",
+   "id": "sec:feedback§h200",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h196",
+   "num": "h200",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 196,
-   "end": 310,
+   "line": 200,
+   "end": 314,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13477,43 +13479,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h311",
+   "id": "sec:feedback§h315",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h311",
+   "num": "h315",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 311,
-   "end": 397,
+   "line": 315,
+   "end": 401,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h398",
+   "id": "sec:feedback§h402",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h398",
+   "num": "h402",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 398,
-   "end": 399,
+   "line": 402,
+   "end": 403,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h400",
+   "id": "sec:feedback§h404",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h400",
+   "num": "h404",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 400,
-   "end": 514,
+   "line": 404,
+   "end": 518,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13524,15 +13526,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h515",
+   "id": "sec:feedback§h519",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h515",
+   "num": "h519",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 515,
-   "end": 537,
+   "line": 519,
+   "end": 541,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13541,29 +13543,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h538",
+   "id": "sec:feedback§h542",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h538",
+   "num": "h542",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 538,
-   "end": 539,
+   "line": 542,
+   "end": 543,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h540",
+   "id": "sec:feedback§h544",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h540",
+   "num": "h544",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 540,
-   "end": 570,
+   "line": 544,
+   "end": 574,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13573,29 +13575,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h571",
+   "id": "sec:feedback§h575",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h571",
+   "num": "h575",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 571,
-   "end": 572,
+   "line": 575,
+   "end": 576,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h573",
+   "id": "sec:feedback§h577",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h573",
+   "num": "h577",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 573,
-   "end": 584,
+   "line": 577,
+   "end": 588,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -21140,6 +21142,38 @@
    ],
    "themes": [
     "emphasis"
+   ],
+   "commit": {
+    "sha": "71449260e14d80fc86b7a9162e36122f06ee8ba9",
+    "subject": "매뉴얼 v158: 자동판 품질 저하 바로잡기 — 11-26 시장 세션의 빠진 코드·규칙 합침(원문+번역 자막 bite_pairs·쟁점판·썸네일 합친 판·같은 인물 다른 사진·3D 표시 위치·검토용 비공개는 재생목록 빼기), 체크리스트 끈 자리에 줄마다 그림, 장 표지 사진 표지·짧은 겹침, 시장 설명 화면 무채색, 판단·제작·검수 지시문",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "prompts/thumbnail.md",
+     "styles/3d-docu-motion/sets/dc-rack.html",
+     "ytflow/stages/cutaway3d.py",
+     "ytflow/stages/cutedit.py",
+     "ytflow/stages/edit10.py",
+     "ytflow/stages/graphics.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/syncqa.py",
+     "ytflow/stages/thumbnail.py",
+     "ytflow/stages/ytpublish.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:159",
+   "kind": "version",
+   "v": 159,
+   "date": "2026-11-30",
+   "label": "v159",
+   "summary": "장면표에 장면마다 연출 의도·근거·문제·보완·검수 체크·결과 칸(이전 영상은 근거의 견본으로만, 끼워 맞추지 않음) · 장면표 없이 렌더하지 않음 · 검수는 3초 간격 큰 프레임으로 장면별 체크 · 체크리스트 그림은 하나(뜻으로 고름: 두 칸 표·저울·달력 핀) — v158 '줄마다' 바로잡기",
+   "applied": [],
+   "themes": [
+    "intent"
    ]
   },
   {
@@ -31846,7 +31880,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h400",
+     "ref": "sec:feedback§h404",
      "kind": "manual"
     }
    ],
@@ -31882,7 +31916,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h400",
+     "ref": "sec:feedback§h404",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -43047,6 +43081,24 @@
      "status": "unreviewed",
      "note": "",
      "by": ""
+    },
+    {
+     "ref": "doc:09",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:16",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:feedback",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
     }
    ],
    "status": "unreviewed",
@@ -43547,6 +43599,43 @@
    "annotated": false
   },
   {
+   "id": "intent:5477e014",
+   "kind": "intent",
+   "quote": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "label": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    },
+    {
+     "ref": "fb:357",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:5477e014"
+   ],
+   "themes": [],
+   "ann_key": "intent:5477e014",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:5647a640",
    "kind": "intent",
    "quote": "영상의 검은화면에서 멈추는 그 넘어가는 부분도 좀 어색해요",
@@ -43676,6 +43765,32 @@
    "annotated": false
   },
   {
+   "id": "intent:a2506254",
+   "kind": "intent",
+   "quote": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "label": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:360",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:a2506254"
+   ],
+   "themes": [],
+   "ann_key": "intent:a2506254",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:be42e015",
    "kind": "intent",
    "quote": "배경화면 색도 좀 그라데이션도 별로고 마음에 안드네요 자동으로 만든것들이요 광학도 포하해서요",
@@ -43711,6 +43826,61 @@
      "by": ""
     }
    ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:f3915733",
+   "kind": "intent",
+   "quote": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "label": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:359",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:f3915733"
+   ],
+   "themes": [],
+   "ann_key": "intent:f3915733",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:fd56bdec",
+   "kind": "intent",
+   "quote": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하라 하지 않았나요? 그리고 이를 위해서 여러 타입과 축을 나눈게 제 의도인데 각 상황에 맞추어 편집하게 하는 것인데 지금 보면 상황에 맞추기 보단 이전에 한걸 끼워맞추기 급급합니다. 각 장면의 연출의도와 개선점과 보완점을 적고 체크하고 검수 할 수 있도록 하세요",
+   "label": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:358",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:fd56bdec"
+   ],
+   "themes": [
+    "background",
+    "intent"
+   ],
+   "ann_key": "intent:fd56bdec",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
    "status": "unreviewed",
    "annotated": false
   },
@@ -44559,7 +44729,6 @@
    "mentioned_in": [
     "sec:05§0-10",
     "sec:05§2",
-    "sec:09§5-00-1",
     "sec:09§5-1",
     "sec:10§h83",
     "sec:10§5",
@@ -47159,7 +47328,7 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h515",
+    "sec:feedback§h519",
     "ver:21",
     "ver:34",
     "code:ytflow/stages/hybrid.py:1793",
@@ -49897,7 +50066,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h400",
+    "sec:feedback§h404",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -50049,10 +50218,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h196",
-    "sec:feedback§h400",
-    "sec:feedback§h540",
-    "sec:feedback§h573",
+    "sec:feedback§h200",
+    "sec:feedback§h404",
+    "sec:feedback§h544",
+    "sec:feedback§h577",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -50477,10 +50646,10 @@
     "sec:10§4",
     "sec:12§0-1",
     "sec:16§0",
-    "sec:feedback§h196",
-    "sec:feedback§h400",
-    "sec:feedback§h540",
-    "sec:feedback§h573",
+    "sec:feedback§h200",
+    "sec:feedback§h404",
+    "sec:feedback§h544",
+    "sec:feedback§h577",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -50643,7 +50812,7 @@
     "sec:09§6",
     "sec:09§h728",
     "sec:10§4",
-    "sec:feedback§h196",
+    "sec:feedback§h200",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -61036,6 +61205,121 @@
    "repo_label": "메인(공통)",
    "intent": "intent:48a6d7b2",
    "tier_key": "fb:48a6d7b2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:357",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "label": "근거없이 그냥 막 이전에 있던거 끼워맞추기에 급급했던거 아닌가요?",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:5477e014",
+   "tier_key": "fb:5477e014",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:358",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하라 하지 않았나요? 그리고 이를 위해서 여러 타입과 축을 나눈게 제 의도인데 각 상황에 맞추어 편집하게 하는 것인데 지금 보면 상황에 맞추기 보단 이전에 한걸 끼워맞추기 급급합니다. 각 장면의 연출의도와 개선점과 보완점을 적고 체크하고 검수 할 수 있도록 하세요",
+   "label": "제가 분명 영상제작을 할 때는 그 근거와 왜 필요한지 등등을 바탕으로 기승전결이랑 메뉴얼 템플릿 등을 작성하",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "background",
+    "intent"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:fd56bdec",
+   "tier_key": "fb:fd56bdec",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "id": "fb:359",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "label": "여기 글씨도 겹치고 이 장면에서 왜 그림이 상자인거죠? 검수 제대로 안하는거같은데요",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:f3915733",
+   "tier_key": "fb:f3915733",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:360",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "label": "그런데 이 카드장면에서 화살표? 가 너무 뭉개지고 이상한데 검수 제대로 했나요?",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:a2506254",
+   "tier_key": "fb:a2506254",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -97835,52 +98119,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h194",
+   "t": "sec:feedback§h198",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h196",
+   "t": "sec:feedback§h200",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h311",
+   "t": "sec:feedback§h315",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h398",
+   "t": "sec:feedback§h402",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h400",
+   "t": "sec:feedback§h404",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h515",
+   "t": "sec:feedback§h519",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h538",
+   "t": "sec:feedback§h542",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h540",
+   "t": "sec:feedback§h544",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h571",
+   "t": "sec:feedback§h575",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h573",
+   "t": "sec:feedback§h577",
    "kind": "contains"
   },
   {
@@ -102450,6 +102734,30 @@
    ]
   },
   {
+   "s": "ver:158",
+   "t": "doc:09",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:158",
+   "t": "doc:16",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:158",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -103930,6 +104238,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:159",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -104752,6 +105065,21 @@
   {
    "s": "intent:0c6a73ee",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "fb:358",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "intent:fd56bdec",
+   "t": "theme:intent",
    "kind": "about"
   },
   {
@@ -106766,7 +107094,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h400",
+   "t": "sec:feedback§h404",
    "kind": "quoted_in"
   },
   {
@@ -108055,6 +108383,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:f3915733",
+   "t": "fb:359",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:f0ca1667",
    "t": "ver:36",
    "kind": "interpreted_in"
@@ -108263,6 +108596,11 @@
    "s": "intent:3a39b622",
    "t": "theme:depth",
    "kind": "about"
+  },
+  {
+   "s": "intent:a2506254",
+   "t": "fb:360",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:bf4d0411",
@@ -108487,6 +108825,16 @@
   {
    "s": "intent:d6c12d25",
    "t": "fb:252",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:5477e014",
+   "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:5477e014",
+   "t": "fb:357",
    "kind": "quoted_in"
   },
   {
@@ -115867,6 +116215,36 @@
   {
    "s": "fb:356",
    "t": "intent:48a6d7b2",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:357",
+   "t": "intent:5477e014",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:358",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "fb:358",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
+   "s": "fb:358",
+   "t": "intent:fd56bdec",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:359",
+   "t": "intent:f3915733",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:360",
+   "t": "intent:a2506254",
    "kind": "quoted_as"
   }
  ]
