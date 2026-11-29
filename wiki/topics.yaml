@@ -1,0 +1,67 @@
+# 위키 주제 등록부 — 페이지 하나 = 주제 하나 (wiki/README.md)
+# 2026-11-30 사용자: "광학이 중요하다고 누가 말했다 > 왜 중요한지 사실인지 숫자로 따질수도 있지만 공학적 기술적으로도 따질 수 있음 등등 다각화로 뻗어나갈 수 있었으면 … 하나의 거대한 llm wiki같은 느낌으로"
+#
+# slug: 파일 이름 (wiki/topics/<slug>.md) · title: 페이지 제목 · aliases: 이 낱말이 들어간 영상 줄·장부 줄을 자동으로 모음 (소문자 비교)
+# related: 이어지는 다른 주제 slug · 새 주제는 여기에 한 줄 더하고 `python -m ytflow wiki build`
+topics:
+  - slug: optics
+    title: 광학 연결 (광 트랜시버·CPO·스케일업 광학)
+    aliases: [광학, 광 트랜시버, 트랜시버, cpo, optics, optical, 레이저, eml, 인듐인, 마벨, 루멘텀, 코히런트, 크리도, 시에나, 구리 vs 광, 스케일업]
+    related: [power, ai-capex, compute-shortage]
+  - slug: hbm
+    title: HBM (고대역폭 메모리)
+    aliases: [hbm, 고대역폭, 베이스 다이, 커스텀 hbm]
+    related: [memory-cycle, memory-lta, korea-chips]
+  - slug: memory-cycle
+    title: 메모리 사이클 (D램·낸드 가격과 수급)
+    aliases: [d램, 디램, dram, 낸드, nand, 메모리 값, 메모리 가격, 계약가, 현물가, 마이크론, micron, 샌디스크, 키옥시아, 수급 균형]
+    related: [hbm, memory-lta, korea-chips]
+  - slug: memory-lta
+    title: 메모리 장기공급계약 (LTA)
+    aliases: [장기공급계약, 장기계약, lta, 약정 물량, 선급금]
+    related: [memory-cycle, hbm]
+  - slug: power
+    title: AI 데이터센터 전력
+    aliases: [전력, 발전량, gw, 기가와트, 송전, 변압기, 인허가, 전기 기술자, power, grid]
+    related: [ai-capex, optics, compute-shortage]
+  - slug: ai-capex
+    title: AI 설비투자 (빅테크 capex·데이터센터 투자)
+    aliases: [설비투자, capex, 데이터센터 투자, 하이퍼스케일러, 빅테크 투자, 감가상각, roi]
+    related: [power, ai-credit, neocloud]
+  - slug: ai-credit
+    title: AI 에 돈을 대는 빚 (회사채·CDS·사모 대출)
+    aliases: [회사채, cds, 가산금리, 사모 대출, private credit, 빚, 차입, 신용, 채권시장]
+    related: [ai-capex, fed-rates, openai-funding]
+  - slug: nvidia-financing
+    title: 엔비디아 순환 금융·고객 집중
+    aliases: [순환 금융, circular, 매출채권, 고객 집중, 10-q, 백스톱, backstop]
+    related: [ai-capex, neocloud, openai-funding]
+  - slug: openai-funding
+    title: 오픈AI·앤트로픽의 돈 (약정·상장·값)
+    aliases: [오픈ai, openai, 앤트로픽, anthropic, 약정, 상장, ipo, 올트먼, 아모데이]
+    related: [ai-credit, nvidia-financing, ai-capex]
+  - slug: neocloud
+    title: 네오클라우드 (코어위브·네비우스 등)
+    aliases: [네오클라우드, 코어위브, coreweave, 네비우스, nebius, gpu 임대]
+    related: [nvidia-financing, ai-credit]
+  - slug: compute-shortage
+    title: "'컴퓨트가 모자라다'는 무엇이 모자란 것인가"
+    aliases: [컴퓨트, compute, gpu 부족, 칩 부족, 병목]
+    related: [optics, power, hbm]
+  - slug: korea-chips
+    title: 한국 반도체 주식 (하이닉스·삼성·코스피 쏠림)
+    aliases: [sk하이닉스, 하이닉스, 삼성전자, 코스피, kospi, 외국인 순매도, 사이드카]
+    related: [hbm, memory-cycle, fed-rates]
+  - slug: fed-rates
+    title: 연준·금리 (AI 트레이드의 돈줄)
+    aliases: [연준, fomc, 금리, 기준금리, 파월, 국채, 10년물, 한국은행]
+    related: [ai-credit, korea-chips]
+  - slug: export-controls
+    title: 반도체 수출 통제·미중
+    aliases: [수출 통제, 수출통제, bis, 상무부, 중국 판매, 화웨이, huawei, 미중]
+    related: [korea-chips, compute-shortage]
+
+# 같은 사람의 다른 한글 표기 → 하나로 (사람 페이지가 둘로 갈라지지 않게)
+people_aliases:
+  스콧 베센트: 스콧 베선트
+  젠슨 황 (당시 CEO): 젠슨 황

@@ -32,7 +32,7 @@
 2. `python -m ytflow yt-publish <프로젝트> --at none --privacy private` — 비공개, 예약 없음.
 2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적습니다. 사용자가 예약을 요청하면 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"` 로 바꿉니다(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침). 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적습니다.
 3. 몇 분 뒤 `git pull` 로 `05_edit/youtube_publish.json`(영상 주소·경고) 확인.
-3-1. **우리 영상 색인 갱신:** `python -m ytflow video-index build` → `inbox/research/our-videos.{md,json}` 을 이 편의 업로드 기록과 함께 커밋합니다(다음 훑기·제작이 이 편의 사실·해석을 소스로 씀).
+3-1. **우리 영상 색인·채널 위키 갱신:** `python -m ytflow video-index build` → `python -m ytflow wiki build` 뒤, 이 편이 다룬 주제 페이지(`wiki/topics/<slug>.md`)의 **본문을 키웁니다**(wiki/README.md '언제 누가 키우나'): 누가 말했나 표에 이번 편의 주장 행 · 이번 편이 판 축의 상태와 알게 된 것 · 이 검수에서 고친 것·틀린 해석은 '체크할 점'으로 · 이번 편이 남긴 질문은 '열린 질문'으로 · 새 주제면 `wiki/topics.yaml` 에 더하고 다시 build · 원본 발언자의 사람 페이지에 입장·바뀐 기록. `inbox/research/our-videos.*`·`wiki/` 를 업로드 기록과 함께 커밋합니다.
 4. 기록: 인사이트형이면 판단을 가져온 원본마다 `python -m ytflow insights --mark <원본 영상id> made --our <우리 유튜브 id>`(공개→우리 업로드 걸린 날) · 레이더 원본이면 `python -m ytflow radar --mark <영상id> made` · `inbox/research/deep-topics.md` 의 그 후보 상태 '만듦' · `channels/ch-market-daily/episodes.md` 한 줄 → 커밋해 main 에 push.
 
 ## 3. 보류 → 올리지 않음
