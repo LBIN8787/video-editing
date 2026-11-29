@@ -26,6 +26,7 @@
 3-2. **시청자 질문 (2026-11-29 사용자: "유튜브 댓글을 확인허고 시청자들이 오해하거나 헷갈리는 점 의문점 등을 주제로 활용해줘", manual/09 §3-0-4):** `python -m ytflow viewer-q --search "<오늘 쌓은 주제 검색어>"`(주제가 여럿이면 `--search` 를 여러 번, 가장 많이 쌓인 주제 2~3개) → `inbox/viewer-questions/<오늘>.md`. 댓글을 🔀 오해 / 🌀 헷갈림 / ❓ 의문 / 기타로 나눠 `inbox/viewer-questions/ledger.md` 에 우리 말로 한 줄씩 적습니다(형식은 그 파일 머리말, 감정·조롱은 적지 않음, 작성자 없음). 이미 쌓던 주제의 빠진 고리면 그 주제의 `## 쌓인 단서` 에 `❓ 시청자 질문 — 한 줄` 로도 더하고, 크고 1차 출처로 답할 수 있으면 deep-topics 표에 새 줄(질문형)로 올립니다. 답은 1차 출처로 확인한 뒤에만 단정합니다.
 3-3. **이어 뻗기 (2026-11-29 사용자: "이전 영상들에서 나온 주제들이나 언급 이런걸 심층적으로 다뤄줘 … 자연스레 뻗어 갈 수 있도록", manual/09 §3-0-5):** 최근 7일 `projects/*-market-deep-*/02_script/hybrid.json` 가운데 `inbox/research/branches.md` 에 아직 없는 편을 읽습니다. 누군가 '중요·병목·모자람·지켜봐야'를 말하고 근거를 파지 않은 주장을, 지난 편과 다른 축(⚙️ 공학·물리 / 🏛️ 시장 구조·원리 / 📜 제도 / 🕰️ 역사 / 🔗 공급망)의 후보로 장부에 적습니다(형식은 장부 머리말). 오늘 확인한 소식이 장부의 후보에 숫자·발언을 붙이면 그 후보에 날짜와 한 줄을 더합니다.
 4. 영상 신호 점검(§1-2 의 2-2)·월요일 태그 조사(2-3)·SAVE·뉴스레터 단서(§1-1)는 그대로 합니다.
+4-1. `python -m ytflow video-index build` — 우리 영상 색인을 새로 만들고 아래 커밋에 `inbox/research/our-videos.{md,json}` 을 함께 넣습니다. 쌓은 이야기가 지난 편과 이어지면(같은 사람·같은 숫자) deep-topics 줄 끝에 `↔ <지난 프로젝트>` 를 붙입니다.
 5. 커밋: `projects/<YYYYMMDD>-market-daily/01_research/`·`inbox/research/deep-topics.md`·`inbox/signals/log.md`·`inbox/insights/`·`inbox/viewer-questions/ledger.md`·`inbox/research/branches.md` 만. **렌더·yt-pack·yt-publish 를 하지 않습니다.**
 6. 보고(LOCAL_RESULT.md) 첫 줄: `시장 <날짜>: 쌓음 — <주제 n개에 더함, 새 주제 m개>`. 그 아래 가장 많이 쌓인 주제 3개(번호·질문·쌓인 날 수)와 인사이트 ① 영상 후보 상위 2개(주제 질문·누가) — 감시 작업이 다음 차례에 읽습니다.
 
