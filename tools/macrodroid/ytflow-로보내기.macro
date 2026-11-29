@@ -1,0 +1,58 @@
+{
+ "macroExportVersion": 1,
+ "macro": {
+  "m_name": "ytflow 로 보내기",
+  "m_enabled": true,
+  "m_completed": true,
+  "m_GUID": 0,
+  "aiGenerated": 1,
+  "m_category": "ytflow",
+  "m_description": "다른 앱에서 링크를 MacroDroid 로 공유하면 한 줄 메모를 묻고, 메모와 링크를 본인 Gmail 로 [링크메모] 제목으로 보낸다.",
+  "m_triggerList": [
+   {
+    "m_classType": "ShareTextTrigger",
+    "m_SIGUID": 0,
+    "textToCheck": "http",
+    "matchOption": 1,
+    "ignoreCase": true
+   }
+  ],
+  "m_actionList": [
+   {
+    "m_classType": "SetVariableAction",
+    "m_SIGUID": 0,
+    "m_variable": {
+     "m_name": "memo",
+     "m_type": 2,
+     "isLocalVar": true
+    },
+    "m_userPrompt": true,
+    "m_userPromptTitle": "ytflow 메모",
+    "m_userPromptMessage": "한 줄 메모 (#시장 #AI #호기심 #역사 #시사 #레퍼)",
+    "m_userPromptShowCancel": true,
+    "m_userPromptStopAfterCancel": true,
+    "m_userPromptEmptyAtStart": true
+   },
+   {
+    "m_classType": "SendEmailAction",
+    "m_SIGUID": 0,
+    "m_emailAddress": "YOUR_GMAIL@gmail.com",
+    "m_subject": "[링크메모]",
+    "m_body": "{lv=memo}\n{shared_text}",
+    "sendOption": 0,
+    "useHtml": false
+   }
+  ],
+  "localVariables": [
+   {
+    "m_name": "memo",
+    "m_type": 2,
+    "m_stringValue": "",
+    "isLocalVar": true
+   }
+  ]
+ },
+ "globalVariables": [],
+ "userIcons": null,
+ "aiFeedback": "ytflow 소재 수집용 (docs/80). 받는 주소를 본인 Gmail 로 확인하세요."
+}
