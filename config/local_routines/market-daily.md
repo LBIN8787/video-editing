@@ -84,7 +84,7 @@
    - **올릴 썸네일은 자동으로 고릅니다** (manual/09 §7-1 ⑦, 2026-11-20 사용자): `thumbnail` 단계가 A/B/C 에 근거 점수를 매겨 `05_edit/thumbnail_pick.json` 을 남기고, `yt-publish` 가 기본으로 그것을 올립니다. `thumbnail_pick.json` 도 기획 문서와 함께 커밋해야 Actions 가 읽습니다. 보고에 고른 썸네일과 점수 이유 한 줄, Studio '테스트 및 비교'에 넣을 나머지 둘을 적습니다.
 4. **묶음·보관**: `yt-pack` → `upload` → `channels/ch-market-daily/episodes.md` 한 줄 → `check <프로젝트>` → 기획 문서만 커밋해 main 에 푸시.
    큰 파일(영상·음성·그림)은 git 에 넣지 않습니다. 실행기가 끝난 뒤 Google Drive `영상/<프로젝트>/` 로 옮깁니다.
-5. **유튜브 올리기** (docs/24): `yt-publish <프로젝트> --dry-run` 으로 제목·예약 시각·재생목록 확인 → `yt-publish <프로젝트>`. 몇 분 뒤 `git pull` 해서 `05_edit/youtube_publish.json`(영상 주소·경고) 확인. Actions 실패·비밀값 없음이면 보고만.
+5. **유튜브 올리기** (docs/24) — **끝나는 즉시 비공개, 예약 없음** (2026-11-29 사용자: "앞으로 예약대신 작업 끝나는 즉시 우선 비공개로 올리세요 비공개로 올린 뒤 제가 한번 보고나서 이후에 예약으로 바꿔달라고 하겠습니다."): `yt-publish <프로젝트> --dry-run --at none --privacy private` 으로 제목·재생목록과 private·publishAt null 확인 → `yt-publish <프로젝트> --at none --privacy private`. 보고에 '비공개로 올림 — 보시고 예약 시각 알려 주세요'와 추천 시각. 사용자가 예약을 요청하면 그때 `yt-publish <프로젝트> --update-meta --at <시각>`. 몇 분 뒤 `git pull` 해서 `05_edit/youtube_publish.json`(영상 주소·경고) 확인. Actions 실패·비밀값 없음이면 보고만.
 
 - **올리기 전 종합 검수 (manual/09 §9-1, 2026-11-21 사용자):** 렌더 뒤 `python -m ytflow preflight <프로젝트>` → `05_edit/preflight_frames.jpg` 를 직접 보고 → `--looked`. 실패하면 고치고 다시 렌더. `yt-publish` 는 이것 없이 새 영상을 올리지 않습니다. 인사이트는 그 주의 큰 이슈까지 넓게 모으고 주장마다 검증 한 줄(받치는 사실·어긋나는 사실·판정), 한쪽에 기울지 않게(§3-4).
 
