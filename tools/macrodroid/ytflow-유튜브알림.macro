@@ -1,0 +1,47 @@
+{
+ "macroExportVersion": 1,
+ "macro": {
+  "m_name": "ytflow 유튜브알림 전달",
+  "m_enabled": true,
+  "m_completed": true,
+  "m_GUID": 0,
+  "aiGenerated": 1,
+  "m_category": "ytflow",
+  "m_description": "유튜브 앱의 구독 채널 새 영상 알림을 본인 Gmail 로 [유튜브알림] 제목으로 보낸다. 댓글·좋아요·실시간 채팅 알림은 뺀다.",
+  "m_triggerList": [
+   {
+    "m_classType": "NotificationTrigger",
+    "m_SIGUID": 0,
+    "m_option": 0,
+    "m_packageNameList": [
+     "com.google.android.youtube"
+    ],
+    "m_applicationNameList": [
+     "YouTube"
+    ],
+    "separateTitleAndMessage": true,
+    "matchOptionTitle": 0,
+    "matchOptionMessage": 3,
+    "messageContent": "댓글|답글|좋아요|실시간 채팅|추천|comment|replied|liked|Premium|프리미엄",
+    "enableRegex": true,
+    "ignoreCase": true,
+    "m_ignoreOngoing": true,
+    "m_supressMultiples": true
+   }
+  ],
+  "m_actionList": [
+   {
+    "m_classType": "SendEmailAction",
+    "m_SIGUID": 0,
+    "m_emailAddress": "YOUR_GMAIL@gmail.com",
+    "m_subject": "[유튜브알림]",
+    "m_body": "{not_app_name} | {not_title} | {notification}",
+    "sendOption": 0,
+    "useHtml": false
+   }
+  ]
+ },
+ "globalVariables": [],
+ "userIcons": null,
+ "aiFeedback": "ytflow 소재 수집용 (docs/80). 받는 주소를 본인 Gmail 로 확인하세요."
+}

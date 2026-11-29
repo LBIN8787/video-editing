@@ -36,6 +36,23 @@
 - 메모(`[링크메모]`·`[주제메모]`)는 **선택**입니다. 보내면 관심 신호로 먼저 보지만, 없어도 위 알림·뉴스레터·RSS·레이더만으로 후보가 나옵니다.
 - 사람이 하는 판단은 그대로 둡니다: 호기심 D1(후보 고르기), 공개 전 제목·썸네일 승인.
 
+## 0-2. 바로 설치 — 공식 빌더로 만든 매크로 4개 (2026-11-29)
+
+MacroDroid 는 Claude·ChatGPT 용 **공식 매크로 빌더 커넥터**(`https://remote.macrodroid.com/mcp`, 인증 없음)를 제공합니다 — 기능 목록 → 스키마 → **검증** → 링크 공유 4단계. GPT 가 만들었다는 매크로도 이 길(ChatGPT 의 MacroDroid 플러그인)로 만들어 **링크로 휴대폰에 보낸 것**이라 저장소에는 남지 않았던 것으로 보입니다(링크는 7일 뒤 만료). 이번에는 같은 빌더로 만들고 **원본을 저장소에 둡니다**: `tools/macrodroid/`.
+
+| 매크로 | 파일 | 트리거 → 동작 | 검증 |
+|---|---|---|---|
+| ytflow X알림 전달 | `tools/macrodroid/ytflow-X알림.macro` | X(`com.twitter.android`) 알림, 내 계정 활동(좋아요·팔로우 등) 제외 → `[X알림]` 메일 | VALID |
+| ytflow 유튜브알림 전달 | `ytflow-유튜브알림.macro` | YouTube(`com.google.android.youtube`) 알림, 댓글·좋아요·채팅 제외 → `[유튜브알림]` | VALID |
+| ytflow 뉴스알림 전달 | `ytflow-뉴스알림.macro` | Investing.com(`com.fusionmedia.investing`) 알림, 광고·이벤트 제외 → `[뉴스알림]` (앱은 트리거에서 더 고를 수 있음) | VALID |
+| ytflow 로 보내기 | `ytflow-로보내기.macro` | 공유 메뉴(`http` 포함) → 한 줄 메모 묻기 → `[링크메모]` | VALID |
+
+- 본문은 `{not_app_name} | {not_title} | {notification}` — **지금 빌더 스키마는 매직 텍스트를 중괄호로 씁니다**("Magic text uses CURLY braces"). 수집 코드는 `앱 | 제목 | 내용` 세 칸이면 어느 표기든 읽습니다.
+- **받는 주소는 `YOUR_GMAIL@gmail.com` 자리표시자**입니다(개인 주소를 외부 빌더·공유 링크에 싣지 않으려고). 가져온 뒤 동작 '이메일 보내기'의 받는 사람을 본인 Gmail 로 한 번 바꿉니다. 본인 주소로 다시 만들려면 `python tools/macrodroid/build_macros.py <주소>` → `md_mcp.py validate_macrodroid_macro`·`share_macrodroid_macro`.
+- 가져온 매크로는 **꺼진 상태**로 들어옵니다 — 확인하고 켭니다. 처음 켤 때 MacroDroid 가 알림 접근·Gmail 권한을 묻습니다.
+- SAVE 매크로(M0)는 패키지 이름을 확인하지 못해 새로 만들지 않았습니다(§1 처럼 본문만 고침).
+- 휴대폰에서 매크로를 직접 고치려면 MacroDroid 편집기의 **AI Assistant → Update in Claude/ChatGPT** 도 됩니다(원본은 그대로 두고 새 매크로로).
+
 ## 1. 검수 — 지금 도는 SAVE 매크로 (M0)
 
 **GPT 가 만들었다는 매크로·플러그인을 찾아본 곳 (2026-11-29, 없음):** 이 저장소의 모든 로컬·원격 브랜치(`git fetch --all` 뒤) 파일 이름·내용, 작업 트리 미추적 파일 168개, `D:\ytflow` 의 다른 작업 트리 전부, Google Drive `ytflow`, Gmail(첨부 `.macro`·'MacroDroid'), Codex(GPT) 설치 플러그인·스킬(`~/.codex/plugins`, 직접 만든 앱 5개 포함), Claude 플러그인, 최근 Codex 대화 기록. MacroDroid 를 다루는 파일은 원래 있던 SAVE 문서 5개뿐이었습니다. → 저장이 안 됐거나(커밋·push 전), 휴대폰 안에만 있습니다. §6 처럼 내보내면 검수합니다.
