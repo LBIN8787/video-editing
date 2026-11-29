@@ -154,3 +154,25 @@ MacroDroid 는 Claude·ChatGPT 용 **공식 매크로 빌더 커넥터**(`https:
 - `tests/test_phone_macros.py` 14개 — 네트워크·실제 메일 없이. `python -m unittest discover -s tests` 64개 통과(2026-11-29).
 
 출처: [Trigger: Notification](https://macrodroidforum.com/wiki/index.php/Trigger:_Notification) · [Trigger: Text Shared to MacroDroid](https://macrodroidforum.com/wiki/index.php/Trigger:_Text_Shared_to_MacroDroid) · [Action: HTTP Request](https://macrodroidforum.com/wiki/index.php/Action:_HTTP_Request) · [Trigger: Webhook (URL)](https://macrodroidforum.com/wiki/index.php/Trigger:_Webhook_(URL)) · [Trigger: Screen content](https://macrodroidforum.com/wiki/index.php/Trigger:_Screen_content) · [Action: Read Screen Contents](https://macrodroidforum.com/wiki/index.php/Action:_Read_Screen_Contents) · [Trigger: Screenshot Content](https://macrodroidforum.com/wiki/index.php/Trigger:_Screenshot_Content) · [magic text](https://macrodroid-wiki.pages.dev/wiki/magic_text/intro). 비공식 위키이며, 매직 텍스트 이름은 앱 버전마다 달라질 수 있어 `…` 목록에서 고르는 것을 기준으로 삼았습니다.
+
+## 8. 템플릿 스토어 분석 (2026-11-29, `templates.macrodroid.com` 웹판 검색)
+
+사용자 요청: *"매크로 드로이드 안의 템플릿에서 쓸만한 기능도 있는지 분석해주세요"*. 검색어 30여 개(알림 전달·알림 기록·RSS·유튜브·X·텔레그램·공유·클립보드·구글 시트·웹훅·AI·요약·키워드·뉴스 등)로 공개 템플릿을 훑고, 각 템플릿의 트리거·동작을 열어 보았습니다.
+
+| 템플릿 (id) | 하는 일 | 판단 |
+|---|---|---|
+| WhatsApp notification forwarder (31636) | 알림 → 이메일 | 우리 M1·M4·M5 와 같은 모양 — **이미 씀**. 새로 가져올 것 없음 |
+| Keyword Notification Filter (19872) | 모든 앱 알림에서 `키워드1\|키워드2` 만 골라 소리 | **아이디어만 씀** — 뉴스 알림 트리거의 '포함' 정규식으로 관심 낱말(종목·CEO 이름)만 보내게 좁힐 수 있음. 지금은 '제외' 정규식만 씀 |
+| Notification Log / DroidLog / Logger Pro (4583·29728·30471) | 알림을 날짜별 txt 로 기록 | **보류** — 메일이 실패할 때의 백업으로는 쓸 만하지만, 휴대폰에 파일이 쌓이고 PC 로 옮길 길이 따로 필요. 지금 Gmail 길이 잘 돎 |
+| Toss 입금 알림 → 구글 시트 (24840)·Lulo Bank (30073) | 알림 → `HttpRequest` 로 시트에 한 줄 | **쓰지 않음** — 같은 일을 Gmail 길이 이미 함. 시트 웹앱 주소(사실상 비밀)를 휴대폰에 둬야 함 |
+| AI WhatsApp Reply (30430) | 알림 → **기기 안 Gemini Nano**(`AiLlmQueryAction`) → 답장 | **후보** — 같은 동작으로 뉴스 알림을 휴대폰에서 먼저 '시장/AI/시사/잡음'으로 가르거나 잡음(연예·스포츠·광고)을 버릴 수 있음. 기기 안 모델이라 비용 0, 다만 기기가 Gemini Nano 를 지원해야 함. 지금은 수집 코드의 낱말 분류로 충분 → 잡음이 많아지면 도입 |
+| RSS 읽기 (20433)·MD forum RSS track (14490) | `HttpRequest` 로 RSS 받아 알림 | **쓰지 않음** — RSS 는 PC 정기 수집(`newsletters rss`)이 이미 함 |
+| Infinite Clipboard (23587) | 클립보드 기록·키워드 검색 | 쓰지 않음 — 공유 메뉴 매크로(M2)가 더 짧음 |
+| Share Text to Google Maps (32357) | 공유 메뉴 → 다른 앱 | M2 와 같은 트리거(`ShareTextTrigger`) — 구조 확인용 |
+| 웹훅·원격 조종 (22973·12667·24102) | 웹 주소로 휴대폰 조작 | **쓰지 않음** — 공식 `AI Tool (MCP)` 트리거·원격 제어가 더 안전함(비밀 주소 하나, 재발급 가능) |
+| 유튜브 광고 건너뛰기·영상 내려받기 (383·14348·270·1260) | 화면 조작·제3자 다운로드 사이트 | **쓰지 않음** — 앱·사이트 약관, 저장소 규칙(우회 금지·권리) |
+
+결론
+- 템플릿 스토어에는 **우리 목적(소재를 모아 저장소로)에 바로 맞는 것이 더 없습니다.** 가장 가까운 것(알림 → 이메일)은 이미 공식 빌더로 만든 M1·M4·M5 와 같습니다.
+- 가져올 만한 기법은 둘: ① 트리거의 **'포함' 키워드 정규식**(관심 낱말만 보내기), ② **기기 안 AI(`AiLlmQueryAction`, Gemini Nano)로 알림을 먼저 가르기**. 둘 다 잡음이 늘었을 때 켜는 선택지로 둡니다.
+- 원격 제어(remote.macrodroid.com)를 켰으니, 공유 링크 페이지의 **'Send to my phone'** 으로 PC 에서 매크로를 휴대폰에 바로 보낼 수 있습니다(로그인 필요, 꺼진 상태로 도착).
