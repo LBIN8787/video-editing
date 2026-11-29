@@ -42,7 +42,17 @@ def gmail_query(config: dict) -> str:
     senders = sorted({sender for source in config["sources"] if source.get("status") != "blocked"
                       for sender in source.get("match", [])})
     terms = " ".join(f'from:"{sender}"' for sender in senders)
-    return f'newer_than:2d in:anywhere -in:trash -in:sent {{label:뉴스레터 {terms}}}'
+    # 휴대폰 MacroDroid 메일(본인이 보냄 → SENT 라벨)도 같은 수집에 태운다 (2026-11-29, docs/80).
+    # 예전 `-in:sent` 는 이 메일들을 빼 버렸다. 뉴스레터는 from: 으로 이미 남의 주소만 잡히므로 빼도 같다.
+    phone = " ".join(f'subject:"[{t}]"' for t in phone_tags(config))
+    return f'newer_than:2d in:anywhere -in:trash {{label:뉴스레터 {terms} {phone}}}'.replace("  ", " ")
+
+
+def phone_tags(config: dict) -> list[str]:
+    """제목으로만 알아보는(보낸 사람 = 본인) 휴대폰 매크로 메일의 제목 낱말."""
+    return sorted({t for source in config["sources"] if not source.get("match") and source.get("subject")
+                   and source.get("status") != "blocked"
+                   for t in re.findall(r"[0-9A-Za-z가-힣]+알림|[0-9A-Za-z가-힣]+메모", source["subject"])})
 
 
 def phone_query(config: dict) -> str:
@@ -51,9 +61,7 @@ def phone_query(config: dict) -> str:
     뉴스레터 검색식은 `-in:sent` 라 본인이 보낸 메일이 빠진다. 이 메일들은 docs/36 §8-3 처럼
     본문을 raw JSON 으로 받아 `python -m ytflow newsletters ingest … --no-resolve` 로 넣는다.
     """
-    tags = sorted({t for source in config["sources"] if not source.get("match") and source.get("subject")
-                   and source.get("status") != "blocked"
-                   for t in re.findall(r"[0-9A-Za-z가-힣]+알림|[0-9A-Za-z가-힣]+메모", source["subject"])})
+    tags = phone_tags(config)
     terms = " OR ".join(f'subject:"[{t}]"' for t in tags)
     return f"newer_than:2d in:anywhere -in:trash ({terms})"
 
@@ -92,12 +100,13 @@ def ingest_exports(directory: Path, config: dict, label_id: str) -> dict:
         sender = parseaddr(mail["sender"])[1]
         message = {"id": source_msg_id, "sender": sender, "subject": mail["subject"], "date": received.isoformat()}
         source = newsletters.which(message, config)
-        if not source or source.get("status") == "blocked" or not sender_matches(sender, source["match"]):
+        phone = bool(source) and not source.get("match")   # 휴대폰 매크로 메일: 제목으로만 알아봄
+        if not source or source.get("status") == "blocked" or not (phone or sender_matches(sender, source["match"])):
             counts["unknown"] += label_id in labels
             continue
         if newsletters.NOISE_SUBJ.search(message["subject"]):
             continue
-        if label_id not in labels and not mail.get("bulk"):
+        if label_id not in labels and not mail.get("bulk") and not phone:
             continue
         if {source_msg_id, newsletters.message_key(source_msg_id)}.isdisjoint(seen):
             message["body"] = mail.get("plain") or ""

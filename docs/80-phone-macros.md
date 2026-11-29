@@ -16,8 +16,25 @@
 | M4 | X 계정 게시물 알림 | `[X알림]` | CEO·투자자·기관의 말 (`config/ceo_watch.yaml`), X API 유료 대신 | 새로 (§4) |
 | M5 | 유튜브 새 영상 알림 | `[유튜브알림]` | 기업·기관 공식 채널의 원본 인터뷰·발표(인터뷰 먼저), 벤치마크 채널 새 편 | 새로 (§4) |
 
-에이전트가 이 메일들을 찾는 검색식: `python -m ytflow.stages.newsletter_gmail phone-query`
-(뉴스레터 검색식은 `-in:sent` 라 **본인이 보낸 메일이 빠지므로** 따로 둡니다.) 넣는 법은 docs/36 §8-3 과 같습니다 — 본문을 raw JSON 으로 `.cache/newsletters/raw/` 에 두고 `python -m ytflow newsletters ingest … --no-resolve`.
+정기 수집 검색식(`python -m ytflow.stages.newsletter_gmail query`)에 위 제목이 모두 들어 있어 **따로 할 일이 없습니다**(§0-1). 휴대폰 메일만 따로 보려면 `phone-query`.
+
+## 0-1. 알림 → 주제 선정까지 자동으로 이어진 길 (2026-11-29 사용자: *"제가 직접 소스를 찾아다닐거면 의미가 없습니다. 제가 몰라도 소스수집 주제파악, 선정이 될 수 잇어야 합니다"*)
+
+사용자가 할 일은 **한 번 켜 두기**(§2·§4 의 앱 알림·매크로)뿐입니다. 그다음은 전부 자동입니다.
+
+```
+휴대폰 앱 알림 (SAVE·뉴스·X·유튜브)
+  └ MacroDroid → 본인 Gmail ([save알림]·[뉴스알림]·[X알림]·[유튜브알림])
+      └ 정기 수집 05:40·07:50 (Codex 자동화)·17:40 (Super) — `newsletter_gmail query` 검색식에 이 제목들이 들어 있음
+          → `ingest` → inbox/newsletters/<날짜>.md·json 5개 카테고리 → main 커밋 → 처리한 메일은 '뉴스레터' 라벨로 정리
+              └ 주제 찾기·고르기 (사람 없이)
+                  · 4시간마다 심층 훑기·판단 (클라우드, deep-watch-scan §4-1: X알림 = 사람의 말, 유튜브알림 = 원본 영상, 두 곳 이상 = 뜨거운 소식)
+                  · 08:00 시장 아침 (모으기 → 판단 → 제작 → 검수)
+                  · 07:00 호기심 (S1a 신호 → 후보 10개 카드)
+```
+- 수집 자동화의 지시문은 **바꾸지 않았습니다.** 그들이 실행하는 `python -m ytflow.stages.newsletter_gmail query` 의 검색식과 `ingest` 가 이 메일들을 받도록 코드만 고쳤습니다(예전 `-in:sent` 가 본인이 보낸 메일을 빼던 것을 없앰).
+- 메모(`[링크메모]`·`[주제메모]`)는 **선택**입니다. 보내면 관심 신호로 먼저 보지만, 없어도 위 알림·뉴스레터·RSS·레이더만으로 후보가 나옵니다.
+- 사람이 하는 판단은 그대로 둡니다: 호기심 D1(후보 고르기), 공개 전 제목·썸네일 승인.
 
 ## 1. 검수 — 지금 도는 SAVE 매크로 (M0)
 
@@ -115,7 +132,8 @@
   - `headline_line()` — 실제 값이 찬 `앱 | 제목 | 내용` 도 읽음(제목이 길고 내용과 다르면 `제목 — 내용`). 바뀌지 않은 매직 텍스트 칸은 버림.
   - `memos_from()` — 메일 하나 = 메모 하나, 링크마다 한 행·링크 없으면 한 행, 해시태그로 칸·레퍼런스 지정, 남은 `[lv=…]`·`[clipboard]`·`[shared_text]` 는 지움.
   - `unwrap()` — 공유 추적 꼬리(`SHARE_TRACK`, 유튜브 `YT_TRACK`) 제거.
-- `ytflow/stages/newsletter_gmail.py phone-query` — 위 제목들의 Gmail 검색식(`-in:sent` 없음).
-- `tests/test_phone_macros.py` 12개 — 네트워크·실제 메일 없이. `python -m unittest discover -s tests` 62개 통과(2026-11-29).
+- `ytflow/stages/newsletter_gmail.py` — `query`(정기 수집 검색식)에 휴대폰 제목을 더하고 `-in:sent` 를 뺌, `ingest_exports` 가 제목으로만 알아보는 메일을 받음(보낸 사람·라벨 조건 면제), `phone-query`(휴대폰 메일만).
+- `config/local_routines/deep-watch-scan.md` §4-1, `curiosity.md` S1a — 자동 주제 찾기가 휴대폰 알림 행을 신호로 읽음.
+- `tests/test_phone_macros.py` 14개 — 네트워크·실제 메일 없이. `python -m unittest discover -s tests` 64개 통과(2026-11-29).
 
 출처: [Trigger: Notification](https://macrodroidforum.com/wiki/index.php/Trigger:_Notification) · [Trigger: Text Shared to MacroDroid](https://macrodroidforum.com/wiki/index.php/Trigger:_Text_Shared_to_MacroDroid) · [Action: HTTP Request](https://macrodroidforum.com/wiki/index.php/Action:_HTTP_Request) · [Trigger: Webhook (URL)](https://macrodroidforum.com/wiki/index.php/Trigger:_Webhook_(URL)) · [Trigger: Screen content](https://macrodroidforum.com/wiki/index.php/Trigger:_Screen_content) · [Action: Read Screen Contents](https://macrodroidforum.com/wiki/index.php/Action:_Read_Screen_Contents) · [Trigger: Screenshot Content](https://macrodroidforum.com/wiki/index.php/Trigger:_Screenshot_Content) · [magic text](https://macrodroid-wiki.pages.dev/wiki/magic_text/intro). 비공식 위키이며, 매직 텍스트 이름은 앱 버전마다 달라질 수 있어 `…` 목록에서 고르는 것을 기준으로 삼았습니다.
