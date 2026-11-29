@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-30T03:33:15",
- "source_hash": "42517797480d",
+ "generated": "2026-11-30T06:19:47",
+ "source_hash": "ddb2ddcfd0f1",
  "audit": {
   "date": "2026-11-29T13:21",
   "counts": {
@@ -796,8 +796,8 @@
   ]
  },
  "stats": {
-  "manual_version": 164,
-  "versions": 164,
+  "manual_version": 165,
+  "versions": 165,
   "reviews": 66,
   "rejects": 35,
   "passes": 31,
@@ -807,20 +807,20 @@
   "sections": 302,
   "must": 30,
   "auto": 41,
-  "intents": 468,
+  "intents": 469,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
   "code": 85,
   "terms": 144,
-  "bans": 379,
-  "feedback": 365,
+  "bans": 378,
+  "feedback": 366,
   "topics": 4,
   "episodes": 63,
   "main_situations": 18,
   "tiers": {
    "principle": 77,
-   "standard": 295,
+   "standard": 294,
    "style": 52,
    "trial": 12
   },
@@ -1108,6 +1108,12 @@
    "theme": "emphasis",
    "plus": [
     {
+     "section": "sec:09§5-00-1",
+     "theme": "emphasis",
+     "pol": "+",
+     "text": "- 방송사 화면처럼 자체 자막 띠가 있으면 `clip.vf: \"scale=1664:936,pad=1920:1080:128:0:color=0x15171c\"`로 화면을 위쪽에 줄여 두고, 아래 띠를 우리 자막 자리로 쓴다. 이때 이름표는 끈다(`show_lower: false`) — 방송 화면이 이미 이름을 보여 주기 때문이다. **영어 원문 줄은 켠다**(`"
+    },
+    {
      "section": "sec:17§2-7",
      "theme": "emphasis",
      "pol": "+",
@@ -1143,12 +1149,6 @@
      "section": "sec:09§5-00-1",
      "theme": "emphasis",
      "pol": "-",
-     "text": "- 방송사 화면처럼 자체 자막 띠가 있으면 `clip.vf: \"scale=1664:936,pad=1920:1080:128:0:color=0x15171c\"`로 화면을 위쪽에 줄여 두고, 아래 띠를 우리 자막 자리로 쓴다. 이때 이름표·영어 줄은 끈다(`show_lower: false`, `show_en: false`). 방송 화면이 이미 이름을 보여 주기 때"
-    },
-    {
-     "section": "sec:09§5-00-1",
-     "theme": "emphasis",
-     "pol": "-",
      "text": "8. **바탕 톤은 빅테크 빚 편과 같게.** 설명 화면은 먹색(장 번호마다 색이 바뀌는 그라데이션 `tint` 없이 무채색 — 렌더러가 시장 편은 `tint` 를 `grid` 로 바꿈), 체크리스트·막대·비교는 `dark-doc`이다. 큰 글자 키네틱과 베이지 `newsprint`는 쓰지 않는다(README §2-6). 2026-11-30 사용자: \"배경"
     },
     {
@@ -1162,6 +1162,12 @@
      "theme": "emphasis",
      "pol": "-",
      "text": "- **원본 찾기:** 자막이 요청 제한(429)에 막히면 우회하지 않고, 그 영상의 소리만 받아 음성 인식으로 발언 시각을 찾는다(받은 소리는 작업 폴더에만, 공유·커밋 안 함). 사생활·소문이 섞인 방송은 쓰지 않는다."
+    },
+    {
+     "section": "sec:09§7",
+     "theme": "emphasis",
+     "pol": "-",
+     "text": "- **썸네일 후보는 서로 다른 스타일로 (작업 기준, 2026-11-22 사용자: \"저 b썸네일 스타일은 더 사용하지 마시고 썸네일도 여러 각기다른 스타일을 제시하세요\")** — 왜: 같은 배치에 사진만 바꾼 후보는 '테스트 및 비교'에서 배울 것이 없고, 고르는 사람에게도 차이가 안 보인다. 후보 3~4장은 배치부터 다르게: 사진형(`photo`, 어두"
     }
    ]
   },
@@ -4182,13 +4188,13 @@
   },
   {
    "section": "sec:09§5-00-1",
-   "text": "방송사 화면처럼 자체 자막 띠가 있으면 clip.vf: \"scale=1664:936,pad=1920:1080:128:0:color=0x15171c\"로 화면을 위쪽에 줄여 두고, 아래 띠를 우리 자막 자리로 쓴다. 이때 이름표·영어 줄은 끈다(show_lower: false, show_en: false). 방송 화면이 이미 이름을 보여 주기 때문이다.",
+   "text": "방송사 화면처럼 자체 자막 띠가 있으면 clip.vf: \"scale=1664:936,pad=1920:1080:128:0:color=0x15171c\"로 화면을 위쪽에 줄여 두고, 아래 띠를 우리 자막 자리로 쓴다. 이때 이름표는 끈다(show_lower: false) — 방송 화면이 이미 이름을 보여 주기 때문이다. 영어 원문 줄은 켠다(show_en: true, 원문 영어 + 한글 번역 한 상자, §3-5) — 2026-11-30 사용자: \"영어 원문도 같이 넣",
    "themes": [
     "emphasis"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:c257c855",
+   "tier_key": "ban:8afac827",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -4245,23 +4251,6 @@
    "absolute": false,
    "must": false,
    "tier_key": "ban:a14da2c1",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": true,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:09§5-00-1",
-   "text": "넘치면: 발언이 길어도 원본끼리 바로 붙이지 않는다. 발언 사이에는 반드시 의문에 답하는 설명이 온다. 해설 시간이 원본보다 길게 유지된다(견본: 발언",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:3d2596a2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -7646,7 +7635,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h205",
+   "section": "sec:feedback§h206",
    "text": "2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌”",
    "themes": [
     "motion",
@@ -7666,7 +7655,7 @@
    "tier_label": "실험 기록"
   },
   {
-   "section": "sec:feedback§h320",
+   "section": "sec:feedback§h321",
    "text": "2026-11-17 · 방향·기준 요청 — “그리고 반드시 하루1편을 올리는 것이 아니라 각 소스영상 인터뷰영상 주제 등 할 이야기가 많다면 하루에 세개까지 영상을 올려도 됩니다 즉 제한을 두지는 않는다는거에요”",
    "themes": [],
    "absolute": false,
@@ -7683,7 +7672,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h409",
+   "section": "sec:feedback§h410",
    "text": "2026-11-14 · v20 기각 — “중간중간 너무 난잡함. 목표·시청자 욕망을 먼저 정의하지 않고 만듦. 대본을 소제목처럼 글로 쓰거나 사진·그림을 붙여 넣기만 함 — 대본에 따른 애니메이션이 아님. 각 연출의 의도가 불분명”",
    "themes": [
     "variety",
@@ -7704,7 +7693,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h409",
+   "section": "sec:feedback§h410",
    "text": "2026-11-27 · 방향·기준 요청 — “그리고 지금 대본이 너무 학습쪽으로 가는 것 같아요 학습이 아니라 이야기를 들려준다는 느낌으로 대본 구성해주세요. 영상 길이도 학습쪽으로 너무 긴거같아요 또한 연출도 인물만 사용하지 말고 삽화 모션그래픽 등을 상황에 맞추어 사용해주세요 상황설명이 필요할땐 모션그래픽 인물영상만 억지로 사용하지 말고 알맞은 영상이 없을땐 삽화 등으로 말이죠 적절히 섞어서 사용해주세요”",
    "themes": [
     "script"
@@ -7723,7 +7712,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h409",
+   "section": "sec:feedback§h410",
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "themes": [
     "motion",
@@ -7743,7 +7732,7 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "section": "sec:feedback§h524",
+   "section": "sec:feedback§h525",
    "text": "2026-11-19 · 방향·기준 요청 — “대본 단계에 \"호기심 대본은 설명·지식 문장 30% 이하\"라는 기준 이런 기준은 또 빼주세요 너무 과적합입니다. / \"설명은 이야기 속에 엮는다\"는 원리 이런식으로 원리주의적으로 가지 방법 자체를 고정하지 말아주세요”",
    "themes": [
     "script",
@@ -7763,7 +7752,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:feedback§h582",
+   "section": "sec:feedback§h583",
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "themes": [
     "emphasis",
@@ -8798,9 +8787,10 @@
     160,
     161,
     162,
-    163
+    163,
+    164
    ],
-   "last_version": 163
+   "last_version": 164
   },
   {
    "id": "doc:feedback",
@@ -8808,7 +8798,7 @@
    "key": "feedback",
    "file": "manual/feedback-by-repo.md",
    "label": "내 피드백 — 레포별 (자동 생성: `python -m ytflow manual-graph`)",
-   "lines": 593,
+   "lines": 594,
    "versions": [
     83,
     84,
@@ -8885,9 +8875,10 @@
     160,
     161,
     162,
-    163
+    163,
+    164
    ],
-   "last_version": 163
+   "last_version": 164
   },
   {
    "id": "doc:README",
@@ -13783,7 +13774,7 @@
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
    "line": 48,
-   "end": 202,
+   "end": 203,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13793,29 +13784,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h203",
+   "id": "sec:feedback§h204",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h203",
+   "num": "h204",
    "level": 2,
    "label": "시장 — `topics/market`",
    "title": "시장 — `topics/market`",
-   "line": 203,
-   "end": 204,
+   "line": 204,
+   "end": 205,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h205",
+   "id": "sec:feedback§h206",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h205",
+   "num": "h206",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 205,
-   "end": 319,
+   "line": 206,
+   "end": 320,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13826,43 +13817,43 @@
    ]
   },
   {
-   "id": "sec:feedback§h320",
+   "id": "sec:feedback§h321",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h320",
+   "num": "h321",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 320,
-   "end": 406,
+   "line": 321,
+   "end": 407,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h407",
+   "id": "sec:feedback§h408",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h407",
+   "num": "h408",
    "level": 2,
    "label": "호기심 — `topics/curiosity`",
    "title": "호기심 — `topics/curiosity`",
-   "line": 407,
-   "end": 408,
+   "line": 408,
+   "end": 409,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h409",
+   "id": "sec:feedback§h410",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h409",
+   "num": "h410",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 409,
-   "end": 523,
+   "line": 410,
+   "end": 524,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13873,15 +13864,15 @@
    ]
   },
   {
-   "id": "sec:feedback§h524",
+   "id": "sec:feedback§h525",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h524",
+   "num": "h525",
    "level": 3,
    "label": "영상 밖에서 한 말 (방향·기준·도구)",
    "title": "영상 밖에서 한 말 (방향·기준·도구)",
-   "line": 524,
-   "end": 546,
+   "line": 525,
+   "end": 547,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13890,29 +13881,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h547",
+   "id": "sec:feedback§h548",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h547",
+   "num": "h548",
    "level": 2,
    "label": "시사 — `topics/issues`",
    "title": "시사 — `topics/issues`",
-   "line": 547,
-   "end": 548,
+   "line": 548,
+   "end": 549,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h549",
+   "id": "sec:feedback§h550",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h549",
+   "num": "h550",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 549,
-   "end": 579,
+   "line": 550,
+   "end": 580,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13922,29 +13913,29 @@
    ]
   },
   {
-   "id": "sec:feedback§h580",
+   "id": "sec:feedback§h581",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h580",
+   "num": "h581",
    "level": 2,
    "label": "AI — `topics/ai`",
    "title": "AI — `topics/ai`",
-   "line": 580,
-   "end": 581,
+   "line": 581,
+   "end": 582,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:feedback§h582",
+   "id": "sec:feedback§h583",
    "kind": "section",
    "doc": "doc:feedback",
-   "num": "h582",
+   "num": "h583",
    "level": 3,
    "label": "영상에서 한 말",
    "title": "영상에서 한 말",
-   "line": 582,
-   "end": 593,
+   "line": 583,
+   "end": 594,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -21623,6 +21614,28 @@
    "applied": [],
    "themes": [
     "script"
+   ],
+   "commit": {
+    "sha": "fb1dc663e059ca2e6467a74d44dee0109e808ee5",
+    "subject": "매뉴얼 v164: 풀이 과정 기록 아홉 가지(19 §9)와 템플릿, 지시문·Fable 입력",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:165",
+   "kind": "version",
+   "v": 165,
+   "date": "2026-11-30",
+   "label": "v165",
+   "summary": "방송 화면 발언 자막도 영어 원문 + 한글 번역 한 상자(show_en true), 이름표만 끔 — 11-26 요청과 v147 규칙 충돌을 사용자 결정으로 해소",
+   "applied": [],
+   "themes": [
+    "emphasis"
    ]
   },
   {
@@ -23643,10 +23656,10 @@
    "src": "if sc.get(\"orig\"):   # v18 원문(영어) 한 줄 — 번역 아래, 카드 맨 아래 (어닝콜·발언 원본: 원문·번역 2단)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1163",
+   "id": "code:ytflow/stages/hybrid.py:1170",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1163,
+   "line": 1170,
    "versions": [
     24
    ],
@@ -23654,10 +23667,10 @@
    "src": "if spec.get(\"tts_rate\"):   # v24: 영상마다 말 빠르기 (다큐 내레이션은 차분하게, README §2-3·§2-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1256",
+   "id": "code:ytflow/stages/hybrid.py:1263",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1256,
+   "line": 1263,
    "versions": [
     24
    ],
@@ -23665,10 +23678,10 @@
    "src": "gap = sc.get(\"gap\", GAP)   # v24: 장면마다 문장 사이 쉼 (다큐 내레이션은 길게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1276",
+   "id": "code:ytflow/stages/hybrid.py:1283",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1276,
+   "line": 1283,
    "versions": [
     15
    ],
@@ -23676,10 +23689,10 @@
    "src": "from . import identity   # v15 카테고리 개성: 장 표지 모양·증거판·칠판 (brand 가 있을 때만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1287",
+   "id": "code:ytflow/stages/hybrid.py:1294",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1287,
+   "line": 1294,
    "versions": [
     27
    ],
@@ -23690,10 +23703,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1288",
+   "id": "code:ytflow/stages/hybrid.py:1295",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1288,
+   "line": 1295,
    "versions": [
     30
    ],
@@ -23704,10 +23717,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1289",
+   "id": "code:ytflow/stages/hybrid.py:1296",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1289,
+   "line": 1296,
    "versions": [
     31
    ],
@@ -23720,10 +23733,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1306",
+   "id": "code:ytflow/stages/hybrid.py:1313",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1306,
+   "line": 1313,
    "versions": [
     10
    ],
@@ -23731,10 +23744,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # v10: 장 표지는 그 장의 자료 사진을 깐 표지가 기본"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1336",
+   "id": "code:ytflow/stages/hybrid.py:1343",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1336,
+   "line": 1343,
    "versions": [
     34
    ],
@@ -23745,10 +23758,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1354",
+   "id": "code:ytflow/stages/hybrid.py:1361",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1354,
+   "line": 1361,
    "versions": [
     36
    ],
@@ -23756,10 +23769,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1372",
+   "id": "code:ytflow/stages/hybrid.py:1379",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1372,
+   "line": 1379,
    "versions": [
     10
    ],
@@ -23767,10 +23780,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1596",
+   "id": "code:ytflow/stages/hybrid.py:1603",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1596,
+   "line": 1603,
    "versions": [
     16
    ],
@@ -23778,10 +23791,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1606",
+   "id": "code:ytflow/stages/hybrid.py:1613",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1606,
+   "line": 1613,
    "versions": [
     15
    ],
@@ -23789,10 +23802,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1625",
+   "id": "code:ytflow/stages/hybrid.py:1632",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1625,
+   "line": 1632,
    "versions": [
     36
    ],
@@ -23800,10 +23813,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1723",
+   "id": "code:ytflow/stages/hybrid.py:1730",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1723,
+   "line": 1730,
    "versions": [
     12
    ],
@@ -23811,10 +23824,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1775",
+   "id": "code:ytflow/stages/hybrid.py:1782",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1775,
+   "line": 1782,
    "versions": [
     2
    ],
@@ -23826,10 +23839,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1793",
+   "id": "code:ytflow/stages/hybrid.py:1800",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1793,
+   "line": 1800,
    "versions": [
     22
    ],
@@ -25152,7 +25165,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1596",
+     "ref": "code:ytflow/stages/hybrid.py:1603",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25273,7 +25286,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1723",
+     "ref": "code:ytflow/stages/hybrid.py:1730",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25394,7 +25407,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1596",
+     "ref": "code:ytflow/stages/hybrid.py:1603",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25540,7 +25553,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1596",
+     "ref": "code:ytflow/stages/hybrid.py:1603",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25625,7 +25638,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1775",
+     "ref": "code:ytflow/stages/hybrid.py:1782",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25752,13 +25765,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1163",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1256",
+     "ref": "code:ytflow/stages/hybrid.py:1263",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25815,7 +25828,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1793",
+     "ref": "code:ytflow/stages/hybrid.py:1800",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26232,13 +26245,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1163",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1256",
+     "ref": "code:ytflow/stages/hybrid.py:1263",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26329,13 +26342,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1163",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1256",
+     "ref": "code:ytflow/stages/hybrid.py:1263",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26427,7 +26440,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1287",
+     "ref": "code:ytflow/stages/hybrid.py:1294",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26483,7 +26496,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1288",
+     "ref": "code:ytflow/stages/hybrid.py:1295",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26938,7 +26951,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1288",
+     "ref": "code:ytflow/stages/hybrid.py:1295",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27107,7 +27120,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1336",
+     "ref": "code:ytflow/stages/hybrid.py:1343",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27288,7 +27301,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1287",
+     "ref": "code:ytflow/stages/hybrid.py:1294",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27386,7 +27399,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1287",
+     "ref": "code:ytflow/stages/hybrid.py:1294",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27442,7 +27455,7 @@
      "kind": "manual"
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1289",
+     "ref": "code:ytflow/stages/hybrid.py:1296",
      "kind": "code"
     },
     {
@@ -27504,7 +27517,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1289",
+     "ref": "code:ytflow/stages/hybrid.py:1296",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27760,7 +27773,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1336",
+     "ref": "code:ytflow/stages/hybrid.py:1343",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28041,7 +28054,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1336",
+     "ref": "code:ytflow/stages/hybrid.py:1343",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28702,13 +28715,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28823,13 +28836,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28918,13 +28931,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29566,13 +29579,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31467,7 +31480,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1723",
+     "ref": "code:ytflow/stages/hybrid.py:1730",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -31922,7 +31935,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1723",
+     "ref": "code:ytflow/stages/hybrid.py:1730",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -32362,7 +32375,7 @@
      "kind": "review"
     },
     {
-     "ref": "sec:feedback§h409",
+     "ref": "sec:feedback§h410",
      "kind": "manual"
     }
    ],
@@ -32398,7 +32411,7 @@
      "by": ""
     },
     {
-     "ref": "sec:feedback§h409",
+     "ref": "sec:feedback§h410",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -33754,13 +33767,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34109,7 +34122,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1596",
+     "ref": "code:ytflow/stages/hybrid.py:1603",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34405,13 +34418,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35140,13 +35153,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35235,13 +35248,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35811,13 +35824,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36116,7 +36129,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1775",
+     "ref": "code:ytflow/stages/hybrid.py:1782",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36995,13 +37008,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38118,7 +38131,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1775",
+     "ref": "code:ytflow/stages/hybrid.py:1782",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39069,7 +39082,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1793",
+     "ref": "code:ytflow/stages/hybrid.py:1800",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39213,7 +39226,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1336",
+     "ref": "code:ytflow/stages/hybrid.py:1343",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -40389,7 +40402,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1289",
+     "ref": "code:ytflow/stages/hybrid.py:1296",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -42277,13 +42290,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -42672,13 +42685,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -43230,13 +43243,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1354",
+     "ref": "code:ytflow/stages/hybrid.py:1361",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1625",
+     "ref": "code:ytflow/stages/hybrid.py:1632",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -44495,6 +44508,48 @@
     "background"
    ],
    "ann_key": "intent:be42e015",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:bf04eac3",
+   "kind": "intent",
+   "quote": "영어 원문도 같이 넣어주세요 (방송 화면 발언 자막: 11-26 원문+번역 요청 vs 11-27 방송 화면 영어 줄 끔 규칙 충돌에 대한 결정)",
+   "label": "영어 원문도 같이 넣어주세요 (방송 화면 발언 자막: 11-26 원문+번역 요청 vs 11-27 방송 화면 ",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "fb:366",
+     "kind": "feedback"
+    },
+    {
+     "ref": "sec:09§5-00-1",
+     "kind": "manual"
+    }
+   ],
+   "variants": [
+    "영어 원문도 같이 넣어주세요"
+   ],
+   "member_ids": [
+    "intent:bf04eac3",
+    "intent:16dd4a36"
+   ],
+   "themes": [
+    "emphasis"
+   ],
+   "ann_key": "intent:bf04eac3",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -46471,7 +46526,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1037,
+     "line": 1044,
      "src": "def s_people(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -46523,7 +46578,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1067,
+     "line": 1074,
      "src": "def s_newspapers(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -46569,7 +46624,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1105,
+     "line": 1112,
      "src": "def s_shape(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -46906,8 +46961,8 @@
     "sec:17§6",
     "sec:README§2-5",
     "ver:21",
-    "code:ytflow/stages/hybrid.py:1336",
-    "code:ytflow/stages/hybrid.py:1793",
+    "code:ytflow/stages/hybrid.py:1343",
+    "code:ytflow/stages/hybrid.py:1800",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -47013,7 +47068,7 @@
    ],
    "mentioned_in": [
     "sec:10§h50",
-    "code:ytflow/stages/hybrid.py:1775",
+    "code:ytflow/stages/hybrid.py:1782",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -47155,7 +47210,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:656",
     "code:ytflow/stages/directions.py:657",
-    "code:ytflow/stages/hybrid.py:1289"
+    "code:ytflow/stages/hybrid.py:1296"
    ]
   },
   {
@@ -47203,7 +47258,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:656",
     "code:ytflow/stages/directions.py:657",
-    "code:ytflow/stages/hybrid.py:1289"
+    "code:ytflow/stages/hybrid.py:1296"
    ]
   },
   {
@@ -47459,7 +47514,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1288"
+    "code:ytflow/stages/hybrid.py:1295"
    ]
   },
   {
@@ -48019,10 +48074,10 @@
     "sec:10§1",
     "sec:10§h9",
     "sec:10§3",
-    "sec:feedback§h524",
+    "sec:feedback§h525",
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1793",
+    "code:ytflow/stages/hybrid.py:1800",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -49009,7 +49064,7 @@
    "instead": [],
    "mentioned_in": [
     "sec:10§3",
-    "code:ytflow/stages/hybrid.py:1775",
+    "code:ytflow/stages/hybrid.py:1782",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -50762,7 +50817,7 @@
     "sec:12§0-1",
     "sec:13§4-1",
     "sec:13§7",
-    "sec:feedback§h409",
+    "sec:feedback§h410",
     "ver:92",
     "rule:G4:1",
     "check:172",
@@ -50871,7 +50926,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1288,
+     "line": 1295,
      "src": "D.cam = spec.get(\"camera\", \"calm\") == \"beat\" and sc.get(\"type\") not in CAM_SKIP   # v30: 기본 끔 (2026-11-15 사용자: 억지 미세 움직임 필요 없음)"
     },
     {
@@ -50915,10 +50970,10 @@
     "sec:05§0-5",
     "sec:09§6",
     "sec:10§h138",
-    "sec:feedback§h205",
-    "sec:feedback§h409",
-    "sec:feedback§h549",
-    "sec:feedback§h582",
+    "sec:feedback§h206",
+    "sec:feedback§h410",
+    "sec:feedback§h550",
+    "sec:feedback§h583",
     "ver:10",
     "ver:30",
     "ver:31",
@@ -50928,7 +50983,7 @@
     "rev:14",
     "code:ytflow/stages/edit10.py:83",
     "code:ytflow/stages/hybrid.py:147",
-    "code:ytflow/stages/hybrid.py:1287",
+    "code:ytflow/stages/hybrid.py:1294",
     "intent:ea14e9be"
    ]
   },
@@ -50952,7 +51007,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1289,
+     "line": 1296,
      "src": "# v31 확대·축소 없음 (2026-11-15 사용자: \"자꾸 화면을 확대하고 축소하고 웅웅거리는 거 쓰지 말아 주세요\"): 시장 브랜드 기본 — 장면 안 느린 확대·tilt·dolly·차트 확대·사진 밀기 끔"
     }
    ],
@@ -50985,7 +51040,7 @@
     "code:ytflow/stages/edit10.py:97",
     "code:ytflow/stages/edit10.py:98",
     "code:ytflow/stages/edit10.py:171",
-    "code:ytflow/stages/hybrid.py:1289"
+    "code:ytflow/stages/hybrid.py:1296"
    ],
    "techniques": [
     "term:tech-zoom-into"
@@ -51141,7 +51196,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1361,
+     "line": 1368,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -51213,7 +51268,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1745,
+     "line": 1752,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -51344,10 +51399,10 @@
     "sec:12§0-1",
     "sec:16§0",
     "sec:19§4",
-    "sec:feedback§h205",
-    "sec:feedback§h409",
-    "sec:feedback§h549",
-    "sec:feedback§h582",
+    "sec:feedback§h206",
+    "sec:feedback§h410",
+    "sec:feedback§h550",
+    "sec:feedback§h583",
     "ver:10",
     "ver:12",
     "rev:11",
@@ -51510,7 +51565,7 @@
     "sec:09§6",
     "sec:09§h728",
     "sec:10§4",
-    "sec:feedback§h205",
+    "sec:feedback§h206",
     "sec:README§0",
     "sec:README§2",
     "ver:3",
@@ -62168,6 +62223,36 @@
    "repo_label": "메인(공통)",
    "intent": "intent:9b618482",
    "tier_key": "fb:9b618482",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:366",
+   "kind": "feedback",
+   "date": "2026-11-30",
+   "quote": "영어 원문도 같이 넣어주세요 (방송 화면 발언 자막: 11-26 원문+번역 요청 vs 11-27 방송 화면 영어 줄 끔 규칙 충돌에 대한 결정)",
+   "label": "영어 원문도 같이 넣어주세요 (방송 화면 발언 자막: 11-26 원문+번역 요청 vs 11-27 방송 화면 ",
+   "fb_kind": "clarify",
+   "fb_kind_label": "뜻 바로잡기",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "emphasis"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:bf04eac3",
+   "tier_key": "fb:bf04eac3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -83875,9 +83960,9 @@
     },
     {
      "project": "20261128-market-deep-optics-earnings",
-     "scenes": 24,
-     "coverage": 0.79,
-     "fit": 0.53,
+     "scenes": 26,
+     "coverage": 0.81,
+     "fit": 0.52,
      "rows": [
       {
        "s": 1,
@@ -83935,6 +84020,18 @@
       },
       {
        "s": 6,
+       "type": "cutaway3d",
+       "sit": "structure",
+       "fit": true,
+       "rec": [
+        "cutaway3d",
+        "mechanism",
+        "motionboard"
+       ],
+       "say": "랙 사이는 이미 빛, 광모듈을 꽂아 씁니다. 그런데 랙 안은 아직 대부분 구리선입니다. 묶는 GPU가 수백, 수천 개로 늘면 구리는 멀리, 많이 보내지 못합니다."
+      },
+      {
+       "s": 7,
        "type": "bite",
        "sit": "call-bite",
        "fit": true,
@@ -83945,7 +84042,7 @@
        "say": "광학 회사 코히런트의 CEO 짐 앤더슨도 8월, 언젠가 구리를 광섬유로 다 바꿀 수 있겠냐는 질문에 같은 그림을 그렸습니다."
       },
       {
-       "s": 7,
+       "s": 8,
        "type": "checklist",
        "sit": "earnings",
        "fit": false,
@@ -83957,7 +84054,7 @@
        "say": "숫자로도 확인됩니다. 마벨의 회계 2분기, 5월에서 7월 데이터센터 매출은 21억 7천만 달러로 1년 전보다 46% 늘었고, 3분기에는 한 분기 만에 20% 넘게"
       },
       {
-       "s": 8,
+       "s": 9,
        "type": "chapter",
        "sit": "metric",
        "fit": true,
@@ -83969,7 +84066,7 @@
        "say": "그런데 수요가 이렇게 넘치는데, 광학 회사 주가는 11월 초 크게 흔들렸습니다. 11월 6일 CNBC는 루멘텀이 그 주에만 40% 가까이 빠졌다고 전했습니다. A"
       },
       {
-       "s": 9,
+       "s": 10,
        "type": "bite",
        "sit": null,
        "fit": false,
@@ -83977,7 +84074,7 @@
        "say": ""
       },
       {
-       "s": 10,
+       "s": 11,
        "type": "checklist",
        "sit": "earnings",
        "fit": false,
@@ -83989,7 +84086,7 @@
        "say": "그가 말한 주문 장부의 모습은 실적 콜에 있습니다. 8월 콜에서 헐스턴은 고출력 레이저 출하가 수요보다 한참 뒤처졌다고 했습니다. 마벨은 부품을 미리 잡으려고 이"
       },
       {
-       "s": 11,
+       "s": 12,
        "type": "bite",
        "sit": "call-bite",
        "fit": true,
@@ -84000,7 +84097,7 @@
        "say": "그런데 투자자들이 바로 여기서 묻습니다. 루멘텀의 레이저는 특별한 기술인가, 아니면 지금 모자라서 비쌀 뿐인 흔한 부품인가. 인수가 끝날 18개월 뒤엔 남아돌 수"
       },
       {
-       "s": 12,
+       "s": 13,
        "type": "motionboard",
        "sit": "earnings",
        "fit": false,
@@ -84012,7 +84109,7 @@
        "say": "여기서부터는 가설입니다. 공급 부족은 양면이 있습니다. 지금은 값이 버티고 마진이 오릅니다. 실제로 헐스턴은 11월 2일, 루멘텀의 매출총이익률이 53%로 역대 "
       },
       {
-       "s": 13,
+       "s": 14,
        "type": "chapter",
        "sit": "call-bite",
        "fit": true,
@@ -84023,7 +84120,7 @@
        "say": "그럼 수요가 금방 꺾이지 않는다고 보는 이유는 뭘까요. 그 질문에 머피는 5년 전 자기가 산 회사 이야기로 답합니다."
       },
       {
-       "s": 14,
+       "s": 15,
        "type": "bite",
        "sit": null,
        "fit": false,
@@ -84031,7 +84128,7 @@
        "say": ""
       },
       {
-       "s": 15,
+       "s": 16,
        "type": "motionboard",
        "sit": "earnings",
        "fit": false,
@@ -84043,7 +84140,7 @@
        "say": "머피 말로는 인파이가 연 7억 달러에서 5년 만에 열 배가 됐고, 그건 랙 사이 광 전환을 탄 결과입니다. 머피는 랙 안에서 같은 일이 다시 온다고 보는 겁니다."
       },
       {
-       "s": 16,
+       "s": 17,
        "type": "chapter",
        "sit": null,
        "fit": false,
@@ -84051,7 +84148,19 @@
        "say": "이제 반대편입니다. 수요가 넘친다는 말에 반대하는 사람은 드뭅니다. 걱정은 다른 곳에 있습니다."
       },
       {
-       "s": 17,
+       "s": 18,
+       "type": "zoomshot",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "걱정은 기사 제목에 그대로 있습니다. 9월 2일 모틀리풀, 크리도 주가가 오늘 20% 빠진 이유. 실적은 예상을 크게 넘었는데, 고객 쏠림과 높은 값이 걱정이라는"
+      },
+      {
+       "s": 19,
        "type": "checklist",
        "sit": "metric",
        "fit": false,
@@ -84063,7 +84172,7 @@
        "say": "크리도는 12월 1일 마벨과 같은 날 실적을 내는 연결 칩 회사입니다. 9월 1일 실적에서 매출은 4억 7,900만 달러, 1년 전보다 115% 늘었습니다. 그런"
       },
       {
-       "s": 18,
+       "s": 20,
        "type": "bars",
        "sit": "earnings",
        "fit": true,
@@ -84075,7 +84184,7 @@
        "say": "여기서부터는 가설입니다. 세 고객 비중이 2분기에도 74%라고 치면, 전망 중간값 5억 3천만 달러 가운데 약 3억 9천만 달러가 세 고객 몫입니다. 셋이 같은 "
       },
       {
-       "s": 19,
+       "s": 21,
        "type": "motionboard",
        "sit": "metric",
        "fit": false,
@@ -84087,7 +84196,7 @@
        "say": "또 하나의 걱정은 인수 방식입니다. 마벨은 현금이 아니라 주식으로 삽니다. 루멘텀 한 주가 마벨 네 주 반이 되고, 합친 회사는 마벨 주주가 3분의 2, 루멘텀 "
       },
       {
-       "s": 20,
+       "s": 22,
        "type": "bite",
        "sit": null,
        "fit": false,
@@ -84095,7 +84204,7 @@
        "say": ""
       },
       {
-       "s": 21,
+       "s": 23,
        "type": "chapter",
        "sit": "conclusion",
        "fit": true,
@@ -84107,7 +84216,7 @@
        "say": "정리하면, 네 CEO는 모두 수요는 넘친다고 말했고, 남은 질문은 공급과 고객과 시간에 있습니다. 그럼 12월 1일, 한국 시간 2일 아침에 무엇을 보면 될까요."
       },
       {
-       "s": 22,
+       "s": 24,
        "type": "checklist",
        "sit": "earnings",
        "fit": false,
@@ -84119,7 +84228,7 @@
        "say": "첫째, 마벨의 4분기 전망입니다. 3분기 매출은 11월에 이미 31억 5천만 달러 근처로 미리 알렸기 때문에, 새로 알게 되는 건 다음 분기 숫자입니다. 둘째, "
       },
       {
-       "s": 23,
+       "s": 25,
        "type": "checklist",
        "sit": "open-scene",
        "fit": false,
@@ -84131,7 +84240,7 @@
        "say": "틀리는 경우도 적어 두겠습니다. 구리 기술이 좋아져 랙 안 전환이 2028년 뒤로 밀리면 머피의 시간표가 틀립니다. 증설이 한꺼번에 풀리고 AI 투자가 느려지면,"
       },
       {
-       "s": 24,
+       "s": 26,
        "type": "outro",
        "sit": "structure",
        "fit": false,
@@ -84708,7 +84817,7 @@
     "하락",
     "급등"
    ],
-   "count": 299,
+   "count": 300,
    "fit": 130,
    "examples": [
     {
@@ -85218,8 +85327,8 @@
     "들어 있",
     "이어져"
    ],
-   "count": 34,
-   "fit": 10,
+   "count": 35,
+   "fit": 11,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -97073,9 +97182,9 @@
    "topic": "market",
    "label": "20261128-market-deep-optics-earnings",
    "project": "20261128-market-deep-optics-earnings",
-   "scenes": 24,
-   "coverage": 0.79,
-   "fit": 0.53,
+   "scenes": 26,
+   "coverage": 0.81,
+   "fit": 0.52,
    "rows": [
     {
      "s": 1,
@@ -97133,6 +97242,18 @@
     },
     {
      "s": 6,
+     "type": "cutaway3d",
+     "sit": "structure",
+     "fit": true,
+     "rec": [
+      "cutaway3d",
+      "mechanism",
+      "motionboard"
+     ],
+     "say": "랙 사이는 이미 빛, 광모듈을 꽂아 씁니다. 그런데 랙 안은 아직 대부분 구리선입니다. 묶는 GPU가 수백, 수천 개로 늘면 구리는 멀리, 많이 보내지 못합니다."
+    },
+    {
+     "s": 7,
      "type": "bite",
      "sit": "call-bite",
      "fit": true,
@@ -97143,7 +97264,7 @@
      "say": "광학 회사 코히런트의 CEO 짐 앤더슨도 8월, 언젠가 구리를 광섬유로 다 바꿀 수 있겠냐는 질문에 같은 그림을 그렸습니다."
     },
     {
-     "s": 7,
+     "s": 8,
      "type": "checklist",
      "sit": "earnings",
      "fit": false,
@@ -97155,7 +97276,7 @@
      "say": "숫자로도 확인됩니다. 마벨의 회계 2분기, 5월에서 7월 데이터센터 매출은 21억 7천만 달러로 1년 전보다 46% 늘었고, 3분기에는 한 분기 만에 20% 넘게"
     },
     {
-     "s": 8,
+     "s": 9,
      "type": "chapter",
      "sit": "metric",
      "fit": true,
@@ -97167,7 +97288,7 @@
      "say": "그런데 수요가 이렇게 넘치는데, 광학 회사 주가는 11월 초 크게 흔들렸습니다. 11월 6일 CNBC는 루멘텀이 그 주에만 40% 가까이 빠졌다고 전했습니다. A"
     },
     {
-     "s": 9,
+     "s": 10,
      "type": "bite",
      "sit": null,
      "fit": false,
@@ -97175,7 +97296,7 @@
      "say": ""
     },
     {
-     "s": 10,
+     "s": 11,
      "type": "checklist",
      "sit": "earnings",
      "fit": false,
@@ -97187,7 +97308,7 @@
      "say": "그가 말한 주문 장부의 모습은 실적 콜에 있습니다. 8월 콜에서 헐스턴은 고출력 레이저 출하가 수요보다 한참 뒤처졌다고 했습니다. 마벨은 부품을 미리 잡으려고 이"
     },
     {
-     "s": 11,
+     "s": 12,
      "type": "bite",
      "sit": "call-bite",
      "fit": true,
@@ -97198,7 +97319,7 @@
      "say": "그런데 투자자들이 바로 여기서 묻습니다. 루멘텀의 레이저는 특별한 기술인가, 아니면 지금 모자라서 비쌀 뿐인 흔한 부품인가. 인수가 끝날 18개월 뒤엔 남아돌 수"
     },
     {
-     "s": 12,
+     "s": 13,
      "type": "motionboard",
      "sit": "earnings",
      "fit": false,
@@ -97210,7 +97331,7 @@
      "say": "여기서부터는 가설입니다. 공급 부족은 양면이 있습니다. 지금은 값이 버티고 마진이 오릅니다. 실제로 헐스턴은 11월 2일, 루멘텀의 매출총이익률이 53%로 역대 "
     },
     {
-     "s": 13,
+     "s": 14,
      "type": "chapter",
      "sit": "call-bite",
      "fit": true,
@@ -97221,7 +97342,7 @@
      "say": "그럼 수요가 금방 꺾이지 않는다고 보는 이유는 뭘까요. 그 질문에 머피는 5년 전 자기가 산 회사 이야기로 답합니다."
     },
     {
-     "s": 14,
+     "s": 15,
      "type": "bite",
      "sit": null,
      "fit": false,
@@ -97229,7 +97350,7 @@
      "say": ""
     },
     {
-     "s": 15,
+     "s": 16,
      "type": "motionboard",
      "sit": "earnings",
      "fit": false,
@@ -97241,7 +97362,7 @@
      "say": "머피 말로는 인파이가 연 7억 달러에서 5년 만에 열 배가 됐고, 그건 랙 사이 광 전환을 탄 결과입니다. 머피는 랙 안에서 같은 일이 다시 온다고 보는 겁니다."
     },
     {
-     "s": 16,
+     "s": 17,
      "type": "chapter",
      "sit": null,
      "fit": false,
@@ -97249,7 +97370,19 @@
      "say": "이제 반대편입니다. 수요가 넘친다는 말에 반대하는 사람은 드뭅니다. 걱정은 다른 곳에 있습니다."
     },
     {
-     "s": 17,
+     "s": 18,
+     "type": "zoomshot",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "걱정은 기사 제목에 그대로 있습니다. 9월 2일 모틀리풀, 크리도 주가가 오늘 20% 빠진 이유. 실적은 예상을 크게 넘었는데, 고객 쏠림과 높은 값이 걱정이라는"
+    },
+    {
+     "s": 19,
      "type": "checklist",
      "sit": "metric",
      "fit": false,
@@ -97261,7 +97394,7 @@
      "say": "크리도는 12월 1일 마벨과 같은 날 실적을 내는 연결 칩 회사입니다. 9월 1일 실적에서 매출은 4억 7,900만 달러, 1년 전보다 115% 늘었습니다. 그런"
     },
     {
-     "s": 18,
+     "s": 20,
      "type": "bars",
      "sit": "earnings",
      "fit": true,
@@ -97273,7 +97406,7 @@
      "say": "여기서부터는 가설입니다. 세 고객 비중이 2분기에도 74%라고 치면, 전망 중간값 5억 3천만 달러 가운데 약 3억 9천만 달러가 세 고객 몫입니다. 셋이 같은 "
     },
     {
-     "s": 19,
+     "s": 21,
      "type": "motionboard",
      "sit": "metric",
      "fit": false,
@@ -97285,7 +97418,7 @@
      "say": "또 하나의 걱정은 인수 방식입니다. 마벨은 현금이 아니라 주식으로 삽니다. 루멘텀 한 주가 마벨 네 주 반이 되고, 합친 회사는 마벨 주주가 3분의 2, 루멘텀 "
     },
     {
-     "s": 20,
+     "s": 22,
      "type": "bite",
      "sit": null,
      "fit": false,
@@ -97293,7 +97426,7 @@
      "say": ""
     },
     {
-     "s": 21,
+     "s": 23,
      "type": "chapter",
      "sit": "conclusion",
      "fit": true,
@@ -97305,7 +97438,7 @@
      "say": "정리하면, 네 CEO는 모두 수요는 넘친다고 말했고, 남은 질문은 공급과 고객과 시간에 있습니다. 그럼 12월 1일, 한국 시간 2일 아침에 무엇을 보면 될까요."
     },
     {
-     "s": 22,
+     "s": 24,
      "type": "checklist",
      "sit": "earnings",
      "fit": false,
@@ -97317,7 +97450,7 @@
      "say": "첫째, 마벨의 4분기 전망입니다. 3분기 매출은 11월에 이미 31억 5천만 달러 근처로 미리 알렸기 때문에, 새로 알게 되는 건 다음 분기 숫자입니다. 둘째, "
     },
     {
-     "s": 23,
+     "s": 25,
      "type": "checklist",
      "sit": "open-scene",
      "fit": false,
@@ -97329,7 +97462,7 @@
      "say": "틀리는 경우도 적어 두겠습니다. 구리 기술이 좋아져 랙 안 전환이 2028년 뒤로 밀리면 머피의 시간표가 틀립니다. 증설이 한꺼번에 풀리고 AI 투자가 느려지면,"
     },
     {
-     "s": 24,
+     "s": 26,
      "type": "outro",
      "sit": "structure",
      "fit": false,
@@ -99027,52 +99160,52 @@
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h203",
+   "t": "sec:feedback§h204",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h205",
+   "t": "sec:feedback§h206",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h320",
+   "t": "sec:feedback§h321",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h407",
+   "t": "sec:feedback§h408",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h409",
+   "t": "sec:feedback§h410",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h524",
+   "t": "sec:feedback§h525",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h547",
+   "t": "sec:feedback§h548",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h549",
+   "t": "sec:feedback§h550",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h580",
+   "t": "sec:feedback§h581",
    "kind": "contains"
   },
   {
    "s": "doc:feedback",
-   "t": "sec:feedback§h582",
+   "t": "sec:feedback§h583",
    "kind": "contains"
   },
   {
@@ -103746,6 +103879,22 @@
    ]
   },
   {
+   "s": "ver:164",
+   "t": "doc:19",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:164",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -105261,6 +105410,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:165",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -105512,82 +105666,82 @@
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1163",
+   "t": "code:ytflow/stages/hybrid.py:1170",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1256",
+   "t": "code:ytflow/stages/hybrid.py:1263",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1276",
+   "t": "code:ytflow/stages/hybrid.py:1283",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/hybrid.py:1287",
+   "t": "code:ytflow/stages/hybrid.py:1294",
    "kind": "implemented_by"
   },
   {
    "s": "ver:30",
-   "t": "code:ytflow/stages/hybrid.py:1288",
+   "t": "code:ytflow/stages/hybrid.py:1295",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/hybrid.py:1289",
+   "t": "code:ytflow/stages/hybrid.py:1296",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1306",
+   "t": "code:ytflow/stages/hybrid.py:1313",
    "kind": "implemented_by"
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/stages/hybrid.py:1336",
+   "t": "code:ytflow/stages/hybrid.py:1343",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1354",
+   "t": "code:ytflow/stages/hybrid.py:1361",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1372",
+   "t": "code:ytflow/stages/hybrid.py:1379",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1596",
+   "t": "code:ytflow/stages/hybrid.py:1603",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1606",
+   "t": "code:ytflow/stages/hybrid.py:1613",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1625",
+   "t": "code:ytflow/stages/hybrid.py:1632",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1723",
+   "t": "code:ytflow/stages/hybrid.py:1730",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1775",
+   "t": "code:ytflow/stages/hybrid.py:1782",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1793",
+   "t": "code:ytflow/stages/hybrid.py:1800",
    "kind": "implemented_by"
   },
   {
@@ -108182,7 +108336,7 @@
   },
   {
    "s": "intent:b3682647",
-   "t": "sec:feedback§h409",
+   "t": "sec:feedback§h410",
    "kind": "quoted_in"
   },
   {
@@ -108348,6 +108502,21 @@
   {
    "s": "intent:e0259359",
    "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "intent:bf04eac3",
+   "t": "fb:366",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:bf04eac3",
+   "t": "sec:09§5-00-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:bf04eac3",
+   "t": "theme:emphasis",
    "kind": "about"
   },
   {
@@ -110102,7 +110271,7 @@
   },
   {
    "s": "intent:a21b07e5",
-   "t": "code:ytflow/stages/hybrid.py:1289",
+   "t": "code:ytflow/stages/hybrid.py:1296",
    "kind": "quoted_in"
   },
   {
@@ -117398,6 +117567,16 @@
   {
    "s": "fb:365",
    "t": "intent:9b618482",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:366",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "fb:366",
+   "t": "intent:bf04eac3",
    "kind": "quoted_as"
   }
  ]
