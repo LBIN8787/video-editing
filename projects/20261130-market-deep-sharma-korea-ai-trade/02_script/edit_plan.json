@@ -1,0 +1,974 @@
+{
+ "project": "20261130-market-deep-sharma-korea-ai-trade",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [],
+   "beats": [
+    {
+     "say": "11월 27일, 노르웨이 국부펀드의 팟캐스트. 신흥국을 어떻게 보느냐는 질문에, 록펠러 인터내셔널 회장 루치르 샤르마는 한국 이야기부터 꺼냈습니다.",
+     "situations": [
+      "call-bite"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 2,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "ratio",
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "숫자부터 맞는지 보겠습니다. 10월 말 MSCI 신흥국 지수에서 대만이 약 29%, 한국이 약 20%. 정확히 합치면 48.5%, 정말 절반입니다. 그리고 같은 인터뷰에서 샤르마는 AI 에 들어가는 돈줄이 앞으로 몇 달 안에 조여진다고 봤습니다.",
+     "situations": [
+      "metric",
+      "ratio"
+     ],
+     "hits": [
+      "29%",
+      "지수"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 이겁니다. AI 에 돈을 대는 빚이 조여지면, 하이닉스와 삼성전자는 그 사슬의 어디에 서 있을까. 결론부터 말하면, 주문과 주가가 서 있는 자리가 다릅니다. 왜 그런지, 샤르마의 말과 그 반대편 골드만삭스의 말을 차례로 뜯어보겠습니다.",
+     "situations": [
+      "metric",
+      "question"
+     ],
+     "hits": [
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 3,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "먼저 샤르마가 그리는 사슬입니다. 출발점은 금리입니다. 금리가 오르기 시작했는데 다음엔 무슨 일이 생기느냐는 질문에, 그는 이렇게 답했습니다.",
+     "situations": [
+      "call-bite",
+      "said"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 4,
+   "type": "bite",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": []
+  },
+  {
+   "scene": 5,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "빅테크가 예전엔 자기 돈으로 AI 를 샀는데 이제 빚을 낸다, 그게 왜 걱정이냐는 질문이 이어졌습니다.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "왜 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "structure",
+    "say-vs-do"
+   ],
+   "beats": [
+    {
+     "say": "그의 말을 한 줄로 이으면 이런 사슬입니다. 금리가 5% 근처에서 내려오지 않는다. AI 에 들어가는 돈은 이제 빚이다. 빚이 비싸지면 설비투자 전망이 내려간다. 설비투자가 줄면 칩 주문이 준다. 그리고 그 칩을 파는 곳이 한국과 대만, 신흥국 지수의 절반입니다.",
+     "situations": [
+      "metric",
+      "structure"
+     ],
+     "hits": [
+      "5%",
+      "지수"
+     ]
+    },
+    {
+     "say": "6,000억 달러라는 그의 숫자는 부풀린 말이 아닙니다. 연준의 11월 금융안정보고서는 10월까지 AI 관련 빚 발행이 6,800억 달러를 넘었다고 적었습니다. 2023년 한 해의 약 다섯 배이고, 미국 우량 회사채 발행의 31%입니다. 다만 그 자신이 말한 예외가 하나 있습니다. 몇 ",
+     "situations": [
+      "metric",
+      "say-vs-do"
+     ],
+     "hits": [
+      "31%",
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 7,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "call-bite"
+   ],
+   "beats": [
+    {
+     "say": "그럼 언제일까요. 샤르마는 불어나는 정부 적자 때문에 채권시장이 지금은 '항의하는 단계'라고 했습니다. 이게 어떻게 흘러가겠느냐는 질문에 이렇게 답했습니다.",
+     "situations": [
+      "said",
+      "call-bite"
+     ],
+     "hits": [
+      "답했",
+      "라고 했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 8,
+   "type": "bite",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": []
+  },
+  {
+   "scene": 9,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "그리고 2027년은 어떻게 보느냐는 질문에는.",
+     "situations": [
+      "call-bite",
+      "open-scene"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 10,
+   "type": "checklist",
+   "chapter": 2,
+   "situation": "say-vs-do",
+   "inset3d": false,
+   "situation_name": "말과 행동을 맞댄다",
+   "origin": "add",
+   "also": [
+    "metric",
+    "hub-event"
+   ],
+   "beats": [
+    {
+     "say": "그의 고리를 숫자에 대 보겠습니다. 받치는 쪽부터. 11월 9일 보도 기준, 빅테크 10년물 회사채의 가산금리는 연초보다 0.5%포인트쯤 올랐습니다. AI 와 상관없는 우량 산업재 회사는 0.2%포인트. 사슬 아래쪽에서는 AI 클라우드 회사 네비우스가 정크본드 발행을 미뤘습니다. 빌리는",
+     "situations": [
+      "metric",
+      "say-vs-do"
+     ],
+     "hits": [
+      "0.5%",
+      "올랐"
+     ]
+    },
+    {
+     "say": "어긋나는 숫자도 있습니다. 모건스탠리는 큰 발행 뒤 대부분 회사의 가산금리가 다시 좁혀졌고, 오라클만 예외라고 했습니다. 그리고 세인트루이스 연준에 따르면 올해 초 빅테크의 빚은 자산의 약 25%로, 다른 회사들보다 오히려 낮습니다. 문이 좁아지는 건 맞지만, 아직 미뤄진 건 아래층입니",
+     "situations": [
+      "say-vs-do",
+      "hub-event"
+     ],
+     "hits": [
+      "발행"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bite",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "한쪽만 크게",
+   "why": "v26 자료를 엮어 — 말(발언)과 행동(공시·거래)을 나란히"
+  },
+  {
+   "scene": 11,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그렇다면 그는 어디에 돈을 걸까요. 그는 이런 환경에 어떻게 대비하느냐고 스스로 묻고, 세계 우량주 바구니를 꼽았습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "대비"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 12,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [],
+   "beats": [
+    {
+     "say": "같은 주, 반대쪽 판단도 나왔습니다. 골드만삭스에서 미국 인터넷 기업을 맡은 애널리스트 에릭 셰리든입니다. 11월 24일 골드만삭스 팟캐스트에서, AI 투자 사이클을 늦출 수 있는 것을 셋으로 나눴습니다.",
+     "situations": [
+      "call-bite"
+     ],
+     "hits": [
+      "애널리스트"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 13,
+   "type": "bite",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": []
+  },
+  {
+   "scene": 14,
+   "type": "bite",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "빅테크가 그 돈을 벌 수 있느냐에 대해서는 숫자를 댔습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 15,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "두 사람을 나란히 놓으면, 갈리는 곳은 한 고리입니다. 빌리는 값이 오를 때 빅테크가 설비투자를 줄이느냐. 샤르마는 줄인다고 보고, 셰리든은 수익이 15%를 넘으니 계속 짓는다고 봅니다.",
+     "situations": [
+      "metric",
+      "structure"
+     ],
+     "hits": [
+      "15%"
+     ]
+    },
+    {
+     "say": "흥미로운 건 같은 점입니다. 셰리든도 자본 접근을 변수로 꼽았습니다. 누가 맞는지는 날짜로 나옵니다. 내년 1월에서 2월, 빅테크가 4분기 실적과 함께 내놓는 2027년 설비투자 전망입니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "실적",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 16,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 셰리든은 위험이 어디에 있는지도 짚었습니다. 이 말이 한국 계좌로 이어집니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "로 이어"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 17,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "이제 한국 계좌로 돌아오겠습니다. 샤르마의 사슬대로라면 한국은 맨 끝입니다. 빚이 비싸지고, 설비투자 전망이 꺾이고, 주문이 줄어야 마지막에 닿습니다. 그런데 주가 쪽은 그 순서를 기다리지 않는 모습입니다.",
+     "situations": [
+      "metric",
+      "point"
+     ],
+     "hits": [
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 18,
+   "type": "bars",
+   "chapter": 4,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "explain-market",
+    "explain"
+   ],
+   "beats": [
+    {
+     "say": "삼성전자와 SK하이닉스, 두 회사가 코스피 전체 시가총액에서 차지하는 몫은 6월 25일 59.7%까지 올랐다가, 11월 25일 47.7%로 12%포인트 줄었습니다. 다른 종목이 더 오른 영향도 섞여 있지만, 같은 기간 외국인이 판 곳이 어디였는지 보면 방향이 보입니다.",
+     "situations": [
+      "metric",
+      "explain"
+     ],
+     "hits": [
+      "59.7%",
+      "올랐"
+     ]
+    },
+    {
+     "say": "외국인은 올해 들어 11월 25일까지 누적으로 코스피에서 225조 원어치를 순매도했는데, 그중 198조 원이 이 두 회사입니다. 차익 실현도 섞여 있겠지만, 샤르마의 말대로라면 이건 그 트레이드에서 돈이 먼저 빠져나간 자국으로 읽힙니다.",
+     "situations": [
+      "explain-market",
+      "metric"
+     ],
+     "hits": [
+      "차익"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 19,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "반대로 주문은 아직 그대로입니다. SK하이닉스는 10월 실적 발표에서 주요 고객 14곳과 장기계약을 맺었고, 그 물량이 2027년과 2028년 생산능력의 절반을 넘는다고 밝혔습니다. 사슬의 끝, 주문 고리는 아직 움직이지 않았습니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "여기서부터는 가설입니다. 11월 27일 주가로 SK하이닉스의 시가총액을 3분기 이익이 1년 내내 이어진다고 놓고 나누면, 약 3.2배입니다. 이익의 열 배를 받는 회사라고 치면, 시장은 이 이익이 70%쯤 줄어드는 경우까지 값에 넣은 셈입니다. 다만 메모리 회사는 이익이 꼭대기일 때 배",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 20,
+   "type": "chapter",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "정리하면, 하이닉스와 삼성은 주문으로는 사슬의 맨 끝에 서 있지만, 걱정은 주문보다 먼저 주가에 들어왔습니다. 그래서 다음 단서도 두 회사의 숫자보다 사슬 앞쪽에서 찾는 게 순서입니다.",
+     "situations": [
+      "metric",
+      "cause"
+     ],
+     "hits": [
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 21,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "next-week",
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "첫째, 12월 4일 미국 고용, 그리고 한국 시간 10일 새벽 연준 결정. 그 뒤 10년물 금리, 11월 27일 4.94%가 어디로 가는지가 샤르마의 첫 고리입니다. 둘째, 빅테크 회사채의 가산금리. 11월 초 기준 연초보다 0.5%포인트 오른 곳에서 더 벌어지는지, 다시 좁혀지는지입니",
+     "situations": [
+      "hub-event",
+      "next-week"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "셋째, 내년 1월에서 2월 빅테크가 내놓는 2027년 설비투자 전망. 두 사람이 갈리는 고리의 판가름입니다. 넷째, 외국인 수급과 두 회사의 코스피 몫. 11월 27일엔 외국인이 하루 1조 1천억 원을 사며 반등했는데, 그 흐름이 앞쪽 소식을 따라가는지 보면 됩니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "억 원"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 22,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "틀리는 경우도 적어 두겠습니다. 샤르마 자신이 말했듯, 몇 달 안에 생산성 기적이 보여 금리가 내려가면 그의 사슬은 시작부터 끊깁니다. 셰리든은 수요 곡선이 흔들리면 과잉 건설이 될 수 있다고 스스로 단서를 달았습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    },
+    {
+     "say": "그리고 한국 주식에는 환율과 국내 수급, 메모리 값처럼 이 사슬 밖의 변수도 있습니다. 앞의 3.2배는 3분기 이익이 1년 내내 이어진다고 놓은 단순 계산이라는 것도 기억해 두세요.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 23,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가 보겠습니다. AI 에 돈을 대는 빚이 조여지면 하이닉스와 삼성은 어디에 서 있을까. 주문으로는 사슬의 맨 끝입니다. 아직 계약은 그대로입니다. 하지만 걱정은 주문보다 먼저 주가에 들어왔습니다. 그래서 내 하이닉스, 내 삼성의 다음 단서는 사슬 앞쪽에 있습니다. 먼저",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  }
+ ],
+ "coverage": 0.83,
+ "fit": 0.42,
+ "counts": {
+  "metric": 5,
+  "call-bite": 4,
+  "earnings": 3,
+  "hub-event": 2,
+  "question": 1,
+  "said": 1,
+  "say-vs-do": 1,
+  "compare": 1,
+  "cause": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 0
+}
