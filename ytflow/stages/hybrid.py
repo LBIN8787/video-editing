@@ -222,6 +222,10 @@ class HDoc(hyper.Doc):
             base = base.replace('<svg id="ink"', f'<div id="cam" style="position:absolute;left:0;top:0;width:{W}px;height:{HH}px;transform-origin:50% 50%">'
                                 + '<svg id="ink"', 1).replace("<!--CAMEND-->", "</div>", 1)
         media = "".join(self.media)
+        if getattr(self, "dark_base", False):   # 시장: 장면이 열리고 닫히는 몇 프레임에 밝은 팩 바탕이 번쩍이던 것 — 어두운 바탕을 맨 아래 미디어 밑에 (2026-11-30)
+            media = '<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:#202227"></div>' + media
+            import re as _re   # 첫 프레임: 장면이 서서히 나타나기 전 페이지 바탕도 어둡게
+            base = _re.sub(r"(html,body\{[^}]*?background:)[^;}]+", r"\g<1>#202227", base, count=1)
         base = base.replace('<div id="layer"', media + '<div id="layer"', 1)
         if getattr(self, "top", None):   # 겹치기(layers)의 영상 액자: 렌더러가 찾도록 #layer 밖, 그 위에
             base = base.replace("\n</div></div>\n<script>", "\n</div>" + "".join(self.top) + "</div>\n<script>", 1)
@@ -342,7 +346,9 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""))
     L, R = sc["left"], sc["right"]
     t0 = bt[0][0]
-    for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, accent_text(D), t0 + 1.4)):
+    # even: 두 의견을 같은 무게로(같은 색) — 결의 의견 정리에서 한쪽만 강조색이면 채널이 손을 드는 것처럼 보임 (19 §1-1, 2026-11-30)
+    rcol = D.ink if sc.get("even") else accent_text(D)
+    for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
         D.icon(it["icon"], x, 300, 120, col, at=at)
         D.text(x, 520, it["value"], FT("value"), min(150 if getattr(D, "calm", False) else 210, fit(FT("value"), it["value"], 210, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
         D.text(x, 680, it["label"], FT("label"), 40, "#5a5f6a", at=at + 0.4)
@@ -354,7 +360,8 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
         D.text(W / 2, 520 if mid == "vs" else 300, mid, FT("note"), 90 if mid == "vs" else 60, D.muted, at=t0 + 1.2)
     if len(bt) > 1:
         t1 = bt[1][0]
-        D.circle(W * 0.72, 520, 210, 130, at=t1 + 0.3)
+        if not sc.get("even"):   # 오른쪽 동그라미는 '주장 vs 근거'일 때만 — 같은 무게의 두 의견이면 생략
+            D.circle(W * 0.72, 520, 210, 130, at=t1 + 0.3)
         q = sc["beats"][1].get("question", "")
         if q:
             D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=t1 + 1.0)
@@ -1001,7 +1008,7 @@ def s_compare(D: HDoc, sc: dict, bt: list, dur: float):
         upto = b.get("upto", len(sc["rows"]))
         for k in range(shown, upto):
             r = sc["rows"][k]
-            y = 440 + k * 170
+            y = 440 + k * sc.get("row_h", 170)   # 줄이 넷이면 140 — 170 이면 넷째 줄이 자막 자리(y≈953)에 닿음 (2026-11-30)
             at = t0 + 0.3
             D.text(cx[0], y, r["label"], FT("label"), 42, "#5a5f6a", at=at)
             D.text(cx[1], y, r["a"], FT("title"), 56, D.ink, at=at + 0.3)
@@ -1350,6 +1357,7 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
     if sc["type"] == "usmap":
         sc["_states"] = us_states()
     D.bg_name = bg_name
+    D.dark_base = spec.get("brand") == "market" and kind not in ("photo", "duotone", "illust") and sc["type"] != "newsdesk"
     D._work = work
     D.calm = bool(spec.get("calm"))
     D.src_label = spec.get("source_label") or ("small" if D.calm else "off")   # 2026-11-22 사용자: 오른쪽 위 출처 상자가 길고 화면을 가림

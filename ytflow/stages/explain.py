@@ -96,6 +96,8 @@ def _setup(D, sc: dict, title: bool = True):
             if not (a / bg.name).exists():
                 shutil.copy(bg, a / bg.name)
             D.media.insert(0, f'<img src="assets/{bg.name}" style="position:absolute;left:0;top:0;width:{W}px;height:{HH}px">')
+            if theme == "dark":   # 그림이 늦게 그려지는 첫 몇 프레임에 밝은 페이지가 비치던 것(번쩍임) — 같은 색 바탕을 먼저 깔아 둠 (2026-11-30)
+                D.media.insert(0, f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{HH}px;background:#262931"></div>')
     if not getattr(D, "typeset", None):   # 글꼴 체계가 있으면 그쪽 'heavy' 를 덮어쓰지 않음 (2026-11-21: 차분한 모드에서 설명 무대만 블랙한산스로 남음)
         D.css.append(f"@font-face{{font-family:heavy;src:url('assets/fonts/{HEAVY.name}')}}")
     D.svg.insert(0, DEFS)
