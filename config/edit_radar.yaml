@@ -1,0 +1,45 @@
+# 편집 레이더 — 무엇을 조사할지 정하는 설정 (docs/83, 절차 config/cloud_routines/edit-radar.md)
+#
+# 2026-11-30 사용자: "내가 다양하게 축을 나누었잖아 이 기준으로 다양하게 해줫으면 해"
+#                   · "물론 우선순위는 현재는 설명과 시장이야 왜? 내가 이쪽관련해서 주제를 다루고 영상편집을 하니까"
+#
+# 한 회 = 축 조합 하나(내용 축) + 구성요소 카테고리 1~2개(화면 축) + 이슈 짧게.
+# 우선순위를 바꾸려면 priority 만 고치면 됩니다 (예: 호기심 채널을 시작하면 anchors 에 주제: 호기심).
+
+priority:
+  updated: 2026-11-30
+  why: "지금 다루는 주제와 편집이 시장·설명 쪽이라서 (사용자)"
+  # 차례 4번 중 3번은 아래 고정값 중 하나를 꼭 넣고, 나머지 축은 덜 본 값으로 돌림. 4번째는 자유 탐색(가장 덜 본 칸)
+  anchored_share: 3/4
+  anchors:                     # 회마다 순서대로 돌아가며 하나를 고정
+    - {주제: 시장, 구성: 설명·원리}          # 가장 우선 — 시장의 구조·원리 설명 편
+    - {주제: 시장}                           # 시장 × 다른 구성(분석·논쟁·인물 탐구·사건 재구성·브리핑)
+    - {구성: 설명·원리}                      # 설명·원리 × 다른 주제(AI·호기심·역사·시사)
+  screen_weight:               # 화면 축(구성요소)에서 더 자주 고를 것 — 시장 설명 편이 많이 쓰는 것
+    high: [graphic, text, motion, scene, background, layer, transition]
+    normal: [chapter, structure, slots, camera, subtitle, font, fx, beat, footage, illust, thumbnail]
+    low: [bgm, sfx, voice]       # 배경음은 기본 없음(사용자가 정함) — 조사는 하되 드물게
+
+# 내용 축 — manual/18 §1 의 열 축 (값은 그 문서가 원본, 여기는 돌리기용 사본)
+content_axes:
+  주제: [시장, 시사, 역사, 호기심, AI]
+  시의성: [속보형, 시의형, 상시형]
+  장르: [스토리, 감동, 공포, 미스터리, 웅장함, 긴장, 비극, 경이, 풍자, 향수]
+  구성: [분석·논쟁, 수수께끼 추적, 인물 서사, 설명·원리, 사건 재구성, 인물 탐구, 실용, 브리핑]
+  화자 모드: [해설, 당사자 목소리, 체험, 관찰, 성찰]
+  시간 구조: [시간 순, 결말 먼저 되감기, 액자, 평행, 시간 고정, 주제 순]
+  재료: [실제 기록, 원본 발언 영상, 화면 녹화, 삽화·애니메이션, 모션그래픽·3D, 현장 영상]
+  포맷: [쇼츠, 단편 롱폼, 연속, 종합]
+  시청자 깊이: [입문, 따라오는, 심화]
+  답의 확실성: [확정, 조건부, 미해결]
+
+# 화면 축
+screen_axes:
+  구성요소: [motion, background, chapter, structure, slots, illust, footage, font, subtitle, scene, layer, fx, beat, text, graphic, camera, transition, bgm, sfx, voice, thumbnail]   # styles/components.yaml
+  화면의 자리: [이야기, 설명, 증거, 마디]      # manual/12 §0-1
+  박자: [기, 승, 전, 결]                       # manual/16 §0
+
+# 조합 검사 — 이것을 어기는 조합은 고르지 않음
+compatibility:
+  - "manual/17 §4 조합표 ①(주제×구성), §5 조합표 ②(주제×장르): ✅·○ 만. △ 는 자유 탐색 회에서만, — 는 고르지 않음"
+  - "manual/18 §5 맞지 않는 짝"
