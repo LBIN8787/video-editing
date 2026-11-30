@@ -35,6 +35,8 @@
 
 **JSTOR Daily 주의:** 확인 링크는 ITHAKA 로 왔습니다. 본편 발송 도메인이 `ithaka.org` 라면 `config/newsletters.yaml` 의 JSTOR `match` 에 `ithaka.org` 를 더해야 `ingest` 가 알아봅니다 (매일 수집 검색어에는 이미 들어 있음).
 
+**2026-11-30 해지 (6곳, 사용자: "필요가 없는곳들 좀 도움이 안된다거나 중복되는 내용들은 구독 등을 해지"):** 어피티 머니레터(초보 재테크·광고 비중 큼, 2주 274건 중 영상에 거의 안 쓰임, Axios·KDI 와 겹침 → `status: unsubscribed`) · Universe of AI(목록 밖, 낚시형 AI 소식, TLDR AI 와 겹침) · Emergent Mind(목록 밖, 분야 가리지 않는 arXiv 묶음, Import AI 와 겹침) · Investing.com 관심 종목 메일 · Brilliant 판촉 · 서울시 소식지. 메일의 공식 해지(원클릭 해지 헤더·해지 메일·해지 페이지)로만 처리. 남긴 것: Axios·Daily Upside·KDI·TLDR 두 판(TLDR Tech 와 AI 는 겹치는 부분이 있지만 시장 쪽 기사가 Tech 판에만 있음)·Semafor·미라클레터·아웃스탠딩 등.
+
 빼거나 미룬 것: Finimize(Axios·Daily Upside 와 겹침), The Rundown AI(TLDR AI 와 겹침, 쇼츠 소재가 모자라면 다시), Nature Briefing(매일·연구 위주·Quanta 와 겹침, 받는다면 주간), NASA Earth Observatory(NASA 자료는 이미 `media.py`, 발행 여부 확인 필요), Smithsonian Magazine·World Bank·IEEE Spectrum(겹침).
 
 **도착 시각:** 미국 아침 판은 한국 전날 밤에 옵니다 → 매일 브리핑의 원인 찾기가 아니라 심층·주간의 배경. 장 마감 판(06~07시 도착)만 아침 제작에 바로 씁니다. 구독 1주 뒤 실제 도착 시각을 `config/newsletters.yaml` 의 `arrives` 에 고쳐 적습니다.
@@ -270,3 +272,43 @@ python -m ytflow newsletters show --brand market --days 1
 ### 8-6. 한계
 - 단신에는 **원문 링크가 없습니다.** 영상에 쓸 숫자·발언은 같은 날 `inbox/newsletters` 의 FinancialJuice·RSS 행이나 1차 출처에서 다시 확인해야 합니다(§0 원칙 그대로).
 - SAVE 앱 알림 문구를 그대로 옮기지 않고 제목만 씁니다. `(카더라)` 처럼 출처가 흐린 표기는 그대로 남겨 두었으니 인용 전에 확인합니다.
+
+
+## 9. 산업 흐름 레이더 — 분야별 소스 (2026-11-30 사용자)
+
+> 사용자: "세미아날리시스같이 전문화된 분야의 뉴스레터라던지 바이오라던지 각 핵심 산업별 최신 동향이나 뉴스를 좀 주기적으로 찾고싶어" · "애초에 ai인프라나 반도체쪽이 메인이라는건 아니라는거지 나는 이 세상 변화의 트렌드 산업변화 등등 이런걸 캐치하고싶은거니까"
+
+**뜻:** 지금은 AI·AI 인프라가 시장 이슈라 소식이 그쪽으로 쏠리는 것이 자연스럽지만, 소스의 중심이 반도체는 아님. 세상 변화·산업 변화를 여러 분야에서 고르게 잡아 인사이트와 제작 소재로 삼는다.
+
+**구조:** `config/newsletters.yaml` 의 소스마다 `sector`(산업 분야)를 붙임. 분야마다 **1차 출처 하나 + 업계 전문지 한두 곳**. 채널(`brands`) 분류는 그대로이고 `sector` 는 그 위의 두 번째 축입니다.
+
+| 분야 (`sector`) | 소스 (RSS, 자동 수집) |
+|---|---|
+| 바이오·제약 `bio` | STAT News · BioPharma Dive · In the Pipeline(Derek Lowe) · **FDA 보도자료(1차)** · MedTech Dive · Nature Biotechnology · 더바이오(국내, 하루 12건 상한) |
+| 의료 서비스 `health` | Healthcare Dive |
+| 에너지·기후 `energy` | Carbon Brief · (기존) Canary · Utility Dive · Latitude |
+| 국방 `defense` · 우주 `space` | Breaking Defense · Defense One · SpaceNews · Payload |
+| 로봇·제조 `robot` | The Robot Report · IEEE Spectrum 로봇 · Manufacturing Dive |
+| 전기차·모빌리티 `mobility` | InsideEVs |
+| 금융 `finance` | Net Interest · Banking Dive |
+| 소비·유통 `consumer` | Retail Dive · Modern Retail |
+| 물류·공급망 `supply` | Supply Chain Dive · FreightWaves |
+| 식품·농업 `food` | AgFunderNews · Food Dive |
+| 소재·화학 `materials` | C&EN |
+| 반도체·AI 인프라 `semis` | (기존) SemiAnalysis · Fabricated Knowledge · TrendForce · 디일렉 · The Chip Letter |
+| 산업 전반·신사업 `cross` | Not Boring · CB Insights 리서치 · (기존) Stratechery · Benedict Evans · Exponential View · a16z · MIT Tech Review |
+
+**사람이 가입할 것 (봇 차단 — 우회하지 않음):** Endpoints News(https://endpts.com/newsletters/) · Fierce Biotech(https://www.fiercebiotech.com/newsletters) — 둘 다 RSS·가입 페이지가 수집기에 403. 메일이 오기 시작하면 `status: blocked` → `subscribed`. 히트뉴스 RSS 는 수집기 이름으로 접속하면 연결을 끊어 `blocked`(브라우저로 위장하지 않음).
+
+**확인했지만 넣지 않은 것:** Fierce Pharma·Finextra(RSS 403) · Heatmap·IEA·바이오스펙테이터·산업연구원(RSS 주소 없음/404) · 약업신문·데일리팜(접속 끊김) · 전자신문·Electrek(일반 IT·소비자 뉴스 위주, 기존 소스와 겹침).
+
+**거르는 것 (`ytflow/stages/newsletters.py`):** 광고 기사 주소(`/spons/` 등, Industry Dive 계열에 섞여 옴) · 국내 언론 공지성 제목(`[인사]`·`[부고]`·`[게시판]` …) · RSS 주소의 유입 꼬리표(`utm_*`·C&EN `sc=`)는 떼고 공개 주소만. 국내 언론 CMS 기사 번호 `idxno` 는 공개 표식으로 허용.
+
+**보기 — 주기적으로:**
+```bash
+python -m ytflow newsletters sectors --days 7 [--sector bio] [--top 5] [--save]   # → inbox/newsletters/sectors/<YYYYMMDD>.md
+python -m ytflow newsletters sources                                              # 분야 칸이 같이 나옴
+```
+- 매일 수집(§5, 05:40·17:40)은 그대로 돌고, 새 소스도 같은 `newsletters rss` 로 들어옵니다. 날짜 파일(`inbox/newsletters/<날짜>.md`) 위에 `산업 분야별: 바이오 12 · 에너지 7 …` 한 줄, 표의 뉴스레터 칸에 분야가 붙습니다.
+- 레이더는 분야마다 건수·비중·상위 소재를 보여 주고 **소식이 없는 분야도 적어** 한쪽으로 쏠렸는지 보입니다. 건수는 소스 수·발행 빈도에 따라 달라지므로 '중요도'가 아니라 '들어온 양'입니다.
+- 쓰는 법: 분야마다 판단(누가·무엇을·왜 지금)을 골라 `inbox/insights/`(docs/70) 판단 장부나 주제 대기열로. 숫자·발언은 1차 출처(FDA·회사 IR·공시·학회)로 확인합니다.
