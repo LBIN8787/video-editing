@@ -935,12 +935,12 @@ def s_bars(D: HDoc, sc: dict, bt: list, dur: float):
         if v >= 0:
             if not clean:
                 D.rough("rectangle", [x - bw / 2, base - h, bw, h], c, 2.5, fill=c, at=at, dur=0.6)
-            D.text(x, base - h - 50, txt, FT("value"), vsize, vcol, at=at + 0.4, counter=True)
+            D.text(x, base - h - 50, txt, FT("value"), vsize, vcol, at=at + 0.4)   # 2026-11-30: 세어 올리지 않음 — 막대는 거의 다 섰는데 숫자가 2.32억처럼 지나가 틀린 값으로 보였다(막대 높이가 크기를 보여 줌)
             D.text(x, base + 48, it["label"], FT("box"), lsize, D.ink, at=at)
         else:   # 아래로: 값은 막대 끝 아래, 이름은 기준선 위
             if not clean:
                 D.rough("rectangle", [x - bw / 2, base, bw, h], c, 2.5, fill=c, at=at, dur=0.6)
-            D.text(x, base + h + 50, txt, FT("value"), vsize, vcol, at=at + 0.4, counter=True)
+            D.text(x, base + h + 50, txt, FT("value"), vsize, vcol, at=at + 0.4)
             D.text(x, base - 40, it["label"], FT("box"), lsize, D.ink, at=at)
         if not clean:
             D.sfx.append(("pencil", at))
@@ -1016,15 +1016,22 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
         D.video(sc["_clipfile"], dur, "photo", push=0.04)
     i = D._id()
     # 사진 위 글자가 읽히도록: 뒤를 살짝 흐리게 + 가운데 종이 카드
-    D.items.append(f'<div id="{i}" style="position:absolute;inset:0;background:{"rgba(0,0,0,.25)" if getattr(D, "calm", False) else "rgba(238,231,218,.35)"};backdrop-filter:blur(3px)"></div>')
+    # 장면에 "dark": true 면 차분한 모드처럼 어두운 판 — 시장 결-5 '검은 카드에 답 한 줄'(manual/16 §1, 2026-11-30 Fable 마벨 편 검수: 밝은 종이 바탕)
+    calm = getattr(D, "calm", False) or bool(sc.get("dark"))
+    D.items.append(f'<div id="{i}" style="position:absolute;inset:0;background:{"rgba(0,0,0,.25)" if calm else "rgba(238,231,218,.35)"};backdrop-filter:blur(3px)"></div>')
     D.js.append(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.8}},0.6);')
-    j = D._id()
-    calm = getattr(D, "calm", False)   # 차분한 모드: 어두운 반투명 판·흰 글자·곧은 가는 선 (밝은 종이에 밝은 글자가 묻히던 문제, 2026-11-21)
+    j = D._id()   # 차분한 모드: 어두운 반투명 판·흰 글자·곧은 가는 선 (밝은 종이에 밝은 글자가 묻히던 문제, 2026-11-21)
     card = ("background:rgba(12,14,18,.62);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)" if calm
             else "background:#FBF8F1;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:rotate(-0.8deg)")
     D.items.append(f'<div id="{j}" style="position:absolute;left:{W / 2 - 600:.0f}px;top:360px;width:1200px;height:380px;{card}"></div>')
     D.js.append(f'tl.fromTo("#{j}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.6,ease:"power2.out"}},0.7);')
-    D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), D.ink, at=0.9)
+    D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), "#F2EFE8" if sc.get("dark") else D.ink, at=0.9)
+    if sc.get("dark"):   # 답 한 줄이 가장 크게 — 면책 줄은 작고 옅게 (2026-11-30 Fable: 빨간 면책 줄이 답보다 큼)
+        D.text(W / 2, 640, sc.get("sub", ""), FT("note"), 30, "#A9AEB6", at=1.8)
+        _u = D._id()
+        D.items.append(f'<div id="{_u}" style="position:absolute;left:{W / 2 - 200:.0f}px;top:560px;width:400px;height:3px;background:{D.red};transform-origin:center"></div>')
+        D.js.append(f'tl.fromTo("#{_u}",{{scaleX:0}},{{scaleX:1,duration:0.7,ease:"power2.out"}},1.4);')
+        return
     if calm:
         _u = D._id()
         D.items.append(f'<div id="{_u}" style="position:absolute;left:{W / 2 - 200:.0f}px;top:560px;width:400px;height:3px;background:{D.red};transform-origin:center"></div>')
@@ -1186,7 +1193,10 @@ def voice(project: Project, spec: dict) -> dict:
             if wav.exists() and (not side.exists() or side.read_text(encoding="utf-8") != b["say"] + tag):
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     (vdir / f"hb_{key}{ext}").unlink(missing_ok=True)
-            if not wav.exists() and (b["say"] + tag) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
+            own = (vdir / f"hb_{key}.mp3")
+            own_ok = own.exists() and own.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + tag
+            # 2026-11-30: 이 번호에 대사가 맞는 mp3 가 이미 있으면(예: 넣어 둔 ElevenLabs 녹음) 다른 번호의 녹음으로 덮지 않음
+            if not wav.exists() and not own_ok and (b["say"] + tag) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
                 old = have[b["say"] + tag]
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     f = Path(pool) / f"{old}{ext}"
@@ -1647,7 +1657,21 @@ def make(project: Project, workers: int = 3) -> Path:
         with build_lock:
             D = build_scene(project, spec, sc, bt, dur, work)
         issues = D.qa + hyper.check(work)
-        err = "" if out.exists() and out.stat().st_mtime > (work / "index.html").stat().st_mtime else render_scene(work, out)
+        # 2026-11-30 사용자: "특정 부분만 렌더하면 되는거 아닌가요?" — 예전 조건(mp4 가 index.html 보다 새것)은
+        # build_scene 이 매번 index.html 을 다시 써서 늘 거짓 → 모든 장면을 매번 다시 렌더했다. 장면 HTML·자산 내용의 지문이 같으면 건너뜀.
+        import hashlib as _hl
+        _h = _hl.sha1()
+        for _f in sorted(work.rglob("*")):
+            # .hyperframes/ (렌더 도구의 검사 기록·상태)는 렌더할 때마다 바뀜 → 지문에서 뺌 (2026-11-30: 넣었더니 매번 전체 렌더)
+            if _f.is_file() and _f.suffix not in (".mp4", ".log") and ".hyperframes" not in _f.relative_to(work).parts:
+                _h.update(_f.relative_to(work).as_posix().encode()); _h.update(_f.read_bytes())
+        _sig, _sigf = _h.hexdigest(), out.with_suffix(".sig")
+        if out.exists() and _sigf.exists() and _sigf.read_text() == _sig:
+            err = ""
+        else:
+            err = render_scene(work, out)
+            if not err:
+                _sigf.write_text(_sig)
         return sc["id"], D.sfx, issues, err
 
     results = {}

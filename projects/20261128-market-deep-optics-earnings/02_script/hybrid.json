@@ -4,7 +4,7 @@
  "title": "마벨 CEO 머피 \"광학이 데이터센터 안으로\" — 마벨·크리도 실적에서 볼 것",
  "brand": "market",
  "zoom": "off",
- "core_message": "마벨 머피·루멘텀 헐스턴·코히런트 앤더슨·시에나 스미스는 모두 '수요는 넘친다, 다음은 연결(광학)'이라 말하고 실적 콜 숫자가 받친다. 그래서 12월 1일(한국 2일 아침) 마벨·크리도 실적에서 새로 알 것은 수요가 아니라 마벨 4분기 전망(3분기는 11월 2일 잠정치가 이미 나옴), 예고 대비 매출총이익률(연결 부품 값의 힘), 크리도의 고객 집중(상위 3곳 74%), 그리고 스케일업 광학의 시간표다. 랙 안 광학 돈은 2027년 하반기~2028년부터라 이번 숫자는 거의 다 랙 사이 몫.",
+ "core_message": "마벨 머피·루멘텀 헐스턴·코히런트 앤더슨·시에나 스미스는 모두 수요가 넘치고 다음은 연결(광학)이라는 쪽으로 말하고 실적 콜 숫자가 받친다. 그래서 12월 1일(한국 2일 아침) 마벨·크리도 실적에서 새로 알 것은 수요가 아니라 마벨 4분기 전망(3분기는 11월 2일 잠정치가 이미 나옴), 예고 대비 매출총이익률(연결 부품 값의 힘), 크리도의 고객 집중(1분기 큰 고객 셋 33·28·13%, 합 74%), 그리고 스케일업 광학의 시간표다. 랙 안 광학 돈은 2027년 하반기~2028년부터라 이번 숫자에는 스케일업 광학이 아직 거의 없다.",
  "question": "AI 데이터센터의 다음 병목은 '연결'인가 — 12월 1일 마벨·크리도 실적에서 무엇을 보면 되나",
  "logic": [
   "여는 장면: 머피 '광학이 데이터센터 안으로'(원본) → 질문·결론 먼저(수요는 넘친다 → 볼 것은 공급·고객·시간차)",
@@ -43,7 +43,7 @@
   },
   {
    "a": "고객 집중",
-   "b": "큰 손님 셋이 매출의 4분의 3인 가게 — 한 손님만 덜 와도 매출이 뒷걸음"
+   "b": "큰 손님 셋이 매출의 4분의 3인 가게 — 어느 손님이냐에 따라, 큰 손님 한 명이 반만 와도 매출이 뒷걸음질할 수 있음"
   }
  ],
  "past_cases": [
@@ -196,7 +196,7 @@
      },
      {
       "find": "Jim, this is a trend that's been happening for some time where optics is moving inside the data center in a more meaningful way.",
-      "ko": "짐, 이건 꽤 오래 이어진 흐름입니다. 광학이 데이터센터 안으로 훨씬 깊이 들어오고 있죠."
+      "ko": "짐, 이건 꽤 오래 이어진 흐름입니다. 광학이 데이터센터 안으로 훨씬 깊이 들어오고 있습니다."
      },
      {
       "find": "And now in the scale-up world where you want to connect hundreds and thousands of GPUs together in compute systems, you need scale-up technology that needs semiconductors and optical working seamlessly together.",
@@ -210,7 +210,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [
     {
      "say": "11월 2일, 반도체 회사 마벨이 광학 회사 루멘텀을 주식으로 사겠다고 발표한 날 아침. 마벨의 CEO 맷 머피는 그 이유를 이렇게 말했습니다."
@@ -296,21 +296,21 @@
      "x": 960,
      "y": 560,
      "text": "AI 데이터센터의 다음 병목은 '연결'인가?",
-     "size": 48
+     "size": 64
     },
     "e2": {
      "kind": "text",
      "x": 960,
      "y": 700,
      "text": "네 회사 CEO 의 답: 수요는 넘친다 → 그렇다면 실적에서 볼 것은 수요가 아니다",
-     "size": 34
+     "size": 38
     },
     "e3": {
      "kind": "text",
      "x": 960,
-     "y": 820,
+     "y": 800,
      "text": "볼 것: 공급 속도 · 고객 쏠림 · 시간차",
-     "size": 34
+     "size": 42
     }
    },
    "beats": [
@@ -321,7 +321,6 @@
       "b"
      ],
      "at": {
-      "a": "네 주 반",
       "b": "12월 1일"
      }
     },
@@ -330,11 +329,7 @@
      "do": [
       "e1",
       "e2",
-      "e3",
-      {
-       "hi": "e3",
-       "t": "시간차"
-      }
+      "e3"
      ],
      "at": {
       "e1": "다음 병목",
@@ -372,23 +367,24 @@
    },
    "id": 2,
    "chapter": 0,
-   "bg": "grid"
+   "bg": "grid",
+   "g_skip": true
   },
   {
    "type": "chapter",
    "num": "1",
    "title": "왜 '연결'인가 — 계산·메모리 다음 차례",
    "icon": "network",
+   "look": "photo",
    "beats": [
     {
-     "say": "먼저, 왜 하필 연결일까요. 머피는 10월 7일, 투자자의 날 다음 날 CNBC에서 이렇게 설명했습니다."
+     "say": "먼저, 왜 하필 연결인지부터 보겠습니다. 머피는 10월 7일, 투자자의 날 다음 날 CNBC에서 이렇게 설명했습니다."
     }
    ],
    "id": 3,
    "chapter": 1,
-   "look": "photo",
    "bg": "photo",
-   "bg_src": "murphy_gap"
+   "bg_src": "anderson_copper"
   },
   {
    "type": "bite",
@@ -402,11 +398,11 @@
     "cuts": [
      {
       "find": "we're unique actually in this AI semiconductor cycle in that you had the three big compute companies right drive massive growth when when generative AI first rolled out",
-      "ko": "이번 AI 반도체 사이클은 독특합니다. 생성형 AI가 처음 나왔을 때는 큰 계산 칩 회사 세 곳이 엄청난 성장을 이끌었죠."
+      "ko": "이번 AI 반도체 사이클은 독특합니다. 생성형 AI가 처음 나왔을 때는 큰 계산 칩 회사 세 곳이 엄청난 성장을 이끌었습니다."
      },
      {
       "find": "that was followed by a huge memory wave right which we've all followed right three large trillion dollar memory companies that that's what they do really well and",
-      "ko": "그다음은 거대한 메모리 물결이었습니다. 1조 달러 규모 메모리 회사 세 곳이 정말 잘하는 일이죠."
+      "ko": "그다음은 거대한 메모리 물결이었습니다. 1조 달러 규모 메모리 회사 세 곳이 정말 잘하는 일입니다."
      },
      {
       "find": "and what we're seeing now is there's a there's a gap because there's not enough in the connectivity layer to connect all of those things",
@@ -414,21 +410,21 @@
      },
      {
       "find": "you got a lot of installed compute a lot of installed memory but guess what they all need to talk to each other through high-speed optical interconnections switching networks and what you don't want is any GPUs or memories sitting idle and",
-      "ko": "깔린 계산 칩도 많고 메모리도 많은데, 이것들이 고속 광 연결과 스위치 네트워크로 서로 대화해야 합니다. 노는 GPU나 메모리가 있으면 안 되죠."
+      "ko": "깔린 계산 칩도 많고 메모리도 많은데, 이것들이 고속 광 연결과 스위치 네트워크로 서로 대화해야 합니다. 노는 GPU나 메모리가 있으면 안 됩니다."
      },
      {
-      "find": "actually what happens when you start talking about a gentek AI and reasoning models there's more and more diverse kinds of compute so the connectivity layer even gets more complex",
+      "find": "actually what happens when you start talking about agentic AI and reasoning models there's more and more diverse kinds of compute so the connectivity layer even gets more complex",
       "ko": "에이전트 AI와 추론 모델로 가면 계산 종류가 더 다양해져서, 연결은 더 복잡해집니다."
      },
      {
-      "find": "so that was my June second sort of thesis at Confutex was look we see this as the next big unlock",
-      "ko": "그게 제가 6월 컴퓨텍스에서 말한 주장이었습니다. 다음 큰 열쇠는 이것이라고요."
+      "find": "so that was my June second sort of thesis at Computex was look we see this as the next big unlock",
+      "ko": "그게 제가 6월 컴퓨텍스에서 말한 주장이었습니다. 다음 큰 열쇠는 이것이라는 주장입니다."
      }
     ],
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [
     {
      "say": "AI 반도체 붐이 어떤 순서로 왔는지부터 짚습니다."
@@ -508,32 +504,6 @@
      "icon": "cpu",
      "label": "스케일업: 랙 안, GPU 끼리",
      "w": 520
-    },
-    "e1": {
-     "kind": "text",
-     "x": 480,
-     "y": 470,
-     "text": "이미 빛 (꽂는 광모듈)",
-     "size": 36
-    },
-    "e2": {
-     "kind": "text",
-     "x": 1440,
-     "y": 470,
-     "text": "아직 대부분 구리선",
-     "size": 36
-    },
-    "e3": {
-     "kind": "text",
-     "x": 960,
-     "y": 680,
-     "text": "클러스터가 커질수록 구리는 거리·대역폭 한계 → 랙 안도 빛으로",
-     "size": 36
-    },
-    "a1": {
-     "kind": "arrow",
-     "from": "b",
-     "to": "e3"
     }
    },
    "beats": [
@@ -544,30 +514,7 @@
       "b"
      ],
      "at": {
-      "a": "스케일아웃",
       "b": "스케일업"
-     }
-    },
-    {
-     "say": "랙 사이는 이미 빛, 광모듈을 꽂아 씁니다. 그런데 랙 안은 아직 대부분 구리선입니다. 묶는 GPU가 수백, 수천 개로 늘면 구리는 멀리, 많이 보내지 못합니다. 그래서 마지막 남은 구리, 랙 안까지 빛으로 바뀐다는 것이 이 회사들의 판단입니다.",
-     "do": [
-      "e1",
-      "e2",
-      "a1",
-      "e3",
-      {
-       "hi": "e2",
-       "t": "수백"
-      },
-      {
-       "dim": "e1",
-       "t": "마지막"
-      }
-     ],
-     "at": {
-      "e1": "이미 빛",
-      "e2": "구리선",
-      "e3": "마지막"
      }
     }
    ],
@@ -588,8 +535,8 @@
       "why_not": "갈래 있는 인과가 아니라 두 자리의 대비 + 한 줄 결과 — 지도까지는 필요 없음"
      }
     ],
-    "why": "머피의 말에서 생긴 의문(연결이 어디서 모자라나)에 구조 그림으로 답한다",
-    "intent": "스케일아웃과 스케일업의 차이를 안다",
+    "why": "두 연결의 이름(스케일아웃·스케일업)을 먼저 카드로 정의하고, 어디가 빛·어디가 구리인지는 바로 뒤 3D 장면이 공간으로 보여 준다",
+    "intent": "스케일아웃과 스케일업이라는 두 이름을 안다",
     "refs": [
      "manual/09-market-daily.md#5-1"
     ]
@@ -597,6 +544,81 @@
    "id": 5,
    "chapter": 1,
    "bg": "grid"
+  },
+  {
+   "type": "cutaway3d",
+   "set": "dc-rack",
+   "chapter": 1,
+   "id": 25,
+   "label": "개념 재현 · 배선과 비례 단순화 · 구분은 마벨 실적 콜(2026.08.27 현지) 머피 발언 기준",
+   "titles": {
+    "scaleout": [
+     "랙과 랙 사이 — 이미 빛"
+    ],
+    "optic": [
+     "꽂는 광모듈과 광섬유"
+    ],
+    "copper": [
+     "랙 안 — 아직 구리선"
+    ],
+    "scale": [
+     "GPU가 늘면 — 구리는 멀리·많이 못 보냄"
+    ],
+    "future": [
+     "회사들의 판단 — 랙 안까지 빛으로"
+    ]
+   },
+   "labels": {
+    "가상 광 경로": "랙 안 광 경로 (전망)"
+   },
+   "beats": [
+    {
+     "say": "랙 사이는 이미 빛, 광모듈을 꽂아 씁니다. 그런데 랙 안은 아직 대부분 구리선입니다. 묶는 GPU가 수백, 수천 개로 늘면 구리는 멀리, 많이 보내지 못합니다. 그래서 마지막 남은 구리, 랙 안까지 빛으로 바뀐다는 것이 이 회사들의 판단입니다.",
+     "shot": [
+      {
+       "shot": "scaleout"
+      },
+      {
+       "shot": "optic",
+       "at": "광모듈"
+      },
+      {
+       "shot": "copper",
+       "at": "구리선"
+      },
+      {
+       "shot": "scale",
+       "at": "수백"
+      },
+      {
+       "shot": "future",
+       "at": "마지막"
+      }
+     ]
+    }
+   ],
+   "decide": {
+    "situation": "structure",
+    "pick": "cutaway3d",
+    "over": [
+     {
+      "id": "motionboard",
+      "why_not": "카드와 글자로는 '어디가 빛이고 어디가 구리인가'가 공간으로 보이지 않음 — 1판에서 화면 아래 절반이 비어 있었음"
+     },
+     {
+      "id": "map_causal",
+      "why_not": "인과 갈래가 아니라 자리(랙 사이·랙 안)의 구분"
+     }
+    ],
+    "why": "사용자 2026-11-29: 마벨 편에서 중요한 것은 '구리와 광 랙 비교 3D' — 이 박자의 네 문장(빛·구리·늘면 한계·랙 안까지 빛)을 3D 샷 넷이 그대로 연기",
+    "intent": "랙 사이는 빛, 랙 안은 구리, GPU가 늘면 구리가 모자라 랙 안도 빛으로 바뀐다는 판단을 그림으로 이해한다",
+    "refs": [
+     "manual/05-style-matching.md#0-10",
+     "manual/15-visual-lab.md",
+     "type:cutaway3d"
+    ],
+    "new_vocab": "이 영상의 장면 어휘(카드·발언·막대)로는 '어디가 빛이고 어디가 구리인가'를 공간으로 보일 수 없음 — 사용자가 이 편에서 중요하다고 한 구리 vs 광 랙 비교 3D (2026-11-29)"
+   }
   },
   {
    "type": "bite",
@@ -610,11 +632,11 @@
     "cuts": [
      {
       "find": "Well, look that's what's been happening over decades the first telecommunications networks were built with electrical networks to begin with But those were replaced with optical long ago",
-      "ko": "그게 수십 년 동안 일어난 일입니다. 첫 통신망은 전기선으로 지었지만, 오래전에 광으로 바뀌었죠."
+      "ko": "그게 수십 년 동안 일어난 일입니다. 첫 통신망은 전기선으로 지었지만, 오래전에 광으로 바뀌었습니다."
      },
      {
       "find": "when we first built data center networks The data center networks were all electrical now all of the connections between the server racks They're all optical now they the electrical has been replaced and",
-      "ko": "데이터센터 네트워크도 처음엔 전부 전기였는데, 이제 서버 랙 사이 연결은 전부 광입니다. 전기가 밀려났죠."
+      "ko": "데이터센터 네트워크도 처음엔 전부 전기였는데, 이제 서버 랙 사이 연결은 전부 광입니다. 전기가 밀려났습니다."
      },
      {
       "find": "and now we're replacing the last part of the data center Network that's still copper electrical and that's within the racks of the data center And",
@@ -626,7 +648,7 @@
      },
      {
       "find": "and you have to switch to Optical connections because that's the most power efficient fastest way to transmit the data so",
-      "ko": "광으로 바꿔야 합니다. 전력 효율이 가장 좋고 가장 빠른 방법이니까요."
+      "ko": "광으로 바꿔야 합니다. 전력 효율이 가장 좋고 가장 빠른 방법이기 때문입니다."
      },
      {
       "find": "so this is just part of a long Transition that we've been doing for many years and really exciting for us because it's just a massive expansion in our addressable market",
@@ -636,7 +658,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [
     {
      "say": "광학 회사 코히런트의 CEO 짐 앤더슨도 8월, 언젠가 구리를 광섬유로 다 바꿀 수 있겠냐는 질문에 같은 그림을 그렸습니다."
@@ -709,7 +731,7 @@
     {
      "label": "데이터센터 매출 21.7억 달러 (+46%)",
      "state": "ok",
-     "t": "21억",
+     "t": "숫자로도",
      "label_full": "2분기 데이터센터 매출 21.7억 달러, 1년 전보다 46% · 전체 매출 27.4억의 79%"
     },
     {
@@ -737,7 +759,7 @@
      "upto": 2
     },
     {
-     "say": "그리고 실적 콜에서 머피는 고객들이 이르면 내년부터 스케일업 광학을 공격적으로 배치하려 한다고 말했습니다. 다만 단서를 달았습니다. 이 전환은 여러 해가 걸리고, 그동안 구리와 빛이 함께 쓰인다고요. 랙 사이는 꽂는 광모듈이 계속 주류일 거라는 말도 했습니다.",
+     "say": "그리고 실적 콜에서 머피는 고객들이 이르면 내년부터 스케일업 광학 배치를 공격적으로 계획하고 있다고 말했습니다. 다만 단서를 달았습니다. 이 전환은 여러 해가 걸리고, 그동안 구리와 빛이 함께 쓰인다는 것입니다. 랙 사이는 꽂는 광모듈이 계속 주류일 거라는 말도 했습니다.",
      "upto": 4
     }
    ],
@@ -770,50 +792,15 @@
      "a": [
       "1년 전",
       14.9,
-      "14.9억"
+      "약 14.9억 달러"
      ],
      "b": [
       "지금",
       21.7,
-      "21.7억"
+      "21.7억 달러"
      ],
      "color": "#2E7D4F",
-     "badge": "+46% · 1년 만에"
-    },
-    {
-     "t": "20% 넘게",
-     "kind": "stat",
-     "icon": "trending-up",
-     "value": "+20% 넘게",
-     "sub": "3분기 데이터센터 — 한 분기 만에 (회사 전망)"
-    },
-    {
-     "t": "공격적으로",
-     "kind": "timeline",
-     "steps": [
-      "지금: 랙 사이는 빛",
-      "이르면 내년: 랙 안 배치",
-      "여러 해: 전환"
-     ],
-     "gaps": [
-      "2027~",
-      "구리와 함께"
-     ],
-     "note": "머피, 8월 실적 콜"
-    },
-    {
-     "t": "함께",
-     "kind": "cond",
-     "if": [
-      "clock",
-      "전환은 여러 해"
-     ],
-     "then": [
-      "link",
-      "그동안 구리와 빛이 함께"
-     ],
-     "tone": "warn",
-     "note": "머피가 스스로 단 단서"
+     "badge": "+46%"
     }
    ],
    "bg": "grid"
@@ -823,14 +810,14 @@
    "num": "2",
    "title": "수요가 아니라 공급이 천장",
    "icon": "factory",
+   "look": "photo",
    "beats": [
     {
-     "say": "그런데 수요가 이렇게 넘치는데, 광학 회사 주가는 11월 초 크게 흔들렸습니다. 11월 6일 CNBC는 루멘텀이 그 주에만 40% 가까이 빠졌다고 전했습니다. AI 종목 매도에, 주식으로 하는 인수까지 겹친 겁니다. 루멘텀의 CEO 마이클 헐스턴은 11월 6일 이렇게 말했습니다."
+     "say": "그런데 수요가 이렇게 넘치는데, 루멘텀 같은 광학 회사 주가는 11월 초 크게 흔들렸습니다. 11월 6일 CNBC는 루멘텀이 그 주에만 40% 가까이 빠졌다고 전했습니다. CNBC는 AI 종목 매도에 주식으로 하는 인수까지 겹쳤다고 봤습니다. 루멘텀의 CEO 마이클 헐스턴은 11월 6일 이렇게 말했습니다."
     }
    ],
    "id": 8,
    "chapter": 2,
-   "look": "photo",
    "bg": "photo",
    "bg_src": "murphy_why"
   },
@@ -850,11 +837,11 @@
      },
      {
       "find": "So we're in the worst sell-off we've seen in recent memory around the AI trade as you've been reporting all over and over again. The",
-      "ko": "최근 기억으로는 가장 심한 AI 종목 매도 한가운데에 있으니까요. 계속 보도하신 대로요."
+      "ko": "최근 기억으로는 가장 심한 AI 종목 매도 한가운데에 있기 때문입니다. 계속 보도하신 대로입니다."
      },
      {
-      "find": "The one thing I would say, and you had a comment up from the CEO of Iron, I would second that. There's a massive disconnect between what we're seeing in our demand book and what the markets are showing.",
-      "ko": "한 가지 말씀드리면, 저희 주문 장부에서 보는 것과 시장이 보여 주는 것 사이에 엄청난 괴리가 있습니다."
+      "find": "The one thing I would say, and you had a comment up from the CEO of IREN, I would second that. There's a massive disconnect between what we're seeing in our demand book and what the markets are showing.",
+      "ko": "한 가지 말씀드리면, 아이렌(IREN) CEO 말씀에 저도 동의합니다. 저희 주문 장부에서 보는 것과 시장이 보여 주는 것 사이에 엄청난 괴리가 있습니다."
      },
      {
       "find": "Our demand couldn't be stronger. And yet we are seeing this massive, massive sell-off.",
@@ -864,7 +851,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [],
    "decide": {
     "situation": "said",
@@ -933,13 +920,13 @@
     {
      "label": "루멘텀: 고출력 레이저 '한참 뒤처졌다'",
      "state": "warn",
-     "t": "뒤처졌다",
+     "t": "그가 말한",
      "label_full": "헐스턴: \"EML 은 여전히 수요보다 덜 출하 … 고출력 레이저는 한참 뒤처졌다\" · 펌프 레이저는 '당분간 사실상 매진'"
     },
     {
      "label": "마벨: 공급처에 선급금 약 10억 달러",
      "state": "warn",
-     "t": "10억",
+     "t": "마벨은",
      "label_full": "마벨: 생산능력 확보에 이번 회계연도 약 10억 달러 선급금"
     },
     {
@@ -951,7 +938,7 @@
     {
      "label": "시에나: 공급 계약 2029년까지",
      "state": "ok",
-     "t": "2029",
+     "t": "시에나",
      "label_full": "시에나 게리 스미스: \"여러 해 이어질 네트워크 투자 시대의 아주 초기\" · 4분기 말 수주잔고 100억 달러 넘게 예상, 부품 공급 계약 2029년까지"
     }
    ],
@@ -986,46 +973,6 @@
    },
    "id": 10,
    "chapter": 2,
-   "pics": [
-    {
-     "t": "뒤처졌다",
-     "kind": "stat",
-     "icon": "flame",
-     "value": "'한참 뒤처졌다'",
-     "sub": "헐스턴(루멘텀) — 고출력 레이저 출하 vs 수요, 8월"
-    },
-    {
-     "t": "10억",
-     "kind": "stat",
-     "icon": "banknote",
-     "value": "약 10억 달러",
-     "sub": "마벨이 공급처에 먼저 낸 돈 (이번 회계연도)"
-    },
-    {
-     "t": "두 배로",
-     "kind": "growth",
-     "head": "코히런트 인듐인 생산능력",
-     "a": [
-      "1년 전",
-      1,
-      "1"
-     ],
-     "b": [
-      "지금",
-      2,
-      "2배"
-     ],
-     "color": "#2E7D4F",
-     "badge": "2027년 말까지 또 2배+"
-    },
-    {
-     "t": "2029",
-     "kind": "stat",
-     "icon": "calendar",
-     "value": "2029년까지",
-     "sub": "시에나 — 부품 공급 계약을 묶어 둔 기간"
-    }
-   ],
    "bg": "grid"
   },
   {
@@ -1051,8 +998,8 @@
       "ko": "지금 공급 부족 이야기가 있지만, 공급 부족은 전 세계 반도체와 광학 산업 전체에 있고, 레이저는 그중 하나일 뿐입니다."
      },
      {
-      "find": "The reality is these light sources and lasers coupled directly with our proprietary semiconductor technology, so you're taking Michael and the Lumentum seem proprietary technology, we're actually gonna create solutions around those that are highly sticky. And",
-      "ko": "실제로는 이 광원과 레이저를 저희 고유의 반도체 기술과 바로 붙여서, 고객이 쉽게 바꾸지 못하는 제품을 만들 겁니다."
+      "find": "The reality is these light sources and lasers coupled directly with our proprietary semiconductor technology, so you're taking Michael and the Lumentum team's proprietary technology, we're actually gonna create solutions around those that are highly sticky. And",
+      "ko": "실제로는 이 광원과 레이저, 곧 마이클과 루멘텀 팀의 고유 기술을 저희 반도체 기술과 바로 붙여서, 고객이 쉽게 바꾸지 못하는 제품을 만들 것입니다."
      },
      {
       "find": "And the reason that they're sold out is because the demand is exploding and we don't see that changing anytime soon, but",
@@ -1066,7 +1013,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [
     {
      "say": "그런데 투자자들이 바로 여기서 묻습니다. 루멘텀의 레이저는 특별한 기술인가, 아니면 지금 모자라서 비쌀 뿐인 흔한 부품인가. 인수가 끝날 18개월 뒤엔 남아돌 수도 있지 않냐는 질문에, 머피는 이렇게 답했습니다."
@@ -1134,23 +1081,23 @@
     "a": {
      "kind": "card",
      "x": 960,
-     "y": 220,
+     "y": 180,
      "icon": "flame",
      "label": "지금: 수요 > 공급",
      "w": 440
     },
     "b": {
      "kind": "card",
-     "x": 480,
-     "y": 480,
+     "x": 420,
+     "y": 600,
      "icon": "trending-up",
      "label": "값이 버팀 · 마진 오름",
      "w": 460
     },
     "c": {
      "kind": "card",
-     "x": 1440,
-     "y": 480,
+     "x": 1500,
+     "y": 600,
      "icon": "factory",
      "label": "모두가 증설 → 몇 년 뒤 남을 수도",
      "w": 560
@@ -1168,30 +1115,43 @@
     "e1": {
      "kind": "text",
      "x": 960,
-     "y": 720,
-     "text": "갈림길 신호 = 레이저 회사의 매출총이익률 (흔한 부품이면 증설과 함께 꺾임)",
+     "y": 860,
+     "text": "갈림길 신호 = 연결 부품 회사의 매출총이익률 (흔한 부품이면 증설과 함께 꺾임)",
      "size": 36
+    },
+    "n53": {
+     "kind": "text",
+     "x": 420,
+     "y": 740,
+     "text": "루멘텀 매출총이익률 53% — 역대 최고 (11.02 방송 발언)",
+     "size": 32
+    },
+    "hyp": {
+     "kind": "text",
+     "x": 1720,
+     "y": 150,
+     "text": "가설",
+     "size": 34
     }
    },
    "beats": [
     {
      "say": "여기서부터는 가설입니다. 공급 부족은 양면이 있습니다. 지금은 값이 버티고 마진이 오릅니다. 실제로 헐스턴은 11월 2일, 루멘텀의 매출총이익률이 53%로 역대 최고라고 했습니다.",
      "do": [
+      "hyp",
       "a",
       "a1",
       "b",
-      {
-       "hi": "b",
-       "t": "역대 최고"
-      }
+      "n53"
      ],
      "at": {
-      "a": "양면",
-      "b": "53%"
+      "b": "값이 버티고",
+      "a1": "값이 버티고",
+      "n53": "53%"
      }
     },
     {
-     "say": "하지만 모두가 동시에 공장을 늘리면, 몇 년 뒤엔 남을 수 있습니다. 메모리가 여러 번 겪은 길입니다. 머피의 말처럼 고객이 쉽게 바꾸지 못하는 제품이라면 마진이 버티고, 흔한 부품이라면 증설과 함께 마진이 꺾입니다. 그래서 수요보다 레이저 회사의 매출총이익률이 먼저 답을 알려 줍니다.",
+     "say": "하지만 모두가 동시에 공장을 늘리면, 몇 년 뒤엔 남을 수 있습니다. 메모리가 여러 번 겪은 길입니다. 머피의 말처럼 고객이 쉽게 바꾸지 못하는 제품이라면 마진이 버티고, 흔한 부품이라면 증설과 함께 마진이 꺾입니다. 그래서 수요보다 연결 부품 회사들의 매출총이익률이 먼저 답을 알려 줍니다.",
      "do": [
       "a2",
       "c",
@@ -1199,15 +1159,12 @@
       {
        "hi": "c",
        "t": "흔한 부품"
-      },
-      {
-       "dim": "b",
-       "t": "흔한 부품"
       }
      ],
      "at": {
       "c": "남을 수",
-      "e1": "매출총이익률"
+      "e1": "매출총이익률",
+      "a2": "남을 수"
      }
     }
    ],
@@ -1233,21 +1190,22 @@
    },
    "id": 12,
    "chapter": 2,
-   "bg": "grid"
+   "bg": "grid",
+   "g_skip": true
   },
   {
    "type": "chapter",
    "num": "3",
    "title": "스케일업의 돈은 언제 오나",
    "icon": "hourglass",
+   "look": "photo",
    "beats": [
     {
-     "say": "그럼 수요가 금방 꺾이지 않는다고 보는 이유는 뭘까요. 그 질문에 머피는 5년 전 자기가 산 회사 이야기로 답합니다."
+     "say": "그렇다면 수요가 금방 꺾이지 않는다고 보는 이유는 무엇입니까. 그 질문에 머피는 5년 전 자기가 산 회사 이야기로 답합니다."
     }
    ],
    "id": 13,
    "chapter": 3,
-   "look": "photo",
    "bg": "photo",
    "bg_src": "murphy_copperwall"
   },
@@ -1266,20 +1224,20 @@
       "ko": "첫 번째 질문부터 다시 답하면, 저희가 '구리 벽'이라 부르는 전환, 스케일아웃 광학에서 스케일업 광학으로 가는 겁니다."
      },
      {
-      "find": "By the way, five years ago, as Mike mentioned, we acquired a company called Infi, which was doing about 700 million in annualized revenue. It was at the dawn of the scale out optical transition.",
-      "ko": "5년 전에 저희는 인파이라는 회사를 샀습니다. 연 매출이 7억 달러쯤이었죠. 랙 사이 광 전환이 막 시작될 때였습니다."
+      "find": "By the way, five years ago, as Mike mentioned, we acquired a company called Inphi, which was doing about 700 million in annualized revenue. It was at the dawn of the scale out optical transition.",
+      "ko": "마이크도 말했듯이, 5년 전에 저희는 인파이라는 회사를 샀습니다. 연 매출이 7억 달러쯤이었습니다. 랙 사이 광 전환이 막 시작될 때였습니다."
      },
      {
-      "find": "That business looked expensive when we bought it, quite frankly. And now that business has grown something like a factor of 10 in revenues over a five year period. That's on the scale outside. So",
-      "ko": "솔직히 살 때는 비싸 보였습니다. 그런데 그 사업은 5년 동안 매출이 열 배쯤 커졌습니다. 그게 스케일아웃 쪽이었고요."
+      "find": "That business looked expensive when we bought it, quite frankly. And now that business has grown something like a factor of 10 in revenues over a five year period. That's on the scale-out side. So",
+      "ko": "솔직히 살 때는 비싸 보였습니다. 그런데 그 사업은 5년 동안 매출이 열 배쯤 커졌습니다. 그게 스케일아웃 쪽이었습니다."
      },
      {
       "find": "So something that looked expensive back then turned out to be one of the most compelling acquisitions we've ever done.",
-      "ko": "그때 비싸 보인 것이 저희가 한 인수 중 가장 잘한 것이 됐습니다."
+      "ko": "그때 비싸 보인 것이 저희가 한 가장 잘한 인수 가운데 하나가 됐습니다."
      },
      {
       "find": "When scale up hits, the end demand, David, is what's gonna drive this because all these systems need to come together for optical connectivity on scale up and inside the rack. That's",
-      "ko": "스케일업이 오면, 그걸 끄는 건 최종 수요입니다. 이 모든 시스템이 스케일업과 랙 안에서 광으로 이어져야 하니까요."
+      "ko": "스케일업이 오면, 그걸 끄는 건 최종 수요입니다. 이 모든 시스템이 스케일업과 랙 안에서 광으로 이어져야 하기 때문입니다."
      },
      {
       "find": "That's gonna continue agnostic of any kind of supply demand",
@@ -1289,7 +1247,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [],
    "decide": {
     "situation": "said",
@@ -1352,45 +1310,40 @@
    "els": {
     "t0": {
      "kind": "card",
-     "x": 300,
+     "x": 240,
      "y": 300,
      "icon": "plug",
      "label": "지금: 꽂는 광모듈",
-     "w": 400
+     "w": 370
     },
     "t1": {
      "kind": "card",
-     "x": 760,
+     "x": 720,
      "y": 300,
      "icon": "calendar",
-     "label": "2027: 스케일업 배치 시작(이르면)",
-     "w": 420
+     "label": "2027: 랙 안 배치(이르면)",
+     "w": 370
     },
     "t2": {
      "kind": "card",
-     "x": 1220,
+     "x": 1200,
      "y": 300,
      "icon": "package",
-     "label": "2027 하반기: 스케일업용 CPO·NPO",
-     "w": 400
+     "label": "2027 하반기: CPO",
+     "w": 370
     },
     "t3": {
      "kind": "card",
-     "x": 1660,
+     "x": 1680,
      "y": 300,
-     "icon": "file-signature",
-     "label": "2028 초: 200억 계약 매출",
-     "w": 420
+     "icon": "handshake",
+     "label": "2028 초: 200억 계약",
+     "w": 370
     },
     "a1": {
      "kind": "arrow",
      "from": "t0",
      "to": "t1"
-    },
-    "a2": {
-     "kind": "arrow",
-     "from": "t1",
-     "to": "t2"
     },
     "a3": {
      "kind": "arrow",
@@ -1399,44 +1352,51 @@
     },
     "e1": {
      "kind": "text",
-     "x": 960,
-     "y": 560,
+     "x": 900,
+     "y": 600,
      "text": "코히런트 5년 200억 달러 = 연 40억 ≈ 지금 연 매출의 약 42%",
      "size": 36
     },
     "e2": {
      "kind": "text",
      "x": 960,
-     "y": 690,
-     "text": "→ 12월 1일 숫자는 거의 다 '랙 사이' 몫",
+     "y": 720,
+     "text": "→ 12월 1일 숫자에 스케일업 광학은 아직 거의 없음",
      "size": 40
     },
     "n0": {
      "kind": "text",
      "x": 960,
-     "y": 470,
+     "y": 480,
      "text": "인파이: 연 7억 달러 → 5년에 10배 (랙 사이 광 전환)",
+     "size": 46
+    },
+    "a2": {
+     "kind": "arrow",
+     "from": "t1",
+     "to": "t2"
+    },
+    "hyp": {
+     "kind": "text",
+     "x": 1430,
+     "y": 600,
+     "text": "가설",
      "size": 34
     }
    },
    "beats": [
     {
-     "say": "머피 말로는 인파이가 연 7억 달러에서 5년 만에 열 배가 됐고, 그건 랙 사이 광 전환을 탄 결과입니다. 머피는 랙 안에서 같은 일이 다시 온다고 보는 겁니다. 다만 순서가 있습니다. 지금 매출은 거의 다 랙 사이를 잇는 쪽, 광모듈과 케이블입니다. 머피도 8월에 스케일업 기회는 아직 대부분 앞에 있다고 했습니다.",
+     "say": "머피 말로는 인파이가 연 7억 달러에서 5년 만에 열 배쯤 커졌고, 그가 보기엔 랙 사이 광 전환을 탄 결과입니다. 머피는 랙 안에서 같은 일이 다시 온다고 보는 겁니다. 다만 순서가 있습니다. 지금 광학 매출의 중심은 랙 사이를 잇는 꽂는 광모듈이고, 랙 안 스케일업 광학은 아직 시작 전입니다. 머피도 8월에 스케일업 기회는 아직 대부분 앞에 있다고 했습니다.",
      "do": [
-      "t0",
       "n0",
-      {
-       "hi": "t0",
-       "t": "대부분 앞에"
-      }
+      "t0"
      ],
      "at": {
-      "t0": "꽂는 광모듈",
-      "n0": "열 배"
+      "t0": "지금 매출은"
      }
     },
     {
-     "say": "머피는 이르면 내년부터 스케일업 배치가 시작된다고 했고, 코히런트는 스케일업용으로 칩 옆에 붙이는 광학, CPO 출하를 2027년 하반기에 시작한다고 했습니다. 코히런트가 큰 AI 회사와 맺은 5년 200억 달러 계약도 매출은 2028년 초부터입니다.",
+     "say": "머피는 고객들이 이르면 내년부터 스케일업 배치를 계획한다고 했고, 코히런트는 스케일업용으로 칩 옆에 붙이는 광학, CPO 출하를 2027년 하반기에 시작한다고 했습니다. 코히런트가 큰 AI 회사와 맺은 5년 200억 달러 계약도 매출은 2028년 초부터입니다.",
      "do": [
       "a1",
       "t1",
@@ -1452,22 +1412,27 @@
      "at": {
       "t1": "이르면",
       "t2": "하반기",
-      "t3": "200억"
+      "t3": "200억",
+      "a2": "하반기",
+      "a3": "200억",
+      "a1": "이르면"
      }
     },
     {
-     "say": "여기서부터는 가설입니다. 200억 달러를 5년으로 나누면 한 해 40억, 지금 코히런트 연 매출의 42% 정도가 2028년부터 얹히는 셈입니다. 큰돈이지만 시간이 걸립니다. 그래서 12월 1일에 나올 숫자는 거의 다 랙 사이의 몫입니다. 스케일업 이야기는 이번 실적으로 판정할 수 없습니다.",
+     "say": "여기서부터는 가설입니다. 200억 달러를 5년으로 나누면 한 해 40억, 지금 코히런트 연 매출의 42% 정도가 2028년부터 얹히는 셈입니다. 큰돈이지만 시간이 걸립니다. 그래서 12월 1일에 나올 숫자에는 스케일업 광학이 아직 거의 없습니다. 스케일업 이야기는 이번 실적으로 판정할 수 없습니다.",
      "do": [
+      "hyp",
       "e1",
       "e2",
       {
-       "hi": "t3",
+       "hi": "e1",
        "t": "2028년부터"
       }
      ],
      "at": {
       "e1": "40억",
-      "e2": "12월 1일"
+      "e2": "12월 1일",
+      "hyp": "40억"
      }
     }
    ],
@@ -1493,30 +1458,348 @@
    },
    "id": 15,
    "chapter": 3,
-   "bg": "grid"
+   "bg": "grid",
+   "g_skip": true
   },
   {
    "type": "chapter",
    "num": "4",
-   "title": "반대편 — 몇 안 되는 고객, 그리고 주식 인수",
+   "title": "반대편 — 방향보다 시간표와 사이클",
    "icon": "scale",
+   "look": "photo",
    "beats": [
     {
-     "say": "이제 반대편입니다. 수요가 넘친다는 말에 반대하는 사람은 드뭅니다. 걱정은 다른 곳에 있습니다."
+     "say": "이제 반대편입니다. 광학이 결국 랙 안으로 온다는 방향에 정면으로 반대하는 이름 있는 목소리는 찾기 어렵습니다. 반론은 언제, 그리고 이 호황이 얼마나 오래가느냐에 있습니다."
     }
    ],
    "id": 16,
    "chapter": 4,
-   "look": "photo",
    "bg": "photo",
    "bg_src": "hurlston_carrot"
+  },
+  {
+   "id": 27,
+   "type": "zoomshot",
+   "chapter": 4,
+   "insight": true,
+   "clip": {
+    "src": "src_avgo_call",
+    "start": 0
+   },
+   "label": "원문: 브로드컴 FY26 1분기 실적 콜 녹취 (모틀리풀 받아쓰기, 2026.03.04 현지) — 혹 탄 CEO 답변 · 의견 · 젠슨 황 발언: The Register 2026.06.03 인용(컴퓨텍스 6.02)",
+   "focus": [
+    {
+     "beat": 0,
+     "box": [
+      316,
+      238,
+      890,
+      92
+     ],
+     "delay": 6.0,
+     "label": "혹 탄 — 구리를 될 수 있는 한 오래"
+    },
+    {
+     "beat": 1,
+     "box": [
+      316,
+      572,
+      890,
+      62
+     ],
+     "delay": 0.4,
+     "label": "CPO — 올해(2026)도, 어쩌면 내년(2027)도 아니다"
+    }
+   ],
+   "decide": {
+    "pick": "zoomshot",
+    "situation": "point",
+    "intent": "머피의 '이르면 내년 스케일업 광학'에 맞서는 원문 — 경쟁사 CEO 가 같은 질문(랙 안을 무엇으로)에 다르게 답한다",
+    "why": "사용자: 반대편이 다른 회사(크리도)를 반박 → 같은 주장을 겨누는 이름 있는 원문",
+    "answers": "#7 b1·#15 b1 머피 '이르면 내년 스케일업 배치'",
+    "over": [
+     {
+      "id": "quote",
+      "why_not": "인용 카드가 아니라 원문 화면이 있음 (시장 채널: 원문 자료 확대)"
+     },
+     {
+      "id": "checklist",
+      "why_not": "반론 하나의 원문을 크게 — 목록이면 같은 세기로 지나감"
+     }
+    ],
+    "refs": [
+     "manual/19-market-base.md#8-D",
+     "manual/09-market-daily.md#3-4"
+    ]
+   },
+   "beats": [
+    {
+     "say": "먼저 시간표입니다. 브로드컴의 혹 탄 최고경영자는 3월 실적 콜에서, 랙 안에서 칩끼리는 구리로 바로 잇는 것이 가장 빠르고 전력과 비용도 가장 적다며, 스케일업에서는 구리를 될 수 있는 한 오래 쓰고 싶어 한다고 말했습니다."
+    },
+    {
+     "say": "공동 패키징 광학, CPO는 때가 되면 오겠지만 올해, 곧 2026년도, 어쩌면 내년인 2027년도 아니라고 했습니다. 머피의 이르면 내년과 부딪히는 대목입니다. 다만 브로드컴은 구리 연결 칩도, CPO도 파는 회사라 이 말에도 자기 사업이 걸려 있습니다. 엔비디아의 젠슨 황도 6월 마벨 무대에서, 광학은 꼭 필요한 곳에, 구리는 쓸 수 있는 곳에 쓴다고 했습니다. 다툼은 방향이 아니라 속도입니다."
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "zoomshot",
+   "chapter": 4,
+   "insight": true,
+   "clip": {
+    "src": "src_mrvl_425",
+    "start": 0
+   },
+   "label": "원문: 마벨·루멘텀 합병 발표 콜 녹취 (SEC 425 공시, 2026.11.02 현지) — BofA 비벡 아리아 질문, 머피 답 · 의견",
+   "focus": [
+    {
+     "beat": 0,
+     "box": [
+      546,
+      450,
+      828,
+      114
+     ],
+     "delay": 5.0,
+     "label": "11월 2일 합병 콜 — BofA 비벡 아리아 질문"
+    },
+    {
+     "beat": 1,
+     "box": [
+      546,
+      930,
+      828,
+      50
+     ],
+     "delay": 0.4,
+     "label": "답 — 머피"
+    }
+   ],
+   "decide": {
+    "pick": "zoomshot",
+    "situation": "point",
+    "intent": "헐스턴의 '공급이 천장'을 거꾸로 읽는 질문과 머피의 답을 한 화면에서 맞댄다",
+    "why": "같은 주장(공급 부족)을 겨누는 1차 원문 — 질문과 답이 같은 녹취에 있음",
+    "answers": "#9·#10 헐스턴 '수요는 이보다 강할 수 없다, 공급이 천장'",
+    "over": [
+     {
+      "id": "quote",
+      "why_not": "인용 카드가 아니라 원문 화면이 있음 (시장 채널: 원문 자료 확대)"
+     },
+     {
+      "id": "checklist",
+      "why_not": "반론 하나의 원문을 크게 — 목록이면 같은 세기로 지나감"
+     }
+    ],
+    "refs": [
+     "manual/19-market-base.md#8-D",
+     "manual/09-market-daily.md#3-4"
+    ]
+   },
+   "beats": [
+    {
+     "say": "다음은 사이클입니다. 합병을 발표한 11월 2일 콜에서, 뱅크오브아메리카의 비벡 아리아가 머피에게 물었습니다. 루멘텀이 지금 몸값을 받는 데는 공급 부족도 한몫했는데, 공급 부족이 정점일 때 회사를 사는 것은 아니냐는 질문이었습니다."
+    },
+    {
+     "say": "머피는 지금은 업계 전체가 공급 부족이지만, 이것은 단순한 공급과 수요의 문제가 아니라 데이터센터 안 구조가 바뀌는 일이고, 그 하나하나에 광원이 필요하다고 답했습니다. 누가 맞는지는 공급이 풀린 뒤의 값, 곧 매출총이익률이 보여 줍니다."
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "type": "zoomshot",
+   "chapter": 4,
+   "insight": true,
+   "clip": {
+    "src": "src_lightwave_lc",
+    "start": 0
+   },
+   "label": "원문: Lightwave 'Ethernet optical transceiver set to grow 120% in 2026' (2026.10.08 현지) — 광통신 조사기관 LightCounting 인용 · 전망",
+   "focus": [
+    {
+     "beat": 0,
+     "box": [
+      355,
+      146,
+      792,
+      156
+     ],
+     "delay": 3.0,
+     "label": "LightCounting — 공급망 과잉 반응"
+    },
+    {
+     "beat": 1,
+     "box": [
+      355,
+      610,
+      792,
+      114
+     ],
+     "delay": 0.4,
+     "label": "2~3년 성장 뒤 한 해 멈춤 · 2027~2030 비슷한 사이클"
+    }
+   ],
+   "decide": {
+    "pick": "zoomshot",
+    "situation": "point",
+    "intent": "헐스턴의 '공급이 천장'이 오래갈지 — 업계 조사기관의 사이클 경고 원문",
+    "why": "사람 이름 대신 기관이지만 원문 문장이 있고, 수요 방향은 인정한다는 점까지 보여 줌(억지 반박 아님)",
+    "answers": "#10 '매출의 천장은 공급' · #12 공급 부족의 양면",
+    "over": [
+     {
+      "id": "quote",
+      "why_not": "인용 카드가 아니라 원문 화면이 있음 (시장 채널: 원문 자료 확대)"
+     },
+     {
+      "id": "checklist",
+      "why_not": "반론 하나의 원문을 크게 — 목록이면 같은 세기로 지나감"
+     }
+    ],
+    "refs": [
+     "manual/19-market-base.md#8-D",
+     "manual/09-market-daily.md#3-4"
+    ]
+   },
+   "beats": [
+    {
+     "say": "조사기관도 비슷한 경고를 냅니다. 광통신 조사기관 라이트카운팅은 올해 이더넷 광모듈 시장이 120% 커진다고 보면서도, 공급망이 지금 분명히 과잉 반응하고 있다고 했습니다."
+    },
+    {
+     "say": "지난 20년 광모듈 판매는 2~3년 성장한 뒤 한 해 멈추거나 줄어드는 사이클이었고, 2027년에서 2030년 사이에도 비슷한 일이 있을 것이라고 봤습니다. 수요의 방향을 부정하는 것이 아니라, 공급이 천장인 지금이 오래가지 않을 수 있다는 경고입니다."
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "type": "checklist",
+   "chapter": 4,
+   "skin": "dark-doc",
+   "g_skip": true,
+   "insight": true,
+   "label": "이 채널의 정리 · 근거: 머피 마벨 8.27 콜('as early as next year' 계획·'several years' 공존·'largely ahead of us'), 11.02 인수 발표, 혹 탄 3.04 콜('lowest power, lowest cost') · 투자 권유 아님",
+   "title": "머피의 말을 읽을 때 — 주의할 점",
+   "x": 150,
+   "text_w": 880,
+   "rows": [
+    {
+     "label": "말하는 자리: 연결 칩 회사 CEO · 인수 당사자",
+     "state": "warn",
+     "t": "자리",
+     "label_full": "머피는 연결 칩을 파는 회사의 CEO 이고, 루멘텀을 주식으로 사겠다고 발표한 당사자"
+    },
+    {
+     "label": "'이르면 내년' = 고객의 계획, 확정 주문 아님",
+     "state": "warn",
+     "t": "이르면 내년이라는",
+     "label_full": "8월 콜 원문은 고객들이 'as early as next year' 배치를 계획 — 주문이 아니라 계획"
+    },
+    {
+     "label": "본인도: 여러 해 구리와 공존",
+     "state": "ok",
+     "t": "구리와",
+     "label_full": "머피 본인도 전환은 여러 해, 그동안 구리와 공존, 스케일업 기회는 대부분 앞에 있다고 함"
+    },
+    {
+     "label": "인파이 열 배는 랙 사이 — 랙 안은 셈이 다름",
+     "state": "warn",
+     "t": "랙 사이에서",
+     "label_full": "인파이의 성장은 랙 사이 광 전환 — 짧은 거리의 랙 안은 구리가 더 싸고 전력이 덜 든다는 셈(혹 탄)"
+    }
+   ],
+   "pics": [
+    {
+     "t": "확인할 곳은",
+     "kind": "stat",
+     "icon": "scale",
+     "value": "방향 ✓ · 속도 ?",
+     "sub": "확인할 곳은 숫자"
+    }
+   ],
+   "decide": {
+    "situation": "point",
+    "pick": "checklist",
+    "intent": "머피의 주장을 깎지도 띄우지도 않고, 읽을 때 걸러야 할 조건을 같은 무게로",
+    "why": "사용자: '마벨 ceo가 주장하는 내용에서 대조되는 인사이트나 주의할 점 … 중립적인 느낌으로 · 한쪽편향 인사이트는 지양'",
+    "answers": "#1·#4·#7·#14·#15 머피 주장",
+    "over": [
+     {
+      "id": "versus",
+      "why_not": "누가 이기나가 아니라 한 사람의 말을 읽는 조건 — 좌우 맞대기가 아님"
+     },
+     {
+      "id": "zoomshot",
+      "why_not": "원문 하나가 아니라 여러 원문에서 모은 조건"
+     }
+    ],
+    "refs": [
+     "manual/19-market-base.md#8-D",
+     "manual/09-market-daily.md#3-4"
+    ],
+    "differs": "27~29 는 반론 하나의 원문을 크게(zoomshot), 여기는 여러 원문에서 모은 머피 주장의 읽는 조건 넷 — 원문 하나가 아니라 조건의 목록"
+   },
+   "beats": [
+    {
+     "say": "그렇다면 머피의 말을 읽을 때 주의할 점도 짚어 두겠습니다. 먼저 말하는 사람의 자리입니다. 머피는 연결 칩을 파는 회사의 최고경영자이고, 루멘텀을 주식으로 사겠다고 발표한 당사자입니다. 그리고 이르면 내년이라는 말은 고객들이 계획하고 있다는 뜻이지, 확정된 주문이라는 뜻은 아닙니다.",
+     "upto": 2
+    },
+    {
+     "say": "머피 자신도 여러 해 동안 구리와 빛이 함께 쓰이고, 스케일업 기회는 대부분 아직 앞에 있다고 했습니다. 또 인파이의 열 배는 랙 사이에서 일어난 일입니다. 거리가 짧은 랙 안에서는 구리가 더 싸고 전력도 덜 든다는 혹 탄의 셈이 있어, 같은 길을 같은 속도로 간다고 단정할 수는 없습니다. 그렇다고 방향이 틀렸다는 뜻도 아닙니다. 확인할 곳은 숫자입니다.",
+     "upto": 4
+    }
+   ],
+   "bg": "grid"
+  },
+  {
+   "type": "zoomshot",
+   "chapter": 4,
+   "id": 26,
+   "insight": true,
+   "clip": {
+    "src": "src_fool_credo",
+    "start": 0
+   },
+   "label": "원문: 모틀리풀 'Why Credo Technology Stock Plunged 20% Today' (앤더스 바일런드, 2026.09.02) — 핵심 요점 둘째 줄",
+   "focus": [
+    {
+     "beat": 0,
+     "box": [
+      622,
+      830,
+      1257,
+      69
+     ],
+     "delay": 9.5
+    }
+   ],
+   "decide": {
+    "pick": "zoomshot",
+    "situation": "point",
+    "intent": "반대편의 걱정이 실제 기사에 적혀 있다는 것을 본다 — 9월 2일 모틀리풀 기사 제목(크리도 하루 20% 하락)과 요점 줄, 전(轉)의 증거 하나",
+    "why": "재료 축 ✗(1차 원문 0장, Fable) · 편집의 기승전결 전-1 '증거 하나를 크게'",
+    "over": [
+     {
+      "id": "checklist",
+      "why_not": "앞의 체크리스트들과 같은 세기로 지나감(Fable)"
+     },
+     {
+      "id": "quote",
+      "why_not": "원문 화면이 있음"
+     }
+    ],
+    "new_vocab": "전-1 원문 확대: 재료 축의 1차 원문이 0장이었음(Fable 재료 ✗) — 반대편의 걱정이 실제 기사에 있다는 증거 하나를 크게 (manual/19 §4 전)"
+   },
+   "beats": [
+    {
+     "say": "남은 위험도 있습니다. 같은 날 실적을 내는 크리도에는 다른 걱정이 붙어 있습니다. 9월 2일 모틀리풀 기사 요점입니다. 크리도 주가가 하루 20% 빠졌는데, 실적은 예상을 크게 넘었지만 고객 쏠림과 높은 몸값이 걱정이라는 내용입니다."
+    }
+   ]
   },
   {
    "type": "checklist",
    "insight": true,
    "skin": "dark-doc",
    "g_skip": true,
-   "label": "의견이며 사실이 아닙니다 · 앤더스 바일런드, 모틀리풀 'Why Credo Technology Stock Plunged 20% Today' (2026.09.02 현지) · 숫자: 크리도 8-K(2026.09.01)",
+   "label": "의견이며 사실이 아닙니다 · 앤더스 바일런드, 모틀리풀 'Why Credo Technology Stock Plunged 20% Today' (2026.09.02 현지) · 매출·전망: 크리도 8-K(2026.09.01) · 74%: 같은 기사(크리도 10-Q 최종 고객 기준 33+28+13%와 같음)",
    "title": "바일런드의 사슬 — 크리도 '완벽을 전제로 한 값'",
    "x": 150,
    "text_w": 880,
@@ -1524,7 +1807,7 @@
     {
      "label": "실적은 좋았다: 매출 4.79억 (+115%)",
      "state": "ok",
-     "t": "4.79억",
+     "t": "크리도는",
      "label_full": "크리도 1분기 매출 4.79억 달러, 1년 전보다 115% · 2분기 전망 5.25~5.35억"
     },
     {
@@ -1537,10 +1820,10 @@
      "label": "상위 3개 고객 = 매출의 74%",
      "state": "warn",
      "t": "74%",
-     "label_full": "가장 큰 고객 셋이 매출의 74% — '한 곳만 주문을 늦춰도 성장이 벽에 부딪힐 수 있다'"
+     "label_full": "가장 큰 고객 셋이 매출의 74% — '한 곳이라도 주문을 늦추면 성장이 벽에 부딪힐 수 있다'"
     },
     {
-     "label": "어긋남: 공급처 5곳·광학 추가",
+     "label": "반론: 케이블 고객 5곳 · 광학 추가",
      "state": "ok",
      "t": "다섯",
      "label_full": "어긋남(같은 글): 구리 케이블은 하이퍼스케일러 다섯 곳에 공급, 광학을 더해 한 기술이 밀릴 위험은 줄었다"
@@ -1552,7 +1835,7 @@
      "upto": 2
     },
     {
-     "say": "모틀리풀의 앤더스 바일런드는 이유를 이렇게 봤습니다. 완벽을 전제로 한 값이었고, 가장 큰 고객 셋이 매출의 74%라 한 곳만 주문을 늦춰도 성장이 벽에 부딪힐 수 있다고요. 다만 그도 공정하게 덧붙였습니다. 구리 케이블을 이미 하이퍼스케일러 다섯 곳에 팔고 있고, 광학을 더해 한 기술이 밀릴 위험은 줄었다고요. 그래서 주가는 여전히 꽤 비싸지만, 데이터센터 건설 붐에 올라타는 유효한 대안이라는 것이 그의 판단입니다.",
+     "say": "모틀리풀의 앤더스 바일런드는 이유를 이렇게 봤습니다. 완벽을 전제로 한 값이었고, 가장 큰 고객 셋이 매출의 74%라 한 곳이라도 주문을 늦추면 성장이 벽에 부딪힐 수 있다는 것입니다. 다만 그도 공정하게 덧붙였습니다. 구리 케이블을 이미 하이퍼스케일러 다섯 곳에 팔고 있고, 광학을 더해 한 기술이 밀릴 위험은 줄었다는 것입니다. 그래서 주가는 여전히 꽤 비싸지만, 데이터센터 건설 붐에 올라타는 유효한 대안이라는 것이 그의 판단입니다.",
      "upto": 4
     }
    ],
@@ -1584,48 +1867,31 @@
    "pics": [
     {
      "t": "115%",
-     "kind": "growth",
-     "head": "크리도 매출 (1분기)",
-     "a": [
-      "1년 전",
-      2.23,
-      "2.23억"
-     ],
-     "b": [
-      "지금",
-      4.79,
-      "4.79억"
-     ],
-     "color": "#2E7D4F",
-     "badge": "+115%"
-    },
-    {
-     "t": "20% 빠졌습니다",
-     "kind": "stat",
-     "icon": "trending-down",
-     "value": "-20%",
-     "sub": "크리도 주가, 실적 다음 날 — 실적은 좋았는데"
-    },
-    {
-     "t": "74%",
-     "kind": "stat",
-     "icon": "users",
-     "value": "74%",
-     "sub": "크리도 매출 중 가장 큰 고객 셋의 몫 (1분기)"
-    },
-    {
-     "t": "다섯 곳",
-     "kind": "cond",
-     "if": [
-      "users",
-      "구리 케이블: 하이퍼스케일러 5곳"
-     ],
-     "then": [
-      "shield",
-      "광학까지 더해 한 기술 위험 ↓"
-     ],
-     "tone": "ok",
-     "note": "바일런드: 비싸지만 유효한 대안 (의견)"
+     "kind": "balance",
+     "left": "받침",
+     "right": "걱정",
+     "items": [
+      {
+       "t": "115%",
+       "side": "ok",
+       "text": "매출 +115%"
+      },
+      {
+       "t": "20% 빠졌습니다",
+       "side": "warn",
+       "text": "다음 날 -20%"
+      },
+      {
+       "t": "74%",
+       "side": "warn",
+       "text": "고객 셋 74%"
+      },
+      {
+       "t": "다섯 곳",
+       "side": "ok",
+       "text": "케이블 고객 5곳"
+      }
+     ]
     }
    ],
    "bg": "grid"
@@ -1633,8 +1899,8 @@
   {
    "type": "bars",
    "skin": "dark-doc",
-   "label": "가설 · 이 채널 계산 — 2분기 전망 중간값 5.3억 × 74% = 세 고객 약 3.9억, 셋이 같은 크기라 가정 (실제 고객별 비중은 공개 안 됨) · 백만 달러",
-   "title": "가장 큰 고객 한 곳이 주문을 절반으로 줄이면",
+   "label": "가설 · 이 채널 계산 — 크리도 10-Q(2026.8.1 끝난 분기) 최종 고객 기준 매출 몫 33%·28%·13%가 2분기에도 같고 다른 매출은 그대로라고 가정 · 2분기 전망 중간값 5.30억 달러",
+   "title": "큰 고객 한 곳이 주문을 절반으로 줄이면 — 어느 고객이냐에 따라 (가설 계산·어림값)",
    "unit": "",
    "emph": 2,
    "items": [
@@ -1642,53 +1908,67 @@
      "label": "1분기 실제",
      "value": 479,
      "text": "4.79억",
-     "t": "4.79억"
+     "t": "4억 7,900만"
     },
     {
      "label": "2분기 전망",
      "value": 530,
      "text": "5.30억",
-     "t": "5.3억"
+     "t": "5억 3천만"
     },
     {
-     "label": "한 곳 절반이면",
-     "value": 465,
-     "text": "약 4.65억",
-     "t": "절반"
+     "label": "33% 고객 절반",
+     "value": 443,
+     "text": "4.43억",
+     "t": "4억 4,300만"
+    },
+    {
+     "label": "28% 고객 절반",
+     "value": 456,
+     "text": "4.56억",
+     "t": "4억 5,600만"
+    },
+    {
+     "label": "13% 고객 절반",
+     "value": 496,
+     "text": "4.96억",
+     "t": "4억 9,600만"
     }
    ],
    "beats": [
     {
-     "say": "여기서부터는 가설입니다. 세 고객 비중이 2분기에도 74%라고 치면, 전망 중간값 5억 3천만 달러 가운데 약 3억 9천만 달러가 세 고객 몫입니다. 셋이 같은 크기라고 치고, 그중 한 곳이 주문을 절반으로 줄이면 매출은 약 4억 6,500만 달러.",
+     "say": "여기서부터는 가설입니다. 크리도 공시를 보면 1분기 큰 고객 셋의 매출 몫은 33%, 28%, 13%였습니다. 이 몫이 2분기에도 같다고 치면, 전망 중간값 5억 3천만 달러에서 가장 큰 고객이 주문을 절반으로 줄일 때 매출은 약 4억 4,300만 달러, 두 번째 고객이면 약 4억 5,600만 달러, 세 번째 고객이면 약 4억 9,600만 달러입니다.",
      "motion": [
       {
-       "t": "74%",
+       "t": "33%",
        "do": "count",
        "id": "m0",
-       "value": "74%",
-       "label": "세 고객 몫 약 3.9억 달러",
+       "value": "33·28·13%",
+       "label": "1분기 큰 고객 셋의 몫 (10-Q)",
        "x": 1720,
        "y": 240,
-       "w": 340,
+       "w": 380,
        "h": 120,
-       "fs": 24
+       "fs": 40,
+       "static": true
       }
      ]
     },
     {
-     "say": "1분기보다도 낮아집니다. 1년 전보다 115% 성장하던 회사가, 한 고객의 결정 하나로 전 분기보다 뒷걸음질하는 겁니다. 바일런드가 말한 '벽'이 이 그림입니다. 실제 고객별 비중은 공개되지 않아, 이번 실적에서 고객 비중을 다시 봐야 합니다.",
+     "say": "1분기 실제 매출은 4억 7,900만 달러였습니다. 큰 두 고객 가운데 한 곳이 주문을 절반으로 줄이면, 1년 전보다 115% 성장하던 회사가 전 분기보다 뒷걸음질합니다. 세 번째 고객이라면 그래도 전 분기보다는 높습니다. 바일런드가 말한 '벽'은 어느 고객이 줄이느냐에 달려 있고, 2분기 고객별 몫은 이번 실적 뒤 분기 보고서에서 나옵니다.",
      "motion": [
       {
-       "t": "1분기보다도",
+       "t": "세 번째 고객이라면",
        "do": "count",
        "id": "m1",
-       "value": "-12%",
-       "label": "한 고객 절반 → 매출 약 -12%",
+       "value": "4.96 > 4.79",
+       "label": "13% 고객이면 전 분기보다 높음",
        "x": 1720,
        "y": 420,
-       "w": 340,
+       "w": 380,
        "h": 120,
-       "fs": 24
+       "fs": 40,
+       "static": true
       }
      ]
     }
@@ -1734,7 +2014,7 @@
      "kind": "card",
      "x": 1440,
      "y": 300,
-     "icon": "pie-chart",
+     "icon": "chart-pie",
      "label": "합친 회사: 마벨 주주 67% · 루멘텀 33%",
      "w": 600
     },
@@ -1761,7 +2041,6 @@
       "b"
      ],
      "at": {
-      "a": "네 주 반",
       "b": "3분의 2"
      }
     },
@@ -1806,7 +2085,8 @@
    },
    "id": 19,
    "chapter": 4,
-   "bg": "grid"
+   "bg": "grid",
+   "g_skip": true
   },
   {
    "type": "bite",
@@ -1819,7 +2099,7 @@
     "lang": "en",
     "cuts": [
      {
-      "find": "Look, you know in the combined company we have a third of it. Matt and Marvara shareholders have two thirds and",
+      "find": "Look, you know in the combined company we have a third of it. Matt and Marvell shareholders have two thirds and",
       "ko": "합친 회사에서 저희가 3분의 1을 갖고, 맷과 마벨 주주가 3분의 2를 갖습니다."
      },
      {
@@ -1838,7 +2118,7 @@
     "vf": "scale=1664:936,pad=1920:1080:128:0:color=0x15171c"
    },
    "show_lower": false,
-   "show_en": false,
+   "show_en": true,
    "beats": [],
    "decide": {
     "situation": "said",
@@ -1899,14 +2179,14 @@
    "num": "5",
    "title": "12월 1일, 무엇을 보면 되나",
    "icon": "search",
+   "look": "photo",
    "beats": [
     {
-     "say": "정리하면, 네 CEO는 모두 수요는 넘친다고 말했고, 남은 질문은 공급과 고객과 시간에 있습니다. 그럼 12월 1일, 한국 시간 2일 아침에 무엇을 보면 될까요. 사라 팔라는 말이 아니라, 지켜볼 숫자입니다."
+     "say": "정리하면, 네 CEO는 모두 수요는 넘친다고 말했고, 남은 질문은 공급과 고객과 시간에 있습니다. 그렇다면 12월 1일, 한국 시간 2일 아침에 무엇을 봐야 합니까. 사라 팔라는 말이 아니라, 지켜볼 숫자입니다."
     }
    ],
    "id": 21,
    "chapter": 5,
-   "look": "photo",
    "bg": "photo",
    "bg_src": "murphy_shortage"
   },
@@ -1914,7 +2194,7 @@
    "type": "checklist",
    "skin": "dark-doc",
    "g_skip": true,
-   "label": "볼 숫자 · 전망은 회사 발표(마벨 8.27·11.02, 크리도 9.01) · 미국 12월 1일 장 마감 뒤 = 한국 12월 2일 아침 · 시에나 12월 10일 · 투자 권유가 아닙니다",
+   "label": "볼 숫자 · 전망은 회사 발표(마벨 8.27·11.02, 크리도 9.01, 크리도 일정: 회사 IR 12월 1일 오후 2시 태평양 시간 = 장 마감 뒤) · 미국 12월 1일 장 마감 뒤 = 한국 12월 2일 아침 · 시에나 12월 실적(날짜 미확인) · 투자 권유가 아닙니다",
    "title": "12월 1일 볼 것 넷 (회계 분기)",
    "x": 150,
    "text_w": 880,
@@ -1926,13 +2206,13 @@
      "label_full": "마벨 4분기 전망 — 3분기는 11.02 잠정 31.5억 달러 ±2% · 3분기 데이터센터 26억 넘게(가설 계산)인가"
     },
     {
-     "label": "비GAAP 매출총이익률: 예고 대비",
+     "label": "매출총이익률: 마벨 57.5~58.5% · 크리도 67~69%",
      "state": "date",
      "t": "이익률",
      "label_full": "비GAAP 매출총이익률: 마벨 전망 57.5~58.5%, 크리도 67~69% — 연결 부품 값의 힘"
     },
     {
-     "label": "크리도: 큰 고객 비중",
+     "label": "크리도: 큰 고객 셋 비중 (1분기 10-Q 기준 74%)",
      "state": "date",
      "t": "고객",
      "label_full": "크리도 2분기 매출(전망 5.25~5.35억)과 10% 넘는 고객 수·비중 — 바일런드의 걱정"
@@ -1941,16 +2221,16 @@
      "label": "스케일업 광학 일정 말",
      "state": "date",
      "t": "스케일업",
-     "label_full": "머피가 '이르면 내년' 스케일업 광학을 그대로 말하나, 늦추나 — 다음은 시에나 12월 10일 수주잔고"
+     "label_full": "머피가 '이르면 내년' 스케일업 광학을 그대로 말하나, 늦추나 — 다음은 12월 시에나 실적의 수주잔고"
     }
    ],
    "beats": [
     {
-     "say": "첫째, 마벨의 4분기 전망입니다. 3분기 매출은 11월에 이미 31억 5천만 달러 근처로 미리 알렸기 때문에, 새로 알게 되는 건 다음 분기 숫자입니다. 둘째, 매출총이익률입니다. 마벨은 57.5에서 58.5%, 크리도는 67에서 69%를 예고했습니다. 비GAAP 기준이고, 마벨은 맞춤형 칩이 늘어 조금 내려간다고 미리 말했습니다. 예고보다 크게 높거나 낮은지가 연결 부품 값의 힘을 보여 줍니다.",
+     "say": "첫째, 마벨의 4분기 전망입니다. 3분기 매출은 11월에 이미 31억 5천만 달러 근처로 미리 알렸기 때문에, 가장 크게 새로운 건 다음 분기 숫자입니다. 둘째, 매출총이익률입니다. 마벨은 57.5에서 58.5%, 크리도는 67에서 69%를 예고했습니다. 비GAAP 기준이고, 마벨은 맞춤형 칩이 늘어 조금 내려간다고 미리 말했습니다. 그래서 마벨 숫자는 맞춤형 칩 영향을 감안해서 보고, 연결 부품 값의 힘은 연결 비중이 큰 크리도의 이익률이 예고보다 높은지 낮은지가 더 잘 보여 줍니다.",
      "upto": 2
     },
     {
-     "say": "셋째, 크리도의 큰 고객 비중입니다. 실적 발표나 뒤이은 분기 보고서에서 나옵니다. 넷째, 머피가 이르면 내년이라던 스케일업 광학 일정을 그대로 말하는지, 늦추는지입니다. 그다음 확인은 12월 10일 시에나의 수주잔고입니다.",
+     "say": "셋째, 크리도의 큰 고객 비중입니다. 실적 발표나 뒤이은 분기 보고서에서 나옵니다. 넷째, 머피가 이르면 내년이라던 스케일업 광학 일정을 그대로 말하는지, 늦추는지입니다. 그다음 확인은 12월 시에나 실적의 수주잔고입니다.",
      "upto": 4
     }
    ],
@@ -1979,74 +2259,10 @@
    "pics": [
     {
      "t": "4분기 전망",
-     "kind": "lamps",
-     "items": [
-      {
-       "t": "4분기 전망",
-       "icon": "calendar",
-       "text": "마벨 4분기 전망",
-       "tag": "3분기는 이미 31.5억",
-       "side": "ok"
-      },
-      {
-       "t": "매출총이익률입니다",
-       "icon": "percent",
-       "text": "매출총이익률 vs 예고",
-       "tag": "마벨 57.5~58.5% · 크리도 67~69%",
-       "side": "ok"
-      },
-      {
-       "t": "큰 고객 비중",
-       "icon": "users",
-       "text": "크리도 큰 고객 비중",
-       "tag": "74%에서 줄었나",
-       "side": "warn"
-      },
-      {
-       "t": "늦추는지",
-       "icon": "clock",
-       "text": "스케일업 광학 일정",
-       "tag": "'이르면 내년' 그대로?",
-       "side": "warn"
-      }
-     ]
-    },
-    {
-     "t": "12월 10일",
-     "kind": "pins",
-     "head": "실적 달력 (미국 날짜)",
-     "range": [
-      0.5,
-      10.8
-     ],
-     "ticks": [
-      [
-       1,
-       "12.1"
-      ],
-      [
-       10,
-       "12.10"
-      ]
-     ],
-     "items": [
-      {
-       "t": "12월 10일",
-       "at": 1,
-       "name": "마벨·크리도",
-       "say": "실적 (한국 12월 2일 아침)",
-       "side": "ok",
-       "pos": "up"
-      },
-      {
-       "t": "시에나",
-       "at": 10,
-       "name": "시에나",
-       "say": "수주잔고",
-       "side": "ok",
-       "pos": "down"
-      }
-     ]
+     "kind": "stat",
+     "icon": "calendar",
+     "value": "한국 12월 2일 아침",
+     "sub": "마벨·크리도 실적 · 다음은 12월 시에나"
     }
    ],
    "bg": "grid"
@@ -2064,14 +2280,14 @@
     {
      "label": "머피가 틀리면: 구리가 더 오래 버팀",
      "state": "warn",
-     "t": "구리",
-     "label_full": "머피가 틀리는 경우: 구리 기술이 좋아져 랙 안 전환이 2028년 뒤로 밀림 — 본인도 '여러 해, 공존'이라 함"
+     "t": "구리가",
+     "label_full": "머피가 틀리는 경우: 혹 탄(브로드컴)의 말처럼 2028년 400G 때도 랙 안이 구리에 머물 가능성 — 본인도 '여러 해, 공존'이라 함"
     },
     {
      "label": "헐스턴이 틀리면: 공급이 풀리며 값이 꺾임",
      "state": "warn",
-     "t": "공급",
-     "label_full": "헐스턴이 틀리는 경우: 증설이 한꺼번에 풀리고 AI 투자 속도가 줄면 '이보다 강할 수 없는' 수요도 값에서 먼저 꺾임"
+     "t": "한꺼번에",
+     "label_full": "헐스턴이 틀리는 경우: 라이트카운팅의 경고처럼 증설이 한꺼번에 풀려 '공급이 천장'이 값에서 먼저 꺾일 수 있음"
     },
     {
      "label": "바일런드가 틀리면: 고객이 넓어짐",
@@ -2082,17 +2298,17 @@
     {
      "label": "가설 계산의 한계",
      "state": "no",
-     "t": "한계",
-     "label_full": "가설 계산의 한계: 크리도 고객 셋을 같은 크기로, 코히런트 계약은 다 나온다고 가정"
+     "t": "가설 계산은",
+     "label_full": "가설 계산의 한계: 크리도 1분기 고객별 몫(10-Q)이 2분기에도 같다고, 코히런트 계약은 다 나온다고 가정"
     }
    ],
    "beats": [
     {
-     "say": "틀리는 경우도 적어 두겠습니다. 구리 기술이 좋아져 랙 안 전환이 2028년 뒤로 밀리면 머피의 시간표가 틀립니다. 증설이 한꺼번에 풀리고 AI 투자가 느려지면, 헐스턴의 수요도 값에서 먼저 꺾입니다.",
+     "say": "틀리는 경우도 적어 두겠습니다. 혹 탄의 말처럼 랙 안에서 구리가 더 오래 버티면 머피의 시간표가 늦어집니다. 라이트카운팅의 경고처럼 증설이 한꺼번에 풀리면, 공급이 천장이라는 헐스턴의 말은 값에서 먼저 꺾일 수 있습니다.",
      "upto": 2
     },
     {
-     "say": "반대로 크리도의 고객이 넓어지면 바일런드의 걱정은 줄어듭니다. 그리고 앞의 가설 계산은 고객 셋을 같은 크기로, 큰 계약은 다 나온다고 놓은 단순 계산입니다.",
+     "say": "반대로 크리도의 고객이 넓어지면 바일런드의 걱정은 줄어듭니다. 그리고 앞의 가설 계산은 1분기 고객별 몫이 2분기에도 같다고, 큰 계약은 다 나온다고 놓은 단순 계산입니다.",
      "upto": 4
     }
    ],
@@ -2117,41 +2333,11 @@
     "intent": "어느 쪽이든 틀릴 수 있는 조건을 안다",
     "refs": [
      "manual/09-market-daily.md#5-00-1"
-    ]
+    ],
+    "differs": "약점 넷은 증거 하나가 아니라 사람마다 틀리는 조건의 목록 — 원문 확대(#26)가 아니라 체크리스트 (결-4)"
    },
    "id": 23,
    "chapter": 5,
-   "pics": [
-    {
-     "t": "구리 기술",
-     "kind": "twocol",
-     "left": "판단이 틀리는 경우",
-     "right": "우리 계산의 한계",
-     "lcolor": "#E0A040",
-     "items": [
-      {
-       "t": "구리 기술",
-       "side": "l",
-       "text": "머피: 구리가 더 버팀"
-      },
-      {
-       "t": "한꺼번에",
-       "side": "l",
-       "text": "헐스턴: 증설이 한꺼번에"
-      },
-      {
-       "t": "넓어지면",
-       "side": "l",
-       "text": "바일런드: 고객이 넓어짐"
-      },
-      {
-       "t": "단순 계산",
-       "side": "r",
-       "text": "고객 셋을 같은 크기로 놓음"
-      }
-     ]
-    }
-   ],
    "bg": "grid"
   },
   {
@@ -2164,7 +2350,8 @@
     }
    ],
    "id": 24,
-   "chapter": 5
+   "chapter": 5,
+   "dark": true
   }
  ],
  "footage": {
@@ -2244,6 +2431,38 @@
    "credit": "CNBC Television 공식 채널 (YouTube) · 2026.11.20 공개(현지)",
    "title": "The combination with Marvell is going to be very powerful, says Lumentum CEO Hurlston",
    "date": "2026-11-20 (현지)"
+  },
+  "src_fool_credo": {
+   "file": "src_fool_credo.mp4",
+   "url": "https://www.fool.com/investing/2026/09/02/why-credo-technology-stock-plunged-20-today/",
+   "credit": "모틀리풀 앤더스 바일런드 'Why Credo Technology Stock Plunged 20% Today' (2026.09.02) 기사 원문 일부 · 인용",
+   "license": "인용 · 기사 원문 일부",
+   "rights": "quote",
+   "cover": false
+  },
+  "src_avgo_call": {
+   "file": "src_avgo_call.mp4",
+   "url": "https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript/",
+   "credit": "브로드컴 FY26 1분기 실적 콜 녹취 (모틀리풀 받아쓰기, 2026.03.04) 일부 · 인용",
+   "license": "인용 · 녹취 원문 일부",
+   "rights": "quote",
+   "cover": false
+  },
+  "src_mrvl_425": {
+   "file": "src_mrvl_425.mp4",
+   "url": "https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-443876/d178787d425.htm",
+   "credit": "마벨 SEC 425 공시 — 마벨·루멘텀 합병 발표 콜 녹취 (2026.11.02) 일부 · 인용",
+   "license": "인용 · 공시 원문 일부",
+   "rights": "quote",
+   "cover": false
+  },
+  "src_lightwave_lc": {
+   "file": "src_lightwave_lc.mp4",
+   "url": "https://www.lightwaveonline.com/home/news/55410716/ethernet-optical-transceiver-set-to-grow-120-in-2026",
+   "credit": "Lightwave 'Ethernet optical transceiver set to grow 120% in 2026' (2026.10.08) 기사 원문 일부 · 인용",
+   "license": "인용 · 기사 원문 일부",
+   "rights": "quote",
+   "cover": false
   }
  },
  "direction": {
@@ -2268,7 +2487,9 @@
    "motionboard",
    "checklist",
    "bars",
-   "outro"
+   "outro",
+   "zoomshot",
+   "cutaway3d"
   ],
   "refs": [
    "manual/09-market-daily.md#5-00",
@@ -2281,6 +2502,13 @@
  },
  "_revisions": [
   "2026-11-30 화면 보강: 체크리스트 옆 그림 5장·설명 무대 강조 이동·무채색 바탕 (사용자: 정지화면·배경 그라데이션)",
-  "2026-11-30 장 표지: 누아르 → 사진 표지 (사용자: 기존 사진표지가 나은거같아요)"
+  "2026-11-30 3D·ElevenLabs 판(video/20261128-optics-3d)을 바탕으로 화면 보강을 다시 얹음 (사용자: 네 진행해주세요)",
+  "2026-11-30 장면표(shotlist_kst.md) 보완: 체크리스트마다 그림 하나(#7·#10 두 칸 표, #17 저울, #22 달력 핀), #2 질문 한 줄, #15 두 줄 배치",
+  "2026-11-30 4판: elements.md 결정(Fable 해야 함) — 새 #26 원문 확대, #7 성장 막대, #10·#23 그림 뺌, #12·#15·#18 가설 표시, #17 글자, #22 날짜, 첫 빈 화면",
+  "2026-11-30 4판 자체 검수 고침: #26 원문 자르기·제목 보이게, #12 배치·53%, #15 카드 글자, #22 날짜 카드",
+  "2026-11-30 4판 검사 고침: #26 제목 먼저 표시·new_vocab, #22 날짜 카드 글자 줄임",
+  "2026-11-30 Fable 4판 재검수 해야 함 1~5: #26 자르기·상자, 강조 한 곳(g_skip), #19·#5 첫 카드, #24 어두운 판, #7 '약 14.9억', vocabulary",
+  "2026-11-30 발언 자막 영어 원문 + 한글 번역 한 상자 (사용자: 영어 원문도 같이 넣어주세요)",
+  "2026-11-30 크리도 고객 집중 사실 확인(사용자 지적): 10-Q 최종 고객 33·28·13%, 고객별 절반 계산(4.43·4.56·4.96억), '한 고객만으로 전 분기보다 뒷걸음' 일반화와 '고객별 비중 비공개' 문장 고침 — #18·#23"
  ]
 }

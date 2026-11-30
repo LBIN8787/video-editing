@@ -320,7 +320,10 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     rec_p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")   # 업로드 직후 기록 (뒤 단계가 실패해도 중복 업로드 방지)
     for name, fn in (("thumbnail", lambda: thumbnail(tok, vid, edir / f"thumbnail_{thumb}.png") if (edir / f"thumbnail_{thumb}.png").exists() else None),
                      ("captions", lambda: captions(tok, vid, ass_to_srt(edir / "subs.ass")) if s["captions"] and (edir / "subs.ass").exists() else None),
-                     ("playlist", lambda: playlist(tok, vid, plan["playlist"]) if plan["playlist"] else None)):
+                     ("playlist", lambda: playlist(tok, vid, plan["playlist"]) if plan["playlist"] else None),
+                     # 해외 시청자: 영어 제목·설명·자막 (manual/19 §7, 2026-11-30 사용자) — `intl` 로 만든 파일이 있을 때만
+                     ("intl", lambda: __import__("ytflow.stages.intl", fromlist=["apply"]).apply(tok, vid, edir)
+                      if (edir / "youtube_en.json").exists() or (edir / "subs_en.srt").exists() else None)):
         try:
             fn()
             rec["steps"].append(name)
