@@ -160,7 +160,7 @@ class Stage:
             did = self._box(m["id"], x, y, cw, ch, inner)
             self._enter(did, t)
             mm = re.search(r"\d[\d,]*(\.\d+)?", val)
-            if mm:   # 앞뒤 글자는 그대로, 숫자만 0에서 올라감 (쉼표 유지) — 2026-11-13: '34,724억'이 '347244,724억'으로 깨짐
+            if mm and len(re.findall(r"\d+(?:[.,]\d+)*", val)) == 1:   # 숫자가 둘 이상이면 세지 않음 (2026-11-30) · 앞뒤 글자는 그대로, 숫자만 0에서 올라감 (쉼표 유지) — 2026-11-13: '34,724억'이 '347244,724억'으로 깨짐
                 core = mm.group(0)
                 pre, post = val[:mm.start()], val[mm.end():]
                 numv = core.replace(",", "")
@@ -205,7 +205,8 @@ class Stage:
                            f'tl.fromTo("#{did}_n",{{opacity:0,y:18}},{{opacity:1,y:0,duration:0.5,ease:"power3.out"}},{t + 0.2:.3f});'
                            + (f'tl.fromTo("#{did}_s",{{opacity:0}},{{opacity:1,duration:0.4}},{t + 0.55:.3f});' if sub else ""))
             mm = re.search(r"\d[\d,]*(\.\d+)?", val)
-            if mm and not m.get("static"):
+            # 숫자가 둘 이상(예: 33·28·13%, 4.96 > 4.79)이면 세어 올리지 않음 — 첫 숫자만 0에서 올라가 1초 동안 틀린 숫자(19·28·13%)가 보였다 (2026-11-30 Fable)
+            if mm and not m.get("static") and len(re.findall(r"\d+(?:[.,]\d+)*", val)) == 1:
                 core = mm.group(0); pre, post = val[:mm.start()], val[mm.end():]
                 numv = core.replace(",", ""); dec = len(numv.split(".")[1]) if "." in numv else 0
                 fmt = (f'Number(o.v.toFixed({dec})).toLocaleString("en-US",{{minimumFractionDigits:{dec},maximumFractionDigits:{dec}}})'

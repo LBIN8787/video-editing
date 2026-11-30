@@ -620,6 +620,8 @@ def checklist_pics(D, sc: dict, bt: list):
     def num(x, y, pre, v, post, color, size, at, start=0, dur=0.9, fam="heavy"):
         """숫자가 start 에서 v 까지 올라가는 글자."""
         v = int(v) if isinstance(v, float) and v.is_integer() else v
+        if _re.match(r"\s*(월|일|년|시|분기)", post or "") or _re.search(r"\d", post or ""):   # 날짜·뒤에 숫자가 더 있으면 세지 않음 (2026-11-30)
+            start = v
         start = int(start) if isinstance(start, float) and start.is_integer() else start
         i = D._id()
         dec = max(len(str(v).split(".")[1]) if "." in str(v) else 0, len(str(start).split(".")[1]) if "." in str(start) else 0)
@@ -808,8 +810,8 @@ def checklist_pics(D, sc: dict, bt: list):
                 col = GRY if j == 0 else e.get("color", REDC)
                 bar(xs[j] - w / 2, base - h, w, h, col, tj, origin="bottom", dur=0.5 if j == 0 else 1.0)
                 m_ = _re.match(r"([^\d]*)([\d.]+)(.*)", txt)
-                if m_ and j:
-                    num(xs[j], base - h - 42, m_.group(1), float(m_.group(2)), m_.group(3), col, 46, tj + 0.2, dur=1.0)
+                if j:   # 2026-11-30: 세어 올리지 않음 — 막대가 1년 전보다 높은데 숫자는 8.4억이 지나가 틀린 값으로 보였다. 막대가 다 선 뒤 숫자를 그대로
+                    label(xs[j], base - h - 42, txt, col, 46, tj + 0.7, "heavy")
                 else:   # 앞 막대(회색)의 숫자는 글자만 진하게 — 회색 글자는 종이 위 대비 1.7:1 (11-26 layout_qa)
                     label(xs[j], base - h - 42, txt, MUT if j == 0 else col, 46, tj + 0.2, "heavy")
                 label(xs[j], base + 38, lab, MUT, 30, tj)
@@ -1084,7 +1086,8 @@ def checklist_pics(D, sc: dict, bt: list):
             div(f'<div id="ID" style="position:absolute;left:{CX - 60:.0f}px;top:380px;opacity:0">{svg_markup(e.get("icon", "trending-down"), 120, e.get("color", REDC)) or ""}</div>',
                 at, "opacity:0,scale:.6", "opacity:1,scale:1", 0.45, "back.out(2)")
             m_ = _re.match(r"([^\d]*)([\d.,]+)(.*)", e["value"])
-            if m_:
+            # 2026-11-30: 날짜·여러 숫자('한국 12월 2일 아침')는 세지 않음 — '0월 → 4월 → 12월'처럼 틀린 날짜가 0.8초 지나갔다
+            if m_ and len(_re.findall(r"\d+(?:[.,]\d+)*", e["value"])) == 1 and not _re.search(r"\d\s*(월|일|년|시|분기)", e["value"]):
                 num(CX, 600, m_.group(1), float(m_.group(2).replace(",", "")), m_.group(3), e.get("color", REDC), 64, at + 0.3, dur=1.1)
             else:
                 label(CX, 600, e["value"], e.get("color", REDC), 52, at + 0.3, "heavy")

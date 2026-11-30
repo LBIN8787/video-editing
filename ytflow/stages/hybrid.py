@@ -935,12 +935,12 @@ def s_bars(D: HDoc, sc: dict, bt: list, dur: float):
         if v >= 0:
             if not clean:
                 D.rough("rectangle", [x - bw / 2, base - h, bw, h], c, 2.5, fill=c, at=at, dur=0.6)
-            D.text(x, base - h - 50, txt, FT("value"), vsize, vcol, at=at + 0.4, counter=True)
+            D.text(x, base - h - 50, txt, FT("value"), vsize, vcol, at=at + 0.4)   # 2026-11-30: 세어 올리지 않음 — 막대는 거의 다 섰는데 숫자가 2.32억처럼 지나가 틀린 값으로 보였다(막대 높이가 크기를 보여 줌)
             D.text(x, base + 48, it["label"], FT("box"), lsize, D.ink, at=at)
         else:   # 아래로: 값은 막대 끝 아래, 이름은 기준선 위
             if not clean:
                 D.rough("rectangle", [x - bw / 2, base, bw, h], c, 2.5, fill=c, at=at, dur=0.6)
-            D.text(x, base + h + 50, txt, FT("value"), vsize, vcol, at=at + 0.4, counter=True)
+            D.text(x, base + h + 50, txt, FT("value"), vsize, vcol, at=at + 0.4)
             D.text(x, base - 40, it["label"], FT("box"), lsize, D.ink, at=at)
         if not clean:
             D.sfx.append(("pencil", at))
@@ -1657,7 +1657,20 @@ def make(project: Project, workers: int = 3) -> Path:
         with build_lock:
             D = build_scene(project, spec, sc, bt, dur, work)
         issues = D.qa + hyper.check(work)
-        err = "" if out.exists() and out.stat().st_mtime > (work / "index.html").stat().st_mtime else render_scene(work, out)
+        # 2026-11-30 사용자: "특정 부분만 렌더하면 되는거 아닌가요?" — 예전 조건(mp4 가 index.html 보다 새것)은
+        # build_scene 이 매번 index.html 을 다시 써서 늘 거짓 → 모든 장면을 매번 다시 렌더했다. 장면 HTML·자산 내용의 지문이 같으면 건너뜀.
+        import hashlib as _hl
+        _h = _hl.sha1()
+        for _f in sorted(work.rglob("*")):
+            if _f.is_file() and _f.suffix not in (".mp4", ".log"):
+                _h.update(_f.relative_to(work).as_posix().encode()); _h.update(_f.read_bytes())
+        _sig, _sigf = _h.hexdigest(), out.with_suffix(".sig")
+        if out.exists() and _sigf.exists() and _sigf.read_text() == _sig:
+            err = ""
+        else:
+            err = render_scene(work, out)
+            if not err:
+                _sigf.write_text(_sig)
         return sc["id"], D.sfx, issues, err
 
     results = {}
