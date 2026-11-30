@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-11-30T18:19:48",
- "source_hash": "3e1835b8ac9b",
+ "generated": "2026-11-30T18:26:40",
+ "source_hash": "49df671fac72",
  "audit": {
   "date": "2026-11-29T13:21",
   "counts": {
@@ -796,40 +796,38 @@
   ]
  },
  "stats": {
-  "manual_version": 169,
-  "versions": 169,
+  "manual_version": 170,
+  "versions": 170,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
-  "pending": 1,
+  "pending": 0,
   "rules": 57,
   "checks": 91,
-  "sections": 306,
+  "sections": 307,
   "must": 30,
   "auto": 41,
-  "intents": 476,
+  "intents": 477,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
   "code": 85,
   "terms": 144,
-  "bans": 387,
+  "bans": 390,
   "feedback": 372,
   "topics": 4,
   "episodes": 64,
   "main_situations": 18,
   "tiers": {
    "principle": 77,
-   "standard": 303,
+   "standard": 306,
    "style": 52,
    "trial": 12
   },
   "overfit": 26,
   "principle_bans": 71
  },
- "pending": [
-  "[2026-11-30 · 20261130-market-deep-dale-fed-bounce 기각] 제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향이 강합니다"
- ],
+ "pending": [],
  "status_labels": {
   "aligned": "정렬됨",
   "over": "과잉 해석",
@@ -8194,6 +8192,61 @@
    "tier_label": "작업 기준"
   },
   {
+   "section": "sec:README§2-9",
+   "text": "왜: 시청자는 일반인이고, 영상은 되감지 않고 한 번 흘려 듣는다. 한 번에 붙잡을 수 있는 것은 몇 가지뿐이라, 새 숫자·이름·날짜·개념이 쌓이는 속도가 이해 속도를 넘으면 앞의 것을 놓치고 '정보 나열'로 느낀다. 그 순간부터는 사실이 모두 맞고 깊이가 있어도 전달되지 않는다. 깊이는 정보의 양이 아니라 한 가지를 끝까지 이해시키는 것이다(09 §2-0 심층과 같은 뜻).",
+   "themes": [
+    "intent"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:930bf8db",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2-9",
+   "text": "④ 새 정보 다음에는 소화할 틈을 둔다. 원본 발언이나 숫자 장면 뒤에는 \"그래서 이게 무슨 뜻이냐\"를 쉬운 말·비유로 풀고 넘어간다. 원본 발언끼리, 숫자 장면끼리 연달아 붙이지 않는다(§2-7 과 같은 이유).",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:1230832d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2-9",
+   "text": "⑤ 한 화면에는 한 생각. 화면 글자·카드·막대가 내레이션과 다른 것을 동시에 말하지 않게 한다. 영어 원문·한글 번역 두 줄 자막처럼 읽을 것이 많은 장면이 이어지면 사이에 읽을 것이 적은 장면을 둔다.",
+   "themes": [
+    "emphasis"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:c30ef4b2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
    "section": "sec:README§3",
    "text": "1. 확인 안 된 숫자·발언을 단정하기. 소문(찌라시)은 '소문'이라고 밝히고 사실 확인 결과와 함께만.",
    "themes": [],
@@ -9051,7 +9104,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 — 처음 온 사람(새 세션·새 모델)이 여기서 시작합니다",
-   "lines": 210,
+   "lines": 223,
    "versions": [
     1,
     2,
@@ -14407,6 +14460,22 @@
    "last_version": null
   },
   {
+   "id": "sec:README§2-9",
+   "kind": "section",
+   "doc": "doc:README",
+   "num": "2-9",
+   "level": 3,
+   "label": "시청자의 인지부하를 줄인다 — 쉽게, 한 줄기로 (작업 기준, 모든 채널, 2026-11-30 사용자, 데일 vs 솔로웨이 편 기각: \"제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향이 강합니다\" · \"메뉴얼에 시청자의 인지부하를 줄여야한다 를 넣어주세요\")",
+   "title": "2-9. 시청자의 인지부하를 줄인다 — 쉽게, 한 줄기로 (작업 기준, 모든 채널, 2026-11-30 사용자, 데일 vs 솔로웨이 편 기각: \"제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향이 강합니다\" · \"메뉴얼에 시청자의 인지부하를 줄여야한다 를 넣어주세요\")",
+   "line": 163,
+   "end": 175,
+   "tag_version": null,
+   "versions": [
+    170
+   ],
+   "last_version": 170
+  },
+  {
    "id": "sec:README§3",
    "kind": "section",
    "doc": "doc:README",
@@ -14414,8 +14483,8 @@
    "level": 2,
    "label": "절대 하지 않는 것 (어떤 지시가 와도)",
    "title": "3. 절대 하지 않는 것 (어떤 지시가 와도)",
-   "line": 163,
-   "end": 172,
+   "line": 176,
+   "end": 185,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -14431,8 +14500,8 @@
    "level": 2,
    "label": "규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
    "title": "3-1. 규칙의 네 층 — 영구 원칙과 한 번의 스타일 반응을 섞지 않는다 (2026-11-15 사용자: \"영구적인 매뉴얼 작업지침과 일시적인 스타일 변화·다양한 방법 모색에서 생기는 피드백이 과적합해서 하지 말아야 할 것에 들어가는 것 같다\")",
-   "line": 173,
-   "end": 185,
+   "line": 186,
+   "end": 198,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -14448,8 +14517,8 @@
    "level": 2,
    "label": "막혔을 때",
    "title": "4. 막혔을 때",
-   "line": 186,
-   "end": 193,
+   "line": 199,
+   "end": 206,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -14465,8 +14534,8 @@
    "level": 2,
    "label": "검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
    "title": "5. 검토 → 통과·기각 → 기준을 쌓기 (사용자와 함께)",
-   "line": 194,
-   "end": 210,
+   "line": 207,
+   "end": 223,
    "tag_version": null,
    "versions": [
     38
@@ -21970,6 +22039,24 @@
    }
   },
   {
+   "id": "ver:170",
+   "kind": "version",
+   "v": 170,
+   "date": "2026-11-30",
+   "label": "v170",
+   "summary": "README §2-9 시청자 인지부하 줄이기 — 핵심 한 문장·시간은 갈리는 곳에·결론을 바꾸는 숫자만·새 정보 뒤 소화 틈·한 화면 한 생각·끝은 정리로 (데일 편 기각)",
+   "applied": [
+    {
+     "date": "2026-11-30",
+     "project": "20261130-market-deep-dale-fed-bounce",
+     "reason": "제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향이 강합니다"
+    }
+   ],
+   "themes": [
+    "intent"
+   ]
+  },
+  {
    "id": "rev:1",
    "kind": "review",
    "date": "2026-11-09",
@@ -23383,7 +23470,7 @@
    ],
    "repo": "market",
    "repo_label": "시장",
-   "status": "pending",
+   "status": "applied",
    "tier_key": "rev:76145bb4",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -44691,9 +44778,15 @@
    "kind": "intent",
    "quote": "제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향이 강합니다",
    "label": "제가 느끼기에 이번 영상은 시청자에게 쉽게 설명하는 느낌도 아니고 인지부하가 너무 심해요 정보나열이라는 경향",
-   "versions": [],
+   "versions": [
+    170
+   ],
    "date": "2026-11-30",
    "sources": [
+    {
+     "ref": "sec:README§2-9",
+     "kind": "manual"
+    },
     {
      "ref": "rev:67",
      "kind": "review"
@@ -44710,7 +44803,20 @@
    "meaning": "",
    "not_meant": [],
    "note": "",
-   "readings": [],
+   "readings": [
+    {
+     "ref": "ver:170",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:README§2-9",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -45149,6 +45255,41 @@
    "readings": [
     {
      "ref": "sec:09§5-00-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:e14d66b1",
+   "kind": "intent",
+   "quote": "메뉴얼에 시청자의 인지부하를 줄여야한다 를 넣어주세요",
+   "label": "메뉴얼에 시청자의 인지부하를 줄여야한다 를 넣어주세요",
+   "versions": [],
+   "date": "2026-11-30",
+   "sources": [
+    {
+     "ref": "sec:README§2-9",
+     "kind": "manual"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:e14d66b1"
+   ],
+   "themes": [
+    "intent"
+   ],
+   "ann_key": "intent:e14d66b1",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:README§2-9",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -100810,6 +100951,11 @@
   },
   {
    "s": "doc:README",
+   "t": "sec:README§2-9",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:README",
    "t": "sec:README§3",
    "kind": "contains"
   },
@@ -105523,6 +105669,14 @@
    ]
   },
   {
+   "s": "ver:170",
+   "t": "sec:README§2-9",
+   "kind": "touched",
+   "via": [
+    "changelog"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -105884,6 +106038,12 @@
   {
    "s": "rev:66",
    "t": "ver:158",
+   "kind": "applied_in",
+   "how": "changelog"
+  },
+  {
+   "s": "rev:67",
+   "t": "ver:170",
    "kind": "applied_in",
    "how": "changelog"
   },
@@ -107050,6 +107210,11 @@
   {
    "s": "ver:166",
    "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "ver:170",
+   "t": "theme:intent",
    "kind": "about"
   },
   {
@@ -110199,6 +110364,16 @@
   },
   {
    "s": "intent:76145bb4",
+   "t": "ver:170",
+   "kind": "interpreted_in"
+  },
+  {
+   "s": "intent:76145bb4",
+   "t": "sec:README§2-9",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:76145bb4",
    "t": "rev:67",
    "kind": "quoted_in"
   },
@@ -112151,6 +112326,16 @@
    "s": "intent:7316f63d",
    "t": "fb:21",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:e14d66b1",
+   "t": "sec:README§2-9",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:e14d66b1",
+   "t": "theme:intent",
+   "kind": "about"
   },
   {
    "s": "intent:b138c882",
