@@ -1662,7 +1662,8 @@ def make(project: Project, workers: int = 3) -> Path:
         import hashlib as _hl
         _h = _hl.sha1()
         for _f in sorted(work.rglob("*")):
-            if _f.is_file() and _f.suffix not in (".mp4", ".log"):
+            # .hyperframes/ (렌더 도구의 검사 기록·상태)는 렌더할 때마다 바뀜 → 지문에서 뺌 (2026-11-30: 넣었더니 매번 전체 렌더)
+            if _f.is_file() and _f.suffix not in (".mp4", ".log") and ".hyperframes" not in _f.relative_to(work).parts:
                 _h.update(_f.relative_to(work).as_posix().encode()); _h.update(_f.read_bytes())
         _sig, _sigf = _h.hexdigest(), out.with_suffix(".sig")
         if out.exists() and _sigf.exists() and _sigf.read_text() == _sig:

@@ -14,8 +14,8 @@
 1:24 1. 왜 '연결'인가 — 계산·메모리 다음 차례
 4:53 2. 수요가 아니라 공급이 천장
 8:24 3. 스케일업의 돈은 언제 오나
-10:38 4. 반대편 — 몇 안 되는 고객, 그리고 주식 인수
-13:46 5. 12월 1일, 무엇을 보면 되나
+10:38 4. 반대편 — 방향보다 시간표와 사이클
+16:48 5. 12월 1일, 무엇을 보면 되나
 
 📚 출처
 📅 자료 기준: 2026년 11월 30일
@@ -24,6 +24,10 @@
 - https://www.fool.com/earnings/call-transcripts/2026/08/31/marvell-mrvl-q2-2027-earnings-call-transcript/
 - https://www.sec.gov/Archives/edgar/data/0001807794/000162828026059795/credoq12027ex-991.htm
 - https://www.sec.gov/Archives/edgar/data/1807794/000162828026060111/crdo-20260801.htm  (크리도 10-Q, 고객별 매출 몫)
+- https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript/  (브로드컴 실적 콜, 혹 탄)
+- https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-443876/d178787d425.htm  (마벨·루멘텀 합병 콜 녹취, 비벡 아리아 질문)
+- https://www.lightwaveonline.com/home/news/55410716/ethernet-optical-transceiver-set-to-grow-120-in-2026  (LightCounting 전망)
+- https://www.theregister.com/networks/2026/06/03/the-tech-that-could-make-marvell-the-next-trillion-dollar-company/5250472  (젠슨 황 컴퓨텍스 발언)
 - https://www.fool.com/investing/2026/09/02/why-credo-technology-stock-plunged-20-today/
 - https://www.fool.com/earnings/call-transcripts/2026/09/09/ciena-cien-q3-2026-earnings-call-transcript/
 - https://www.youtube.com/watch?v=qodugZccp4g

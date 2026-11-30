@@ -96,3 +96,11 @@
 
 - ⚠️ 시에나 12월 10일 — 원문 확인 못 함(11-30, IR 페이지가 스크립트로만 열림). 영상·설명은 '12월 시에나 실적'으로 날짜를 뺌.
 - ✅ 크리도 2분기 실적 콜: 2026년 12월 1일(화) 오후 2시 태평양 시간 = 장 마감 뒤 (investors.credosemi.com 첫 화면 공지, 11-30 확인)
+
+## 반대편 — 같은 주장을 겨누는 원문 (2026-11-30, 사용자: '마벨·루멘텀의 반대의견이 아니라 크리도 반박' / '억지 반박은 기각')
+- 💭 혹 탄(브로드컴 CEO), FY26 1분기 실적 콜 2026-03-04 (https://www.fool.com/earnings/call-transcripts/2026/03/04/broadcom-avgo-q1-2026-earnings-call-transcript/) — "you really want to keep doing that, especially in scale up, as long as possible" (직접 연결 구리) · "CPOs will come in its time. Not this year, maybe not next year." · 준비 발언 "As we next step up to 400G SerDes in 2028, our XPU customers will likely continue to stay on direct attached copper." — 겨누는 주장: 머피 '이르면 내년 스케일업 광학'. 이해관계: 브로드컴은 구리 연결 칩과 CPO 를 모두 팜.
+- 💭 젠슨 황(엔비디아 CEO), 2026-06-02 컴퓨텍스 마벨 기조연설 무대 — "You use optics wherever you must, you use copper wherever you can" (The Register 2026-06-03 인용: https://www.theregister.com/networks/2026/06/03/the-tech-that-could-make-marvell-the-next-trillion-dollar-company/5250472). 원 영상 구간은 확인 못 함 → 대사로만, 화면 없음.
+- 💭 비벡 아리아(BofA), 마벨·루멘텀 합병 발표 콜 2026-11-02 (SEC 425: https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-443876/d178787d425.htm) — "the reason that Lumentum has partly traded at this valuation is because of shortages" · "how are you so sure that you're not buying, right, a company at the peak of its shortage environment" / 머피 답: "it's not just a supply-demand situation. This is fundamentally a shift in the architecture inside the data center … every one of those needs a light source." — 겨누는 주장: 헐스턴 '공급이 천장'.
+- 💭 LightCounting(광통신 조사기관), Lightwave 2026-10-08 (https://www.lightwaveonline.com/home/news/55410716/ethernet-optical-transceiver-set-to-grow-120-in-2026) — 2026년 이더넷 광모듈 120% 성장 전망 · 공급망이 "is clearly overreacting now" · 2004~2025 판매는 "growth periods of 2-3 years are interrupted by a flat or negative year" · "we will see a similar situation in 2027-2030". 수요 방향은 인정(기본 시나리오 'Soft Landing').
+- ⚠️ 뺀 것(원문 못 엶): TD Cowen·BofA 등급 하향 세부, 로이터 브레이킹뷰즈, 엔비디아 NVLink CPO 2028 로드맵.
+- 판단: 방향('광학이 랙 안으로')에 정면으로 반대하는 이름 있는 원문은 찾지 못함 — 반론은 시간표와 사이클. 영상 #16 에서 그대로 말함.
