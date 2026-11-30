@@ -17,6 +17,7 @@ SAVE(오선) 알림(`[save알림]` 메일, 2026-11-20 개편)은 원문 링크�
     3) python -m ytflow newsletters ingest .cache/newsletters/raw/*.json
 RSS 는 직접:   python -m ytflow newsletters rss
 보기:          python -m ytflow newsletters show [--brand curiosity] [--days 7]
+산업 흐름:     python -m ytflow newsletters sectors [--days 7] [--sector bio] [--top 5] [--save]   # 분야별 레이더 (docs/36 §9)
 원문 메일 본문은 커밋하지 않습니다(.cache). 커밋하는 것은 제목·링크·분류뿐.
 """
 from __future__ import annotations
@@ -39,6 +40,11 @@ CFG = config.ROOT / "config" / "newsletters.yaml"
 OUT = config.ROOT / "inbox" / "newsletters"
 BRANDS = ("market", "ai", "curiosity", "history", "issues")
 BRAND_KO = {"market": "시장", "ai": "AI", "curiosity": "일상·심리·뇌과학", "history": "역사", "issues": "시사"}
+# 산업 분야 (2026-11-30 사용자: "애초에 ai인프라나 반도체쪽이 메인이라는건 아니라는거지 … 이 세상 변화의 트렌드 산업변화 등등 이런걸 캐치하고싶은거니까")
+SECTOR_KO = {"bio": "바이오·제약", "health": "의료 서비스", "energy": "에너지·기후", "defense": "국방", "space": "우주",
+             "robot": "로봇·제조", "mobility": "전기차·모빌리티", "finance": "금융", "consumer": "소비·유통",
+             "supply": "물류·공급망", "food": "식품·농업", "materials": "소재·화학", "semis": "반도체·AI 인프라",
+             "cross": "산업 전반·신사업"}
 KIND_KO = {"primary": "원문", "data": "원자료·통계", "media": "영상·이미지", "news": "보도·글"}
 NOISE_SUBJ = re.compile(r"(?i)confirm|welcome|verify|subscription|preferences|update profile|구독 확인|구독해|환영|인증|가입")
 EMAIL_ADDRESS = re.compile(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}")
@@ -164,7 +170,14 @@ SENSITIVE_QUERY = re.compile(
     r"token|secret|email|recipient|subscriber|signature|auth|session|hash|"
     r"^key$|^code$|^uid$|^cid$|^mid$", re.I)
 # 호스트마다 공개로 확인된 쿼리 키 (자료 번호·섹션 이름 같은 공개 표식)
-HOST_QUERY = {"eiec.kdi.re.kr": {"num"}, "axios.com": {"stream"}, "naver.com": {"sid"}}
+HOST_QUERY = {"eiec.kdi.re.kr": {"num"}, "axios.com": {"stream"}, "naver.com": {"sid"},
+              "thebionews.net": {"idxno"}, "hitnews.co.kr": {"idxno"}}   # 국내 언론 CMS 기사 번호 (2026-11-30 산업 RSS)
+# RSS 주소에 붙는 유입 꼬리표 — 모든 구독자에게 같은 값이라 떼고 공개 주소만 남김 (예: C&EN `sc=…_cenrssfeed…`)
+RSS_TRACKING = re.compile(r"^(utm_[a-z]+|sc)$", re.I)
+# 광고 기사 (Industry Dive 의 /spons/ 등) — 소재로 쓰지 않음
+SPONSORED = re.compile(r"/(spons|sponsored|partner-content|brandvoice)/", re.I)
+# 국내 언론 RSS 의 공지성 글 (인사·부고·게시판·사진) — 산업 흐름 소재가 아님
+NOTICE_TITLE = re.compile(r"^\s*[\[【(](인사|부고|부음|게시판|알림|포토|화보|오늘의 ?일정|동정|신간|모집|공고)[\]】)]")
 
 
 def public_link(url: str, strict: bool = True) -> bool:
@@ -445,7 +458,8 @@ def items_from(msg: dict, c: dict, do_resolve: bool = True) -> list[dict]:
             out[-1].setdefault("extra", []).append({"kind": k, "url": url, "reuse": reuse(url, c)})
             continue
         out.append({"title": title, "url": url, "kind": k, "reuse": reuse(url, c), "brand": route(title, src, c),
-                    "source": src["id"], "source_name": src["name"], "msg": msg.get("id", ""), "date": msg.get("date", "")})
+                    "source": src["id"], "source_name": src["name"], "msg": msg.get("id", ""), "date": msg.get("date", ""),
+                    **({"sector": src["sector"]} if src.get("sector") else {})})
     return out
 
 
@@ -541,6 +555,7 @@ def rss() -> list[Path]:
             continue
         ns = {"a": "http://www.w3.org/2005/Atom"}
         ents = root.findall("a:entry", ns) or root.findall(".//item")
+        cap, got = s.get("limit"), 0   # 하루 수십 건 쏟아내는 국내 언론 피드 — 한 분야가 레이더를 덮지 않게 (2026-11-30)
         for e in ents:
             title = (e.findtext("a:title", None, ns) or e.findtext("title") or "").strip()
             link = e.find("a:link", ns)
@@ -559,13 +574,21 @@ def rss() -> list[Path]:
             if datetime.now(timezone.utc) - t > timedelta(days=2) or not title or not url:
                 continue
             try:
-                url = unwrap(url)
+                url = unwrap(url.strip())
             except ValueError:
                 continue
-            if not public_link(url, strict=False) or EMAIL_ADDRESS.search(title):
+            sp = urllib.parse.urlsplit(url)
+            if sp.query:
+                q = [(k, v) for k, v in urllib.parse.parse_qsl(sp.query, keep_blank_values=True) if not RSS_TRACKING.match(k)]
+                url = urllib.parse.urlunsplit(sp._replace(query=urllib.parse.urlencode(q)))
+            if SPONSORED.search(url) or NOTICE_TITLE.search(title) or not public_link(url, strict=False) or EMAIL_ADDRESS.search(title):
                 continue
+            if cap and got >= cap:
+                break
+            got += 1
             items.append({"title": _clean(title), "url": url, "kind": kind(url, c), "reuse": reuse(url, c), "brand": route(title, s, c),
-                          "source": s["id"], "source_name": s["name"], "msg": "rss", "date": t.isoformat()})
+                          "source": s["id"], "source_name": s["name"], "msg": "rss", "date": t.isoformat(),
+                          **({"sector": s["sector"]} if s.get("sector") else {})})
     out = add(items, [])
     print(f"[newsletters] RSS 소재 {len(items)}개")
     return out
@@ -588,6 +611,12 @@ def to_md(d: dict) -> str:
     L = [f"# 뉴스레터 소재 — {day[:4]}-{day[4:6]}-{day[6:]} 영상 몫", "",
          "> 자동 정리한 **단서**입니다. 문장을 대본·화면에 옮기지 않고, 숫자·발언은 링크를 따라 1차 출처로 확인합니다 (docs/36).",
          f"> 메일 {len(d['messages'])}통 · 소재 {len(d['items'])}개 · 한국 08:00 이후 도착분은 다음 날 파일", ""]
+    sc = {}
+    for x in d["items"]:
+        if x.get("sector"):
+            sc[x["sector"]] = sc.get(x["sector"], 0) + 1
+    if sc:   # 산업 흐름 레이더 — 한 분야로 쏠렸는지 한눈에 (분야별 한 주 흐름: newsletters sectors --days 7)
+        L += ["> 산업 분야별: " + " · ".join(f"{SECTOR_KO.get(k, k)} {n}" for k, n in sorted(sc.items(), key=lambda kv: -kv[1])), ""]
     for b in BRANDS:
         its = [x for x in d["items"] if x["brand"] == b]
         if not its:
@@ -604,7 +633,8 @@ def to_md(d: dict) -> str:
             cell = lambda *ks: " ".join(v for k in ks for v in col[k]) or "—"
             rs = " / ".join(dict.fromkeys([x["reuse"]] + [e["reuse"] for e in x.get("extra", [])]))
             also = f" (+{', '.join(x['also'])})" if x.get("also") else ""
-            L.append(f"| {title_cell(x)} | {cell('primary', 'news')} | {cell('data')} | {cell('media')} | {rs.replace('|', '/')} | {x['source_name']}{also} |")
+            sec = f" · {SECTOR_KO.get(x['sector'], x['sector'])}" if x.get("sector") else ""
+            L.append(f"| {title_cell(x)} | {cell('primary', 'news')} | {cell('data')} | {cell('media')} | {rs.replace('|', '/')} | {x['source_name']}{also}{sec} |")
         L.append("")
     return "\n".join(L)
 
@@ -641,9 +671,36 @@ def show(brand: str = "", days: int = 1) -> None:
                   f"{x['url'] or '링크 없음'}")
 
 
+def sectors(days: int = 7, n: int = 5, only: str = "") -> str:
+    """산업 흐름 레이더: 최근 days 일 소재를 분야별로 — 분야마다 건수와 여러 곳이 같이 다룬·1차 출처 순 상위 n 개.
+    소식이 없는 분야도 적어, 반도체·AI 인프라로 쏠린 정도를 눈으로 본다."""
+    today = datetime.now(KST).date()
+    by: dict[str, list] = {k: [] for k in SECTOR_KO}
+    for k in range(days):
+        for x in _load((today - timedelta(days=k)).strftime("%Y%m%d"))["items"]:
+            if x.get("sector") and (not only or x["sector"] == only):
+                by.setdefault(x["sector"], []).append(x)
+    total = sum(len(v) for v in by.values()) or 1
+    L = [f"# 산업 흐름 레이더 — 최근 {days}일 ({today})", "",
+         "> 뉴스레터·RSS 의 **단서**를 분야별로 묶었습니다. 숫자·발언은 링크를 따라 1차 출처로 확인합니다 (docs/36 §9).", ""]
+    for k, its in sorted(by.items(), key=lambda kv: -len(kv[1])):
+        if only and k != only:
+            continue
+        L.append(f"## {SECTOR_KO.get(k, k)} — {len(its)}건 ({len(its) * 100 // total}%)")
+        if not its:
+            L += ["- (소식 없음 — 소스가 막혔는지 `newsletters rss` 로그 확인)", ""]
+            continue
+        its.sort(key=lambda x: x.get("date", ""), reverse=True)   # 최신 먼저, 그 안에서 여러 곳이 다룬·1차 출처 먼저
+        its.sort(key=lambda x: (-len(x.get("also", [])), ["primary", "data", "media", "news"].index(x["kind"])))
+        for x in its[:n]:
+            L.append(f"- [{KIND_KO[x['kind']]}] {x['title']} — {x['source_name']} · {x.get('url') or '링크 없음'}")
+        L.append("")
+    return "\n".join(L)
+
+
 def sources() -> None:
     for s in cfg()["sources"]:
-        print(f"  {s['status']:10s} | {s['name'][:28]:28s} | {','.join(s['brands']):24s} | {s['cadence']:8s} | 도착 {s['arrives']}")
+        print(f"  {s['status']:12s} | {s['name'][:28]:28s} | {SECTOR_KO.get(s.get('sector',''), '-')[:10]:10s} | {','.join(s['brands']):24s} | {s['cadence']:8s} | 도착 {s['arrives']}")
 
 
 def main(argv: list[str]) -> None:
@@ -659,6 +716,17 @@ def main(argv: list[str]) -> None:
         brand = rest[rest.index("--brand") + 1] if "--brand" in rest else ""
         days = int(rest[rest.index("--days") + 1]) if "--days" in rest else 1
         show(brand, days)
+    elif cmd == "sectors":
+        days = int(rest[rest.index("--days") + 1]) if "--days" in rest else 7
+        n = int(rest[rest.index("--top") + 1]) if "--top" in rest else 5
+        only = rest[rest.index("--sector") + 1] if "--sector" in rest else ""
+        text = sectors(days, n, only)
+        if "--save" in rest:
+            out = OUT / "sectors" / f"{datetime.now(KST):%Y%m%d}.md"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text + "\n", encoding="utf-8")
+            print(f"[newsletters] 저장 {out}")
+        print(text)
     elif cmd == "sources":
         sources()
     else:
