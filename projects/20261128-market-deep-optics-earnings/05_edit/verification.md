@@ -66,3 +66,6 @@
 | 장면 사진 | 26장면 시트 3장 사용자에게 보냄 |
 
 **정직하게:** 5판 보고에서 'ElevenLabs 33줄 재사용'이라 했으나 실제는 edge 였다(파일로 확인하지 않음). 6판에서 파일로 확인했다.
+
+## 11판 검수 (최종)
+검수 회차·찾은 것·고친 것은 `review_rounds.md`, Fable 최종 판정은 `02_script/fable_review.md` 끝. 자동: ElevenLabs 34/34, layout_qa {}, overlap 0, sync-qa 0.995, check MUST 0, preflight --looked(프레임 모음 직접 봄). 업로드 n7GqlREgW6c: 비공개·예약 없음·localizations ko/en·자막 ko/en 확인.
