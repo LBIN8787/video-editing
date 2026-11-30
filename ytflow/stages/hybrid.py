@@ -1193,7 +1193,10 @@ def voice(project: Project, spec: dict) -> dict:
             if wav.exists() and (not side.exists() or side.read_text(encoding="utf-8") != b["say"] + tag):
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     (vdir / f"hb_{key}{ext}").unlink(missing_ok=True)
-            if not wav.exists() and (b["say"] + tag) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
+            own = (vdir / f"hb_{key}.mp3")
+            own_ok = own.exists() and own.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + tag
+            # 2026-11-30: 이 번호에 대사가 맞는 mp3 가 이미 있으면(예: 넣어 둔 ElevenLabs 녹음) 다른 번호의 녹음으로 덮지 않음
+            if not wav.exists() and not own_ok and (b["say"] + tag) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
                 old = have[b["say"] + tag]
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     f = Path(pool) / f"{old}{ext}"
