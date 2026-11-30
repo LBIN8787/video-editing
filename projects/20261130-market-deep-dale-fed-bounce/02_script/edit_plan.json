@@ -59,7 +59,8 @@
    "situation_name": "숫자·지표가 움직였다",
    "origin": "override",
    "also": [
-    "hub-event"
+    "hub-event",
+    "compare"
    ],
    "beats": [
     {
@@ -74,10 +75,20 @@
      ]
     },
     {
-     "say": "그래서 이 영상의 질문은 이겁니다. 연준이 12월에 또 금리를 올린다는데, 이번 반등은 바닥의 시작일까요, 더 큰 하락 전의 쉼표일까요. 결론부터 말하면, 두 사람은 생각보다 많은 것에 같은 말을 합니다. 갈리는 곳은 연준이 아니라 하나, 데이터센터 투자가 버티느냐입니다.",
+     "say": "그래서 이 영상의 질문은 이겁니다. 연준이 12월에 또 금리를 올린다는데, 이번 반등은 바닥의 시작일까요, 더 큰 하락 전의 쉼표일까요.",
      "situations": [
       "hub-event",
       "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "결론부터 말하면, 두 사람은 생각보다 많은 것에 같은 말을 합니다. 갈리는 곳은 연준이 아니라 하나, 데이터센터 투자가 버티느냐입니다.",
+     "situations": [
+      "hub-event",
+      "compare"
      ],
      "hits": [
       "연준"
@@ -556,7 +567,7 @@
    ],
    "beats": [
     {
-     "say": "그래서 그는 지금 무엇을 하고 있을까요. 이번 주에 기대대로 반등하면 다음 수는 뭐냐는 질문에.",
+     "say": "그래서 그는 지금 무엇을 하고 있을까요. 11월 넷째 주에 기대대로 반등하면 다음 수는 뭐냐는 질문에.",
      "situations": [
       "call-bite",
       "question"
@@ -887,7 +898,7 @@
    ],
    "beats": [
     {
-     "say": "그럼 지금 반등은 어디쯤일까요. 11월 20일 저점에서 일주일 동안 나스닥은 6.7% 올랐고, 더 많이 빠졌던 미국 반도체 지수는 9.3% 올랐습니다. 반도체는 10월 고점에서 36% 빠진 뒤였습니다. 솔로웨이가 말한 시장 10%쯤에, 반도체는 거의 닿았고 나스닥은 아직입니다.",
+     "say": "그럼 지금 반등은 어디쯤일까요. 11월 20일 저점에서 27일까지 나스닥은 6.7% 올랐고, 더 많이 빠졌던 미국 반도체 지수는 9.3% 올랐습니다. 반도체는 10월 고점에서 36% 빠진 뒤였습니다. 반도체 지수는 23일 하루에 14% 뛰었다가 일부를 되돌린 자리입니다. 솔로웨이가 말한",
      "situations": [
       "metric",
       "question"
@@ -1052,8 +1063,8 @@
    "situation_name": "장면을 연다 (사람·장소·날짜)",
    "origin": "main",
    "also": [
-    "compare",
-    "cause"
+    "hub-event",
+    "compare"
    ],
    "beats": [
     {
@@ -1067,65 +1078,13 @@
      ]
     },
     {
-     "say": "그리고 둘 다 틀리는 길도 있습니다. 물가가 안 잡혀 인상이 서너 번 더 이어지면, 두 사람이 함께 깔고 있는 2027년 완화라는 전제가 무너집니다. 데일도 그 꼬리를 열어 뒀습니다. 2022년 대조도 한 번의 사이클일 뿐이라는 것, 기억해 두세요.",
+     "say": "그리고 둘 다 틀리는 길도 있습니다. 물가가 안 잡혀 인상이 서너 번 더 이어지면, 두 사람이 함께 깔고 있는 2027년 완화라는 전제가 무너집니다. 데일도 그 꼬리를 열어 뒀습니다. 그리고 2022년은 한 번의 사이클일 뿐입니다. 2000년과 2006년엔 반대였습니다. 연준의 마지막 ",
      "situations": [
-      "open-scene",
-      "cause"
+      "hub-event",
+      "open-scene"
      ],
      "hits": [
-      "2027년"
-     ]
-    }
-   ],
-   "recommended_scenes": [
-    "kb",
-    "footage",
-    "stage"
-   ],
-   "type_fits": false,
-   "techniques": [
-    {
-     "id": "draw-on",
-     "status": "have"
-    }
-   ],
-   "blocked": [
-    "parallax-photo"
-   ],
-   "avoid": "글자 카드로 열기",
-   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)",
-   "card_gap": {
-    "because": [
-     "cause"
-    ],
-    "scenes": [
-     "map_causal",
-     "analogy"
-    ],
-    "three_d": []
-   }
-  },
-  {
-   "scene": 27,
-   "type": "outro",
-   "chapter": 5,
-   "situation": "open-scene",
-   "inset3d": false,
-   "situation_name": "장면을 연다 (사람·장소·날짜)",
-   "origin": "main",
-   "also": [
-    "hub-event"
-   ],
-   "beats": [
-    {
-     "say": "처음 질문으로 돌아가 보겠습니다. 연준이 12월에 또 올린다는데, 이번 반등은 바닥일까요, 쉼표일까요. 연준이 올리는 것만으로는 쉼표라고 단정할 수 없습니다. 2022년엔 바닥이 인상 도중에 왔습니다. 다만 이번에도 그렇게 되려면, 데일 자신이 단 조건이 있습니다. 둔화가 시장 예상보다",
-     "situations": [
-      "open-scene",
-      "hub-event"
-     ],
-     "hits": [
-      "2022년",
-      "새벽"
+      "연준"
      ]
     }
    ],
@@ -1146,14 +1105,119 @@
    ],
    "avoid": "글자 카드로 열기",
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 27,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "open-scene",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가 보겠습니다. 연준이 12월에 또 올린다는데, 이번 반등은 바닥일까요, 쉼표일까요. 연준이 올리는 것만으로는 쉼표라고 단정할 수 없습니다. 2022년엔 바닥이 인상 도중에 왔습니다.",
+     "situations": [
+      "hub-event",
+      "open-scene"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "다만 이번에도 그렇게 되려면, 데일 자신이 단 조건이 있습니다. 둔화가 시장 예상보다 덜해야 한다는 것. 그리고 그가 보기에 지금 경기를 받치는 건 데이터센터입니다.",
+     "situations": [
+      "compare",
+      "structure"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "그래서 내 반도체 주식의 다음 단서는 12월 10일 새벽 연준의 내년 금리 점, 그리고 빅테크의 투자 속도입니다.",
+     "situations": [
+      "hub-event",
+      "open-scene"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
   }
  ],
- "coverage": 0.81,
- "fit": 0.36,
+ "coverage": 0.82,
+ "fit": 0.35,
  "counts": {
-  "hub-event": 7,
+  "hub-event": 9,
   "metric": 5,
-  "open-scene": 4,
+  "open-scene": 3,
   "question": 2,
   "compare": 1,
   "call-bite": 1,
@@ -1166,5 +1230,5 @@
   "bgm": "none",
   "motion_beats": true
  },
- "card_gaps": 2
+ "card_gaps": 1
 }
