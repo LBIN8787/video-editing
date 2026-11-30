@@ -42,6 +42,8 @@ X_QUERIES = [
     "(주식 OR 증시 OR 코스피 OR 환율 OR 금리 OR 반도체) (왜 OR 궁금 OR 헷갈 OR 이해가 OR 모르겠) lang:ko min_faves:10 since:{since} -filter:replies",
     "(주식 OR 코스피 OR 미장 OR 국장) (오해 OR 착각 OR 잘못 알 OR 사실은 OR 많이들 모르) lang:ko min_faves:10 since:{since} -filter:replies",
     "(레버리지 OR SOXL OR TQQQ OR 증안펀드 OR 공매도 OR 환율) lang:ko min_faves:30 since:{since} -filter:replies",
+    # 뜨거운 논쟁: 맞서는 말이 붙는 주제 (2026-11-30 사용자: "사람들이 주로 토론하거나 뜨거운 주제들이 있다면 이에 대한 인사이트 등도 다룰 예정")
+    "(반도체 OR 코스피 OR AI OR 메모리 OR 증시 OR 엔비디아) (버블 OR 고점 OR 바닥 OR 끝났 OR 논쟁 OR 반박 OR 의견) lang:ko min_faves:50 since:{since} -filter:replies",
     "(stock market OR stocks OR fed OR bond yields OR semis) (why OR confused OR \"explain\" OR misunderst) lang:en min_faves:200 since:{since} -filter:replies",
 ]
 COMMUNITY = {"clien": "https://www.clien.net/service/board/cm_stock"}
@@ -146,7 +148,7 @@ def run(do_suggest: bool = True, yt: list[str] | None = None) -> Path:
                                                  "browser": br, "youtube": vq_note}, ensure_ascii=False, indent=1),
                                      encoding="utf-8")
     L = [f"# 시장 궁금증 모음 — {now():%Y-%m-%d %H:%M}", "",
-         "분류·판단은 `inbox/viewer-questions/ledger.md` 머리말대로(🔀 오해 · 🌀 헷갈림 · ❓ 의문 · 🙈 간과 · 🎯 니즈), "
+         "분류·판단은 `inbox/viewer-questions/ledger.md` 머리말대로(🔀 오해 · 🌀 헷갈림 · ❓ 의문 · 🙈 간과 · 🎯 니즈 · 🔥 논쟁), "
          "주간 정리는 `needs.md`. 이 파일은 커밋하지 않음. 글은 단서 — 사실은 1차 출처로.", ""]
     if sug:
         L += ["## 1. 검색 자동완성 — 사람들이 실제로 치는 질문", ""]
