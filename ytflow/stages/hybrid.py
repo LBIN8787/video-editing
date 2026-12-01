@@ -421,23 +421,23 @@ def _versus_timed(D: HDoc, sc: dict, bt: list, L: dict, R: dict, rcol: str):
     for x, it, col, at in ((W * 0.28, L, D.ink, tl), (W * 0.72, R, rcol, tr)):
         D.icon(it["icon"], x, 320, 110, col, at=at)
         val = f'“{it["value"]}”' if sc.get("quotes", True) else it["value"]
-        D.text(x, 500, val, FT("value"), min(96, fit(FT("value"), val, 96, 600).size), col, at=at + 0.2, counter=True)
+        D.text(x, 500, val, FT("value"), min(110, fit(FT("value"), val, 110, 700).size), col, at=at + 0.2, counter=True)
         D.sfx.append(("pop", at + 0.2))
         if it.get("when"):
-            D.text(x, 745, it["when"], FT("label"), 32, accent_text(D), at=at + 0.5)
+            D.text(x, 770, it["when"], FT("label"), 34, accent_text(D), at=at + 0.5)
     D.text(W / 2, 500, sc.get("mid", "vs"), FT("note"), 80, D.muted, at=max(tl, tr) + 0.4)
     q = next((b.get("question") for b in sc["beats"] if b.get("question")), "")
     if q:
         tq = when("q", bt[1][0] + 0.6 if len(bt) > 1 else tend)
-        D.text(W / 2, 850, q, FT("title"), 60, D.ink, at=tq)
+        D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=tq)
         D.sfx.append(("pop", tq))
     for side, x, it in (("l", W * 0.28, L), ("r", W * 0.72, R)):
         if it.get("then"):
             tt = when(side + "then", tend)
-            D.text(x, 628, it["then"], FT("label"), 38, D.red, at=tt)
-            D.circle(x, 500, 330, 80, at=tt - 0.1)   # 지금 말하는 쪽을 동그라미 — 두 쪽 다 같은 방식으로 (같은 무게)
+            D.text(x, 640, it["then"], FT("label"), 40, D.red, at=tt)
+            D.circle(x, 500, 380, 85, at=tt - 0.1)   # 지금 말하는 쪽을 동그라미 — 두 쪽 다 같은 방식으로 (같은 무게)
         if it.get("label"):
-            D.text(x, 690, it["label"], FT("label"), 34, "#9aa0ab", at=when(side + "stake", tend + 0.3))
+            D.text(x, 712, it["label"], FT("label"), 36, "#9aa0ab", at=when(side + "stake", tend + 0.3))
 
 
 def s_chapter(D: HDoc, sc: dict, bt: list, dur: float):
