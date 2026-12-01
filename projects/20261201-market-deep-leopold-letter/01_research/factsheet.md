@@ -42,6 +42,7 @@
 ## 메모리 반대·대조 (✅·⚠️)
 - ⚠️ 모건스탠리: 2027년 말부터 증설분이 들어오면 지금 수익성을 오래 유지하기 어렵다(국내 보도) — 리포트 원문 확인 필요.
 - ⚠️ 국내 증권가: 한화 '삼성전자 17만 원대(선행 PBR 1.03배)부터 분할 매수'(헤럴드경제) · KB '2027 PER 삼성 3.3배·하이닉스 2.7배, W자 반등'(보도) · 더구루 '싸다고 줍줍은 위험'.
+- ⚠️ 월가 지도(12-01 사용자 요청으로 대본 21a 에): 사라 — 캔터 '반도체 2028년 예상 이익의 9배'·HSBC 알라스테어 핀더 "We would buy the dip in tech"(Benzinga https://www.benzinga.com/analyst-stock-ratings/analyst-color/26/11/63032993/chip-stocks-buy-the-dip-cantor-fitzgerald-hsbc-sox-mid-cycle-correction) · 골드만 '삼전·닉스 과매도'(SBS Biz https://biz.sbs.co.kr/article/20000345535) / 기다려라 — BofA '바닥은 한 분기 뒤'(BigGo https://finance.biggo.com/news/e067875f-f0b2-415d-b702-e840d34ecddd) / 목표만 낮춤 — 모건스탠리 삼성 38.1만→30.9만·하이닉스 260만→160만, 비중 확대 유지(SBS Biz) / 경고 — 퓨처럼 브렌던 버크 '낮은 메모리 PER 은 경고 딱지'. 모두 보도 경유, 리포트 원문 미확인 → 대본은 '~라고 했습니다'(보도 인용)로만.
 - 💭 골드만 전략가: 한국 반도체 주가는 2027년 업종 이익 약 65% 감소를 깔고 있다(머니투데이 11/18, deep-topics #12).
 - 💭 칼 애커먼(BNP 파리바): 낸드도 2027년 중반 수급 균형 → 값 하락 가능(#11) — 레오폴드의 낸드 논리와 정면.
 

@@ -14,6 +14,7 @@ robots 가 막은 곳(chrome)·키가 필요한 곳(key)·유료(paid)는 자동
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -91,6 +92,90 @@ def fetch(feed: dict, now: datetime, hours: int) -> list[dict]:
     return out
 
 
+# ── 키가 있어야 여는 화면 (docs/83 §4) — 키·연락처는 환경변수로만, 저장소·채팅에 쓰지 않음 ──
+KEYS = {"sec-edgar": "SEC_CONTACT_EMAIL", "dart": "DART_API_KEY", "fred": "FRED_API_KEY"}
+
+
+def has_key(feed: dict) -> bool:
+    k = KEYS.get(feed.get("id", ""))
+    return bool(k and os.environ.get(k))
+
+
+def _get(url: str, headers: dict | None = None) -> bytes:
+    return urllib.request.urlopen(urllib.request.Request(url, headers=headers or UA), timeout=25).read()
+
+
+def _watched(name: str, watch: list[str]) -> bool:
+    low = name.lower()
+    return any(w.lower() in low for w in watch or [])
+
+
+def fetch_sec(feed: dict, now: datetime, hours: int) -> list[dict]:
+    """EDGAR 최근 제출(8-K·13F) — SEC 는 자동 요청에 '이름 + 연락처'를 요구(fair access). 관심 회사만."""
+    ua = {"User-Agent": f"ytflow-desk {os.environ['SEC_CONTACT_EMAIL']}"}
+    A = "{http://www.w3.org/2005/Atom}"
+    out = []
+    for form in feed.get("forms", ["8-K"]):
+        url = ("https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent"
+               f"&type={urllib.parse.quote(form)}&count=100&output=atom")
+        root = ET.fromstring(_get(url, ua))
+        for e in root.findall(f"{A}entry"):
+            title = (e.findtext(f"{A}title") or "").strip()
+            t = _when(e.findtext(f"{A}updated") or "")
+            ln = e.find(f"{A}link")
+            link = ln.get("href") if ln is not None else ""
+            if not title or (t and now - t > timedelta(hours=hours)) or not _watched(title, feed.get("watch")):
+                continue
+            out.append({"title": title, "publisher": "SEC EDGAR", "url": link, "feed": feed["id"],
+                        "time": t.astimezone(KST).isoformat(timespec="minutes") if t else ""})
+        time.sleep(0.5)   # SEC 초당 10회 한도보다 훨씬 느리게
+    return out
+
+
+def fetch_dart(feed: dict, now: datetime, hours: int) -> list[dict]:
+    """DART 오픈API 공시 목록 — 관심 회사 또는 관심 보고서(자사주·전환사채·잠정실적 …)만."""
+    end = now.astimezone(KST).date()
+    bgn = end - timedelta(days=max(1, hours // 24))
+    out = []
+    for page in range(1, int(feed.get("pages", 5)) + 1):
+        q = urllib.parse.urlencode({"crtfc_key": os.environ["DART_API_KEY"], "bgn_de": bgn.strftime("%Y%m%d"),
+                                    "end_de": end.strftime("%Y%m%d"), "page_no": page, "page_count": 100})
+        d = json.loads(_get(f"https://opendart.fss.or.kr/api/list.json?{q}"))
+        if d.get("status") == "013":   # 조회된 데이터 없음
+            break
+        if d.get("status") != "000":
+            raise RuntimeError(f"DART {d.get('status')} {d.get('message', '')}")
+        for x in d.get("list", []):
+            name, rep_nm = x.get("corp_name", ""), " ".join(x.get("report_nm", "").split())
+            if feed.get("markets") and x.get("corp_cls") not in feed["markets"]:
+                continue
+            if not (_watched(name, feed.get("watch")) or any(k in rep_nm for k in feed.get("reports", []))):
+                continue
+            dt = x.get("rcept_dt", "")
+            out.append({"title": f"{name} — {rep_nm}", "publisher": "DART", "feed": feed["id"],
+                        "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={x.get('rcept_no', '')}",
+                        "time": f"{dt[:4]}-{dt[4:6]}-{dt[6:8]}T00:00+09:00" if len(dt) == 8 else ""})
+        if page >= int(d.get("total_page", 1)):
+            break
+        time.sleep(0.5)
+    return out
+
+
+def fred_calendar(feed: dict, today: date, days: int = 10) -> list[dict]:
+    """FRED 발표 일정 — 관심 발표(고용·CPI·GDP·PCE …)만 ④ 일정표에 더함."""
+    q = urllib.parse.urlencode({"api_key": os.environ["FRED_API_KEY"], "file_type": "json", "limit": 1000,
+                                "realtime_start": today.isoformat(),
+                                "realtime_end": (today + timedelta(days=days)).isoformat(),
+                                "include_release_dates_with_no_data": "true", "sort_order": "asc"})
+    d = json.loads(_get(f"https://api.stlouisfed.org/fred/releases/dates?{q}"))
+    want = [w.lower() for w in feed.get("releases", [])]
+    return [{"date": r["date"], "what": r.get("release_name", ""), "src": "FRED 발표 일정"}
+            for r in d.get("release_dates", []) if any(w in r.get("release_name", "").lower() for w in want)]
+
+
+SPECIAL = {"sec-edgar": fetch_sec, "dart": fetch_dart}
+
+
 def _words(t: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9가-힣$%.]+", t.lower()) if w not in STOP and len(w) > 1}
 
@@ -127,13 +212,16 @@ def collect(day: str | None = None) -> dict:
     for lid, _ in LAYERS:
         got = []
         for f in c.get("feeds", {}).get(lid, []):
-            if f.get("status") != "on":
+            keyed = f.get("status") == "key" and has_key(f)
+            if f.get("status") != "on" and not keyed:
                 skipped.append({**f, "layer": lid})
+                continue
+            if f.get("id") == "fred":   # 소식이 아니라 일정 — 아래 ④ 일정표로
                 continue
             for attempt in (1, 2):   # 같은 곳에 연달아 묻지 않게 간격, 429 면 한 번만 더 (우회 아님 — 기다렸다 다시)
                 time.sleep(1.5 if attempt == 1 else 20)
                 try:
-                    got += fetch(f, now, hours)
+                    got += SPECIAL.get(f.get("id"), fetch)(f, now, hours)
                     break
                 except Exception as e:  # noqa: BLE001 — 피드 하나가 막혀도 나머지는 모음
                     if attempt == 2 or "429" not in str(e):
@@ -147,6 +235,14 @@ def collect(day: str | None = None) -> dict:
         layers[lid] = groups
     today = date.fromisoformat(day) if day else datetime.now(KST).date()
     cal = [x for x in c.get("calendar", []) if today <= date.fromisoformat(str(x["date"])) <= today + timedelta(days=10)]
+    fred = next((f for f in c.get("feeds", {}).get("official", []) if f.get("id") == "fred"), None)
+    if fred and has_key(fred):
+        try:
+            seen = {(str(x["date"]), x["what"]) for x in cal}
+            cal += [x for x in fred_calendar(fred, today) if (x["date"], x["what"]) not in seen]
+            cal.sort(key=lambda x: str(x["date"]))
+        except Exception as e:  # noqa: BLE001
+            skipped.append({**fred, "layer": "official", "status": f"오류 {str(e)[:60]}"})
     return {"day": today.isoformat(), "made": datetime.now(KST).isoformat(timespec="minutes"),
             "layers": layers, "calendar": cal, "skipped": skipped}
 

@@ -26,9 +26,25 @@ feeds:
     - {id: fed, name: 연준 보도자료, url: "https://www.federalreserve.gov/feeds/press_all.xml", status: on}
     - {id: bea, name: 미 경제분석국(GDP·PCE), url: "https://apps.bea.gov/rss/rss.xml", status: on}
     - {id: bls, name: 미 노동통계국(고용·CPI), url: "https://www.bls.gov/feed/bls_latest.rss", status: blocked}   # 2026-12-01 자동 요청 403 — 우회하지 않음, 일정표로 대신
-    - {id: sec-edgar, name: SEC EDGAR (8-K·13F·Form 4), url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent", status: key}   # SEC 는 요청 머리에 연락처(이메일)를 요구 — 사용자 결정 전 끔
-    - {id: dart, name: 금감원 DART 오픈API (국내 공시), url: "https://opendart.fss.or.kr/", status: key}                                  # 무료 키 필요(사용자 가입)
-    - {id: fred, name: FRED (경제지표·발표 일정 API), url: "https://fred.stlouisfed.org/docs/api/fred/", status: key}                      # 무료 키 필요
+    # status: key — 환경변수가 있으면 자동으로 켜짐 (값은 저장소·채팅에 쓰지 않음): SEC_CONTACT_EMAIL · DART_API_KEY · FRED_API_KEY
+    - id: sec-edgar
+      name: SEC EDGAR (8-K·13F)
+      url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent"
+      status: key            # SEC 는 요청 머리에 연락처(이메일)를 요구 — 환경변수 SEC_CONTACT_EMAIL
+      forms: [8-K, 13F-HR]
+      watch: [NVIDIA, MICRON, BROADCOM, SANDISK, MARVELL, ORACLE, COREWEAVE, NEBIUS, ANTHROPIC, MICROSOFT, ALPHABET, AMAZON, META PLATFORMS, ADVANCED MICRO, INTEL, TAIWAN SEMICONDUCTOR, ASML, APPLIED MATERIALS, LAM RESEARCH, BLOOM ENERGY, SITUATIONAL AWARENESS, SCION]
+    - id: dart
+      name: 금감원 DART 오픈API (국내 공시)
+      url: "https://opendart.fss.or.kr/"
+      status: key            # 무료 키 — 환경변수 DART_API_KEY
+      watch: [삼성전자, SK하이닉스, 한미반도체, 삼성전기, SK스퀘어, 리노공업, 이수페타시스, 현대차]
+      reports: [자기주식, 전환사채, 잠정)실적, 단일판매, 유상증자, 최대주주변경]
+      markets: [Y, K]        # Y 코스피 · K 코스닥
+    - id: fred
+      name: FRED (발표 일정 → ④ 일정표)
+      url: "https://fred.stlouisfed.org/docs/api/fred/"
+      status: key            # 무료 키 — 환경변수 FRED_API_KEY
+      releases: [Employment Situation, Consumer Price Index, Producer Price Index, Gross Domestic Product, Personal Income and Outlays, Advance Monthly Sales for Retail, Job Openings and Labor Turnover]
 
 # ④ 일정 — 확인된 날짜만 (출처를 같이). 지난 것은 블로터에서 자동으로 빠짐. 아침 작업이 새로 확인한 일정을 더함.
 calendar:
