@@ -146,7 +146,7 @@
   - "There are always big claims. Look at the number of ASICs that have been canceled." / "You still have to build something better than Nvidia."
   - "even in ASICs margins are really quite high. Nvidia's margin is 70%, let's say. But ASIC margins are 65%. What are you really saving?"
   - "It allows for the invention of new algorithms a lot more easily, because it's a programmable system."
-  - 발언 당시 CEO, 2026-11-12 사임 — 화면에 함께 표시
+  - 발언 당시 CEO — 라벨은 '발언 당시 엔비디아 CEO' 만. 사임은 ASIC 전망과 연결 근거가 없어 대본에서 다루지 않음(사용자 12-01)
 
 ## 10. 쓰지 않는 것
 - "브로드컴이 엔비디아를 대체한다" (보고서는 추천 순위 교체일 뿐)
@@ -155,3 +155,7 @@
 - 브로드컴·엔비디아 목표가를 매수 근거처럼 쓰는 표현, 투자 권유
 - 한국 회사별 HBM 고객 비중 (1차 출처 미확보)
 - 미디어텍의 구글 TPU 수주 (보도만, 계약 미확인)
+
+## 11. 대본에서 뺀 것 (사용자 12-01)
+- 젠슨 황 사임(11/12): 사임 이유 미공개, ASIC 경쟁과 연결된다는 근거 없음 → 다루지 않음. 발언자 라벨에 '발언 당시 CEO' 만.
+- 발언 뒤 주가 비교(AVGO·NVDA): 주가는 금리·실적·수급 등 여러 원인이 섞여 'ASIC 이 GPU 를 대체하나'를 판정하지 못함 → 쓰지 않음. 그 자리는 매출 숫자(브로드컴 AI 매출·엔비디아 데이터센터 매출·고객 수)로.
