@@ -90,12 +90,12 @@ add({"type": "motionboard", "title": "그 주에 무슨 일이 있었나",
 add({"type": "bite", "insight": True, "who": "사티아 나델라", "role": SN_ROLE,
      "label": OPN + "BG2 팟캐스트 (2024.12.12 공개) · 입장: 우려 — 업무 앱은 에이전트 시대에 무너진다",
      "clip": {"src": "nadella_collapse", "lang": "en", "cuts": [
-         {"find": "I think the notion that business applications exist, that's probably where they'll all collapse, right, in the agent era.", "ko": "업무 앱이라는 게 따로 있다는 생각 자체가, 에이전트 시대에 아마 모두 무너질 겁니다."},
+         {"find": "The approach at least we are taking is, I think the notion that business applications exist, that's probably where they'll all collapse, right, in the agent era.", "ko": "적어도 저희가 택한 접근은 이렇습니다. 업무 앱이라는 게 따로 있다는 생각 자체가, 에이전트 시대에 아마 모두 무너질 겁니다."},
          {"find": "Because if you think about it, right, they are essentially CRUD databases with a bunch of business logic.", "ko": "생각해 보면 업무 앱은 본질적으로, 데이터를 넣고 읽고 고치고 지우는 데이터베이스에 업무 규칙을 잔뜩 얹은 것이거든요."},
          {"find": "The business logic is all going to these agents, and these agents are going to be multi-repo CRUD, right? So they're not going to discriminate between what the back end is.", "ko": "그 업무 규칙이 전부 에이전트로 갑니다. 에이전트는 여러 저장소를 넘나들며 데이터를 다루고, 뒤쪽이 무엇인지 가리지 않습니다."},
          {"find": "They're going to update multiple databases, and all the logic will be in the AI tier, so to speak.", "ko": "여러 데이터베이스를 한꺼번에 고치고, 모든 규칙은 이른바 AI 층에 있게 됩니다."},
          {"find": "And once the AI tier becomes the place where all the logic is, then people will start replacing the back ends.", "ko": "AI 층이 모든 규칙이 있는 곳이 되면, 사람들은 뒤쪽을 갈아 끼우기 시작할 겁니다."}]},
-     "beats": [{"say": "그보다 앞서, 마이크로소프트의 사티아 나델라 CEO는 에이전트라는 같은 변화를 다른 각도에서 봤습니다. 2024년 말 한 팟캐스트에서, 소프트웨어 산업 전체가 아니라 업무 앱이라는 층이 어떻게 될지를 이렇게 말했습니다."}],
+     "beats": [{"say": "그보다 앞서, 마이크로소프트의 사티아 나델라 CEO는 에이전트라는 같은 변화를 다른 각도에서 봤습니다. 2024년 말 한 팟캐스트에서, 자기 회사의 업무 앱 이야기로 시작해 업무 앱이라는 층이 어떻게 될지를 이렇게 말했습니다."}],
      "decide": {"situation": "said", "pick": "bite", "why": "기의 부딪힘 = 맞서는 결론의 원본 (19 §4) — 공격 논리 전체가 한 구간에",
                 "intent": "같은 질문에 정반대로 말한 두 거물을 듣고 '누가 맞나'를 들고 간다", "refs": ["manual/19-market-base.md#4"]}}, 0)
 
@@ -379,7 +379,7 @@ add({"type": "motionboard", "title": "공격도 방어도 같은 자리를 가�
 
 # ───────────── 결 — 남기기 ─────────────
 add({"type": "chapter", "num": "5", "title": "갈리는 한 점, 그리고 12월 3일", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "nadella_scramble",
-     "beats": [{"say": "그렇다면 나델라는 2년이 지난 지금 무엇이라고 말할까요. 11월 19일, 뉴욕타임스 대담에서 쇼핑 중개 회사들이 에이전트 때문에 사업 방식을 바꿔야 한다는 이야기를 하던 중, 그는 이렇게 덧붙였습니다."}]}, 5)
+     "beats": [{"say": "그렇다면 나델라는 2년이 지난 지금 무엇이라고 말할까요. 올해 4월 실적 발표에서는, 업무 앱 고객들이 좌석 요금에서 '좌석 더하기 쓴 만큼'으로 옮겨 가는 새 흐름이 보인다고 했습니다. 그리고 11월 19일, 뉴욕타임스 대담에서 쇼핑 중개 회사들이 에이전트 때문에 사업 방식을 바꿔야 한다는 이야기를 하던 중, 그는 이렇게 덧붙였습니다."}]}, 5)
 
 add({"type": "bite", "insight": True, "who": "사티아 나델라", "role": SN_ROLE,
      "label": OPN + "뉴욕타임스 딜북 서밋 대담 (2026.11.19 공개) · 쇼핑·광고 중개 회사 이야기 중 · 입장: 우려 — 사업 모델을 바꿔야 한다",
@@ -391,7 +391,7 @@ add({"type": "bite", "insight": True, "who": "사티아 나델라", "role": SN_R
                 "intent": "공격 쪽도 지금은 '없어진다'보다 '바뀐다'에 가깝다는 것을 본인 목소리로", "refs": ["manual/19-market-base.md#4"]}}, 5)
 
 add({"type": "versus", "insight": True, "title": "같은 그림, 갈리는 한 점 — 에이전트 아래에서 소프트웨어가 값을 지키나",
-     "label": "나델라: BG2 2024.12.12 (46:49) · 젠슨 황: 시스코 AI 서밋 2026.02.03 (27:56) · 의견이며 사실이 아닙니다 · 둘 다 '에이전트가 기존 소프트웨어 위에서 일한다'는 그림은 같음",
+     "label": "나델라: BG2 2024.12.12 (46:49) · 2026.04.29 실적 콜(Microsoft IR 녹취: 좌석 → 좌석+사용량) · 젠슨 황: 시스코 AI 서밋 2026.02.03 (27:56) · 의견이며 사실이 아닙니다 · 둘 다 '에이전트가 기존 소프트웨어 위에서 일한다'는 그림은 같음",
      "even": True,
      "left": {"value": "앱 층은 무너지고 장부도 바뀐다", "label": "나델라 · MS CEO (AI 층·업무 앱 판매)", "icon": "bot"},
      "right": {"value": "소프트웨어는 도구, AI 가 쓴다", "label": "황 · 엔비디아 CEO (칩 판매)", "icon": "wrench"},
