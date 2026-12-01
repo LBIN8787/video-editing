@@ -1,0 +1,1406 @@
+{
+ "project": "20261202-market-deep-memory-peak-2027",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "11월 중순, 미국 오스틴의 한 투자 행사. 지난 한 달 주가가 크게 흔들렸는데 수요가 달라졌느냐는 질문에, 마이크론 최고경영자 산제이 메흐로트라는 이렇게 답했습니다.",
+     "situations": [
+      "call-bite",
+      "metric"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 2,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "ratio"
+   ],
+   "beats": [
+    {
+     "say": "그런데 며칠 뒤, 월가에서 정반대 판단이 나왔습니다. BNP 파리바의 반도체 분석가 칼 애커먼이 마이크론 투자의견을 낮추고 목표가를 1,700달러에서 775달러로, 절반 아래로 깎았습니다. 메모리 수급이 빠르면 2027년 중반에 맞춰진다는 이유였습니다.",
+     "situations": [
+      "open-scene",
+      "ratio"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 하나입니다. 메모리 호황은 언제 끝날까요. 회사는 2028년까지 더 빠듯하다고 하고, 월가는 2027년 중반이라고 합니다. 누구 말이 맞을까요.",
+     "situations": [
+      "open-scene",
+      "question"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    },
+    {
+     "say": "결론부터 말씀드리면, 두 사람은 같은 메모리를 보면서 서로 다른 숫자를 보고 있습니다. 경영진은 이미 고객과 묶어 둔 물량을, 월가는 새로 지어지는 공장과 그때의 값을 봅니다. 그리고 그 둘이 처음 함께 확인되는 날이 12월 17일, 마이크론 실적 발표입니다.",
+     "situations": [
+      "earnings",
+      "timeline"
+     ],
+     "hits": [
+      "실적"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 3,
+   "type": "chart",
+   "chapter": 0,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "call-bite",
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "이 질문에 걸린 돈은 작지 않습니다. 마이크론 주가는 6월 25일 1,213달러에서 11월 25일 601달러까지, 다섯 달 만에 절반이 됐습니다.",
+     "situations": [
+      "call-bite",
+      "metric"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    },
+    {
+     "say": "그리고 12월 1일에는 731달러로, 바닥에서 22% 다시 올랐습니다. SK하이닉스도 6월 장중 고점에서 11월 25일까지 3분의 1 수준으로 내려왔습니다. 그래서 시청자들이 묻습니다. 75%가 팔렸다는데 주가는 왜 이런가.",
+     "situations": [
+      "metric",
+      "question"
+     ],
+     "hits": [
+      "22%",
+      "올랐",
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "먼저 경영진은 무엇을 보고 더 빠듯하다고 할까요. 그가 근거로 드는 건 장부, 고객과 이미 맺은 계약입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "call-bite"
+   ],
+   "beats": [
+    {
+     "say": "4분기 실적 발표 다음 날, CNBC에 나온 그는 계약이 왜 늘었느냐는 질문에 이렇게 말했습니다.",
+     "situations": [
+      "earnings",
+      "call-bite"
+     ],
+     "hits": [
+      "실적",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 6,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "open-scene",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "같은 날 실적 발표 원고에 그는 이렇게 적었습니다. 메모리와 저장장치 수급이 2027년과 2028년에는 2026년보다 훨씬 빠듯할 것으로 본다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "그리고, 수요와 공급이 언제 다시 균형을 찾을지 보이지 않는다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "이 문장 앞에는 단서가 하나 붙어 있습니다. 업계 전반에 새 클린룸, 그러니까 새 공장 공간이 계획돼 있는데도 그렇다는 겁니다. 이 단서는 뒤에서 다시 보겠습니다.",
+     "situations": [
+      "point",
+      "structure"
+     ],
+     "hits": [
+      "이 문장"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 7,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "여기서 시청자 질문 하나를 짚고 가겠습니다. 다른 채널 댓글에서 '2027년 물량 완판이라더니 75%면, 그새 계약이 해지됐다는 거냐'는 질문이 있었습니다. 그렇지 않습니다. 그가 말한 건 처음부터, 2027년 생산의 75% 이상을 고객과 약정했다는 것이고,",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "75%"
+     ]
+    },
+    {
+     "say": "'완판'은 그걸 줄여 부른 말입니다. 나머지 25% 이하는 아직 정하지 않은 물량입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "25%"
+     ]
+    },
+    {
+     "say": "약정은, 고객이 물건을 덜 가져가도 정한 돈은 내는 방식입니다. 그리고 그의 말로는, 고객이 원한 물량은 오히려 회사가 약속해 줄 수 있는 것보다 많았습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 8,
+   "type": "bite",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 같은 무대의 질문자가 먼저 의심을 꺼냈습니다. 투자회사 아트레이디스의 개빈 베이커입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "type": "bite",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "메흐로트라의 답입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "type": "bite",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그리고 대담 끝 무렵, 고객이 계약에서 빠져나가려 하면 어떻게 하느냐는 질문으로 다시 돌아와 이렇게 못 박았습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 11,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "change",
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "정리하면 이렇습니다. 예전 장기계약은 1년짜리라, 고객의 전망이 바뀌면 그걸로 끝이었습니다. 지금 계약은 5년이고 2031년까지 늘어나고 있으며, 덜 가져가도 돈은 내는 조항이 붙어 있다는 겁니다.",
+     "situations": [
+      "open-scene",
+      "change"
+     ],
+     "hits": [
+      "2031년"
+     ]
+    },
+    {
+     "say": "경영진의 시계는 이 장부에 맞춰져 있습니다. 이미 묶인 물량을 보면, 2027년과 28년은 더 빠듯합니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "그렇다면 월가는 같은 장부를 보고도 왜 2027년 중반이라고 할까요.",
+     "situations": [
+      "open-scene",
+      "question"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 12,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "이번엔 반대편입니다. 월가는 장부가 아니라, 공장이 늘어나는 속도를 봅니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "공장"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 13,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "route",
+   "inset3d": false,
+   "situation_name": "어디서 어디로 움직였다",
+   "origin": "main",
+   "also": [
+    "media",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "11월 24일 BNP 파리바의 보고서를 전한 기사입니다. 애커먼은 마이크론 투자의견을 아웃퍼폼에서 중립으로 내렸고,",
+     "situations": [
+      "route",
+      "media"
+     ],
+     "hits": [
+      "에서 중립으로 "
+     ]
+    },
+    {
+     "say": "목표가를 1,700달러에서 775달러로 깎았습니다.",
+     "situations": [
+      "route"
+     ],
+     "hits": [
+      "에서 775달러로 "
+     ]
+    },
+    {
+     "say": "이유는 이 문장입니다. D램과 낸드의 수급이 빠르면 2027년 중반에 균형을 찾을 수 있다. 앞서 BNP가 본 2028년 중반보다 1년 이르고, 그러면 평균 판매가가 내려갈 수 있다는 겁니다. 보고서 원문은 유료라, 이 채널은 매체의 요약으로 확인했습니다.",
+     "situations": [
+      "open-scene",
+      "compare"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "journey",
+    "usmap"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motion-path",
+     "status": "partial"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "표로 보여 주기",
+   "why": "이동은 지도 위 경로로"
+  },
+  {
+   "scene": 14,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "metric",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "그의 사슬은 이렇습니다. 첫째, 메모리 회사들이 공장을 예상보다 빨리 늘리고 있다.",
+     "situations": [
+      "compare",
+      "structure"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "둘째, 수요 쪽에서도 덜 쓰는 신호가 있다. 엔비디아의 다음 칩 베라 루빈 울트라에 들어가는 고대역폭 메모리 양이 줄고, PC와 스마트폰 출하는 2026년과 27년에 줄어든다는 겁니다.",
+     "situations": [
+      "open-scene",
+      "point"
+     ],
+     "hits": [
+      "2026년"
+     ]
+    },
+    {
+     "say": "그래서 셋째, 2027년 중반이면 공급이 수요를 따라잡고, 넷째, 메모리 값이 내려간다. 그는 AI에 쓰는 돈 가운데 메모리 몫이 2027년 40%로 정점을 찍고, 2030년엔 27%로 내려간다고 봤습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "40%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 15,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "둘 사이에 제3자도 있습니다. 대만 시장조사업체 트렌드포스는 11월 27일, 일반 D램 계약가의 오름폭이 2027년 내내 줄고, 2028년 1분기부터 모든 제품에서 내려간다고 봤습니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "더 나쁜 경우엔 2027년 4분기부터라고 했습니다. 중국 클라우드 회사들이 4분기 초부터 서버 메모리 주문을 줄였다는 것도 이유로 들었습니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 16,
+   "type": "bars",
+   "chapter": 2,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "세 시계를 한 줄에 놓아 보겠습니다. 애커먼은 2027년 중반, 지금부터 일곱 달쯤 뒤입니다. 트렌드포스는 나쁜 경우 2027년 4분기, 기본은 2028년 1분기.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "메흐로트라는 2028년까지 더 빠듯하다고 했으니, 그의 시계로는 2028년 뒤입니다. 가장 이른 쪽과 늦은 쪽의 차이는 1년 반이 넘습니다.",
+     "situations": [
+      "open-scene",
+      "timeline"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    },
+    {
+     "say": "지금까지를 한 줄로 정리하면, 경영진은 묶인 장부를 보고 2028년 뒤를, 월가는 늘어나는 공장을 보고 2027년 중반을 말합니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 17,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "그런데 주가는 이미 어느 쪽에 서 있을까요. 골드만삭스의 존 권은 11월 17일 보고서에서, 한국 반도체 지수가 6월 고점에서 54% 빠지는 동안 이익 전망은 오히려 올랐다고 짚었습니다.",
+     "situations": [
+      "metric",
+      "question"
+     ],
+     "hits": [
+      "54%",
+      "올랐",
+      "주가",
+      "지수"
+     ]
+    },
+    {
+     "say": "그리고 지금 메모리 주가는 2027년 이익 전망이 70% 깎이는 경우를 반영한 값이라고 계산했습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "70%",
+      "주가"
+     ]
+    },
+    {
+     "say": "메모리 회사들이 2029년까지 물량이 팔렸다고 밝힌 걸 보면, 이 정도 비관은 지나치다는 판단입니다. 같은 월가 안에서도, 주가는 이미 충분히 어두운 쪽을 반영했다는 반론이 나온 겁니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 18,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그럼 누가 맞을까요. 실마리는 의외로 메흐로트라 자신의 말 안에 있습니다. 계약이 왜 단단한지 설명하던 그는, 이렇게 덧붙였습니다.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "왜 ",
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 19,
+   "type": "bite",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "다시 오스틴의 무대입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 20,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "실적 원고에도 같은 단서가 있습니다. 2027년 생산의 75% 넘게 약정했다는 문장 바로 뒤에,",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "가격이 걸린 새 계약 논의는 그때의 시장 조건과 전망에 따라 값을 정한다고 적었습니다. 지금은 값이 오르는 때라, 더 높은 값으로요.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 21,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "explain",
+   "inset3d": false,
+   "situation_name": "상황을 쉽게 풀어 준다 (원리·구조·누가 무엇을 누구에게)",
+   "origin": "main",
+   "also": [
+    "metric",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "여기서부터는 저희 해석입니다. 경영진이 말하는 75%는 물량, 그러니까 고객이 얼마나 가져가느냐입니다. 애커먼이 말하는 건 값, 얼마에 파느냐입니다.",
+     "situations": [
+      "metric",
+      "point"
+     ],
+     "hits": [
+      "75%"
+     ]
+    },
+    {
+     "say": "그리고 메흐로트라 스스로, 계약의 값은 고정이거나 범위가 있거나, 아예 조건이 없는 것도 있다고 했습니다. 어느 쪽이 얼마나 되는지는 공개되지 않았습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그렇다면 물량은 묶여 있어도, 수급이 풀리면 값은 시장을 따라 내려갈 수 있습니다. 두 사람이 정반대처럼 보이지만, 사실은 둘 다 맞을 수도 있는 겁니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "풀리면",
+      "묶여"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글·숫자 카드만으로 설명, 'PPT 도형' 같은 평면 도식",
+   "why": "2026-11-20 사용자: \"쉽게 설명해야 하는 부분이다 상황설명이 필요하다 = 모션그래픽 을 주로 사용\" — 설명 무대(styles/explain-stage), 12 §0-1"
+  },
+  {
+   "scene": 22,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "그럼 값을 정할 공급, 새 공장은 어떨까요. 그는 이렇게 말했습니다.",
+     "situations": [
+      "said",
+      "structure"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 23,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "원고에도 이렇게 적었습니다. 새 D램과 낸드 공장은 물량을 늘리는 데 시간이 걸리고,",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "공장"
+     ]
+    },
+    {
+     "say": "첫 생산을 하고 나서 몇 분기가 지나야 비로소 의미 있는 양이 된다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 24,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "open-scene",
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "여기서 날짜 하나가 겹칩니다. 마이크론이 미국 아이다호에 짓는 새 공장은, 보도된 회사 계획으로 2027년 중반에 첫 웨이퍼를 낼 예정입니다. 애커먼이 균형을 말한 바로 그때입니다.",
+     "situations": [
+      "open-scene",
+      "media"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "메흐로트라의 말대로라면, 그 공장이 시장을 바꿀 만한 양이 되는 건 그로부터 몇 분기 뒤입니다.",
+     "situations": [
+      "earnings",
+      "timeline"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "결국 두 사람은 같은 새 공장을 보고 있습니다. 갈리는 건 단 하나, 첫 생산에서 의미 있는 양이 되기까지 몇 분기가 걸리느냐입니다. 업계 전체의 새 공장도 마찬가지입니다.",
+     "situations": [
+      "earnings",
+      "conclusion"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 25,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "timeline",
+   "inset3d": false,
+   "situation_name": "시간 순서",
+   "origin": "main",
+   "also": [
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 메모리 호황은 언제 끝날까요. 새 공장의 물량이 2027년 안에 빨리 늘어나면 애커먼의 2027년 중반이, 첫 생산 뒤 몇 분기씩 더디면 메흐로트라의 2028년까지가 맞습니다. 물량 약정은 그사이에도 남지만, 값은 그때 시장을 따라갑니다.",
+     "situations": [
+      "timeline",
+      "earnings"
+     ],
+     "hits": [
+      "2027년 안에 빨리 늘어나면 애커먼의 2027년",
+      "처음"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "timeline",
+    "checklist"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "stagger",
+     "status": "have"
+    },
+    {
+     "id": "motion-path",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "연도만 나열",
+   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)"
+  },
+  {
+   "scene": 26,
+   "type": "checklist",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "next-week"
+   ],
+   "beats": [
+    {
+     "say": "첫 판가름은 12월 17일, 한국 시각으로 18일 아침 마이크론 실적입니다. 먼저 장부입니다. 회사가 9월에 내놓은 1분기 매출 가이던스는 615억 달러, 위아래 15억 달러입니다. 그 안에 들어오는지가 첫 번째.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "가이던스",
+      "실적",
+      "분기"
+     ]
+    },
+    {
+     "say": "두 번째는 물량, 2027년 약정이 75%보다 늘었는지와 2028년 계약이 얼마나 진행됐는지입니다. 이건 경영진 쪽 시계를 확인합니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "75%"
+     ]
+    },
+    {
+     "say": "세 번째는 값, 새 계약에서 고정 가격이나 가격 범위가 늘었는지, 값이 꺾인다는 말이 나오는지. 네 번째는 새 공장의 첫 생산 시점과 투자 일정이 당겨졌는지입니다. 이 둘은 월가 쪽 시계를 확인합니다.",
+     "situations": [
+      "next-week",
+      "structure"
+     ],
+     "hits": [
+      "일정"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "mechanism",
+     "motionboard"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 27,
+   "type": "checklist",
+   "chapter": 4,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "explain-market"
+   ],
+   "beats": [
+    {
+     "say": "이 그림이 틀릴 수 있는 곳도 적어 두겠습니다. 가장 큰 건 고객입니다. 트렌드포스는 중국 클라우드 회사들이 이미 서버 메모리 주문을 줄였다고 했습니다. 고객이 데이터센터 투자를 줄이면, 5년 약정도 재협상 압력을 받을 수 있습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "서버",
+      "데이터센터"
+     ]
+    },
+    {
+     "say": "그리고 12월 17일 실적 하나로 2027년 중반을 판가름할 수는 없습니다. 실적이 보여 주는 건 방향입니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "SK하이닉스나 삼성전자를 가진 분이라면, 같은 질문이 그대로 적용됩니다. SK하이닉스는 10월, 2027년과 28년 생산능력의 절반 이상을 장기계약으로 확보했다고 밝혔고, 11월 27일엔 자사주를 사들이는 속도를 하루 두 배로 올렸다는 보도가 나왔습니다. 물량은 묶였다는 신호입니다. 남",
+     "situations": [
+      "explain-market",
+      "say-vs-do"
+     ],
+     "hits": [
+      "자사주"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "mechanism",
+     "motionboard"
+    ],
+    "three_d": [
+     {
+      "set": "dc-rack",
+      "shot": "room",
+      "hits": [
+       "데이터센터"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 4,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "메모리 호황은 언제 끝날까요. 경영진의 말대로 물량은 2027년까지 묶였습니다. 하지만 끝을 정하는 건 물량이 아니라 값이고, 그 값은 새 공장이 의미 있는 양을 내기 시작할 때 정해집니다.",
+     "situations": [
+      "open-scene",
+      "structure"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "그 첫 단서가 나오는 날이 12월 17일입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  }
+ ],
+ "coverage": 0.82,
+ "fit": 0.3,
+ "counts": {
+  "earnings": 7,
+  "open-scene": 5,
+  "metric": 3,
+  "structure": 2,
+  "call-bite": 1,
+  "route": 1,
+  "question": 1,
+  "explain": 1,
+  "said": 1,
+  "timeline": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 2
+}
