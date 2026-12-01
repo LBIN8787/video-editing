@@ -423,6 +423,9 @@ def main(argv: list[str] | None = None) -> None:
     nl.add_argument("args", nargs=argparse.REMAINDER)
     ar = sub.add_parser("archive", help="공공 기록 사진·영상 찾기: search(미국 의회도서관)·commons(위키미디어)·si(스미스소니언 CC0)")
     ar.add_argument("args", nargs="*")
+    rp = sub.add_parser("review-packet", help="검수 묶음: 지난 검수 뒤 바뀐 장면만 → 02_script/review_packet.md (Fable 에 전체 대신 이것만)")
+    rp.add_argument("project")
+    rp.add_argument("--mark", action="store_true", help="검수가 끝나면 지금 대본을 다음 비교 기준으로 찍기")
     hb = sub.add_parser("hybrid", help="하이브리드 스타일 영상 만들기 (02_script/hybrid.json → final.mp4)")
     hb.add_argument("project")
     hb.add_argument("--workers", type=int, default=3)
@@ -743,6 +746,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "archive":
         from .stages import archive
         archive.main(a.args)
+    elif a.cmd == "review-packet":
+        from .stages import reviewpacket
+        reviewpacket.build(Project.open(a.project), a.mark)
     elif a.cmd == "hybrid":
         from .stages import hybrid
         hybrid.make(Project.open(a.project), a.workers)

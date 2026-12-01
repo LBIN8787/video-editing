@@ -728,8 +728,35 @@ def _themed(fn):
             D.items[:] = [x.replace(f"font-size:26px;color:{ink};", "font-size:26px;color:#ECE8E0;") for x in D.items]
             if hasattr(D, "hud"):
                 D.hud[:] = [x.replace(f"font-size:26px;color:{ink};", "font-size:26px;color:#ECE8E0;") if isinstance(x, str) else x for x in D.hud]
+        if th == "dark" or getattr(D, "dark_base", False):
+            _contrast_qa(D, sc)
     run.__name__ = fn.__name__
     return run
+
+
+def _lum(hexs: str) -> float:
+    h = hexs.lstrip("#")
+    c = [int(h[k:k + 2], 16) / 255 for k in (0, 2, 4)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def _contrast_qa(D, sc: dict, bg: str = "#262931", need: float = 3.0) -> None:
+    """어두운 무대 위 '맨 글자'(카드 밖 text 요소)의 대비를 실제 바탕색 기준으로 잰다 → layout_qa.json.
+    2026-12-01: 남색(#23418C) 글자가 어두운 시장 바탕에 묻힌 것을 이미지로만 두 번 잡음 — 숫자로 먼저 잡게 (렌더 토큰 최적화 3단계).
+    카드 안 글자는 밝은 카드 위라 빼고, font-family:heavy|pen 의 단독 글자 div 만 본다."""
+    import re
+    lb = _lum(bg)
+    seen = set()
+    for x in D.items:
+        if not isinstance(x, str) or re.search(r"background|box-shadow|border-radius", x):   # 카드·상자 안 글자는 밝은 카드 위
+            continue
+        for fam, col, txt in re.findall(r'font-family:(heavy|pen);font-size:\d+px;color:(#[0-9A-Fa-f]{6});[^>]*>([^<]{1,60})<', x):
+            lc = _lum(col)
+            ratio = (max(lc, lb) + 0.05) / (min(lc, lb) + 0.05)
+            if ratio < need and (col, txt) not in seen:
+                seen.add((col, txt))
+                D.qa.append(f"대비 {ratio:.1f}:1 (기준 {need}:1) — 장면 {sc.get('id')} 글자 '{txt.strip()[:24]}' 색 {col} 이 어두운 바탕 {bg} 에 묻힘 → color 를 빼거나 밝은 색으로")
 
 
 def register():
