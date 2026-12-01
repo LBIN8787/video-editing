@@ -59,7 +59,7 @@ def parse_timing(cell: str, today: date) -> dict:
         else:
             one = re.search(_DATE, raw)
             end = _parse_day(one.group(1), today) if one else None
-        return {"kind": "urgent", "start": start, "end": end, "raw": raw}
+        return {"kind": "urgent", "start": start, "end": end, "raw": raw, "hot": "🔥" in raw}
     return {"kind": "", "start": None, "end": None, "raw": raw}
 
 
@@ -181,11 +181,12 @@ def render(rows: list[dict], clues: dict[int, list[str]], problems: list[str], t
     L = [f"# 후보 주제 시간대 지도 — {today.isoformat()}", "",
          f"> `python -m ytflow topic-map` 이 `{SRC}` 의 `시간대`·`엮임` 칸으로 만든 파일입니다 — 고치려면 원본 표를 고치고 다시 실행 (manual/09 §0-00).",
          "> ⚡긴급 = 속보·막 나온 보고서·보도·일정(기한 안에 내야 의미) · 🌐거시 = 시간에 덜 민감한 구조·흐름(언제든, 대신 고리가 생길 때가 때).",
+         "> 🔥 = 핫 소식(사람들이 지금 이야기하는 것 — 큰 이름의 서한·보고서, 증권가 리포트 쏠림, 깜짝 발표). 시간대 칸에 🔥 를 붙이면 맨 앞에 옵니다.",
          "> **긴급을 입구로 거시를 엮을 수 있다** — 아래 ②의 '지금 걸린 고리'가 있는 거시 주제는 그 소식으로 열고 구조로 들어가는 편이 된다.", ""]
 
-    L += ["## ① 긴급 — 기한 순", "", "| 주제 | 기한 | 남음 | 엮을 거시 | 쌓인 날 | 상태 |", "|---|---|---|---|---|---|"]
+    L += ["## ① 긴급 — 🔥핫 소식 먼저, 그다음 기한 순 (manual/09 §0-00 '핫 소식이 먼저')", "", "| 주제 | 기한 | 남음 | 엮을 거시 | 쌓인 날 | 상태 |", "|---|---|---|---|---|---|"]
     urg = [r for r in rows if r["timing"]["kind"] == "urgent"]
-    urg.sort(key=lambda r: (_closed(r["status"]), r["timing"]["end"] or date.max))
+    urg.sort(key=lambda r: (_closed(r["status"]), not r["timing"].get("hot"), r["timing"]["end"] or date.max))
     for r in urg:
         t = r["timing"]
         macro = [x for x in r["links"] if by.get(x, {}).get("timing", {}).get("kind") == "macro"]
@@ -196,7 +197,7 @@ def render(rows: list[dict], clues: dict[int, list[str]], problems: list[str], t
         end = f"{t['end']:%m/%d}" if t["end"] else "⚠️ 없음"
         if t["start"]:
             end = f"{t['start']:%m/%d}~{end}"
-        L.append(f"| {name(r['num'])} | {end} | {_window(t, today) or '—'} | {hook} | {days(r['num'])} | {r['status'][:30]} |")
+        L.append(f"| {'🔥 ' if t.get('hot') else ''}{name(r['num'])} | {end} | {_window(t, today) or '—'} | {hook} | {days(r['num'])} | {r['status'][:30]} |")
     if not urg:
         L.append("| (없음) | | | | | |")
 
