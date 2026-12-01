@@ -100,8 +100,7 @@ def main() -> None:
                              capture_output=True, text=True, encoding="utf-8", errors="replace")
         bad = [ln for ln in pre.stdout.splitlines() if "| MUST |" in ln and "❌" in ln]
         if bad:
-            print("[render-check] 렌더 전 검사에서 MUST 실패 — 고친 뒤 렌더 (렌더하지 않음):", *[b[:200] for b in bad], sep="
-  ")
+            print("[render-check] 렌더 전 검사에서 MUST 실패 — 고친 뒤 렌더 (렌더하지 않음):", *[b[:200] for b in bad], sep="\n  ")
             sys.exit(1)
     log = edit / "render.log"
     rc = run([sys.executable, "-m", "ytflow", "hybrid", str(proj.relative_to(ROOT))], log=log, env=env)
