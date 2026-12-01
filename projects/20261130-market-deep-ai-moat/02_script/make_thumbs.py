@@ -120,8 +120,9 @@ def person(src, box, label, l1, l2, hl, hl_fill, cred, maxw=700, hl1=None, hl1_f
 
 
 CS = "화면: Salesforce 공식(드림포스) 2026.09.15"
+J3_BOX = ("jensen3.jpg", (460, 0, 1100, 720))
 BG = "화면: Bg2 Pod 2024.12.12"
-J_BOX = ("jensen.jpg", (200, 0, 860, 720))
+J_BOX = ("jensen2.jpg", (400, 0, 1040, 720))   # 2판: 드림포스 대담 중 카메라를 보는 장면(5297초) — 1판(5128초, 관객석 어깨)은 뜬금없다는 사용자 의견
 N_BOX = ("nadella.jpg", (320, 30, 950, 720))
 
 
