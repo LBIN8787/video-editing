@@ -1,0 +1,127 @@
+{
+ "project": "20261201-market-deep-leopold-letter",
+ "manual_version": "176",
+ "checked": "2026-12-01T12:21:02",
+ "pass": false,
+ "rows": [
+  {
+   "gate": "G0",
+   "level": "MUST",
+   "item": "기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G0",
+   "level": "SHOULD",
+   "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
+   "ok": true,
+   "detail": "manual/graph.json"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "topic_brief.json 있음",
+   "ok": true,
+   "detail": "01_research/topic_brief.json (schemas/topic_brief.schema.json)"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "브랜드(ai/market/curiosity)",
+   "ok": true,
+   "detail": "market"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "욕망·시청자 질문",
+   "ok": true,
+   "detail": "석 달에 -65% 를 낸 레오폴드는 왜 아직도 메모리에 거나 — 그 근거는 맞나, 내 하이닉스에는 무슨 뜻인가"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "트리거·왜 지금",
+   "ok": true,
+   "detail": "11/24 서한 유출·WSJ 11/25 보도 · 같은 주 증권가 '반도체 저점 매수' 리포트 쏠림(#33)"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "욕망을 분명히 건드리고, 보여 줄 자료가 있다 (둘 중 하나라도 약하면 만들지 않음, 01 §3)",
+   "ok": true,
+   "detail": "강도 3 · 자료 2"
+  },
+  {
+   "gate": "G1",
+   "level": "참고",
+   "item": "욕망 점수 합계 (후보끼리 비교할 때 씀)",
+   "ok": true,
+   "detail": "합계 17 {'desire': 3, 'clarity': 3, 'timeliness': 3, 'demand': 3, 'visuals': 2, 'angle': 3}"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "수요 증거 1개 이상",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "후보 3개 비교 기록",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "우리만의 답(our_angle)",
+   "ok": true,
+   "detail": "보도된 서한 숫자(분기 성적·2027 분포·웨이퍼 75%) → 그의 행동(하이닉스 매수·축소·7월 정리·새 위험 규칙) → 같은 주 국내 리포트와 맞대기(근거가 다른 같은 결론) → 반대 판단 → 볼 것"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "무엇이 띄우나(driver: 소재·각도·형식 + 근거)",
+   "ok": false,
+   "detail": "인물 · 이름 있는 사람의 서면 판단(투자자 서한)과 실제 행동(13F·보도된 매"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "시장: SAVE(오선) 시장 소식 알림 확인 기록 — 상태 '확인함' 또는 '확인 못 함: 이유' (01_research/save_check.md)",
+   "ok": true,
+   "detail": "확인 못 함: PC 세션 — 앱 화면은 못 봄, 휴대폰 SAVE 알림 단신(inbox/newsletters/20261201·20261202)만 제목으로 확인. 레오폴드 서한 단신은 없음"
+  },
+  {
+   "gate": "G2",
+   "level": "SHOULD",
+   "item": "시장: SAVE 실제로 확인함 (항목 1개 이상)",
+   "ok": false,
+   "detail": "확인 못 함: PC 세션 — 앱 화면은 못 봄, 휴대폰 SAVE 알림 단신(inbox/newsletters/20261201·20261202)만 제목으로 확인. 레오폴드 서한 단신은 없음 · 항목 1"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "자료 화면마다 credit·url",
+   "ok": false,
+   "detail": "0개, 빠짐 []"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "금지 라이선스(SA·NC·ND) 없음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G2",
+   "level": "참고",
+   "item": "자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐)",
+   "ok": false,
+   "detail": "0종"
+  }
+ ]
+}
