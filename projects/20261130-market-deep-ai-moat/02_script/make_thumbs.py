@@ -105,7 +105,7 @@ def region(src, box):
     return bg
 
 
-def person(src, box, label, l1, l2, hl, hl_fill, cred, maxw=700):
+def person(src, box, label, l1, l2, hl, hl_fill, cred, maxw=700, hl1=None, hl1_fill=CRIMSON):
     im = left_dark(region(src, box), start=0.66).convert("RGBA")
     d = ImageDraw.Draw(im)
     d.rectangle([48, 214, 56, 252], fill=hl_fill)
@@ -113,7 +113,7 @@ def person(src, box, label, l1, l2, hl, hl_fill, cred, maxw=700):
     size = 108
     while max(width_of(s, size) for s in (l1, l2)) > maxw:
         size -= 4
-    txt(im, (44, 270), l1, size, track=-0.05)
+    txt(im, (44, 270), l1, size, track=-0.05, hl=hl1, hl_fill=hl1_fill)
     txt(im, (44, 270 + size * 1.18), l2, size, track=-0.05, hl=hl, hl_fill=hl_fill)
     credit(im, cred)
     return im.convert("RGB")
@@ -133,40 +133,24 @@ def _box(t):
     return src, box
 
 
+B_BOX = ("benioff.jpg", (922, 112, 1272, 610))
+CB = "화면: Salesforce 공식(드림포스) 2026.09.15 · 해자 기간: 모닝스타 2026.03"
+
+
 def thumb_a():
-    return person(*_box(J_BOX), "엔비디아 CEO 젠슨 황", "소프트웨어가 대체된다?", "가장 비논리적이다", "비논리적", GOLD, CS)
+    # 2판(12-01 사용자: "소프트웨어의 해자는 무엇인가를 암시 · 좀 자극적으로") — 영상의 질문 그대로
+    return person(*_box(J_BOX), "엔비디아 CEO 젠슨 황", "소프트웨어 해자,", "AI에 무너지나?", "무너지나?", CRIMSON, CS)
 
 
 def thumb_b():
-    return person(*_box(N_BOX), "마이크로소프트 CEO 사티아 나델라", "업무 앱은", "에이전트 시대에 무너진다", "무너진다", CRIMSON, BG)
+    # 모닝스타가 세 회사의 해자 기간 가정을 20년 → 10년으로 (F8) — 이 영상의 '전'
+    return person(*_box(B_BOX), "세일즈포스 · 서비스나우 · 어도비", "소프트웨어 해자 수명", "20년→10년, 반토막", "반토막", CRIMSON, CB)
 
 
 def thumb_c():
-    half, slant = W // 2, 60
-    def side(src, box):
-        s = Image.open(TH / src).convert("RGB").crop(box)
-        s = s.resize((int(s.width * H / s.height), H), Image.LANCZOS)
-        x0 = max(0, (s.width - (half + 90)) // 2)
-        return bottom_dark(grade(s.crop((x0, 0, x0 + half + 90, H))))
-    left, right = side(*_box(J_BOX)), side("nadella.jpg", (180, 0, 1100, 720))
-    bg = Image.new("RGB", (W, H))
-    bg.paste(right, (half - 90, 0))
-    m = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(m).polygon([(0, 0), (half + slant, 0), (half - slant, H), (0, H)], fill=255)
-    lay = Image.new("RGB", (W, H))
-    lay.paste(left, (0, 0))
-    im = Image.composite(lay, bg, m).convert("RGBA")
-    ImageDraw.Draw(im).line([(half + slant, 0), (half - slant, H)], fill=(240, 240, 244), width=4)
-    for x0, who, subj, claim, col in ((40, "젠슨 황", "소프트웨어 대체는", "가장 비논리적", GOLD),
-                                      (half + 20, "사티아 나델라", "업무 앱은", "무너진다", CRIMSON)):
-        size = 66
-        while width_of(claim, size) > half - 80:
-            size -= 2
-        txt(im, (x0, 404), who, 32, fill=GREY, weight="Bold", main=False)
-        txt(im, (x0, 452), subj, 58, fill=WHITE)
-        txt(im, (x0, 528), claim, size, fill=col, track=-0.05)
-    credit(im, f"{CS} · {BG}")
-    return im.convert("RGB")
+    # 같은 소프트웨어인데 정반대 (F5·F22, 2025.12.31 → 2026.11.27 종가)
+    return person(*_box(N_BOX), "같은 소프트웨어, 올해 주가", "서비스나우 −39%", "크라우드스트라이크 +85%", "+85%", GOLD,
+                  BG + " · 주가: 야후 파이낸스 종가 2025.12.31→2026.11.27", hl1="−39%", hl1_fill=CRIMSON)
 
 
 if __name__ == "__main__":
@@ -179,7 +163,7 @@ if __name__ == "__main__":
         small = min((b[3] - b[1]) for b in BOXES) * 168 / W
         clash = [b for b in BOXES if b[2] > W - 200 and b[3] > H - 90]
         qa[k] = {"timestamp_overlap": bool(clash), "smallest_text_px_at_168w": round(small, 1), "ok": not clash and small >= 6,
-                 "note": "확정 스타일(Noto Black·외곽선 없음·주어+주장) — make_thumbs.py"}
+                 "note": "2판 — 해자를 암시하는 직관 문구(질문·반토막·정반대 숫자), 확정 스타일 그대로"}
     (OUT / "thumbnail_qa.json").write_text(json.dumps(qa, ensure_ascii=False, indent=1), encoding="utf-8")
     sheet = Image.new("RGB", (660 + 180, 3 * 370 + 10), (30, 30, 32))
     for i, im in enumerate(out):
