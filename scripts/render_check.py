@@ -85,6 +85,7 @@ def main() -> None:
     ap.add_argument("project")
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--voice", default="edge", help="edge(기본, 무료) | elevenlabs (사용자 승인 뒤에만)")
+    ap.add_argument("--skip-precheck", action="store_true", help="렌더 전 G5 까지 검사를 건너뜀 (권장하지 않음)")
     a = ap.parse_args()
     proj = (ROOT / a.project).resolve()
     script, edit, assets = proj / "02_script", proj / "05_edit", proj / "04_assets"
@@ -93,6 +94,15 @@ def main() -> None:
     t0 = time.time()
     if (script / "make_hybrid.py").exists() and run([sys.executable, str(script / "make_hybrid.py")], env=env):
         sys.exit("[render-check] make_hybrid.py 실패")
+    # 렌더 전에 렌더 없이 볼 수 있는 MUST(대본·연출 결정 기록 등, G5 까지)를 먼저 — 렌더 뒤에 걸려 다시 렌더하는 일을 막는다 (2026-12-01 사용자: "재렌더가 너무 잦은 것 아닌가요")
+    if not a.skip_precheck:
+        pre = subprocess.run([sys.executable, "-m", "ytflow", "check", str(proj.relative_to(ROOT)), "--upto", "G5"], cwd=ROOT, env=env,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace")
+        bad = [ln for ln in pre.stdout.splitlines() if "| MUST |" in ln and "❌" in ln]
+        if bad:
+            print("[render-check] 렌더 전 검사에서 MUST 실패 — 고친 뒤 렌더 (렌더하지 않음):", *[b[:200] for b in bad], sep="
+  ")
+            sys.exit(1)
     log = edit / "render.log"
     rc = run([sys.executable, "-m", "ytflow", "hybrid", str(proj.relative_to(ROOT))], log=log, env=env)
     tail = [ln for ln in log.read_text(encoding="utf-8", errors="replace").splitlines() if ln.strip()][-12:]
