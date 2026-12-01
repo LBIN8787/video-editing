@@ -226,6 +226,8 @@ class HDoc(hyper.Doc):
             media = '<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:#202227"></div>' + media
             import re as _re   # 첫 프레임: 장면이 서서히 나타나기 전 페이지 바탕도 어둡게
             base = _re.sub(r"(html,body\{[^}]*?background:)[^;}]+", r"\g<1>#202227", base, count=1)
+        if getattr(self, "summary_tint", False):   # 정리형 장면: 바탕 위·내용 아래에 남색 기운 한 겹 (아주 살짝, 2026-12-01)
+            media += '<div style="position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(ellipse at 50% 45%,rgba(40,70,120,.30),rgba(16,30,58,.42))"></div>'
         base = base.replace('<div id="layer"', media + '<div id="layer"', 1)
         if getattr(self, "top", None):   # 겹치기(layers)의 영상 액자: 렌더러가 찾도록 #layer 밖, 그 위에
             base = base.replace("\n</div></div>\n<script>", "\n</div>" + "".join(self.top) + "</div>\n<script>", 1)
@@ -348,6 +350,8 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     t0 = bt[0][0]
     # even: 두 의견을 같은 무게로(같은 색) — 결의 의견 정리에서 한쪽만 강조색이면 채널이 손을 드는 것처럼 보임 (19 §1-1, 2026-11-30)
     rcol = D.ink if sc.get("even") else accent_text(D)
+    if sc.get("timed"):   # 2026-12-01 사용자: "마지막 vs부분이 너무 정적이에요" — 말하는 순간에 맞춰 하나씩
+        return _versus_timed(D, sc, bt, L, R, rcol)
     for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
         D.icon(it["icon"], x, 300, 120, col, at=at)
         D.text(x, 520, it["value"], FT("value"), min(150 if getattr(D, "calm", False) else 210, fit(FT("value"), it["value"], 210, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
@@ -366,6 +370,74 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
         if q:
             D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=t1 + 1.0)
             D.sfx.append(("pop", t1 + 1.0))
+
+
+SUMMARY_TYPES = {"versus", "compare", "bars", "checklist", "share"}
+SUMMARY_TINT = (24, 38, 62)   # 아주 살짝 남색 — 설명(먹색)과 정리(남색 기운)를 눈으로 구분
+
+
+def _split_bg(project, srcs: list, w: int, h: int):
+    """두 사진(프로젝트 기준 경로)을 왼쪽·오른쪽 반씩, 어둡고 살짝 흐리게 + 가운데 기운 경계선 — 맞대기 장면 전용 바탕."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+    halves = []
+    for p in srcs[:2]:
+        im = Image.open(project.path / p).convert("RGB")
+        s = h / im.height
+        im = im.resize((int(im.width * s), h), Image.LANCZOS)
+        x0 = max(0, (im.width - w // 2) // 2)
+        im = im.crop((x0, 0, x0 + w // 2 + 80, h)).filter(ImageFilter.GaussianBlur(14))   # 살짝 — 얼굴이 알아볼 정도로만, 글자가 주인공
+        halves.append(ImageEnhance.Brightness(im).enhance(0.38))
+    out = Image.new("RGB", (w, h), (20, 21, 26))
+    out.paste(halves[1], (w // 2 - 80, 0))
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).polygon([(0, 0), (w // 2 + 40, 0), (w // 2 - 40, h), (0, h)], fill=255)
+    left = Image.new("RGB", (w, h))
+    left.paste(halves[0], (0, 0))
+    out = Image.composite(left, out, m)
+    ImageDraw.Draw(out).line([(w // 2 + 40, 0), (w // 2 - 40, h)], fill=(235, 235, 240), width=3)
+    return out
+
+
+def _versus_timed(D: HDoc, sc: dict, bt: list, L: dict, R: dict, rcol: str):
+    """versus 를 박자·낱말에 맞춰 하나씩 (sc['timed'] = True).
+    박자마다 at: {"common": 낱말, "left": 낱말, "right": 낱말, "q": 낱말, "lthen": 낱말, "rthen": 낱말, "lstake": 낱말, "rstake": 낱말}.
+    common = 두 사람이 같이 보는 출발점(위쪽 한 줄), left/right.then = 갈리는 결과(값 아래), label = 이해관계(마지막 박자에)."""
+    from . import motion2
+    def when(key, default):
+        for k, (b, (t, d)) in enumerate(zip(sc["beats"], bt)):
+            w = (b.get("at") or {}).get(key)
+            if w:
+                if sc.get("_project_dir"):
+                    return max(t, motion2.row_time(sc, k, b, t, d, w) - 0.1)
+                say = b.get("say", "")
+                return t + d * (say.find(w) / max(len(say), 1) if w in say else 0.1)
+        return default
+    t0 = bt[0][0]
+    tend = bt[-1][0]
+    if sc.get("common"):
+        D.text(W / 2, 190, sc["common"], FT("note"), 46, D.muted, at=when("common", t0 + 0.2))
+    tl, tr = when("left", t0 + 1.0), when("right", t0 + 2.4)
+    # 2026-12-01 사용자(빚 편 versus 를 견본으로): "눈이 심심해서" — 사진 바탕(bg: photo) 위에 따옴표 큰 말, 말하는 쪽에 동그라미, 출처·날짜 도장
+    for x, it, col, at in ((W * 0.28, L, D.ink, tl), (W * 0.72, R, rcol, tr)):
+        D.icon(it["icon"], x, 320, 110, col, at=at)
+        val = f'“{it["value"]}”' if sc.get("quotes", True) else it["value"]
+        D.text(x, 500, val, FT("value"), min(96, fit(FT("value"), val, 96, 600).size), col, at=at + 0.2, counter=True)
+        D.sfx.append(("pop", at + 0.2))
+        if it.get("when"):
+            D.text(x, 745, it["when"], FT("label"), 32, accent_text(D), at=at + 0.5)
+    D.text(W / 2, 500, sc.get("mid", "vs"), FT("note"), 80, D.muted, at=max(tl, tr) + 0.4)
+    q = next((b.get("question") for b in sc["beats"] if b.get("question")), "")
+    if q:
+        tq = when("q", bt[1][0] + 0.6 if len(bt) > 1 else tend)
+        D.text(W / 2, 850, q, FT("title"), 60, D.ink, at=tq)
+        D.sfx.append(("pop", tq))
+    for side, x, it in (("l", W * 0.28, L), ("r", W * 0.72, R)):
+        if it.get("then"):
+            tt = when(side + "then", tend)
+            D.text(x, 628, it["then"], FT("label"), 38, D.red, at=tt)
+            D.circle(x, 500, 330, 80, at=tt - 0.1)   # 지금 말하는 쪽을 동그라미 — 두 쪽 다 같은 방식으로 (같은 무게)
+        if it.get("label"):
+            D.text(x, 690, it["label"], FT("label"), 34, "#9aa0ab", at=when(side + "stake", tend + 0.3))
 
 
 def s_chapter(D: HDoc, sc: dict, bt: list, dur: float):
@@ -1335,9 +1407,23 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
     if still is not None and still.exists():   # 같은 키라도 사진을 바꾸면 바탕도 새로 (파일 크기로 구분)
         tag += f"_{still.stat().st_size % 100000}"
     bg_name = f"bg_{D.skin['id']}_{kind}{tag}_b3.jpg"   # _b3: 바탕 밝기 규칙 판 (바꾸면 올림) — b3: 밝은 팩 사진 바탕을 옅게
+    if sc.get("bg_split"):   # 2026-12-01 사용자: 설명하다 vs 로 넘어갈 때 '다른 타입의 장'처럼 형식이 바뀌게 — 두 사람 얼굴을 반씩 깐 바탕
+        bg_name = "bg_split_" + "_".join(Path(x).stem for x in sc["bg_split"]) + "_s2.jpg"
+    # 2026-12-01 사용자: "vs나 중간중간 그래프나 요약정리나 그런건 아주 살짝 설명과 다르게 … 유형이 다르다 인식 가능하게" —
+    # 시장: 정리형 장면(맞대기·표·막대·목록)은 바탕을 아주 살짝 남색 쪽으로 (설명 무대의 먹색과 구분), 장 번호마다 색을 바꾸지는 않음
+    tint = spec.get("brand") == "market" and sc["type"] in SUMMARY_TYPES and not sc.get("bg_split") and kind not in ("photo", "duotone", "illust")
+    if tint:
+        bg_name = bg_name.replace(".jpg", "_sum1.jpg")
     bg = a / bg_name
     if not bg.exists():
-        backdrop.make(D.skin, kind, W, HH, chap, still, sc.get("_duo")).save(bg, quality=92)
+        if sc.get("bg_split"):
+            _split_bg(project, sc["bg_split"], W, HH).save(bg, quality=92)
+        else:
+            img = backdrop.make(D.skin, kind, W, HH, chap, still, sc.get("_duo"))
+            if tint:
+                from PIL import Image as _Im
+                img = _Im.blend(img.convert("RGB"), _Im.new("RGB", img.size, SUMMARY_TINT), 0.30)
+            img.save(bg, quality=92)
     _clip_src = (project.dir("assets") / "footage" / spec["footage"][sc["clip"]["src"]]["file"]) if sc.get("clip") and sc["clip"].get("src") in (spec.get("footage") or {}) else None
     # bite 가 원본 없이 인용 카드로 바뀌면 clip 에 start 가 없다 (2026-11-20 개정판 렌더에서 KeyError) — 구간·파일이 있을 때만 자름
     if sc.get("clip") and sc["type"] != "bite" and "start" in sc["clip"] and _clip_src is not None and _clip_src.exists():
@@ -1358,6 +1444,7 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
         sc["_states"] = us_states()
     D.bg_name = bg_name
     D.dark_base = spec.get("brand") == "market" and kind not in ("photo", "duotone", "illust") and sc["type"] != "newsdesk"
+    D.summary_tint = spec.get("brand") == "market" and sc["type"] in SUMMARY_TYPES and not sc.get("bg_split")
     D._work = work
     D.calm = bool(spec.get("calm"))
     D.src_label = spec.get("source_label") or ("small" if D.calm else "off")   # 2026-11-22 사용자: 오른쪽 위 출처 상자가 길고 화면을 가림
@@ -1682,6 +1769,12 @@ def make(project: Project, workers: int = 3) -> Path:
                 _sigf.write_text(_sig)
         return sc["id"], D.sfx, issues, err
 
+    only = {int(x) for x in os.environ.get("YTFLOW_ONLY", "").split(",") if x.strip().isdigit()}
+    if only:   # 2026-12-01 사용자: "일부만 미리 연출 보여주세요 전부 렌더하지말고" — 고른 장면만 그려 보고 끝 (잇기·마스터링·싱크 검사 없음)
+        with ThreadPoolExecutor(workers) as ex:
+            for sid, sfx, issues, err in ex.map(job, [p for p in plan if p[0]["id"] in only]):
+                print(f"[hybrid] 미리 보기 #{sid}: {adir / f'hb_{sid:03d}.mp4'}" + (f" · 오류 {err}" if err else "") + (f" · 점검 {issues[:2]}" if issues else ""))
+        return adir
     results = {}
     with ThreadPoolExecutor(workers) as ex:
         for sid, sfx, issues, err in ex.map(job, plan):
