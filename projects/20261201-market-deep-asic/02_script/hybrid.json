@@ -244,11 +244,11 @@
     "cuts": [
      {
       "find": "The lesson here is when you co-develop a chip that is optimized for your particular LLM workloads, you will outperform any GPU.",
-      "ko": "자기 AI 모델에 맞춰 함께 설계한 칩은, 어떤 GPU 보다 앞섭니다."
+      "ko": "자기 모델에 맞춰 설계한 칩은 어떤 GPU 보다 앞섭니다."
      },
      {
       "find": "… you can do all this at half the cost of a GPU.",
-      "ko": "이 모든 걸 GPU 의 절반 비용으로 할 수 있습니다."
+      "ko": "그것도 GPU 의 절반 비용으로 됩니다."
      }
     ]
    },
@@ -347,7 +347,16 @@
     "refs": [
      "manual/19-market-base.md#3"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "checklist",
+      "why_not": "목록으로 두면 고리(원인 → 결과)의 흐름이 안 보임 — 대사의 동사를 화살표·등장이 연기"
+     },
+     {
+      "id": "kinetic",
+      "why_not": "큰 글자 연출은 쓰지 않음 (11-27 사용자)"
+     }
+    ]
    },
    "chapter": 0,
    "id": 2
@@ -441,6 +450,7 @@
     },
     {
      "say": "빨리 크는 쪽은 브로드컴입니다. 하지만 크기는 아직 여섯 배 넘게 차이 납니다. 다음 분기 전망도 브로드컴 AI 반도체 217억 달러, 엔비디아는 회사 전체 1,300억 달러입니다. 두 회사의 회계 기간은 서로 다릅니다.",
+     "upto": 3,
      "show_result": true
     }
    ],
@@ -993,7 +1003,8 @@
       "id": "compare",
       "why_not": "한 회사 세 해라 표보다 막대"
      }
-    ]
+    ],
+    "differs": "#4 는 두 회사의 같은 항목을 맞대는 표(compare), 여기는 한 회사의 세 해 경로를 크기로 느끼게 하는 막대 — 같은 '비율' 상황이지만 비교 대상(회사 둘 vs 해 셋)이 달라서"
    },
    "chapter": 2,
    "id": 12
@@ -1168,7 +1179,16 @@
     "refs": [
      "manual/19-market-base.md#3"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "checklist",
+      "why_not": "목록으로 두면 고리(원인 → 결과)의 흐름이 안 보임 — 대사의 동사를 화살표·등장이 연기"
+     },
+     {
+      "id": "kinetic",
+      "why_not": "큰 글자 연출은 쓰지 않음 (11-27 사용자)"
+     }
+    ]
    },
    "chapter": 3,
    "id": 15
@@ -1442,7 +1462,16 @@
     "refs": [
      "manual/13-script.md#4-1"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "checklist",
+      "why_not": "목록으로 두면 고리(원인 → 결과)의 흐름이 안 보임 — 대사의 동사를 화살표·등장이 연기"
+     },
+     {
+      "id": "kinetic",
+      "why_not": "큰 글자 연출은 쓰지 않음 (11-27 사용자)"
+     }
+    ]
    },
    "chapter": 4,
    "id": 20
@@ -1452,40 +1481,49 @@
    "title": "최선호주를 바꾼 사람의 한 문장",
    "label": "모건스탠리 조지프 무어 노트(2026.11.30) — TipRanks 'Broadcom Replaces Nvidia…'·Investing.com 보도 인용, 원문 미확인 · 엔비디아–Groq 비독점 기술 라이선스·인력 영입(2025.12, CNBC 등 보도)",
    "els": {
+    "h": {
+     "kind": "text",
+     "x": 960,
+     "y": 240,
+     "text": "해외 매체 제목 (11.30): 브로드컴, 엔비디아 제치고 최선호주",
+     "size": 38,
+     "color": "muted"
+    },
     "q": {
      "kind": "text",
      "x": 960,
-     "y": 230,
-     "text": "\"ASIC 대 GPU 구도를 딱히 믿지는 않는다. 다만 TPU 는 분명 경쟁력이 있다\"",
-     "size": 42
+     "y": 350,
+     "text": "무어: \"ASIC 대 GPU 구도를 딱히 믿지는 않는다. 다만 TPU 는 분명 경쟁력이 있다\"",
+     "size": 40
     },
     "r": {
      "kind": "card",
      "x": 960,
-     "y": 470,
+     "y": 570,
      "icon": "clipboard-list",
      "label": "보도된 이유 (브로드컴 쪽)",
      "value": "중국 위험 적음 · 고객 분산 · 이익 대비 낮은 값",
      "w": 1200
     },
     "g": {
-     "kind": "card",
+     "kind": "text",
      "x": 960,
-     "y": 730,
-     "icon": "git-branch",
-     "label": "반대로 엔비디아도",
-     "value": "추론 전용 칩 Groq(그록) 기술을 들여옴",
-     "w": 900
+     "y": 820,
+     "text": "반대로 엔비디아도: 추론 전용 칩 Groq(그록) 기술을 들여옴",
+     "size": 40,
+     "color": "red"
     }
    },
    "beats": [
     {
      "say": "최선호주가 브로드컴으로 바뀌었다는 소식만 들으면, 맞춤 칩이 이긴 것처럼 들립니다. 11월 30일 해외 매체 제목도 '브로드컴이 엔비디아를 제치고 최선호주가 됐다'는 식이었습니다. 그런데 정작 노트를 쓴 모건스탠리 반도체 애널리스트 조지프 무어는 이렇게 썼습니다. ASIC 대 GPU 구도를 딱히 믿지는 않는다. 다만 구글 TPU 는 분명 경쟁력이 있고, 적어도 점유율은 지킬 것이다. 원문이 아니라 보도로 전해진 문장입니다.",
      "do": [
+      "h",
       "q"
      ],
      "at": {
-      "q": "딱히"
+      "h": "최선호주가",
+      "q": "이렇게 썼습니다"
      }
     },
     {
@@ -1516,7 +1554,16 @@
      "manual/19-market-base.md#4",
      "manual/09-market-daily.md#5-00"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "checklist",
+      "why_not": "목록으로 두면 고리(원인 → 결과)의 흐름이 안 보임 — 대사의 동사를 화살표·등장이 연기"
+     },
+     {
+      "id": "kinetic",
+      "why_not": "큰 글자 연출은 쓰지 않음 (11-27 사용자)"
+     }
+    ]
    },
    "chapter": 4,
    "id": 21
@@ -1573,7 +1620,12 @@
     "refs": [
      "manual/19-market-base.md#4-1"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "motionboard",
+      "why_not": "두 결론을 같은 무게·같은 틀로 놓는 데는 좌우 고정 틀"
+     }
+    ]
    },
    "chapter": 5,
    "id": 23
@@ -1694,7 +1746,12 @@
     "refs": [
      "manual/19-market-base.md#1-1"
     ],
-    "over": []
+    "over": [
+     {
+      "id": "motionboard",
+      "why_not": "같은 무게의 항목 넷을 한 줄씩 — 흐름보다 목록이 맞음"
+     }
+    ]
    },
    "chapter": 5,
    "id": 25
