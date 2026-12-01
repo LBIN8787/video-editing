@@ -298,7 +298,7 @@ python -m ytflow newsletters show --brand market --days 1
 | 반도체·AI 인프라 `semis` | (기존) SemiAnalysis · Fabricated Knowledge · TrendForce · 디일렉 · The Chip Letter |
 | 산업 전반·신사업 `cross` | Not Boring · CB Insights 리서치 · (기존) Stratechery · Benedict Evans · Exponential View · a16z · MIT Tech Review |
 
-**사람이 가입할 것 (봇 차단 — 우회하지 않음):** Endpoints News(https://endpts.com/newsletters/) · Fierce Biotech(https://www.fiercebiotech.com/newsletters) — 둘 다 RSS·가입 페이지가 수집기에 403. 메일이 오기 시작하면 `status: blocked` → `subscribed`. 히트뉴스 RSS 는 수집기 이름으로 접속하면 연결을 끊어 `blocked`(브라우저로 위장하지 않음).
+**메일로 받는 바이오 일간 (2026-12-01 피클이 가입 — 수집기는 봇 차단 403 이라 우회하지 않고 요청함 `inbox/requests/done/20261201-0215-*`):** Endpoints News Main Edition(평일 11:30 ET = 한국 새벽 01:30)·Endpoints Weekly(토) — 보낸 주소 `endpointsnews.com` · Fierce Biotech·Fierce Pharma(평일) — 보낸 주소는 첫 호로 확정해 `match` 고침. Questex 가입 양식에 광고·제휴 수신 동의가 고정 문구로 들어 있어 판촉 메일이 오면 그 메일의 설정에서 끔. 히트뉴스 RSS 는 수집기 이름으로 접속하면 연결을 끊어 `blocked`(브라우저로 위장하지 않음).
 
 **확인했지만 넣지 않은 것:** Fierce Pharma·Finextra(RSS 403) · Heatmap·IEA·바이오스펙테이터·산업연구원(RSS 주소 없음/404) · 약업신문·데일리팜(접속 끊김) · 전자신문·Electrek(일반 IT·소비자 뉴스 위주, 기존 소스와 겹침).
 
