@@ -1,0 +1,57 @@
+# 데스크 — 월가 데스크처럼 소식을 층별로 모아 한 장(블로터)으로 (docs/83, python -m ytflow desk)
+# 2026-12-01 사용자: "월스트리트처럼 저도 소식들을 모으고 취합하고싶어요 그들이 사용하는 방식처럼요 … 각종 터미널을 띄우고 취합하는거로 …
+#                    저돛그런 양질의 데이터를 소스로삼고 모델이 취합하고 정리하길 원합니다"
+# 층(layer)은 데스크의 화면 하나: 스쿼크(속보) · 셀사이드 콜(증권사 의견) · 당국·통계 원문 · 일정 · 리서치 · 사람의 판단.
+# status: on = 자동 수집 / key = 키·연락처가 있어야 함(사용자 결정) / chrome = 자동 수집 금지(robots) — 사용자 Chrome 으로 읽기만 / paid = 유료 선택지
+
+window_hours: 36          # 이보다 오래된 소식은 버림
+hot_sources: 3            # 같은 소식을 이만큼 다른 매체가 다루면 🔥 (데스크의 '여러 화면에 동시에 뜸')
+
+feeds:
+  squawk:                 # ① 스쿼크·와이어 — 지금 시장에 들어온 한 줄
+    - {id: financialjuice, name: FinancialJuice, url: "https://www.financialjuice.com/feed.ashx?xy=rss", status: on}
+    - {id: gn-business-us, name: Google 뉴스 비즈니스(미국), url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en", status: on, limit: 40}
+    - {id: gn-business-kr, name: Google 뉴스 경제(한국), url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ko&gl=KR&ceid=KR:ko", status: on, limit: 40}
+  sellside:               # ② 셀사이드 콜 — 증권사 의견·목표가·업종 판단 (원문 리포트는 유료 → 보도로 전해진 것, 단서)
+    - {id: gn-sell-us-semis, name: "월가 콜: 반도체", q: '(analyst OR analysts OR "price target" OR "top pick" OR "buy the dip" OR "initiates coverage") (semiconductor OR chip stocks OR Nvidia OR Micron OR "SK Hynix" OR "Samsung Electronics" OR Broadcom OR Sandisk) when:2d', hl: en, status: on}
+    - {id: gn-sell-us-ai, name: "월가 콜: AI·빅테크", q: '(analyst OR "price target" OR "top pick" OR "initiates coverage" OR "buy rating") (Oracle OR CoreWeave OR Microsoft OR Alphabet OR Amazon OR Meta OR Anthropic OR Nebius) when:2d', hl: en, status: on}
+    - {id: gn-sell-us-macro, name: "월가 콜: 전략·매크로", q: '("strategist" OR "strategy note") (Goldman OR "Morgan Stanley" OR JPMorgan OR "Bank of America" OR Citi OR UBS) (stocks OR S&P OR Fed) when:2d', hl: en, status: on}
+    - {id: gn-sell-kr, name: "국내 리포트: 반도체", q: '(목표주가 OR 투자의견 OR 리포트 OR 저가매수) (반도체 OR 하이닉스 OR 삼성전자 OR 메모리) when:2d', hl: ko, status: on}
+    - {id: gn-sell-kr-ib, name: "외국계 IB(국내 보도)", q: '(모건스탠리 OR 골드만 OR JP모건 OR 씨티 OR 맥쿼리 OR BofA OR UBS OR 노무라) (반도체 OR 코스피 OR 하이닉스 OR 삼성전자) when:2d', hl: ko, status: on}
+    - {id: naver-research, name: 네이버 증권 리서치(국내 리포트 PDF 무료), url: "https://finance.naver.com/research/", status: chrome}   # robots Disallow: / — 자동 수집 금지, 사용자 Chrome 으로 읽기
+    - {id: hk-consensus, name: 한경 컨센서스, url: "https://consensus.hankyung.com/", status: chrome}             # robots Disallow — 같음
+    - {id: thefly, name: The Fly (월가 애널리스트 콜 실시간), url: "https://thefly.com/", status: paid}
+    - {id: benzinga-pro, name: Benzinga Pro (스쿼크 + 애널리스트 등급 변경), url: "https://pro.benzinga.com/", status: paid}
+  official:               # ③ 당국·통계 원문 — 숫자의 1차 출처
+    - {id: fed, name: 연준 보도자료, url: "https://www.federalreserve.gov/feeds/press_all.xml", status: on}
+    - {id: bea, name: 미 경제분석국(GDP·PCE), url: "https://apps.bea.gov/rss/rss.xml", status: on}
+    - {id: bls, name: 미 노동통계국(고용·CPI), url: "https://www.bls.gov/feed/bls_latest.rss", status: blocked}   # 2026-12-01 자동 요청 403 — 우회하지 않음, 일정표로 대신
+    - {id: sec-edgar, name: SEC EDGAR (8-K·13F·Form 4), url: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent", status: key}   # SEC 는 요청 머리에 연락처(이메일)를 요구 — 사용자 결정 전 끔
+    - {id: dart, name: 금감원 DART 오픈API (국내 공시), url: "https://opendart.fss.or.kr/", status: key}                                  # 무료 키 필요(사용자 가입)
+    - {id: fred, name: FRED (경제지표·발표 일정 API), url: "https://fred.stlouisfed.org/docs/api/fred/", status: key}                      # 무료 키 필요
+
+# ④ 일정 — 확인된 날짜만 (출처를 같이). 지난 것은 블로터에서 자동으로 빠짐. 아침 작업이 새로 확인한 일정을 더함.
+calendar:
+  - {date: 2026-12-02, et: "장 마감 뒤", what: "세일즈포스·스노우플레이크 실적", src: "어피티 11/30 캘린더"}
+  - {date: 2026-12-03, et: "10:00 ET (한국 12/4 00:00)", what: "젠슨 황 상원 은행위원회 공개 청문회", src: "Engadget·상원 은행위 공지"}
+  - {date: 2026-12-03, what: "미 11월 ISM 서비스업", src: "어피티 11/30 캘린더"}
+  - {date: 2026-12-04, et: "08:30 ET", what: "미 11월 고용보고서", src: "어피티 11/30 캘린더"}
+  - {date: 2026-12-08, what: "FOMC 이틀째 12/9 결정", src: "보도(#18)"}
+  - {date: 2026-12-10, what: "미 11월 CPI", src: "어피티 11/30 캘린더"}
+
+# ⑥ 후보 주제(deep-topics #)와 이어지는 낱말 — 블로터의 소식마다 어느 주제에 쌓을지 표시
+topics:
+  1:  [openai, 오픈ai, oracle, 오라클, coreweave, 코어위브, cds]
+  4:  [jensen, 젠슨, huang, 황 ceo, nvidia ceo]
+  6:  [export control, 수출 통제, 수출통제, china chip, 중국 칩]
+  8:  [원화, 원-달러, 한국은행, bank of korea, 수출입, 관세, tariff, 301조]
+  12: [memory chip, memory stock, 메모리, dram, d램, hbm, micron, 마이크론, sk hynix, 하이닉스, 삼성전자, samsung electronics]
+  11: [nand, 낸드, sandisk, 샌디스크, kioxia, 키옥시아]
+  14: [코스피, kospi, 증안펀드, 사이드카, 코스닥]
+  15: [marvell, 마벨, credo, 크리도, optical, 광학, lumentum]
+  18: [fomc, fed , 연준, rate hike, 금리 인상, payroll, 고용보고서, 비농업, cpi, 소비자물가, pce]
+  22: [anthropic, 앤트로픽]
+  27: [cybersecurity, cyberattack, cyber intrusion, cyber threat, 사이버 공격, 사이버보안, 해킹, encryption, 암호체계, cryptograph]
+  32: [aschenbrenner, 아셴브레너, 레오폴드, situational awareness]
+  33: [buy the dip, buying the dip, 저가 매수, 저가매수, 저점 매수, top chip pick, top pick, 목표주가, 최선호주, 투자의견]
+  34: [spacex, 스페이스x, orbital data center, 우주 데이터센터, bloom energy, 블룸에너지]

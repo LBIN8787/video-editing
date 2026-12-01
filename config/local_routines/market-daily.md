@@ -18,6 +18,7 @@
 ## A. 평일·토요일 — 주제 쌓기 (영상 없음, 30~60분)
 1. 준비는 아래 §0 과 같습니다(읽을 것: AGENTS.md 규칙 절, manual/09 §0-00·§3·§3-0·§3-4).
 2. `python -m ytflow daily --project <YYYYMMDD>-market-daily` → `01_research/daily_brief.md`. 전날 미국·한국 장을 움직인 이야기 2~4개를 1차 출처(공시·실적 자료·녹취록·연준·통계)로 확인해 `01_research/factsheet.md`(✅·⚠️·💭 구분, `## 해석`).
+2-1. **데스크 (2026-12-01 사용자 '월스트리트처럼 … 모델이 취합', docs/83):** `python -m ytflow desk` → `inbox/desk/<오늘>.md`. 블로터(스쿼크·셀사이드 콜·당국 원문·일정)를 읽고 맨 아래 `## ⑦ 취합` 에 스토리 카드 3~7개를 씁니다(형식은 그 칸 머리말). 🔥 카드가 기존 주제와 이어지면 아래 3번 쌓기로, 새 질문이면 deep-topics 새 줄(⚡ + 🔥).
 3. **쌓기 — `inbox/research/deep-topics.md`:** 이야기마다
    - 기존 주제(표의 #)와 같은 질문으로 이어지면 → 파일 아래 `## 쌓인 단서` 에 `- <MM/DD> #<번호> ✅ 사실 한 줄 (출처 주소) · 💭 이름 — 한 마디 (출처)` 를 더하고, 표의 '왜 지금' 칸 끝에 날짜를 더합니다.
    - 새 질문이면 → 표에 새 줄(시간대 · 주제(질문) · 왜 지금 · 한국 계좌로 · 이름 있는 시각(양쪽) · 원본 영상 후보 · 엮임 · 상태 '쌓는 중').
@@ -27,7 +28,7 @@
 3-2. **시청자 질문 (2026-11-29 사용자: "유튜브 댓글을 확인허고 시청자들이 오해하거나 헷갈리는 점 의문점 등을 주제로 활용해줘", manual/09 §3-0-4):** `python -m ytflow viewer-q --search "<오늘 쌓은 주제 검색어>"`(주제가 여럿이면 `--search` 를 여러 번, 가장 많이 쌓인 주제 2~3개) → `inbox/viewer-questions/<오늘>.md`. 댓글을 🔀 오해 / 🌀 헷갈림 / ❓ 의문 / 기타로 나눠 `inbox/viewer-questions/ledger.md` 에 우리 말로 한 줄씩 적습니다(형식은 그 파일 머리말, 감정·조롱은 적지 않음, 작성자 없음). 이미 쌓던 주제의 빠진 고리면 그 주제의 `## 쌓인 단서` 에 `❓ 시청자 질문 — 한 줄` 로도 더하고, 크고 1차 출처로 답할 수 있으면 deep-topics 표에 새 줄(질문형)로 올립니다. 답은 1차 출처로 확인한 뒤에만 단정합니다.
 3-3. **이어 뻗기 (2026-11-29 사용자: "이전 영상들에서 나온 주제들이나 언급 이런걸 심층적으로 다뤄줘 … 자연스레 뻗어 갈 수 있도록", manual/09 §3-0-5):** 최근 7일 `projects/*-market-deep-*/02_script/hybrid.json` 가운데 `inbox/research/branches.md` 에 아직 없는 편을 읽습니다. 누군가 '중요·병목·모자람·지켜봐야'를 말하고 근거를 파지 않은 주장을, 지난 편과 다른 축(⚙️ 공학·물리 / 🏛️ 시장 구조·원리 / 📜 제도 / 🕰️ 역사 / 🔗 공급망)의 후보로 장부에 적습니다(형식은 장부 머리말). 오늘 확인한 소식이 장부의 후보에 숫자·발언을 붙이면 그 후보에 날짜와 한 줄을 더합니다.
 4. 영상 신호 점검(§1-2 의 2-2)·월요일 태그 조사(2-3)·SAVE·뉴스레터 단서(§1-1)는 그대로 합니다.
-5. 커밋: `projects/<YYYYMMDD>-market-daily/01_research/`·`inbox/research/deep-topics.md`·`inbox/research/topic-map.md`·`inbox/signals/log.md`·`inbox/insights/`·`inbox/viewer-questions/ledger.md`·`inbox/research/branches.md` 만. **렌더·yt-pack·yt-publish 를 하지 않습니다.**
+5. 커밋: `projects/<YYYYMMDD>-market-daily/01_research/`·`inbox/research/deep-topics.md`·`inbox/research/topic-map.md`·`inbox/desk/`·`inbox/signals/log.md`·`inbox/insights/`·`inbox/viewer-questions/ledger.md`·`inbox/research/branches.md` 만. **렌더·yt-pack·yt-publish 를 하지 않습니다.**
 6. 보고(LOCAL_RESULT.md) 첫 줄: `시장 <날짜>: 쌓음 — <주제 n개에 더함, 새 주제 m개>`. 그 아래 가장 많이 쌓인 주제 3개(번호·질문·쌓인 날 수)와 인사이트 ① 영상 후보 상위 2개(주제 질문·누가) — 감시 작업이 다음 차례에 읽습니다.
 
 7. **분석 영상 후보 넘기기 (2026-11-26 사용자: "인사이트 수집기를 바탕으로 오늘 아침 작업으로 분석영상 제작해주세요. 업로드는 바로하지 말고 예약으로 하세요"):** 이 단계 다음에 판단 → 제작 → 검수·예약 단계가 이어집니다(심층 감시와 같은 지시문). 작업 폴더 맨 위에 `DEEP_SCAN.md`(git 에 넣지 않음)를 `deep-watch-scan.md` §2 형식으로 씁니다 — 후보는 `inbox/insights/<오늘>.md` 의 ① 영상 후보와 `inbox/research/branches.md` 의 이어 뻗기 후보(종류 `이어뻗기형`, 원본 = 지난 편의 그 사람 발언), ② 경로가 market 인 높은 순 상위, `deep-topics.md` 의 쌓인 주제에서 강한 순서로 최대 5개, 종류는 `인사이트형`. 후보마다 '결론을 말하는 이름 있는 사람 · 그 결론 원문(영상 ?t=초) · 주 시청자 니즈(내 종목·언제까지)'를 적습니다. 최근 14일 `projects/*-market-deep-*` 와 같은 질문은 뺍니다. 평일·토요일엔 `ROUTINE_STOP` 을 만들지 않습니다. LOCAL_RESULT.md 셋째 줄에 '분석 후보: <가장 강한 후보>'.

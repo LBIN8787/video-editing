@@ -355,6 +355,8 @@ def main(argv: list[str] | None = None) -> None:
     ins.add_argument("--extract", type=int, default=None, help="자막까지 열어 판단을 뽑을 후보 수 (기본: config 의 extract_top)")
     ins.add_argument("--mark", nargs=2, metavar=("영상id", "상태"), help="made|skip|watch")
     ins.add_argument("--our", default="", help="--mark made 와 함께: 우리 유튜브 영상 id (공개→업로드 걸린 날 기록)")
+    dk = sub.add_parser("desk", help="데스크 블로터: 월가 데스크처럼 스쿼크·셀사이드 콜·당국 원문·일정을 층별로 모아 한 장 → inbox/desk/<날짜>.md (docs/83)")
+    dk.add_argument("--day", default="", help="YYYY-MM-DD (기본: 오늘 KST)")
     tm = sub.add_parser("topic-map", help="후보 주제 시간대 지도: deep-topics 표의 ⚡긴급/🌐거시·엮임을 점검 → inbox/research/topic-map.md (manual/09 §0-00)")
     tm.add_argument("--check", action="store_true", help="파일을 쓰지 않고 점검만 (문제가 있으면 종료 코드 1)")
     rd = sub.add_parser("radar", help="원본 레이더: 이름 있는 사람의 원본 영상(원본형 2~9일)·큰 날(사건형 ±3%) 추적 → inbox/radar/<날짜>.md (docs/63)")
@@ -730,6 +732,9 @@ def main(argv: list[str] | None = None) -> None:
             insights.mark(a.mark[0], a.mark[1], a.our)
         else:
             insights.run(a.extract, not a.no_llm)
+    elif a.cmd == "desk":
+        from .stages import desk
+        raise SystemExit(desk.run(a.day))
     elif a.cmd == "topic-map":
         from .stages import topicmap
         raise SystemExit(topicmap.run(write=not a.check, strict=a.check))
