@@ -7,7 +7,7 @@
 # 낡은 쪽이 분명하면(더 새 버전·날짜의 매뉴얼 규칙이 대체) 바로 고치고 resolved 로 적습니다. 사용자 원문(feedback·reviews·인용)은 고치지 않습니다.
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 last_sweep: '2026-11-27'
-last_commit: d5ba36808898c8b59a2b0c696bfba4150dab789f
+last_commit: 2a9ebfd646199552de9c9fd1953d561468f40d37
 items:
 - id: c-20261120-01
   found: '2026-11-20'
@@ -992,4 +992,17 @@ items:
   current: b
   why: 정기 검토 2026-11-30 모순 점검(변경분) — 11-30 누아르→사진 표지·tint 없음 결정이 09·16·19 에만 들어가고 05·03 은 옛 값. 렌더러도 시장 편 tint→grid (hybrid.py 1321)
   fix: 05 market 줄을 사진 표지로, tint 줄에 '시장 채널은 쓰지 않음', 03:23 을 사진 표지로 (범위만 적음)
+  status: resolved
+- id: c-20261201-01
+  found: '2026-12-01'
+  topic: 시장 장 표지 — 09 §6·이야기 장면표에 남은 옛 기본값
+  a:
+    file: manual/09-market-daily.md §6 '기본 팩 slate' 줄 · 이야기 1~3 장면표
+    text: 장 표지는 대시보드 ↔ 듀오톤 사진 돌려 쓰기
+  b:
+    file: manual/19-market-base.md §3 4번 · manual/09-market-daily.md §5-00-1 8번 · manual/05 §0-7 market 줄
+    text: 시장 장 표지 = 사진 표지 (2026-11-30 사용자)
+  current: b
+  why: 정기 검토 2026-12-01 모순 점검(변경분) — c-20261130-01 과 같은 결정이 09 의 두 곳에 남음
+  fix: 09 §6 줄과 이야기 장면표를 사진 표지로 (c-20261130-01 과 같은 표현)
   status: resolved
