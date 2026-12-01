@@ -176,3 +176,13 @@
 | 토스트 | 식당 POS·운영 | 2025년 매출 약 82% 가 결제(핀테크), 구독은 약 15% (StockAnalysis 표로 계산) | 어디에도 안 맞음 — 돈의 흐름(결제)에 올라탄 칸이 없음 |
 | 아틀라시안 | 지라·컨플루언스(팀 업무·문서 협업) | 사용자 수 | ① 과 ② 사이 — 애매 |
 - 판단: 세 칸은 '이 영상에 나온 회사들'을 읽는 틀로는 쓸 수 있으나 소프트웨어 전체 분류는 아님. 빠진 축 둘 — ⓐ 수평(누구나) vs 수직(업종 전용), ⓑ 돈 받는 방식(사람 수 / 쓴 양 / 사업 규모 / 결제 수수료). 분석가·VC 글은 수직 소프트웨어가 수평보다 버틴다는 쪽과 수직도 약해진다는 쪽으로 갈림(대부분 이해관계 있는 출처).
+
+## 나델라 발언 최종 점검 (2026-12-01 ⑥, 사용자 요청 — 왜곡·의도·생각 변화)
+| # | 사실 | 날짜 | 출처 | 상태 |
+|---|---|---|---|---|
+| F40 | BG2 해당 구간 원문 앞머리: "SaaS applications or biz apps, so let me just speak of our own Dynamics thing … The approach at least we are taking is, I think the notion that business applications exist, that's probably where they'll all collapse in the agent era" — 자기 회사(다이내믹스)의 접근으로 말을 꺼냄, '아마(probably)' | 2024-12-12 | Bg2 Pod 원본 · 04_assets/footage/nadella_collapse.words.json | ✅ 원본 — 영상 원본 구간은 'The approach … is' 앞머리를 잘라 냄 |
+| F41 | 나델라는 'SaaS 는 죽었다'는 말을 하지 않음 — 매체 제목이 과장했다는 지적 다수 | 2025-01~ | Salesforce Ben · Life with Ken 등 | ☑️ — 영상은 'SaaS 종말'을 나델라 말로 쓰지 않음(그 말은 2월 매체·베니오프) |
+| F42 | 나델라(FY26 2분기 콜): 고객이 에이전트를 "systems of record and operational data …"에 연결 | 2026-01-28 | Microsoft IR 공식 녹취(TranscriptQandAFY26q2) | ✅ 1차 |
+| F43 | 나델라(FY26 3분기 콜): "When it comes to biz apps, we are seeing a new pattern emerge as customers shift from the traditional seat model to seats plus consumption." · "any per-user business of ours, whether it's productivity, coding, security, will become a per-user and usage business" · "seat-based pricing is just entitlement to some consumption" · 에이미 후드: 다이내믹스 예약 성장이 좌석 vs 좌석+사용량 사이 갱신 약화로 영향 | 2026-04-29 | Microsoft IR 공식 녹취(TranscriptQandAFY26Q3) | ✅ 1차 |
+| F44 | 스트래테커리 인터뷰(2026): 소프트웨어는 살아 있되 에이전트 시대에 맞게 다시 설계해야, 데이터·로직·화면을 한 구독에 묶는 전통 SaaS 는 끝나 감 (요약 보도) | 2026 | stratechery.com (유료) · 요약 기사 | ☑️ 2차 |
+- 판단: 생각이 뒤집힌 것은 아님. 2024 '앱 층은 무너지고 뒤쪽도 갈아 끼운다' → 2026 '좌석 → 좌석+사용량으로 요금이 바뀌고, 에이전트는 기록 시스템에 연결' — 말의 무게가 '무너진다'에서 '사업 모델이 바뀐다'로 옮겨 감. 영상의 가설(해자가 좌석에서 사용량으로 이사)과 같은 방향. 영상은 2024 발언을 '2년 전'으로 표시하고 결에서 2026 NYT 발언을 붙였으나, 2026 실적 콜 발언(F43)이 빠져 있어 그의 지금 생각이 덜 보임.
