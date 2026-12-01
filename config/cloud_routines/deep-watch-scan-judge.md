@@ -20,7 +20,7 @@ Agent 도구로 **model `opus`** 하위 에이전트 하나를 띄워 맡깁니�
 - 하위 에이전트가 `DEEP_WATCH.json` 을 썼으면, 그 내용에 `"status": "pending"`, `"judged_at": "<YYYY-MM-DD HH:MM KST>"`, `"judged_by": "cloud"` 를 더해 **`inbox/deep-watch/queue/<YYYYMMDD-HHMM>-<project>.json`** 으로 옮깁니다(같은 project 의 일감이 queue·done 에 이미 있거나 `projects/<project>` 가 main 에 있으면 올리지 않고 log 에 '이미 있음').
 
 ## 3. 올리기
-- 바뀐 것만 커밋: `inbox/deep-watch/`, 그리고 훑기가 바꾼 `inbox/radar/`·`inbox/insights/`·`inbox/research/deep-topics.md`. 메시지 `심층 감시(클라우드) <HH:MM>: <없음|안 만듦|지켜봄|일감 올림 — project>`. main 으로 push(거부되면 `git pull --rebase origin main` 후 다시, 네트워크 오류는 최대 4번 재시도). `DEEP_SCAN.md`·`DEEP_WATCH.json` 은 커밋하지 않습니다.
+- 바뀐 것만 커밋: `inbox/deep-watch/`, 그리고 훑기가 바꾼 `inbox/radar/`·`inbox/insights/`·`inbox/research/deep-topics.md`·`inbox/research/topic-map.md`. 메시지 `심층 감시(클라우드) <HH:MM>: <없음|안 만듦|지켜봄|일감 올림 — project>`. main 으로 push(거부되면 `git pull --rebase origin main` 후 다시, 네트워크 오류는 최대 4번 재시도). `DEEP_SCAN.md`·`DEEP_WATCH.json` 은 커밋하지 않습니다.
 
 ## 4. 끝 보고 (한 줄, 한국어)
 - 일감을 올렸으면: `🛰️ 심층 일감: <질문> (<kind>, 마감 <deadline>) — PC 가 다음 차례에 제작`

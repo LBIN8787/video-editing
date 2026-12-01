@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-01T11:05:24",
- "source_hash": "f12616bad664",
+ "generated": "2026-12-01T12:08:31",
+ "source_hash": "73e639ba6ef0",
  "audit": {
   "date": "2026-11-30T13:25",
   "counts": {
@@ -823,8 +823,8 @@
   ]
  },
  "stats": {
-  "manual_version": 174,
-  "versions": 174,
+  "manual_version": 175,
+  "versions": 175,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
@@ -834,7 +834,7 @@
   "sections": 314,
   "must": 30,
   "auto": 41,
-  "intents": 497,
+  "intents": 498,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
@@ -1252,6 +1252,12 @@
      "text": "7. **같은 화풍, 다른 연출.** 종이 배경의 인용문·지도·통계·챕터가 같은 모양으로 되풀이되지 않게, 자료의 역할에 따라 연출을 고릅니다(신문 원문은 해당 부분을 따라 읽기, 확산은 이동 경로가 변하는 지도, 두 도시 비교는 조치 날짜와 사망률을 같은 시간축에). 한 화풍을 편 전체에 쓰는 것은 괜찮습니다 — '한 스타일 40% 초과 실패' 같은 비율"
     },
     {
+     "section": "sec:09§0-00",
+     "theme": "variety",
+     "pol": "-",
+     "text": "- 넘치면: 모든 긴급에 거시를 억지로 붙여 소식과 상관없는 강의가 된다 → 이어지는 거시가 없으면 `없음(단독)`으로 두고 쌓기만. 모자라면: 긴급이 기한을 넘겨 쌓이기만 하거나, 고리가 걸린 거시를 두고 고리 없는 주제를 만든다 → 감시·판단은 지도 ②의 '지금 걸린 고리'부터 본다. 기한이 지난 긴급은 이어 갈 질문이 남았으면 🌐거시로 내리고, 아니면"
+    },
+    {
      "section": "sec:09§6",
      "theme": "variety",
      "pol": "-",
@@ -1262,12 +1268,6 @@
      "theme": "variety",
      "pol": "-",
      "text": "- **썸네일 후보는 서로 다른 스타일로 (작업 기준, 2026-11-22 사용자: \"저 b썸네일 스타일은 더 사용하지 마시고 썸네일도 여러 각기다른 스타일을 제시하세요\")** — 왜: 같은 배치에 사진만 바꾼 후보는 '테스트 및 비교'에서 배울 것이 없고, 고르는 사람에게도 차이가 안 보인다. 후보 3~4장은 배치부터 다르게: 사진형(`photo`, 어두"
-    },
-    {
-     "section": "sec:09§7-1",
-     "theme": "variety",
-     "pol": "-",
-     "text": "- **①-1 클릭을 부르는 말 — 공포·민감 키워드, 금리·연준, 핫한 인물·기업 (작업 기준, 2026-11-21 사용자: \"썸네일은 사람들이 보고 클릭할만한 핫한 키워드 민감한 키워드 이런걸 적어주세요 저는 블랙 ㅁㅁㅁ 등 공포감이 있는 핫한 키워드와 금리 연준 그리고 핫한 인물이나 기업사진 등이 핫한거같아서\"):** 큰 글씨에는 그날 실제로 쓰인 *"
     }
    ]
   }
@@ -5035,7 +5035,7 @@
    "tier_label": "영구 원칙"
   },
   {
-   "section": "sec:09§h713",
+   "section": "sec:09§h716",
    "text": "ElevenLabs 는 직접 API 로만 (MCP 생성 금지, 2026-11-22 사용자): 같은 문장(33자, Teo·eleven_v4)을 실측: 직접 API 15 크레딧(응답 헤더 Character-Cost) vs MCP creative_generate_speech 1테이크 33 크레딧·기본 2테이크 66 크레딧(estimate_only) — MCP 가 1테이크도 2.2배, 기본값이면 4.4배 (AGENTS 목소리 규칙, docs/08-voice.md).",
    "themes": [
     "sound"
@@ -5054,7 +5054,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:09§h713",
+   "section": "sec:09§h716",
    "text": "ElevenLabs 를 쓸 수 없는 날은 edge 초안으로 만들되 올리지 않는다 (v43, §2-1 — 공개본은 Teo). 크레딧이 모자라면 그날 편을 미루거나 voice-import 로 Teo 테이크를 만든다.",
    "themes": [],
    "absolute": false,
@@ -9024,7 +9024,7 @@
    "key": "09",
    "file": "manual/09-market-daily.md",
    "label": "09. 이어 읽는 시장 — 매일 운영 매뉴얼 (v19, 2026-11-13 · v36 인사이트·영상 소스 · v42 기술 분석·CEO 소식 2026-11-17)",
-   "lines": 733,
+   "lines": 736,
    "versions": [
     19,
     24,
@@ -9363,9 +9363,10 @@
     169,
     171,
     172,
-    173
+    173,
+    174
    ],
-   "last_version": 173
+   "last_version": 174
   },
   {
    "id": "doc:README",
@@ -11175,14 +11176,15 @@
    "label": "매일 브리핑 영상은 그만 만든다 — 매일은 주제를 쌓고, 쌓이면 분석 한 편 (작업 기준, 2026-11-25 사용자: \"앞으로 아예 일일브리핑을 삭제하고 일일브리핑에서 나온 주제 내용들을 바탕으로 분석글을 올리는 방향성은 어떠한가요? 사실 오선이라는 채널이 이를 이미 꽉 잡고있고 조회수도 너무 저조한 것 같아서요\" · \"그래서 제가 매일 분석하는게 아니라 분석할 만큼 분석이나 주제가 쌓이면 제작하라고 이전에 제시한거기도 해요\")",
    "title": "0-00. 매일 브리핑 영상은 그만 만든다 — 매일은 주제를 쌓고, 쌓이면 분석 한 편 (작업 기준, 2026-11-25 사용자: \"앞으로 아예 일일브리핑을 삭제하고 일일브리핑에서 나온 주제 내용들을 바탕으로 분석글을 올리는 방향성은 어떠한가요? 사실 오선이라는 채널이 이를 이미 꽉 잡고있고 조회수도 너무 저조한 것 같아서요\" · \"그래서 제가 매일 분석하는게 아니라 분석할 만큼 분석이나 주제가 쌓이면 제작하라고 이전에 제시한거기도 해요\")",
    "line": 8,
-   "end": 24,
+   "end": 27,
    "tag_version": null,
    "versions": [
     132,
     133,
-    141
+    141,
+    175
    ],
-   "last_version": 141
+   "last_version": 175
   },
   {
    "id": "sec:09§0",
@@ -11192,8 +11194,8 @@
    "level": 2,
    "label": "한 줄 정의",
    "title": "0. 한 줄 정의",
-   "line": 25,
-   "end": 47,
+   "line": 28,
+   "end": 50,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11206,8 +11208,8 @@
    "level": 2,
    "label": "하루 시간표 (평일, 한국 시간)",
    "title": "1. 하루 시간표 (평일, 한국 시간)",
-   "line": 48,
-   "end": 69,
+   "line": 51,
+   "end": 72,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11220,8 +11222,8 @@
    "level": 2,
    "label": "아침은 가벼운 브리핑, 심층은 따로 — 소재가 생길 때",
    "title": "2. 아침은 가벼운 브리핑, 심층은 따로 — 소재가 생길 때 (v76 2026-11-20 · 2026-11-24)",
-   "line": 70,
-   "end": 71,
+   "line": 73,
+   "end": 74,
    "tag_version": 76,
    "versions": [
     26,
@@ -11239,8 +11241,8 @@
    "level": 3,
    "label": "심층은 정해진 시각이 아니라 소재가 생길 때 (작업 기준, 2026-11-24 사용자: \"분석영상을 꼭 특정시간마다 업로드보다는 소재가 생기면 업로드 할 수 있도록 세팅 할 수 있나요? 이번에 그 소재마련으로 뭐 인터뷰나 발언이나 등등 이런거도 추가했던거로 아는데\")",
    "title": "2-00. 심층은 정해진 시각이 아니라 소재가 생길 때 (작업 기준, 2026-11-24 사용자: \"분석영상을 꼭 특정시간마다 업로드보다는 소재가 생기면 업로드 할 수 있도록 세팅 할 수 있나요? 이번에 그 소재마련으로 뭐 인터뷰나 발언이나 등등 이런거도 추가했던거로 아는데\")",
-   "line": 72,
-   "end": 94,
+   "line": 75,
+   "end": 97,
    "tag_version": null,
    "versions": [
     123,
@@ -11260,8 +11262,8 @@
    "level": 3,
    "label": "브리핑과 심층은 다른 영상이다 (작업 기준, 2026-11-21 사용자: \"인사이트에 대해서 여러가지를 인사이트와 함께 근거를 뜯어보고 해석해야하는데 지금 영상은 브리핑과 크게 다를바 없어보여요 심층분석이라기엔 브리핑과 별 차이점이없다\")",
    "title": "2-0. 브리핑과 심층은 다른 영상이다 (작업 기준, 2026-11-21 사용자: \"인사이트에 대해서 여러가지를 인사이트와 함께 근거를 뜯어보고 해석해야하는데 지금 영상은 브리핑과 크게 다를바 없어보여요 심층분석이라기엔 브리핑과 별 차이점이없다\")",
-   "line": 95,
-   "end": 130,
+   "line": 98,
+   "end": 133,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11279,8 +11281,8 @@
    "level": 3,
    "label": "하루 여러 편 — 상한 없음",
    "title": "2-1. 하루 여러 편 — 상한 없음 (v39, 2026-11-17 사용자)",
-   "line": 131,
-   "end": 147,
+   "line": 134,
+   "end": 150,
    "tag_version": 39,
    "versions": [
     39
@@ -11298,8 +11300,8 @@
    "level": 3,
    "label": "기술 분석·기술의 미래 전망",
    "title": "2-2. 기술 분석·기술의 미래 전망 (v42, 2026-11-17 사용자)",
-   "line": 148,
-   "end": 189,
+   "line": 151,
+   "end": 192,
    "tag_version": 42,
    "versions": [
     42
@@ -11314,8 +11316,8 @@
    "level": 2,
    "label": "조사 — 원인은 1차 출처로",
    "title": "3. 조사 — 원인은 1차 출처로",
-   "line": 190,
-   "end": 190,
+   "line": 193,
+   "end": 193,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11328,8 +11330,8 @@
    "level": 3,
    "label": "SAVE(오선) 소식은 기본으로 확인 (2026-11-14 사용자 요청)",
    "title": "3-0. SAVE(오선) 소식은 기본으로 확인 (2026-11-14 사용자 요청)",
-   "line": 191,
-   "end": 200,
+   "line": 194,
+   "end": 203,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11342,8 +11344,8 @@
    "level": 3,
    "label": "뉴스레터 화제도 같은 '단서' 자리 (2026-11-16 사용자 승인, docs/36)",
    "title": "3-0-1. 뉴스레터 화제도 같은 '단서' 자리 (2026-11-16 사용자 승인, docs/36)",
-   "line": 201,
-   "end": 206,
+   "line": 204,
+   "end": 209,
    "tag_version": null,
    "versions": [
     35
@@ -11358,8 +11360,8 @@
    "level": 3,
    "label": "원본 레이더 — 사람의 말·큰 날을 매일 추적 (작업 기준, 2026-11-23 사용자: \"우리도 사람의 말이나 사건형 원본형처럼 이를 추적할 수 있었으면 해요\", docs/63)",
    "title": "3-0-2. 원본 레이더 — 사람의 말·큰 날을 매일 추적 (작업 기준, 2026-11-23 사용자: \"우리도 사람의 말이나 사건형 원본형처럼 이를 추적할 수 있었으면 해요\", docs/63)",
-   "line": 207,
-   "end": 214,
+   "line": 210,
+   "end": 217,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11372,8 +11374,8 @@
    "level": 3,
    "label": "인사이트 수집 — 사람이 아니라 '판단'을 넓게 (작업 기준, 2026-11-26 사용자: \"다른 사람들의 인사이트 유명 기술자 실리콘밸리의 기술 등등 … 기술 인사이트 시장 인사이트 등 말이죠 사람을 감시하기보다는 좀 더 폭넓게 다루고싶어요\", docs/70)",
    "title": "3-0-3. 인사이트 수집 — 사람이 아니라 '판단'을 넓게 (작업 기준, 2026-11-26 사용자: \"다른 사람들의 인사이트 유명 기술자 실리콘밸리의 기술 등등 … 기술 인사이트 시장 인사이트 등 말이죠 사람을 감시하기보다는 좀 더 폭넓게 다루고싶어요\", docs/70)",
-   "line": 215,
-   "end": 220,
+   "line": 218,
+   "end": 223,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11386,8 +11388,8 @@
    "level": 3,
    "label": "시청자 질문 — 댓글의 오해·헷갈림·의문을 주제로 (작업 기준, 2026-11-29 사용자: \"유튜브 댓글을 확인허고 시청자들이 오해하거나 헷갈리는 점 의문점 등을 주제로 활용해줘\")",
    "title": "3-0-4. 시청자 질문 — 댓글의 오해·헷갈림·의문을 주제로 (작업 기준, 2026-11-29 사용자: \"유튜브 댓글을 확인허고 시청자들이 오해하거나 헷갈리는 점 의문점 등을 주제로 활용해줘\")",
-   "line": 221,
-   "end": 229,
+   "line": 224,
+   "end": 232,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11403,8 +11405,8 @@
    "level": 3,
    "label": "이어 뻗기 — 지난 영상의 언급을 다른 축으로 깊게 (작업 기준, 2026-11-29 사용자: \"이전 영상들에서 나온 주제들이나 언급 이런걸 심층적으로 다뤄줘. 마벨에서 광학에 대해서 언급했고 광학 중요하다 필요하다 이랬으면 그 근거를 심층적으로 다룬다거나, ceo들이 메모리 중요하다 메모리 수요 엄청나다 그랬으면 이번엔 그 근거를 심층적으로 재무재표 숫자 논리가 아니라 공학적으로 다른 축에서 바라본다거나, 채권시장도 채권시장을 지켜봐야한다 채권쪽에서 이랬다 하는데 그 시장의 원리나 구조를 다룬다거나, 자연스레 뻗어 갈 수 있도록 말이죠\")",
    "title": "3-0-5. 이어 뻗기 — 지난 영상의 언급을 다른 축으로 깊게 (작업 기준, 2026-11-29 사용자: \"이전 영상들에서 나온 주제들이나 언급 이런걸 심층적으로 다뤄줘. 마벨에서 광학에 대해서 언급했고 광학 중요하다 필요하다 이랬으면 그 근거를 심층적으로 다룬다거나, ceo들이 메모리 중요하다 메모리 수요 엄청나다 그랬으면 이번엔 그 근거를 심층적으로 재무재표 숫자 논리가 아니라 공학적으로 다른 축에서 바라본다거나, 채권시장도 채권시장을 지켜봐야한다 채권쪽에서 이랬다 하는데 그 시장의 원리나 구조를 다룬다거나, 자연스레 뻗어 갈 수 있도록 말이죠\")",
-   "line": 230,
-   "end": 249,
+   "line": 233,
+   "end": 252,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11423,8 +11425,8 @@
    "level": 3,
    "label": "원인 종류별 어디서 확인하나",
    "title": "3-1. 원인 종류별 어디서 확인하나",
-   "line": 250,
-   "end": 261,
+   "line": 253,
+   "end": 264,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11437,8 +11439,8 @@
    "level": 3,
    "label": "팩트시트 쓰는 법 (`01_research/factsheet.md`)",
    "title": "3-2. 팩트시트 쓰는 법 (`01_research/factsheet.md`)",
-   "line": 262,
-   "end": 267,
+   "line": 265,
+   "end": 270,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11451,8 +11453,8 @@
    "level": 3,
    "label": "데이터 함정 (실제로 겪은 것)",
    "title": "3-3. 데이터 함정 (실제로 겪은 것)",
-   "line": 268,
-   "end": 276,
+   "line": 271,
+   "end": 279,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11465,8 +11467,8 @@
    "level": 3,
    "label": "사람·매체의 인사이트 — 사실과 나눠서, 넉넉하게",
    "title": "3-4. 사람·매체의 인사이트 — 사실과 나눠서, 넉넉하게 (v36, 2026-11-17 사용자 요청)",
-   "line": 277,
-   "end": 319,
+   "line": 280,
+   "end": 322,
    "tag_version": 36,
    "versions": [
     36,
@@ -11492,8 +11494,8 @@
    "level": 3,
    "label": "매체·인물의 인터뷰·방송을 영상 소스로",
    "title": "3-5. 매체·인물의 인터뷰·방송을 영상 소스로 (v36, 2026-11-17 사용자 요청)",
-   "line": 320,
-   "end": 357,
+   "line": 323,
+   "end": 360,
    "tag_version": 36,
    "versions": [
     36
@@ -11513,8 +11515,8 @@
    "level": 3,
    "label": "시간대 착각 방지 (영구 원칙, 2026-11-22 사용자: \"특히나 시장같은 경우는 시간대를 착각 할 수도 있는데 이런 경우가 없도록 하세요\")",
    "title": "3-6. 시간대 착각 방지 (영구 원칙, 2026-11-22 사용자: \"특히나 시장같은 경우는 시간대를 착각 할 수도 있는데 이런 경우가 없도록 하세요\")",
-   "line": 358,
-   "end": 367,
+   "line": 361,
+   "end": 370,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11527,8 +11529,8 @@
    "level": 2,
    "label": "대본 — 브리핑 (시간 기준 없음 — 아래 구성요소를 모두 채움, README §2-4)",
    "title": "4. 대본 — 브리핑 (시간 기준 없음 — 아래 구성요소를 모두 채움, README §2-4)",
-   "line": 368,
-   "end": 385,
+   "line": 371,
+   "end": 388,
    "tag_version": null,
    "versions": [
     34
@@ -11558,8 +11560,8 @@
    "level": 2,
    "label": "대본 — 심층 (시간 기준 없음 — 구성요소를 모두 채우고 길이는 자료·인사이트의 양이 정함)",
    "title": "5. 대본 — 심층 (시간 기준 없음 — 구성요소를 모두 채우고 길이는 자료·인사이트의 양이 정함)",
-   "line": 386,
-   "end": 388,
+   "line": 389,
+   "end": 391,
    "tag_version": null,
    "versions": [
     26,
@@ -11575,8 +11577,8 @@
    "level": 3,
    "label": "분석 영상의 기본 구성 = 드러켄밀러 편 틀 — 인터뷰 원본 + 그 사람의 인사이트를 해설 (작업 기준, 2026-11-26 사용자: \"앞으로 영상의 구성을 드러켄밀러 편처럼 구성해주세요 편집스타일은 이번 보강을 곁들이고 분석영상 자체의 구성을 말하는 것 입니다. 인터뷰와 그 영상소스 그리고 그 사람의 인사이트를 분석하거 해설하는 느낌으로 말이죠\")",
    "title": "5-00. 분석 영상의 기본 구성 = 드러켄밀러 편 틀 — 인터뷰 원본 + 그 사람의 인사이트를 해설 (작업 기준, 2026-11-26 사용자: \"앞으로 영상의 구성을 드러켄밀러 편처럼 구성해주세요 편집스타일은 이번 보강을 곁들이고 분석영상 자체의 구성을 말하는 것 입니다. 인터뷰와 그 영상소스 그리고 그 사람의 인사이트를 분석하거 해설하는 느낌으로 말이죠\")",
-   "line": 389,
-   "end": 488,
+   "line": 392,
+   "end": 491,
    "tag_version": null,
    "versions": [
     136,
@@ -11597,8 +11599,8 @@
    "level": 3,
    "label": "인터뷰 중심 분석 영상 만드는 순서 — 견본: 다모다란 편 2판 (작업 기준, 2026-11-27 사용자: \"이 영상을 만든대로 메뉴얼 작성하세요\")",
    "title": "5-00-1. 인터뷰 중심 분석 영상 만드는 순서 — 견본: 다모다란 편 2판 (작업 기준, 2026-11-27 사용자: \"이 영상을 만든대로 메뉴얼 작성하세요\")",
-   "line": 489,
-   "end": 519,
+   "line": 492,
+   "end": 522,
    "tag_version": null,
    "versions": [
     147
@@ -11621,8 +11623,8 @@
    "level": 3,
    "label": "원리에서 결론이 따라 나오게 — 외우게 하지 않는다 (작업 기준, 2026-11-22 사용자)",
    "title": "5-0. 원리에서 결론이 따라 나오게 — 외우게 하지 않는다 (작업 기준, 2026-11-22 사용자)",
-   "line": 520,
-   "end": 528,
+   "line": 523,
+   "end": 531,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -11638,8 +11640,8 @@
    "level": 3,
    "label": "만약에 검수 — 빠진 변수·다른 경우·숨은 가정 (작업 기준, 2026-11-22 사용자: \"제가 매번 만략에 만약에 등 경우의수나 다른 변수요인 등을 찾듯이 시장 대본을 구성 할 때는 이점을 항상 고려하고 검수해주세요. 특히나 심층분석은 이게 중요합니다. 사소한 디테일이나 빼먹은 요인 if가정 말이죠\")",
    "title": "5-0-1. 만약에 검수 — 빠진 변수·다른 경우·숨은 가정 (작업 기준, 2026-11-22 사용자: \"제가 매번 만략에 만약에 등 경우의수나 다른 변수요인 등을 찾듯이 시장 대본을 구성 할 때는 이점을 항상 고려하고 검수해주세요. 특히나 심층분석은 이게 중요합니다. 사소한 디테일이나 빼먹은 요인 if가정 말이죠\")",
-   "line": 529,
-   "end": 544,
+   "line": 532,
+   "end": 547,
    "tag_version": null,
    "versions": [
     96
@@ -11654,8 +11656,8 @@
    "level": 3,
    "label": "큰 주제는 1부(개념)·2부(인사이트)로 (작업 기준, 2026-11-22 사용자: \"2부로 만들어도 되니까 이 메모리호황을 보는 인사이트와 그 인터뷰내용과 명확한 논리근거 그 반대근거 등등 여러 인사이트로 확장해주세요\" · \"즉 지금은 약간 개념설명이고 이 개념을 바탕으로 진짜 인사이트와 각각의 근거까지 이어가자 입니다\" · \"이런 심층분석은 이 주제에 대한 다른 사람들의 인사이트 여러 인사이트로 볼 수 있어야 합니다. 그리고 가능한 이 발언이 담긴 영상소스를 넣어달라 했구요\")",
    "title": "5-0-2. 큰 주제는 1부(개념)·2부(인사이트)로 (작업 기준, 2026-11-22 사용자: \"2부로 만들어도 되니까 이 메모리호황을 보는 인사이트와 그 인터뷰내용과 명확한 논리근거 그 반대근거 등등 여러 인사이트로 확장해주세요\" · \"즉 지금은 약간 개념설명이고 이 개념을 바탕으로 진짜 인사이트와 각각의 근거까지 이어가자 입니다\" · \"이런 심층분석은 이 주제에 대한 다른 사람들의 인사이트 여러 인사이트로 볼 수 있어야 합니다. 그리고 가능한 이 발언이 담긴 영상소스를 넣어달라 했구요\")",
-   "line": 545,
-   "end": 553,
+   "line": 548,
+   "end": 556,
    "tag_version": null,
    "versions": [
     114
@@ -11670,8 +11672,8 @@
    "level": 3,
    "label": "나열하지 말고 풀어서 — 설명은 움직이는 장면으로",
    "title": "5-1. 나열하지 말고 풀어서 — 설명은 움직이는 장면으로 (v63, 2026-11-20)",
-   "line": 554,
-   "end": 588,
+   "line": 557,
+   "end": 591,
    "tag_version": 63,
    "versions": [
     63,
@@ -11704,8 +11706,8 @@
    "level": 2,
    "label": "화면 문법 (시장 카테고리 개성, `05 §0-7`)",
    "title": "6. 화면 문법 (시장 카테고리 개성, `05 §0-7`)",
-   "line": 589,
-   "end": 612,
+   "line": 592,
+   "end": 615,
    "tag_version": null,
    "versions": [
     27,
@@ -11740,8 +11742,8 @@
    "level": 2,
    "label": "제목·썸네일 (`prompts/thumbnail.md` + 시장판)",
    "title": "7. 제목·썸네일 (`prompts/thumbnail.md` + 시장판)",
-   "line": 613,
-   "end": 622,
+   "line": 616,
+   "end": 625,
    "tag_version": null,
    "versions": [
     27
@@ -11761,8 +11763,8 @@
    "level": 3,
    "label": "썸네일 방식 (2026-11-19 사용자: \"앞으로 썸네일 생성 전에 어떤 키워드가 핫한지 바탕으로 작성해줘 제목도\" · \"썸네일 방식 커밋하세요\")",
    "title": "7-1. 썸네일 방식 (2026-11-19 사용자: \"앞으로 썸네일 생성 전에 어떤 키워드가 핫한지 바탕으로 작성해줘 제목도\" · \"썸네일 방식 커밋하세요\")",
-   "line": 623,
-   "end": 658,
+   "line": 626,
+   "end": 661,
    "tag_version": null,
    "versions": [
     51,
@@ -11784,8 +11786,8 @@
    "level": 2,
    "label": "렌더 전 점검",
    "title": "8. 렌더 전 점검",
-   "line": 659,
-   "end": 661,
+   "line": 662,
+   "end": 664,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11798,8 +11800,8 @@
    "level": 2,
    "label": "렌더 뒤 확인 (사람 눈 — 빠뜨리지 않기)",
    "title": "9. 렌더 뒤 확인 (사람 눈 — 빠뜨리지 않기)",
-   "line": 662,
-   "end": 669,
+   "line": 665,
+   "end": 672,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11812,8 +11814,8 @@
    "level": 3,
    "label": "업로드 전 종합 검수 — 통과해야 올린다 (작업 기준, 2026-11-21 사용자: \"업로드 하기 전 항상 글씨겹침 그래픽끼리 겹침 자막밀림 자막과 나레이션 싱크 화면과 자막이 일치하는지 등 종합적으로 검수하세요 이는 메뉴얼에 반영하세요\")",
    "title": "9-1. 업로드 전 종합 검수 — 통과해야 올린다 (작업 기준, 2026-11-21 사용자: \"업로드 하기 전 항상 글씨겹침 그래픽끼리 겹침 자막밀림 자막과 나레이션 싱크 화면과 자막이 일치하는지 등 종합적으로 검수하세요 이는 메뉴얼에 반영하세요\")",
-   "line": 670,
-   "end": 677,
+   "line": 673,
+   "end": 680,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11826,8 +11828,8 @@
    "level": 2,
    "label": "업로드 (자동: `yt-pack` → `upload` → `yt-publish`)",
    "title": "10. 업로드 (자동: `yt-pack` → `upload` → `yt-publish`)",
-   "line": 678,
-   "end": 690,
+   "line": 681,
+   "end": 693,
    "tag_version": null,
    "versions": [
     34
@@ -11842,8 +11844,8 @@
    "level": 2,
    "label": "기록·되돌아보기",
    "title": "11. 기록·되돌아보기",
-   "line": 691,
-   "end": 694,
+   "line": 694,
+   "end": 697,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11856,8 +11858,8 @@
    "level": 2,
    "label": "예외 대응",
    "title": "12. 예외 대응",
-   "line": 695,
-   "end": 704,
+   "line": 698,
+   "end": 707,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -11870,8 +11872,8 @@
    "level": 2,
    "label": "법·정책",
    "title": "13. 법·정책",
-   "line": 705,
-   "end": 712,
+   "line": 708,
+   "end": 715,
    "tag_version": null,
    "versions": [
     34
@@ -11879,43 +11881,43 @@
    "last_version": 34
   },
   {
-   "id": "sec:09§h713",
+   "id": "sec:09§h716",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h713",
+   "num": "h716",
    "level": 2,
    "label": "목소리 (2026-11-13 결정)",
    "title": "목소리 (2026-11-13 결정)",
-   "line": 713,
-   "end": 721,
+   "line": 716,
+   "end": 724,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:09§h722",
+   "id": "sec:09§h725",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h722",
+   "num": "h725",
    "level": 2,
    "label": "유튜브 올리기·관리 자동화 (2026-11-13, docs/24)",
    "title": "유튜브 올리기·관리 자동화 (2026-11-13, docs/24)",
-   "line": 722,
-   "end": 727,
+   "line": 725,
+   "end": 730,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:09§h728",
+   "id": "sec:09§h731",
    "kind": "section",
    "doc": "doc:09",
-   "num": "h728",
+   "num": "h731",
    "level": 2,
    "label": "요약 + 움직이는 그림 (2026-11-13 사용자 확정 방향, docs/25 §8)",
    "title": "요약 + 움직이는 그림 (2026-11-13 사용자 확정 방향, docs/25 §8)",
-   "line": 728,
-   "end": 733,
+   "line": 731,
+   "end": 736,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -22452,10 +22454,12 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "d9d7902d34b3692aa0f4bd7b945489e12aa3ad1e",
-    "subject": "매뉴얼 v171: 12-01 피드백 6건 — 가설 표기 재발·질문은 조사·업종 칸·두 축·신호 등록·대조 진위",
+    "sha": "904900d6296f4eca761ebaeb877b40222311d41e",
+    "subject": "매뉴얼 v171: 12-01 사용자 피드백 6건 공통 기준 (README §2-8 재발·§2-10 질문은 조사·§2-11 업종 칸·두 축·§2-12 신호 등록, 19 §1-2~1-4·§4-1·§6-3) + signal_watch AI 해자 편 신호 8개",
     "date": "2026-12-01",
-    "other_files": []
+    "other_files": [
+     "config/signal_watch.yaml"
+    ]
    }
   },
   {
@@ -22468,8 +22472,8 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "da6f9671033dbed881d3835552d3a690e8a72e2f",
-    "subject": "매뉴얼 v172: 문단 단위 근거→설명 (README §2-7-1), 데일 편 인지부하=숫자 바로잡음, 칸·원리는 설명 장면",
+    "sha": "037b82853f257c4bf796a83de6630f4c7342b8a1",
+    "subject": "매뉴얼 v172: 문단 단위 근거→설명 (README §2-7-1) — 근거 우선순위 발언>1차 자료 화면>숫자, 설명은 의문에만, 장면표 역할 칸, AI 해자 편 견본 · 데일 편 인지부하 원인=숫자 바로잡음",
     "date": "2026-12-01",
     "other_files": []
    }
@@ -22484,8 +22488,8 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "3dcedad4c0953bff5d0c84ffbe8caed6f72d220a",
-    "subject": "매뉴얼 v173: 질문은 검증이지 지시가 아니다 (README §2-10)",
+    "sha": "f48fabeebd85d5c4751d5ea1ce9fe7bc551ab2a4",
+    "subject": "매뉴얼 v173: 질문은 검증이지 지시가 아니다 (README §2-10) — 전제부터 확인, 맞으면 그대로, 근거가 가리키는 만큼만",
     "date": "2026-12-01",
     "other_files": []
    }
@@ -22498,7 +22502,25 @@
    "label": "v174",
    "summary": "사용자가 말하는 지식·인사이트는 참고 단서(README §2-10) — 1차 근거에 대 보고 우리가 판단, 영상 방향을 그 말에 맞춰 틀지 않음",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "9c0ac8e3ccf8c32ce2a9864dae03718eabafafbc",
+    "subject": "매뉴얼 v174: 사용자가 말하는 지식·인사이트는 참고 단서 — 방향을 그 말에 맞춰 틀지 않음 (README §2-10)",
+    "date": "2026-12-01",
+    "other_files": []
+   }
+  },
+  {
+   "id": "ver:175",
+   "kind": "version",
+   "v": 175,
+   "date": "2026-12-01",
+   "label": "v175",
+   "summary": "후보 주제 시간대 구분(⚡긴급/🌐거시)·엮임 점검 — 09 §0-00, topic-map",
+   "applied": [],
+   "themes": [
+    "depth"
+   ]
   },
   {
    "id": "rev:1",
@@ -24532,10 +24554,10 @@
    "src": "\"\"\"v36 인사이트 장면 표시 (2026-11-17 사용자: \"사실과 인사이트는 별개로 구분해야\") — 왼쪽 위 장 표시 아래.\"\"\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:622",
+   "id": "code:ytflow/stages/hybrid.py:615",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 622,
+   "line": 615,
    "versions": [
     18
    ],
@@ -24543,10 +24565,10 @@
    "src": "if sc.get(\"orig\"):   # v18 원문(영어) 한 줄 — 번역 아래, 카드 맨 아래 (어닝콜·발언 원본: 원문·번역 2단)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1177",
+   "id": "code:ytflow/stages/hybrid.py:1170",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1177,
+   "line": 1170,
    "versions": [
     24
    ],
@@ -24554,10 +24576,10 @@
    "src": "if spec.get(\"tts_rate\"):   # v24: 영상마다 말 빠르기 (다큐 내레이션은 차분하게, README §2-3·§2-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1273",
+   "id": "code:ytflow/stages/hybrid.py:1266",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1273,
+   "line": 1266,
    "versions": [
     24
    ],
@@ -24565,10 +24587,10 @@
    "src": "gap = sc.get(\"gap\", GAP)   # v24: 장면마다 문장 사이 쉼 (다큐 내레이션은 길게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1293",
+   "id": "code:ytflow/stages/hybrid.py:1286",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1293,
+   "line": 1286,
    "versions": [
     15
    ],
@@ -24576,10 +24598,10 @@
    "src": "from . import identity   # v15 카테고리 개성: 장 표지 모양·증거판·칠판 (brand 가 있을 때만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1304",
+   "id": "code:ytflow/stages/hybrid.py:1297",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1304,
+   "line": 1297,
    "versions": [
     27
    ],
@@ -24590,10 +24612,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1305",
+   "id": "code:ytflow/stages/hybrid.py:1298",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1305,
+   "line": 1298,
    "versions": [
     30
    ],
@@ -24604,10 +24626,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1306",
+   "id": "code:ytflow/stages/hybrid.py:1299",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1306,
+   "line": 1299,
    "versions": [
     31
    ],
@@ -24620,10 +24642,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1323",
+   "id": "code:ytflow/stages/hybrid.py:1316",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1323,
+   "line": 1316,
    "versions": [
     10
    ],
@@ -24631,10 +24653,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # v10: 장 표지는 그 장의 자료 사진을 깐 표지가 기본"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1353",
+   "id": "code:ytflow/stages/hybrid.py:1346",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1353,
+   "line": 1346,
    "versions": [
     34
    ],
@@ -24645,10 +24667,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1372",
+   "id": "code:ytflow/stages/hybrid.py:1364",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1372,
+   "line": 1364,
    "versions": [
     36
    ],
@@ -24656,10 +24678,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1390",
+   "id": "code:ytflow/stages/hybrid.py:1382",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1390,
+   "line": 1382,
    "versions": [
     10
    ],
@@ -24667,10 +24689,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1614",
+   "id": "code:ytflow/stages/hybrid.py:1606",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1614,
+   "line": 1606,
    "versions": [
     16
    ],
@@ -24678,10 +24700,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1624",
+   "id": "code:ytflow/stages/hybrid.py:1616",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1624,
+   "line": 1616,
    "versions": [
     15
    ],
@@ -24689,10 +24711,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1643",
+   "id": "code:ytflow/stages/hybrid.py:1635",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1643,
+   "line": 1635,
    "versions": [
     36
    ],
@@ -24700,10 +24722,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1755",
+   "id": "code:ytflow/stages/hybrid.py:1747",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1755,
+   "line": 1747,
    "versions": [
     12
    ],
@@ -24711,10 +24733,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1807",
+   "id": "code:ytflow/stages/hybrid.py:1799",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1807,
+   "line": 1799,
    "versions": [
     2
    ],
@@ -24726,10 +24748,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1825",
+   "id": "code:ytflow/stages/hybrid.py:1817",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1825,
+   "line": 1817,
    "versions": [
     22
    ],
@@ -26118,7 +26140,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1614",
+     "ref": "code:ytflow/stages/hybrid.py:1606",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26239,7 +26261,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1755",
+     "ref": "code:ytflow/stages/hybrid.py:1747",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26360,7 +26382,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1614",
+     "ref": "code:ytflow/stages/hybrid.py:1606",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26506,7 +26528,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1614",
+     "ref": "code:ytflow/stages/hybrid.py:1606",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26591,7 +26613,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1807",
+     "ref": "code:ytflow/stages/hybrid.py:1799",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26718,13 +26740,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1177",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1273",
+     "ref": "code:ytflow/stages/hybrid.py:1266",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -26781,7 +26803,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1825",
+     "ref": "code:ytflow/stages/hybrid.py:1817",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27198,13 +27220,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1177",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1273",
+     "ref": "code:ytflow/stages/hybrid.py:1266",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27295,13 +27317,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1177",
+     "ref": "code:ytflow/stages/hybrid.py:1170",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1273",
+     "ref": "code:ytflow/stages/hybrid.py:1266",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27393,7 +27415,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1304",
+     "ref": "code:ytflow/stages/hybrid.py:1297",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27449,7 +27471,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1305",
+     "ref": "code:ytflow/stages/hybrid.py:1298",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -27904,7 +27926,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1305",
+     "ref": "code:ytflow/stages/hybrid.py:1298",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28073,7 +28095,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1353",
+     "ref": "code:ytflow/stages/hybrid.py:1346",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28254,7 +28276,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1304",
+     "ref": "code:ytflow/stages/hybrid.py:1297",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28352,7 +28374,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1304",
+     "ref": "code:ytflow/stages/hybrid.py:1297",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28408,7 +28430,7 @@
      "kind": "manual"
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1306",
+     "ref": "code:ytflow/stages/hybrid.py:1299",
      "kind": "code"
     },
     {
@@ -28470,7 +28492,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1306",
+     "ref": "code:ytflow/stages/hybrid.py:1299",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -28726,7 +28748,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1353",
+     "ref": "code:ytflow/stages/hybrid.py:1346",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29007,7 +29029,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1353",
+     "ref": "code:ytflow/stages/hybrid.py:1346",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29668,13 +29690,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29789,13 +29811,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -29884,13 +29906,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -30532,13 +30554,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -32433,7 +32455,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1755",
+     "ref": "code:ytflow/stages/hybrid.py:1747",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -32888,7 +32910,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1755",
+     "ref": "code:ytflow/stages/hybrid.py:1747",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -34720,13 +34742,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35075,7 +35097,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1614",
+     "ref": "code:ytflow/stages/hybrid.py:1606",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -35371,13 +35393,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36106,13 +36128,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36201,13 +36223,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -36777,13 +36799,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -37082,7 +37104,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1807",
+     "ref": "code:ytflow/stages/hybrid.py:1799",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -37961,13 +37983,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38228,7 +38250,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:622",
+     "ref": "code:ytflow/stages/hybrid.py:615",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -38365,7 +38387,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:622",
+     "ref": "code:ytflow/stages/hybrid.py:615",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39084,7 +39106,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1807",
+     "ref": "code:ytflow/stages/hybrid.py:1799",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -39918,7 +39940,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:622",
+     "ref": "code:ytflow/stages/hybrid.py:615",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -40035,7 +40057,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1825",
+     "ref": "code:ytflow/stages/hybrid.py:1817",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -40179,7 +40201,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1353",
+     "ref": "code:ytflow/stages/hybrid.py:1346",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -41355,7 +41377,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1306",
+     "ref": "code:ytflow/stages/hybrid.py:1299",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -43243,13 +43265,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -43638,13 +43660,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -44196,13 +44218,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1372",
+     "ref": "code:ytflow/stages/hybrid.py:1364",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1643",
+     "ref": "code:ytflow/stages/hybrid.py:1635",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -46177,6 +46199,42 @@
    "annotated": false
   },
   {
+   "id": "intent:63817dee",
+   "kind": "intent",
+   "quote": "후보주제들을 시간대별로 즉 긴급한 후보주제 예시로 속보나 현재 보고서 보도들이랑 시간대에 덜 민감한 거시적인 주제를 구분하세요. 예시로 긴급한 후보주제를 바탕으로 거시적인 주제를 엮을 수도 있습니다 이 관계성을 체크 할 수 있도록 하세요",
+   "label": "후보주제들을 시간대별로 즉 긴급한 후보주제 예시로 속보나 현재 보고서 보도들이랑 시간대에 덜 민감한 거시적인",
+   "versions": [],
+   "date": "2026-12-01",
+   "sources": [
+    {
+     "ref": "sec:09§0-00",
+     "kind": "manual"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:63817dee"
+   ],
+   "themes": [
+    "background",
+    "depth"
+   ],
+   "ann_key": "intent:63817dee",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "sec:09§0-00",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:6aa6b133",
    "kind": "intent",
    "quote": "왜 대체되기 힘들다는건지 그 이유를 숫자가 아니라 논리라는 다른 축에서도 설명해주세요 현재는 숫자축 아직 숫자로는 아니다 밖에 없으니까요 단순히 대체대기 힘들다 그리고 그 이유는 숫자로 분류한다가 아니라 원리와 생태 논리로 설명해주세요",
@@ -47208,7 +47266,7 @@
    "code": [
     {
      "file": "ytflow/stages/explain.py",
-     "line": 223,
+     "line": 221,
      "src": "def s_afterline(D, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47262,7 +47320,7 @@
    "code": [
     {
      "file": "ytflow/stages/explain.py",
-     "line": 299,
+     "line": 297,
      "src": "def s_spread(D, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47316,7 +47374,7 @@
    "code": [
     {
      "file": "ytflow/stages/explain.py",
-     "line": 391,
+     "line": 389,
      "src": "def s_share(D, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47372,7 +47430,7 @@
    "code": [
     {
      "file": "ytflow/stages/explain.py",
-     "line": 558,
+     "line": 556,
      "src": "def s_board(D, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47431,7 +47489,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 244,
+     "line": 240,
      "src": "def s_footage(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47499,7 +47557,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 283,
+     "line": 279,
      "src": "def s_chart(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47557,7 +47615,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 344,
+     "line": 340,
      "src": "def s_versus(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47630,7 +47688,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 371,
+     "line": 364,
      "src": "def s_chapter(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47684,7 +47742,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 494,
+     "line": 487,
      "src": "def s_map_causal(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47760,7 +47818,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 539,
+     "line": 532,
      "src": "def s_usmap(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47805,7 +47863,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 575,
+     "line": 568,
      "src": "def s_quote(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47868,7 +47926,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 637,
+     "line": 630,
      "src": "def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47931,7 +47989,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 733,
+     "line": 726,
      "src": "def s_analogy(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -47987,7 +48045,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 769,
+     "line": 762,
      "src": "def s_funnel(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48027,7 +48085,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 795,
+     "line": 788,
      "src": "def s_apartments(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48069,7 +48127,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 828,
+     "line": 821,
      "src": "def s_timeline(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48132,7 +48190,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 869,
+     "line": 862,
      "src": "def s_bars(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48204,7 +48262,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 957,
+     "line": 950,
      "src": "def s_bignum(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48265,7 +48323,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 974,
+     "line": 967,
      "src": "def s_parking(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48309,7 +48367,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 998,
+     "line": 991,
      "src": "def s_compare(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48361,7 +48419,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1021,
+     "line": 1014,
      "src": "def s_outro(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48409,7 +48467,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1051,
+     "line": 1044,
      "src": "def s_people(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48461,7 +48519,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1081,
+     "line": 1074,
      "src": "def s_newspapers(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48507,7 +48565,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1119,
+     "line": 1112,
      "src": "def s_shape(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48550,7 +48608,7 @@
    "code": [
     {
      "file": "ytflow/stages/explain.py",
-     "line": 558,
+     "line": 556,
      "src": "def s_board(D, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -48844,8 +48902,8 @@
     "sec:17§6",
     "sec:README§2-5",
     "ver:21",
-    "code:ytflow/stages/hybrid.py:1353",
-    "code:ytflow/stages/hybrid.py:1825",
+    "code:ytflow/stages/hybrid.py:1346",
+    "code:ytflow/stages/hybrid.py:1817",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -48951,7 +49009,7 @@
    ],
    "mentioned_in": [
     "sec:10§h50",
-    "code:ytflow/stages/hybrid.py:1807",
+    "code:ytflow/stages/hybrid.py:1799",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -49093,7 +49151,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:656",
     "code:ytflow/stages/directions.py:657",
-    "code:ytflow/stages/hybrid.py:1306"
+    "code:ytflow/stages/hybrid.py:1299"
    ]
   },
   {
@@ -49141,7 +49199,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:656",
     "code:ytflow/stages/directions.py:657",
-    "code:ytflow/stages/hybrid.py:1306"
+    "code:ytflow/stages/hybrid.py:1299"
    ]
   },
   {
@@ -49397,7 +49455,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1305"
+    "code:ytflow/stages/hybrid.py:1298"
    ]
   },
   {
@@ -49960,7 +50018,7 @@
     "sec:feedback§h549",
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1825",
+    "code:ytflow/stages/hybrid.py:1817",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -50948,7 +51006,7 @@
    "instead": [],
    "mentioned_in": [
     "sec:10§3",
-    "code:ytflow/stages/hybrid.py:1807",
+    "code:ytflow/stages/hybrid.py:1799",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -52812,7 +52870,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1305,
+     "line": 1298,
      "src": "D.cam = spec.get(\"camera\", \"calm\") == \"beat\" and sc.get(\"type\") not in CAM_SKIP   # v30: 기본 끔 (2026-11-15 사용자: 억지 미세 움직임 필요 없음)"
     },
     {
@@ -52869,7 +52927,7 @@
     "rev:14",
     "code:ytflow/stages/edit10.py:83",
     "code:ytflow/stages/hybrid.py:147",
-    "code:ytflow/stages/hybrid.py:1304",
+    "code:ytflow/stages/hybrid.py:1297",
     "intent:ea14e9be"
    ]
   },
@@ -52893,7 +52951,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1306,
+     "line": 1299,
      "src": "# v31 확대·축소 없음 (2026-11-15 사용자: \"자꾸 화면을 확대하고 축소하고 웅웅거리는 거 쓰지 말아 주세요\"): 시장 브랜드 기본 — 장면 안 느린 확대·tilt·dolly·차트 확대·사진 밀기 끔"
     }
    ],
@@ -52926,7 +52984,7 @@
     "code:ytflow/stages/edit10.py:97",
     "code:ytflow/stages/edit10.py:98",
     "code:ytflow/stages/edit10.py:171",
-    "code:ytflow/stages/hybrid.py:1306"
+    "code:ytflow/stages/hybrid.py:1299"
    ],
    "techniques": [
     "term:tech-zoom-into"
@@ -53082,7 +53140,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1379,
+     "line": 1371,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -53120,7 +53178,7 @@
     "sec:05§0-10",
     "sec:09§5-1",
     "sec:09§6",
-    "sec:09§h728",
+    "sec:09§h731",
     "sec:11§2-4",
     "sec:README§2-5",
     "sec:README§3-1",
@@ -53154,7 +53212,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1777,
+     "line": 1769,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -53449,7 +53507,7 @@
     "sec:06§G6",
     "sec:08§4",
     "sec:09§6",
-    "sec:09§h728",
+    "sec:09§h731",
     "sec:10§4",
     "sec:feedback§h224",
     "sec:README§0",
@@ -86790,9 +86848,9 @@
     },
     {
      "project": "20261130-market-deep-ai-moat",
-     "scenes": 30,
-     "coverage": 0.8,
-     "fit": 0.29,
+     "scenes": 27,
+     "coverage": 0.81,
+     "fit": 0.27,
      "rows": [
       {
        "s": 1,
@@ -86825,7 +86883,7 @@
         "bite",
         "quote"
        ],
-       "say": "그보다 앞서, 마이크로소프트의 사티아 나델라 CEO는 에이전트라는 같은 변화를 다른 각도에서 봤습니다. 2024년 말 한 팟캐스트에서, 소프트웨어 산업 전체가 아"
+       "say": "반대쪽의 논리는 그보다 앞서 나왔습니다. 2024년 말, 마이크로소프트의 사티아 나델라 CEO는 한 팟캐스트에서 이렇게 말했습니다."
       },
       {
        "s": 4,
@@ -86837,7 +86895,7 @@
         "chart",
         "bars"
        ],
-       "say": "황의 말로부터 열 달. 올해 들어 11월 27일까지 미국 소프트웨어 묶음은 8% 가까이 내렸고, 서비스나우는 39%, 어도비는 33%, 세일즈포스는 25% 내렸습"
+       "say": "그로부터 열 달. 시간은 누구 편이었을까요. 올해 들어 11월 27일까지 미국 소프트웨어 주식 묶음 전체는 8% 가까이 내렸고, 그 가운데 서비스나우는 39%, "
       },
       {
        "s": 5,
@@ -86861,17 +86919,6 @@
       },
       {
        "s": 7,
-       "type": "bite",
-       "sit": "call-bite",
-       "fit": true,
-       "rec": [
-        "bite",
-        "quote"
-       ],
-       "say": "소프트웨어 회사가 스스로 내세우는 숫자부터 듣겠습니다. 세일즈포스의 마크 베니오프 CEO, 올해 9월 자기 회사 행사 무대입니다."
-      },
-      {
-       "s": 8,
        "type": "motionboard",
        "sit": "said",
        "fit": false,
@@ -86880,33 +86927,10 @@
         "footage",
         "quote"
        ],
-       "say": "고객이 역대 가장 적게 떠나고, 가장 길게 계약한다. 회사 말대로라면 이것이 해자가 일하는 모습입니다. 해자는 성 둘레에 판 물길이고, 투자에서는 경쟁자가 쉽게 "
+       "say": "해자는 성 둘레에 판 물길입니다. 투자에서는 경쟁자가 쉽게 넘어와 빼앗지 못하는 이익의 울타리를 말합니다."
       },
       {
-       "s": 9,
-       "type": "compare",
-       "sit": "metric",
-       "fit": false,
-       "rec": [
-        "bignum",
-        "chart",
-        "bars"
-       ],
-       "say": "그런데 같은 소프트웨어 회사인데도, 올해 주가는 정반대로 갈렸습니다. 앞에서 본 어도비, 서비스나우, 세일즈포스는 25에서 39% 내렸습니다."
-      },
-      {
-       "s": 10,
-       "type": "motionboard",
-       "sit": "route",
-       "fit": false,
-       "rec": [
-        "journey",
-        "usmap"
-       ],
-       "say": "왜 갈렸는지 읽는 틀을 하나 놓아 보겠습니다. 소프트웨어는 흔히 일을 직접 처리하는 애플리케이션과, 그 아래를 받치는 인프라로 나눕니다. 이 영상은 애플리케이션을"
-      },
-      {
-       "s": 11,
+       "s": 8,
        "type": "chapter",
        "sit": null,
        "fit": false,
@@ -86914,7 +86938,7 @@
        "say": "그렇다면 나델라의 말은 이 세 겹 가운데 어디를 겨눈 걸까요."
       },
       {
-       "s": 12,
+       "s": 9,
        "type": "motionboard",
        "sit": "route",
        "fit": false,
@@ -86922,22 +86946,21 @@
         "journey",
         "usmap"
        ],
-       "say": "앞에서 들은 나델라의 말을 사슬로 놓으면 이렇습니다. 업무 앱은 결국 데이터를 넣고 읽고 고치는 창고에, 업무 규칙을 얹은 것이다. 그런데 그 규칙이 AI, 곧 "
+       "say": "그의 사슬은 이렇습니다. 업무 앱은 결국 데이터를 넣고 읽고 고치는 창고에, 업무 규칙을 얹은 것이다. 그런데 그 규칙이 AI, 곧 사람 대신 일을 처리하는 에이"
       },
       {
-       "s": 13,
+       "s": 10,
        "type": "checklist",
-       "sit": "metric",
+       "sit": "route",
        "fit": false,
        "rec": [
-        "bignum",
-        "chart",
-        "bars"
+        "journey",
+        "usmap"
        ],
-       "say": "이 걱정을 등급으로 점검한 곳이 모닝스타입니다. 3월, 소프트웨어와 서비스, 데이터 회사 132곳의 해자 등급을 다시 매겼고, 약 40곳을 낮췄습니다. 그중 여섯"
+       "say": "이 사슬을 숫자로 점검한 곳이 모닝스타입니다. 3월, 소프트웨어와 서비스, 데이터 회사 132곳의 해자 등급을 다시 매겼고, 약 40곳을 낮췄습니다. 그중 여섯 "
       },
       {
-       "s": 14,
+       "s": 11,
        "type": "chapter",
        "sit": "question",
        "fit": true,
@@ -86948,7 +86971,7 @@
        "say": "그럼 젠슨 황은 무엇을 근거로 가장 비논리적이라고 했을까요. 그는 이렇게 설명합니다."
       },
       {
-       "s": 15,
+       "s": 12,
        "type": "bite",
        "sit": null,
        "fit": false,
@@ -86956,7 +86979,7 @@
        "say": "들어 보겠습니다."
       },
       {
-       "s": 16,
+       "s": 13,
        "type": "motionboard",
        "sit": "earnings",
        "fit": false,
@@ -86968,7 +86991,7 @@
        "say": "황의 사슬은 이렇습니다. AI 에이전트는 일을 할 때 이미 있는 도구를 씁니다. 그가 직접 이름을 댄 서비스나우나 SAP 같은 업무 소프트웨어입니다."
       },
       {
-       "s": 17,
+       "s": 14,
        "type": "compare",
        "sit": "metric",
        "fit": false,
@@ -86980,19 +87003,7 @@
        "say": "그리고 숫자는 지금까지 방어 쪽입니다. 서비스나우의 7월부터 9월까지 구독 매출은 1년 전보다 21%, 세일즈포스의 5월부터 7월까지 구독 매출은 12% 늘었습니"
       },
       {
-       "s": 18,
-       "type": "motionboard",
-       "sit": "structure",
-       "fit": true,
-       "rec": [
-        "cutaway3d",
-        "mechanism",
-        "motionboard"
-       ],
-       "say": "버티는 이유로 방어 쪽이 드는 원리는 넷입니다. 서비스나우 같은 기록·절차 회사의 경우입니다."
-      },
-      {
-       "s": 19,
+       "s": 15,
        "type": "motionboard",
        "sit": "earnings",
        "fit": false,
@@ -87004,7 +87015,7 @@
        "say": "여기서 이상한 점이 생깁니다. 매출과 계약, 사용량은 황의 편인데, 좌석 요금을 대표하는 이 회사들의 주가는 올해 들어 크게 깎인 채 돌아오지 못했습니다."
       },
       {
-       "s": 20,
+       "s": 16,
        "type": "chapter",
        "sit": null,
        "fit": false,
@@ -87012,7 +87023,7 @@
        "say": "그 답은 시장이 무엇을 깎았는지에 있습니다."
       },
       {
-       "s": 21,
+       "s": 17,
        "type": "bars",
        "sit": "earnings",
        "fit": true,
@@ -87024,27 +87035,30 @@
        "say": "여기서부터는 가설입니다. 올해 초를 100으로 두고, 주가가 내린 만큼을 매출이 늘어난 만큼으로 나눠 보면, 시장이 매출 1달러에 매기는 값이 얼마나 바뀌었는지 "
       },
       {
-       "s": 22,
+       "s": 18,
        "type": "motionboard",
-       "sit": "metric",
+       "sit": "earnings",
        "fit": false,
        "rec": [
-        "bignum",
-        "chart",
-        "bars"
+        "bars",
+        "versus",
+        "bignum"
        ],
-       "say": "모닝스타가 3월에 한 일도 이 방향입니다. 어도비와 서비스나우, 세일즈포스의 적정 주가를 낮추면서, 해자가 버틸 기간을 20년에서 10년으로 줄인 것과 같은 선이"
+       "say": "모닝스타가 3월에 바꾼 것도 바로 이것입니다. 매출 전망이 아니라, 해자가 버틸 기간의 가정을 20년에서 10년으로 줄였습니다."
       },
       {
-       "s": 23,
+       "s": 19,
        "type": "bite",
-       "sit": null,
-       "fit": false,
-       "rec": [],
-       "say": "다시 베니오프의 같은 무대입니다. 그는 'SaaS 종말' 이야기를 이렇게 받았습니다."
+       "sit": "call-bite",
+       "fit": true,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "세일즈포스의 마크 베니오프 CEO, 올해 9월 자기 회사 행사 무대입니다."
       },
       {
-       "s": 24,
+       "s": 20,
        "type": "motionboard",
        "sit": "route",
        "fit": false,
@@ -87052,10 +87066,10 @@
         "journey",
         "usmap"
        ],
-       "say": "베니오프는 'SaaS 종말'을 헛소리라고 했지만, 끝나는 게 있을 수 있다고는 했습니다. 사람에게 일을 다 시키는 소프트웨어입니다. 나델라가 말한, 규칙이 사람의"
+       "say": "국내 매체는 이 말을 '사람이 모든 일 하는 소프트웨어의 종말'이라는 제목으로 전했습니다. 베니오프는 'SaaS 종말'을 헛소리라고 했지만, 끝나는 게 있을 수 "
       },
       {
-       "s": 25,
+       "s": 21,
        "type": "chapter",
        "sit": "cause",
        "fit": true,
@@ -87066,7 +87080,7 @@
        "say": "그렇다면 나델라는 2년이 지난 지금 무엇이라고 말할까요. 11월 19일, 뉴욕타임스 대담에서 쇼핑 중개 회사들이 에이전트 때문에 사업 방식을 바꿔야 한다는 이야기"
       },
       {
-       "s": 26,
+       "s": 22,
        "type": "bite",
        "sit": null,
        "fit": false,
@@ -87074,19 +87088,18 @@
        "say": "들어 보겠습니다."
       },
       {
-       "s": 27,
+       "s": 23,
        "type": "versus",
-       "sit": "said",
+       "sit": "cause",
        "fit": false,
        "rec": [
-        "bite",
-        "footage",
-        "quote"
+        "map_causal",
+        "analogy"
        ],
-       "say": "두 말을 나란히 놓으면 출발점은 같습니다. AI 에이전트가 기존 소프트웨어 위에서 일한다는 것입니다. 갈리는 건 그 다음입니다. 나델라는 규칙이 AI 층으로 가면"
+       "say": "2년 전 '무너진다'던 말은, 지금은 '사업 모델을 바꿔야 한다'는 말로 이어지고 있습니다. 두 사람의 결론을 나란히 놓겠습니다. 나델라는 업무 앱이 에이전트 시"
       },
       {
-       "s": 28,
+       "s": 24,
        "type": "checklist",
        "sit": "earnings",
        "fit": false,
@@ -87095,22 +87108,34 @@
         "versus",
         "bignum"
        ],
-       "say": "그 첫 숫자가 한국 시간 12월 3일 아침 7시, 세일즈포스 3분기 실적입니다. 볼 것은 둘입니다. 첫째, 매출이 회사 전망 114억에서 115억 달러 안에 들었"
+       "say": "그 첫 숫자가 한국 시간 12월 3일 아침 7시, 세일즈포스 3분기 실적입니다. 볼 것은 넷입니다. 첫째, 회사가 내놓은 매출 전망 114억에서 115억 달러, "
       },
       {
-       "s": 29,
+       "s": 25,
        "type": "checklist",
-       "sit": "metric",
+       "sit": "open-scene",
        "fit": false,
        "rec": [
-        "bignum",
-        "chart",
-        "bars"
+        "kb",
+        "footage",
+        "stage"
        ],
-       "say": "이 가설이 틀릴 수 있는 길도 양쪽으로 하나씩 있습니다. 하나, 황의 그림대로 AI 사용량이 좌석이 줄어드는 것보다 훨씬 빨리 커진다면, 시장이 기간을 너무 깎은"
+       "say": "이 읽기가 틀릴 수 있는 경우도 넷 있습니다. 첫째, 황의 말대로 AI 사용량이 좌석이 줄어드는 것보다 훨씬 빨리 커진다면, 시장이 기간을 너무 깎은 겁니다."
       },
       {
-       "s": 30,
+       "s": 26,
+       "type": "motionboard",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "그래서 소프트웨어 주식을 가진 우리가 해 볼 일은 하나입니다. 그 회사의 매출을 두 칸으로 나눠 보는 겁니다. 사람 수만큼 좌석으로 받는 몫, 그리고 데이터와 네"
+      },
+      {
+       "s": 27,
        "type": "outro",
        "sit": "said",
        "fit": false,
@@ -87119,7 +87144,7 @@
         "footage",
         "quote"
        ],
-       "say": "처음으로 돌아가 보겠습니다. 젠슨 황은 시간이 증명할 거라고 했습니다. 열 달이 지난 지금, 시간은 절반쯤 답했습니다. 매출은 그의 편이었고, 주가는 칸마다 갈렸"
+       "say": "처음으로 돌아가 보겠습니다. 젠슨 황은 시간이 증명할 거라고 했습니다. 열 달이 지난 지금, 시간은 절반쯤 답했습니다. 매출은 그의 편이었고, 주가는 회사마다 갈"
       }
      ]
     },
@@ -88065,7 +88090,7 @@
     "새벽",
     "아침"
    ],
-   "count": 38,
+   "count": 39,
    "fit": 5,
    "examples": [
     {
@@ -88171,7 +88196,7 @@
     "답했",
     "라고 했"
    ],
-   "count": 45,
+   "count": 44,
    "fit": 34,
    "examples": [
     {
@@ -88225,7 +88250,7 @@
     "파급",
     "결과"
    ],
-   "count": 23,
+   "count": 24,
    "fit": 8,
    "examples": [
     {
@@ -88336,7 +88361,7 @@
     "하락",
     "급등"
    ],
-   "count": 317,
+   "count": 313,
    "fit": 134,
    "examples": [
     {
@@ -88846,8 +88871,8 @@
     "들어 있",
     "이어져"
    ],
-   "count": 42,
-   "fit": 12,
+   "count": 41,
+   "fit": 11,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -89066,7 +89091,7 @@
     "분기",
     "EPS"
    ],
-   "count": 146,
+   "count": 148,
    "fit": 42,
    "examples": [
     {
@@ -101052,9 +101077,9 @@
    "topic": "market",
    "label": "20261130-market-deep-ai-moat",
    "project": "20261130-market-deep-ai-moat",
-   "scenes": 30,
-   "coverage": 0.8,
-   "fit": 0.29,
+   "scenes": 27,
+   "coverage": 0.81,
+   "fit": 0.27,
    "rows": [
     {
      "s": 1,
@@ -101087,7 +101112,7 @@
       "bite",
       "quote"
      ],
-     "say": "그보다 앞서, 마이크로소프트의 사티아 나델라 CEO는 에이전트라는 같은 변화를 다른 각도에서 봤습니다. 2024년 말 한 팟캐스트에서, 소프트웨어 산업 전체가 아"
+     "say": "반대쪽의 논리는 그보다 앞서 나왔습니다. 2024년 말, 마이크로소프트의 사티아 나델라 CEO는 한 팟캐스트에서 이렇게 말했습니다."
     },
     {
      "s": 4,
@@ -101099,7 +101124,7 @@
       "chart",
       "bars"
      ],
-     "say": "황의 말로부터 열 달. 올해 들어 11월 27일까지 미국 소프트웨어 묶음은 8% 가까이 내렸고, 서비스나우는 39%, 어도비는 33%, 세일즈포스는 25% 내렸습"
+     "say": "그로부터 열 달. 시간은 누구 편이었을까요. 올해 들어 11월 27일까지 미국 소프트웨어 주식 묶음 전체는 8% 가까이 내렸고, 그 가운데 서비스나우는 39%, "
     },
     {
      "s": 5,
@@ -101123,17 +101148,6 @@
     },
     {
      "s": 7,
-     "type": "bite",
-     "sit": "call-bite",
-     "fit": true,
-     "rec": [
-      "bite",
-      "quote"
-     ],
-     "say": "소프트웨어 회사가 스스로 내세우는 숫자부터 듣겠습니다. 세일즈포스의 마크 베니오프 CEO, 올해 9월 자기 회사 행사 무대입니다."
-    },
-    {
-     "s": 8,
      "type": "motionboard",
      "sit": "said",
      "fit": false,
@@ -101142,33 +101156,10 @@
       "footage",
       "quote"
      ],
-     "say": "고객이 역대 가장 적게 떠나고, 가장 길게 계약한다. 회사 말대로라면 이것이 해자가 일하는 모습입니다. 해자는 성 둘레에 판 물길이고, 투자에서는 경쟁자가 쉽게 "
+     "say": "해자는 성 둘레에 판 물길입니다. 투자에서는 경쟁자가 쉽게 넘어와 빼앗지 못하는 이익의 울타리를 말합니다."
     },
     {
-     "s": 9,
-     "type": "compare",
-     "sit": "metric",
-     "fit": false,
-     "rec": [
-      "bignum",
-      "chart",
-      "bars"
-     ],
-     "say": "그런데 같은 소프트웨어 회사인데도, 올해 주가는 정반대로 갈렸습니다. 앞에서 본 어도비, 서비스나우, 세일즈포스는 25에서 39% 내렸습니다."
-    },
-    {
-     "s": 10,
-     "type": "motionboard",
-     "sit": "route",
-     "fit": false,
-     "rec": [
-      "journey",
-      "usmap"
-     ],
-     "say": "왜 갈렸는지 읽는 틀을 하나 놓아 보겠습니다. 소프트웨어는 흔히 일을 직접 처리하는 애플리케이션과, 그 아래를 받치는 인프라로 나눕니다. 이 영상은 애플리케이션을"
-    },
-    {
-     "s": 11,
+     "s": 8,
      "type": "chapter",
      "sit": null,
      "fit": false,
@@ -101176,7 +101167,7 @@
      "say": "그렇다면 나델라의 말은 이 세 겹 가운데 어디를 겨눈 걸까요."
     },
     {
-     "s": 12,
+     "s": 9,
      "type": "motionboard",
      "sit": "route",
      "fit": false,
@@ -101184,22 +101175,21 @@
       "journey",
       "usmap"
      ],
-     "say": "앞에서 들은 나델라의 말을 사슬로 놓으면 이렇습니다. 업무 앱은 결국 데이터를 넣고 읽고 고치는 창고에, 업무 규칙을 얹은 것이다. 그런데 그 규칙이 AI, 곧 "
+     "say": "그의 사슬은 이렇습니다. 업무 앱은 결국 데이터를 넣고 읽고 고치는 창고에, 업무 규칙을 얹은 것이다. 그런데 그 규칙이 AI, 곧 사람 대신 일을 처리하는 에이"
     },
     {
-     "s": 13,
+     "s": 10,
      "type": "checklist",
-     "sit": "metric",
+     "sit": "route",
      "fit": false,
      "rec": [
-      "bignum",
-      "chart",
-      "bars"
+      "journey",
+      "usmap"
      ],
-     "say": "이 걱정을 등급으로 점검한 곳이 모닝스타입니다. 3월, 소프트웨어와 서비스, 데이터 회사 132곳의 해자 등급을 다시 매겼고, 약 40곳을 낮췄습니다. 그중 여섯"
+     "say": "이 사슬을 숫자로 점검한 곳이 모닝스타입니다. 3월, 소프트웨어와 서비스, 데이터 회사 132곳의 해자 등급을 다시 매겼고, 약 40곳을 낮췄습니다. 그중 여섯 "
     },
     {
-     "s": 14,
+     "s": 11,
      "type": "chapter",
      "sit": "question",
      "fit": true,
@@ -101210,7 +101200,7 @@
      "say": "그럼 젠슨 황은 무엇을 근거로 가장 비논리적이라고 했을까요. 그는 이렇게 설명합니다."
     },
     {
-     "s": 15,
+     "s": 12,
      "type": "bite",
      "sit": null,
      "fit": false,
@@ -101218,7 +101208,7 @@
      "say": "들어 보겠습니다."
     },
     {
-     "s": 16,
+     "s": 13,
      "type": "motionboard",
      "sit": "earnings",
      "fit": false,
@@ -101230,7 +101220,7 @@
      "say": "황의 사슬은 이렇습니다. AI 에이전트는 일을 할 때 이미 있는 도구를 씁니다. 그가 직접 이름을 댄 서비스나우나 SAP 같은 업무 소프트웨어입니다."
     },
     {
-     "s": 17,
+     "s": 14,
      "type": "compare",
      "sit": "metric",
      "fit": false,
@@ -101242,19 +101232,7 @@
      "say": "그리고 숫자는 지금까지 방어 쪽입니다. 서비스나우의 7월부터 9월까지 구독 매출은 1년 전보다 21%, 세일즈포스의 5월부터 7월까지 구독 매출은 12% 늘었습니"
     },
     {
-     "s": 18,
-     "type": "motionboard",
-     "sit": "structure",
-     "fit": true,
-     "rec": [
-      "cutaway3d",
-      "mechanism",
-      "motionboard"
-     ],
-     "say": "버티는 이유로 방어 쪽이 드는 원리는 넷입니다. 서비스나우 같은 기록·절차 회사의 경우입니다."
-    },
-    {
-     "s": 19,
+     "s": 15,
      "type": "motionboard",
      "sit": "earnings",
      "fit": false,
@@ -101266,7 +101244,7 @@
      "say": "여기서 이상한 점이 생깁니다. 매출과 계약, 사용량은 황의 편인데, 좌석 요금을 대표하는 이 회사들의 주가는 올해 들어 크게 깎인 채 돌아오지 못했습니다."
     },
     {
-     "s": 20,
+     "s": 16,
      "type": "chapter",
      "sit": null,
      "fit": false,
@@ -101274,7 +101252,7 @@
      "say": "그 답은 시장이 무엇을 깎았는지에 있습니다."
     },
     {
-     "s": 21,
+     "s": 17,
      "type": "bars",
      "sit": "earnings",
      "fit": true,
@@ -101286,27 +101264,30 @@
      "say": "여기서부터는 가설입니다. 올해 초를 100으로 두고, 주가가 내린 만큼을 매출이 늘어난 만큼으로 나눠 보면, 시장이 매출 1달러에 매기는 값이 얼마나 바뀌었는지 "
     },
     {
-     "s": 22,
+     "s": 18,
      "type": "motionboard",
-     "sit": "metric",
+     "sit": "earnings",
      "fit": false,
      "rec": [
-      "bignum",
-      "chart",
-      "bars"
+      "bars",
+      "versus",
+      "bignum"
      ],
-     "say": "모닝스타가 3월에 한 일도 이 방향입니다. 어도비와 서비스나우, 세일즈포스의 적정 주가를 낮추면서, 해자가 버틸 기간을 20년에서 10년으로 줄인 것과 같은 선이"
+     "say": "모닝스타가 3월에 바꾼 것도 바로 이것입니다. 매출 전망이 아니라, 해자가 버틸 기간의 가정을 20년에서 10년으로 줄였습니다."
     },
     {
-     "s": 23,
+     "s": 19,
      "type": "bite",
-     "sit": null,
-     "fit": false,
-     "rec": [],
-     "say": "다시 베니오프의 같은 무대입니다. 그는 'SaaS 종말' 이야기를 이렇게 받았습니다."
+     "sit": "call-bite",
+     "fit": true,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "세일즈포스의 마크 베니오프 CEO, 올해 9월 자기 회사 행사 무대입니다."
     },
     {
-     "s": 24,
+     "s": 20,
      "type": "motionboard",
      "sit": "route",
      "fit": false,
@@ -101314,10 +101295,10 @@
       "journey",
       "usmap"
      ],
-     "say": "베니오프는 'SaaS 종말'을 헛소리라고 했지만, 끝나는 게 있을 수 있다고는 했습니다. 사람에게 일을 다 시키는 소프트웨어입니다. 나델라가 말한, 규칙이 사람의"
+     "say": "국내 매체는 이 말을 '사람이 모든 일 하는 소프트웨어의 종말'이라는 제목으로 전했습니다. 베니오프는 'SaaS 종말'을 헛소리라고 했지만, 끝나는 게 있을 수 "
     },
     {
-     "s": 25,
+     "s": 21,
      "type": "chapter",
      "sit": "cause",
      "fit": true,
@@ -101328,7 +101309,7 @@
      "say": "그렇다면 나델라는 2년이 지난 지금 무엇이라고 말할까요. 11월 19일, 뉴욕타임스 대담에서 쇼핑 중개 회사들이 에이전트 때문에 사업 방식을 바꿔야 한다는 이야기"
     },
     {
-     "s": 26,
+     "s": 22,
      "type": "bite",
      "sit": null,
      "fit": false,
@@ -101336,19 +101317,18 @@
      "say": "들어 보겠습니다."
     },
     {
-     "s": 27,
+     "s": 23,
      "type": "versus",
-     "sit": "said",
+     "sit": "cause",
      "fit": false,
      "rec": [
-      "bite",
-      "footage",
-      "quote"
+      "map_causal",
+      "analogy"
      ],
-     "say": "두 말을 나란히 놓으면 출발점은 같습니다. AI 에이전트가 기존 소프트웨어 위에서 일한다는 것입니다. 갈리는 건 그 다음입니다. 나델라는 규칙이 AI 층으로 가면"
+     "say": "2년 전 '무너진다'던 말은, 지금은 '사업 모델을 바꿔야 한다'는 말로 이어지고 있습니다. 두 사람의 결론을 나란히 놓겠습니다. 나델라는 업무 앱이 에이전트 시"
     },
     {
-     "s": 28,
+     "s": 24,
      "type": "checklist",
      "sit": "earnings",
      "fit": false,
@@ -101357,22 +101337,34 @@
       "versus",
       "bignum"
      ],
-     "say": "그 첫 숫자가 한국 시간 12월 3일 아침 7시, 세일즈포스 3분기 실적입니다. 볼 것은 둘입니다. 첫째, 매출이 회사 전망 114억에서 115억 달러 안에 들었"
+     "say": "그 첫 숫자가 한국 시간 12월 3일 아침 7시, 세일즈포스 3분기 실적입니다. 볼 것은 넷입니다. 첫째, 회사가 내놓은 매출 전망 114억에서 115억 달러, "
     },
     {
-     "s": 29,
+     "s": 25,
      "type": "checklist",
-     "sit": "metric",
+     "sit": "open-scene",
      "fit": false,
      "rec": [
-      "bignum",
-      "chart",
-      "bars"
+      "kb",
+      "footage",
+      "stage"
      ],
-     "say": "이 가설이 틀릴 수 있는 길도 양쪽으로 하나씩 있습니다. 하나, 황의 그림대로 AI 사용량이 좌석이 줄어드는 것보다 훨씬 빨리 커진다면, 시장이 기간을 너무 깎은"
+     "say": "이 읽기가 틀릴 수 있는 경우도 넷 있습니다. 첫째, 황의 말대로 AI 사용량이 좌석이 줄어드는 것보다 훨씬 빨리 커진다면, 시장이 기간을 너무 깎은 겁니다."
     },
     {
-     "s": 30,
+     "s": 26,
+     "type": "motionboard",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "그래서 소프트웨어 주식을 가진 우리가 해 볼 일은 하나입니다. 그 회사의 매출을 두 칸으로 나눠 보는 겁니다. 사람 수만큼 좌석으로 받는 몫, 그리고 데이터와 네"
+    },
+    {
+     "s": 27,
      "type": "outro",
      "sit": "said",
      "fit": false,
@@ -101381,7 +101373,7 @@
       "footage",
       "quote"
      ],
-     "say": "처음으로 돌아가 보겠습니다. 젠슨 황은 시간이 증명할 거라고 했습니다. 열 달이 지난 지금, 시간은 절반쯤 답했습니다. 매출은 그의 편이었고, 주가는 칸마다 갈렸"
+     "say": "처음으로 돌아가 보겠습니다. 젠슨 황은 시간이 증명할 거라고 했습니다. 열 달이 지난 지금, 시간은 절반쯤 답했습니다. 매출은 그의 편이었고, 주가는 회사마다 갈"
     }
    ]
   },
@@ -103042,17 +103034,17 @@
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h713",
+   "t": "sec:09§h716",
    "kind": "contains"
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h722",
+   "t": "sec:09§h725",
    "kind": "contains"
   },
   {
    "s": "doc:09",
-   "t": "sec:09§h728",
+   "t": "sec:09§h731",
    "kind": "contains"
   },
   {
@@ -108695,6 +108687,22 @@
    ]
   },
   {
+   "s": "ver:174",
+   "t": "doc:feedback",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:175",
+   "t": "sec:09§0-00",
+   "kind": "touched",
+   "via": [
+    "changelog"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -110236,6 +110244,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:175",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -110482,87 +110495,87 @@
   },
   {
    "s": "ver:18",
-   "t": "code:ytflow/stages/hybrid.py:622",
+   "t": "code:ytflow/stages/hybrid.py:615",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1177",
+   "t": "code:ytflow/stages/hybrid.py:1170",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1273",
+   "t": "code:ytflow/stages/hybrid.py:1266",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1293",
+   "t": "code:ytflow/stages/hybrid.py:1286",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/hybrid.py:1304",
+   "t": "code:ytflow/stages/hybrid.py:1297",
    "kind": "implemented_by"
   },
   {
    "s": "ver:30",
-   "t": "code:ytflow/stages/hybrid.py:1305",
+   "t": "code:ytflow/stages/hybrid.py:1298",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/hybrid.py:1306",
+   "t": "code:ytflow/stages/hybrid.py:1299",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1323",
+   "t": "code:ytflow/stages/hybrid.py:1316",
    "kind": "implemented_by"
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/stages/hybrid.py:1353",
+   "t": "code:ytflow/stages/hybrid.py:1346",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1372",
+   "t": "code:ytflow/stages/hybrid.py:1364",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1390",
+   "t": "code:ytflow/stages/hybrid.py:1382",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1614",
+   "t": "code:ytflow/stages/hybrid.py:1606",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1624",
+   "t": "code:ytflow/stages/hybrid.py:1616",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1643",
+   "t": "code:ytflow/stages/hybrid.py:1635",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1755",
+   "t": "code:ytflow/stages/hybrid.py:1747",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1807",
+   "t": "code:ytflow/stages/hybrid.py:1799",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1825",
+   "t": "code:ytflow/stages/hybrid.py:1817",
    "kind": "implemented_by"
   },
   {
@@ -111774,6 +111787,21 @@
    "s": "intent:6aa6b133",
    "t": "fb:382",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:63817dee",
+   "t": "sec:09§0-00",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:63817dee",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "intent:63817dee",
+   "t": "theme:depth",
+   "kind": "about"
   },
   {
    "s": "intent:862a9611",
@@ -115312,7 +115340,7 @@
   },
   {
    "s": "intent:a21b07e5",
-   "t": "code:ytflow/stages/hybrid.py:1306",
+   "t": "code:ytflow/stages/hybrid.py:1299",
    "kind": "quoted_in"
   },
   {
