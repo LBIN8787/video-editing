@@ -1927,5 +1927,7 @@ try:  # 새 연출 문법(아카이브 다큐·지도 여정·키네틱 타이�
     _noir.register()
     from . import noircase as _noircase  # 누아르 변형 (noirtitle·noircase·noirsides, 2026-11-21 드러켄밀러 편)
     _noircase.register()
+    from . import blackstage as _blackstage  # 검은 무대 (코딩애플식 개발 해설: 검정 바탕·사물·흰 전선·창 캡처·낙서 얼굴, docs/85)
+    _blackstage.register()
 except Exception as _e_dir:  # noqa: BLE001
     print(f"[hybrid] 새 연출 장면 등록 건너뜀: {_e_dir}")
