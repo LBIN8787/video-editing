@@ -1,0 +1,708 @@
+0:00.2 As far back as 2020, we were saying this
+0:02.2 basically every cloud's different. Every
+0:04.1 cloud's going to be its own market, its
+0:05.7 own architecture, and everyone
+0:07.5 ultimately all the pieces of it will
+0:09.6 will require some level of
+0:11.5 customization. We said that 5 years ago,
+0:14.0 and now it's happening.
+0:18.1 Welcome to 65 Summit 2026. It is AI
+0:22.1 unleashed. It is day two. I'm Patrick
+0:24.0 Morehead, joined by my bestie, Daniel
+0:26.3 Newman. Today we're kicking off things
+0:29.4 by talking about X infrastructure
+0:32.7 behind the next phase of AI and
+0:35.2 discussing what will it take to keep
+0:37.4 pace with the scale of the buildout. Uh
+0:39.8 we're joined by Matt Murphy, CEO of
+0:42.2 Marll. Matt, welcome to 65. You've been
+0:45.2 on the show before.
+0:46.6 >> Hey, thanks Pat. Great to be here. Hi
+0:49.2 Dan.
+0:49.6 >> Hey Matt. It's been a minute, but you've
+0:51.7 you're you're a wy veteran of the show,
+0:53.9 so it's great to have you back here.
+0:56.2 kind of heard Pat in the in in the
+0:58.1 setup. I mean, look, it's all the
+0:59.5 things. And if you look at Marll's just,
+1:02.2 you know, your your your M&A and your
+1:04.2 build over the last few years, it seems
+1:06.1 like you were kind of playing all the
+1:07.4 right cards. Um, you know, as we keep
+1:10.2 talking about where's the constraint and
+1:11.7 you guys are playing in every in all of
+1:13.4 them. But look, let's start at a high
+1:15.3 level. I mean, we are in the middle of
+1:18.2 the largest infrastructure buildout in
+1:20.1 history, probably the largest
+1:21.6 technological revolution that any of the
+1:23.2 three of us young men will experience in
+1:25.4 our lifetime. You know, from where you
+1:27.9 sit in the ecosystem right in the middle
+1:29.8 of the action. Curious kind of what is
+1:32.3 your overall observations of this of
+1:34.9 this transformation that's going on and
+1:36.4 and and do you think people are actually
+1:39.7 underestimating this even still as big
+1:42.2 as this is getting?
+1:43.3 >> Yeah. Well, well, again, great to be
+1:45.0 here. And I think a couple things to
+1:46.6 think about. I think the first is we've
+1:48.9 been on basically a 10-year journey
+1:51.3 here, right, at at Marll, we made a
+1:54.1 pivot to what we called the uh data
+1:57.4 infrastructure market, which we kind of
+1:59.1 named 10 years ago. that really didn't
+2:01.0 exist as a sort of a semiconductor end
+2:03.1 market. But the belief we had basically
+2:05.4 was that all these millions and millions
+2:08.1 and billions of units of devices that
+2:10.2 had shipped and had created data were
+2:12.1 going to create that were going to
+2:13.4 create a whole bunch of data that was
+2:14.6 going to need to get sorted through and
+2:16.6 monetized and ultimately transmitted,
+2:18.6 moved around and stored and that the at
+2:21.4 that time the advent of cloud computing
+2:23.1 and data center technology was really
+2:25.0 taking off. So that's where we pivoted
+2:26.4 the company. it was less than 10% of our
+2:28.9 revenue back then and it'll be 80 plus%
+2:31.5 of our revenue you know not in the too
+2:33.4 near future and the company has grown
+2:35.9 you know over 5x over that period so
+2:38.3 it's not it's not a new thing for us but
+2:40.0 I think to your point um the the AI the
+2:44.5 AI application became kind of the killer
+2:47.0 app of data infrastructure and while it
+2:50.3 feels like we're we're at the top here
+2:53.4 or like you know can it keep going I
+2:55.2 mean we've I think we've all felt that
+2:56.6 way since chat GPT dropped back in, you
+3:00.1 know, the end of 2022. So from our
+3:02.9 standpoint and what I see in the market,
+3:05.3 you know, being in this business day in
+3:07.1 and day out, we are still at the very
+3:09.7 very early stages of the deployments and
+3:12.7 and even more importantly, I think the
+3:14.7 very early stages of really having as a
+3:17.8 as a broad ecosystem the technology
+3:20.9 required to truly scale AI to the levels
+3:23.6 it needs to. And we can talk about that,
+3:25.7 but Pat referred to it at the beginning.
+3:27.8 You know, you had the compute and that
+3:29.8 got all the attention and it was sort of
+3:31.2 like who can make the best GPU and XPU
+3:33.4 and custom ASIC. And we could talk about
+3:35.3 all that and and processor and then the
+3:37.8 memory and the storage has really been
+3:39.6 sort of a pronounced super cycle, if you
+3:42.4 will, that has been sort of
+3:43.5 unprecedented in the last year or so.
+3:46.3 But what's coming next and what we're in
+3:48.2 the middle of is now to the point the
+3:51.1 connectivity that needs to get unleashed
+3:53.0 and the interconnect that really enables
+3:55.4 the memory, the compute um and all of
+3:59.3 the data processing and memory
+4:01.0 processing that's happening to actually
+4:03.3 move between the chips within the racks
+4:07.9 across the pods up into the upper layer
+4:10.5 of the network scaling across data
+4:12.6 centers and ultimately back um uh to to
+4:15.8 where consumer is is is uh you know
+4:18.2 benefiting from this. So we're at the
+4:20.1 very early stages of that and I'm I'm
+4:22.0 happy to talk more about it.
+4:23.3 >> Daniel referred to kind of the early
+4:25.1 bets that you made and you know
+4:27.4 Photonix, I mean you absolutely
+4:30.2 uh uh crushed it, right? Uh you acquired
+4:32.9 Infi 5 years ago and you're looking very
+4:36.5 smart uh for doing it and being able to
+4:39.0 build that out. Uh let me ask you this
+4:41.1 and and it you know a lot of it's around
+4:43.1 the debate of the copper wall and uh
+4:45.7 things like that but but what did you
+4:47.8 see then uh and how do you see the
+4:51.0 transition from uh electrical to optical
+4:54.6 connectivity playing out uh for here?
+4:57.4 There was a lot of talk about CPO is the
+5:00.0 ultimate destination
+5:02.1 three versions of that but how do you
+5:03.7 see this yeah how do you see this
+5:04.9 playing out and and when? Yeah, we yeah,
+5:07.4 you're right. We we closed Infi in April
+5:09.8 of 2021. We announced it in the fall of
+5:12.4 2020 and that had been a company
+5:15.0 actually since December 2016. Yeah.
+5:18.2 >> Which was about 5 months after I became
+5:20.1 CEO that um that we were interested in.
+5:22.6 you know, I'd known the company for some
+5:24.2 time and um you know, the stars aligned
+5:27.3 in 2020, but that was at a moment of
+5:30.2 inflection where inside the data center,
+5:32.8 there was a massive transition happening
+5:35.4 on the optical side to PAMbased DSPs,
+5:39.0 which basically was the modulation
+5:41.2 technology and the the architecture that
+5:43.2 was required to really move to the next
+5:45.6 generation of highfrequency
+5:47.8 communications over optics. So we we got
+5:50.5 a great DSP business. But by the way,
+5:52.8 it's not just that. You know, with
+5:54.2 within those modules, you also have to
+5:56.7 have high performance analog,
+5:58.7 >> which is typically silicon uh
+6:00.7 germanmanium based TAS and drivers. And
+6:03.4 we're going to come to that next because
+6:04.7 that technology, which which by the way,
+6:06.7 I was very familiar with from my Maxim
+6:08.6 days. I mean, we were one of the
+6:10.2 pioneering companies actually at Maxim
+6:12.3 to develop silicon germanmanium
+6:14.2 technology in our own fabs. And I
+6:15.9 managed those product lines. I I had
+6:17.5 these kind of components 25 years ago.
+6:20.1 Now a much much more uh crude state of
+6:23.0 silicon geranium than exists today. But
+6:25.5 these broadband analog components
+6:27.4 actually we'll get into this later have
+6:29.1 become a a key component not only of the
+6:32.2 optical based DSPs but now when you go
+6:34.2 to NPO which is near package optics and
+6:36.9 then CPO uh for for linear drive you're
+6:40.2 going to have to have the silicon
+6:41.4 germanmanium technology. So we got that
+6:43.0 from Infi and then on top of it we got
+6:45.8 silicon photonix technology which which
+6:48.6 was used you know designed by brought to
+6:51.4 production by Marll and Infi together
+6:54.4 and that was used in long-d distanceance
+6:56.7 communications called DCI which is for
+6:59.5 between data center you know long reach
+7:01.4 applications but we've shipped millions
+7:03.7 and millions of units and have 15
+7:05.4 billion hours of reliability data over
+7:08.6 the last decade in silicon photonix so
+7:12.1 Now we're sitting here at this advent
+7:14.5 where all of a sudden silicon photonics,
+7:17.2 broadband analog components, DSPs, all
+7:19.8 of that is the fundamental technology
+7:22.2 you need to not only build the scale out
+7:25.1 network, but as you go to scale up and
+7:27.8 then even scale in, those are those are
+7:30.6 the key building blocks. And I think
+7:32.6 people are now realizing, wow, this the
+7:35.9 you know, first it was moving to
+7:37.4 DSPbased optics. Now it's actually
+7:39.4 moving directly to CPO and NPO. Um we've
+7:42.6 been doing this for 10 years and so Infi
+7:45.6 was a part of it and to accelerate that
+7:47.7 we did another acquisition LA at the end
+7:50.0 of last year of Celestial AI which had a
+7:53.0 very very competitive purpose-built CPO
+7:56.3 and photonic fabric solution that really
+7:59.4 we then combine those two teams
+8:01.0 together. So we've got kind of the best
+8:03.2 of both worlds. We've got 10 years of
+8:05.0 development on our side on DCI and then
+8:07.5 NPO solutions. Celestial coming in with
+8:10.4 CPO and basically we have you know in
+8:14.9 Marll now the most broad diverse and
+8:18.2 competitive silicon photonics and optics
+8:21.5 team out there which is by the way not a
+8:25.4 standalone product because you actually
+8:27.4 want to com connect those optics to your
+8:30.2 XPU if you're going to go do custom
+8:32.9 silicon on one side or we can work with
+8:35.3 third party or or merchant GPU uh
+8:37.6 companies to integrate the technology
+8:39.7 and then to move the data around you
+8:41.8 need to send all those all that all the
+8:43.5 data through a switch.
+8:45.3 >> Yeah.
+8:45.6 >> Which again we can communicate uh we can
+8:48.1 attach our optics to uh Ethernetbased
+8:50.9 switches, UAL based switches or even uh
+8:53.4 NVL linkbased switches. So all having
+8:56.5 all these pieces under one roof is going
+8:58.6 to prove to be very a very compelling
+9:01.0 thing for our customers because
+9:02.4 everyone's trying to figure out how to
+9:04.2 take advantage of all these diverse
+9:06.7 technologies that are required to really
+9:09.3 drive you know thousands of GPUs and
+9:12.2 ultimately you know hundreds of
+9:13.5 thousands of GPUs
+9:14.9 >> and millions of GPUs to communicate with
+9:16.7 each other.
+9:17.1 >> Yeah and the clusters are just going to
+9:18.2 keep getting bigger aren't they? Um, you
+9:20.6 know, [snorts] Dave, by the way, the
+9:22.0 celestial uh CEO joins us for a session
+9:24.3 here at 65 Summit everybody. So, make
+9:26.3 sure that you tune in for that.
+9:27.9 >> Yeah, he'll he'll have a great
+9:29.0 perspective on that. And he's leading
+9:30.4 that entire combined effort for us now.
+9:33.4 So, Dave doesn't just run the Celestial
+9:35.4 business, he runs the Marll silicon
+9:37.0 photonics, he runs the DCI module
+9:39.3 business for us, and he's responsible
+9:41.1 for our entire switching platform. So,
+9:43.2 we have one executive that's kind of got
+9:45.5 the endtoend um ownership of this. So
+9:48.5 yeah, he'll he'll be very exciting to
+9:50.0 listen to. He's right in the middle of
+9:51.4 this entire um technology revolution.
+9:54.2 >> By the way, there's another bottleneck
+9:56.6 that I think Marll is addressing or
+9:58.7 attempting to address and that's the
+10:00.1 memory wall, right? I mean
+10:02.2 >> every you know connectivity is a big
+10:04.3 challenge. Uh memory is also a big
+10:07.0 challenge especially with the scale of
+10:08.2 inference. Just in your viewpoint, why
+10:10.7 is this such a hard problem and you know
+10:14.4 is you know you kind of hear about
+10:15.9 everyone's working around the memory
+10:17.3 wall or you know architecture trying
+10:18.9 like what do you see there? Is that is
+10:20.7 that happening?
+10:21.4 >> Yeah, a huge amount of activity there
+10:23.1 and it it and it and it predates the um
+10:27.4 the memory shortage by the way. So this
+10:30.6 the the memory expansion technology we
+10:33.1 fundamentally possess now was all
+10:35.4 organically developed at Marll. So this
+10:37.9 was something that we decided to do on
+10:39.4 our own. And the the first effort we
+10:42.2 made there was with kind of an industry
+10:45.0 standard technology that emerged
+10:48.2 about 5 years ago called CXL. And
+10:51.4 basically CXL at the time, this is preAI
+10:54.3 guys. It was envisioned for industry
+10:57.0 standard servers. And Pat, you know this
+10:59.0 business this very very well. And you
+11:00.8 remember traditional CPUs x86 and and
+11:03.5 ARM all have a fixed number of of memory
+11:07.0 controller ports. And so what we were
+11:09.3 what was happening even in standard
+11:10.8 servers is when people wanted to add
+11:12.3 more DRAM and more memory, you'd have to
+11:14.6 buy more CPUs
+11:16.6 which didn't make a lot of sense. And so
+11:18.3 effectively people wanted to get put put
+11:20.6 and it created a standard and and the
+11:22.0 idea was you could put a CXL memory
+11:23.8 expander or even later a pooling device
+11:26.7 but basically gang up larger amounts of
+11:28.6 memory not have to scale your CPUs with
+11:31.1 memory and you could do those things in
+11:32.4 a disagregated way which is where
+11:34.4 disagregated memory came from. So, so
+11:36.5 that that that's been happening. Now, AI
+11:38.6 actually kind of accelerated the use
+11:40.3 cases for this type of thing because one
+11:42.2 in inference again, you're going to want
+11:44.3 to have, you know, disproportionate
+11:45.7 amounts of memory um attached to your
+11:48.1 XPU uh for KV caching. That's one. The
+11:51.8 other and then and then on top of that,
+11:54.2 so that whole trend is happening. And
+11:55.8 then on top of that, with the memory um
+11:58.9 shortages that people are seeing,
+12:00.6 everyone's getting creative. So we're
+12:02.6 actually seeing a faster adoption now of
+12:05.2 customers that were already designing us
+12:06.8 in on some of our solutions trying to go
+12:09.2 faster because basically it obiates the
+12:12.0 need to buy as much memory as they
+12:13.7 thought before if they can put some
+12:15.4 level of memory expansion capability in
+12:18.2 between. So that's um that's become very
+12:21.4 strategic to us and we've got multiple
+12:23.8 customers on either custombased memory
+12:25.8 expansion or we have a whole standard
+12:27.4 product line of CXL uh expanders, CXL
+12:31.4 switches and CXL rettimers. Uh so it's
+12:34.7 it's a it's an endto-end kind of
+12:36.6 offering we have and I think people were
+12:39.1 wondering is this really going to take
+12:41.0 off after the the the x86 kind of
+12:43.6 application slowed down when AI hit?
+12:45.8 It's actually it's on turbocharge and
+12:48.2 we've called this out as like a you know
+12:50.2 like a billion multi-billion dollar kind
+12:52.0 of business for us in the future. So
+12:54.2 it's become a real thing and and we have
+12:56.3 absolute uh product and market
+12:58.7 leadership here.
+12:59.6 >> Yeah, it's interesting. uh you know I
+13:01.8 think we met 10 years ago right after uh
+13:05.5 you started and back then I think Marll
+13:08.7 10% of its revenue uh was data center
+13:12.0 and and here we are today um with memory
+13:14.9 solutions connectivity solutions and you
+13:17.7 know at Computex Jensen you know calls
+13:19.6 you out as the next trillion dollar
+13:20.9 company I guess more editorial
+13:23.3 congratulations you you keep uh you keep
+13:26.2 making the right moves um I want to I
+13:29.2 want to talk about customs silicon. Uh
+13:31.3 we've chatted about this uh a lot. You
+13:34.7 do a lot of it. You have like a lot of
+13:36.2 IP in there. For those who don't live
+13:38.8 and breathe it like us on here, what
+13:41.7 does it mean and why do hyperscalers uh
+13:44.4 why why do they continue uh to invest uh
+13:48.3 uh in it?
+13:49.2 >> Yeah, it's interesting how that's
+13:50.5 evolved. uh you know we we got into this
+13:52.9 business uh through an acquisition we
+13:55.5 did in 2019 of uh a company called a
+13:59.4 Vera Semiconductor which was a spin out
+14:01.8 of Global Foundaries which had all of
+14:03.5 its roots and it was IBM it was IBM's
+14:06.3 original custom silicon
+14:08.6 >> design team which was a very successful
+14:11.0 team um they really needed to to to be
+14:15.5 able to operate at the leading process
+14:17.4 nodes and so when Global Foundaries um
+14:20.1 decided to focus on on on mature and
+14:23.3 specialty technologies. They spun the
+14:25.2 group out. We put them right on TSMC and
+14:27.0 on our technology platform and we
+14:29.0 pointed at this data center market and
+14:30.9 we ended up winning a number of custom
+14:33.4 silicon sockets pretty quickly in the
+14:35.9 data center. And and and Pat, to your
+14:37.9 point, there was a debate just a few
+14:40.1 years ago whether whether these would
+14:42.4 ever go to production, right? I mean
+14:44.2 there was a debate whether whether
+14:45.8 custom XPUs could actually penetrate a
+14:49.4 reasonable part of the market. And if
+14:51.4 you fast forward to today, companies
+14:53.7 like ourselves and a few other a few
+14:55.7 other large peers have taken, you know,
+14:58.9 uh into production very complex
+15:02.8 uh uh custom XPUs uh that are being
+15:06.6 deployed and now running you know
+15:08.7 training workloads on them or inference
+15:10.3 workloads on them and customers are
+15:11.8 using them. So this is but you know and
+15:14.1 when we had sized this two years ago
+15:16.1 that maybe you'd have like 25%
+15:18.2 penetration of of custom silicon versus
+15:21.1 merchant. I think the prevailing view is
+15:23.7 that number is probably going to be
+15:24.9 higher in terms of units. And the reason
+15:27.5 that happens is um customers uh have
+15:31.2 found reasons why they believe for their
+15:35.1 own workloads which they know better
+15:36.9 than anyone else that for a portion of
+15:39.4 their fleet
+15:41.1 >> they see a lot of economic advantages
+15:43.2 and technical advantages and
+15:45.2 architectural advantages to doing some
+15:47.4 of that themselves. Now, the notion that
+15:50.7 custom is going to take over all of the
+15:54.2 market, uh, I've been, uh, not of that
+15:57.9 opinion consistently for a long time. It
+16:00.9 will coexist. It'll be a part of the
+16:03.0 market. That's where we come in. And by
+16:05.8 the way, we, you know, part, you
+16:07.8 mentioned, uh, Jensen and and Nvidia,
+16:10.1 you know, they they did do a $2 billion
+16:12.6 investment into us earlier this year.
+16:15.0 And part of that agreement was actually
+16:17.1 us being able to use a lot of their very
+16:19.8 rich IP in our custom products so we can
+16:23.2 actually interoperate with with their
+16:25.0 merchant products. So, you know, they're
+16:27.0 not fighting it either and they see that
+16:28.6 this is the way the market's evolving
+16:30.6 and they're just trying to make sure
+16:31.6 that the ecosystem
+16:33.5 ultimately, you know, supports uh the
+16:35.9 best possible technology that gives the
+16:37.8 best best
+16:38.8 >> best performance and returns for our
+16:40.7 customers. So we're very active in this
+16:43.4 area both on the and what gets talked
+16:46.0 about a lot is the the accelerator
+16:47.9 itself. There's a lot of excitement
+16:49.7 about that. A lot of people want to talk
+16:50.9 about that. A lot of articles pretty
+16:52.6 much every day you'll see something and
+16:54.7 and we're in that business and and
+16:56.7 customers rely on us for that. But
+16:59.4 there's another category that we
+17:01.5 basically called out um and defined
+17:04.4 ourselves which we called XPU attach.
+17:07.0 >> Yeah.
+17:07.4 >> Which is all of the key custom silicon
+17:09.5 components around
+17:11.4 the XPU which one of some of those uh
+17:13.5 Daniel are memory expansion but also we
+17:16.6 see the the nyx or the network interface
+17:20.1 products also being customized security
+17:22.9 products um I can go on and on and so
+17:26.0 that that whole category which which was
+17:28.5 looked at is oh maybe that's just too
+17:30.0 small it's too nent our design win
+17:32.6 momentum here is significant and if you
+17:35.4 think about these different ecosystems
+17:36.9 that have now developed the TPU
+17:39.0 ecosystem the tranium M ecosystem, the
+17:41.7 MTIA ecosystem. There's several of these
+17:44.5 now. And and by the way, we also do XPU
+17:47.8 attached, which can work with somebody
+17:49.8 else's custom XPU or a merchant GPU. By
+17:53.5 the way, some of these get deployed on
+17:55.0 on servers from from both. And so that
+17:58.6 business um is is doing extremely well
+18:01.4 for us. And customers see real value
+18:04.6 because ultimately and as far back as
+18:06.7 2020, we were saying this basically
+18:08.5 every cloud's different. Every cloud's
+18:10.2 going to be its own market, its own
+18:11.6 architecture and everyone ultimately all
+18:14.2 the pieces of it will will require some
+18:17.1 level of customization. We said that
+18:19.5 five years ago and now it's happening.
+18:21.8 And I think we said a year ago at our AI
+18:23.9 day. We had like 15 or 18 different
+18:26.3 designs
+18:27.8 across all four big hyperscalers plus
+18:30.2 others of these XP to attach products
+18:32.8 which can get up into the $500,000
+18:35.4 $2,000
+18:36.9 content level per accelerator.
+18:40.2 >> And this is all Marvel IP by the way.
+18:42.2 These are chips that we design build to
+18:44.0 spec. Typically it's not a lot of RTL or
+18:46.6 design from our customers. Sometimes it
+18:48.2 is and so we can add a lot of value here
+18:51.6 especially in conjunction with the XPUs
+18:53.5 we have but also just the broader the
+18:56.2 broader you know business we have with
+18:57.8 these hyperscalers.
+18:58.7 >> Yeah we are we we've entered the era of
+19:00.4 abundance I call it. You know there's
+19:02.7 this kind of perpetual narrative in the
+19:05.1 market that someone has to lose for
+19:06.6 someone to win. And I think that's been
+19:08.1 wrong the whole way up. you know, we've
+19:10.5 we continue to revise our forecasts up
+19:13.0 map, but we have close to 700 billion of
+19:16.7 cumulative just XPU uh between now and
+19:19.8 2030. And I think that number continues
+19:21.7 to rise with, you know, every quarter
+19:23.4 when we revise it, the number keeps
+19:25.0 getting bigger. You know, I think we've
+19:26.6 I mean, we did a recent data center
+19:29.4 capex forecast. I think it went from
+19:31.4 like 10.7 trillion cumulative between
+19:33.9 now and 2030, Matt, to over 12 trillion
+19:37.0 in just 3 months just as we keep
+19:39.2 watching this grow. So, and I think your
+19:41.3 attach story got missed for a long time,
+19:43.0 but I do think the market's beginning to
+19:44.4 appreciate it, which is funny because
+19:46.3 you've been doing it and saying it all
+19:47.8 along,
+19:48.4 >> right? Well, I think it's funny some of
+19:50.4 it actually because of your point you
+19:52.8 made, there was a point in time, I think
+19:55.1 that's gone away, but where it was
+19:57.7 viewed like there's three sockets. It's
+20:00.2 a one or a zero. If you don't have if
+20:02.0 you have one, you're great. If you don't
+20:03.2 have one, you you've lost. And then
+20:04.8 everything else is an excuse. So, I
+20:06.8 actually think in some ways when we
+20:08.6 articulated our XPU attach strategy,
+20:10.6 people thought it was it was like, hey,
+20:12.7 just go look over here.
+20:14.3 >> That's right. And um we're like that
+20:16.6 that's that's fine but you know we're
+20:17.8 just we're going to kind of do it like
+20:19.0 we always do it guys like very
+20:20.6 consistent talk about our business frame
+20:22.9 the opportunity go execute against it
+20:25.8 and if I look over the last decade we've
+20:27.8 been very very consistent and very
+20:30.0 accurate right in how we sort of frame
+20:31.8 these things. So there was no there was
+20:34.4 no other conspiracy theory on this. We
+20:36.5 basically said look there's XPUs and
+20:38.7 we're doing well there and here's how
+20:40.0 big this is. there's all these other
+20:41.8 sockets we've won and it's not one or
+20:43.4 two it's like you know dozen plus couple
+20:46.1 dozen and they will generate you know
+20:49.3 meaningful revenue for us and they're
+20:51.0 also very strategic right because they
+20:53.6 ultimately are are like a very bespoke
+20:56.2 part of our customers architecture that
+20:59.4 gives them advantage in what they're
+21:01.5 trying to do and then you know when you
+21:03.7 combine that with our our strength and
+21:05.3 connectivity and switching then you're
+21:08.5 talking about a very nice architectural
+21:11.1 end to end approach we can take and you
+21:13.7 know share a lot of that IP as well
+21:15.4 between all these different solutions
+21:16.6 and customers see that especially in an
+21:18.7 era where you can't miss you've got to
+21:20.9 execute on time and you've got to have
+21:23.0 large reliable suppliers to to count on
+21:25.8 and it's absolutely not a you know one
+21:29.6 guy wins and one guy loses and it it's
+21:31.9 like this thing is this thing is
+21:33.8 absolutely at this point this market is
+21:37.0 not a zero- sum game and it's uh
+21:40.5 there there's enough market growth that
+21:43.0 um the key participants will all I think
+21:46.0 do really well
+21:47.2 >> we can all win right it's uh yeah the
+21:49.3 abund the air of abundance you know you
+21:51.4 guys are in the in the tray and the in
+21:53.0 the rack and in the in the data center
+21:55.0 and across the data centers and you know
+21:56.9 there's opportunities in all of those so
+21:58.8 gone pretty deep and appreciate that
+22:00.3 Matt as we sort of wrap this up and get
+22:03.0 into our day here at 65 summit I want to
+22:06.3 ask you a bigger question just a broad
+22:08.4 viewpoint there's debate constantly. You
+22:11.0 know, Pat and I go on CNBC or different
+22:13.0 places. You, you know, you do the same.
+22:14.6 People will say, "What inning are we
+22:15.8 in?" or "How early are we?" or "How far
+22:17.9 into this AI revolution are we?" You
+22:20.3 know, I've proclaimed that we're still
+22:22.5 in the pregame tailgating. I've heard
+22:25.0 people go on and say we're in the third
+22:26.5 inning. Just kind of curious like where
+22:28.7 do you think we are? How early or late
+22:31.2 is this? And how would you define how
+22:33.0 would you answer that question?
+22:34.5 >> I'd refer to it as early innings. you
+22:36.6 know, I don't know if I can get that
+22:37.8 precise, but clearly there's momentum,
+22:40.8 right? There's there's, you know, things
+22:42.5 are happening and, you know, we we uh I
+22:45.1 mean, we when chat GPT dropped, you
+22:48.2 know, and it was sort of like early
+22:50.1 2023, we were trying to figure out
+22:52.7 what's our content, you know, how much
+22:55.5 >> how are we attached to this? I mean, I
+22:57.0 knew I knew we had design wins. I knew
+22:59.2 our content because I knew even back
+23:01.1 when we acquired Infi. I remember doing
+23:03.4 diligence on these guys in 2020 and they
+23:05.4 showed me the whole team all of their
+23:06.8 GPU clusters they had won. I mean we we
+23:10.0 saw them all and so I but but how do you
+23:12.4 quantify that was definitely a pregame
+23:14.4 early inning, right? No, no question.
+23:15.9 And then and then by the way, you know,
+23:17.8 it was crazy at that time we said in in
+23:20.5 May 2023, you know, we're going to do
+23:23.0 we're going to do $200 million this year
+23:25.4 in AI and 400 next year. And it was like
+23:29.0 our stock went up like 40% in one day on
+23:31.1 that. I mean we're doing you know d our
+23:33.2 data center business is you know like
+23:34.9 north of$2 billion dollars a quarter
+23:36.5 right now just to give you a sense. So
+23:38.9 so we're definitely progressed but when
+23:40.8 I look going forward
+23:43.0 the the the the TAM opportunity is
+23:45.6 massive and the technological
+23:47.9 advancement right now is still early. I
+23:51.4 mean the real big one is this is where
+23:52.9 the connectivity comes in guys just to
+23:54.6 just to kind of wrap this. You still
+23:57.4 haven't seen mass deployments of of GPUs
+24:01.6 and AI accelerators scaled up.
+24:05.4 You haven't seen it. It's it's, you
+24:07.5 know, this is all in front of us. I
+24:09.5 mean, think about the compute and memory
+24:12.9 power that's going to get unlocked when
+24:15.3 you can gang up and daisy chain now. You
+24:17.9 know, multiples of GPUs inside a rack,
+24:21.0 multiple racks and pods together. Scale
+24:23.9 across is one that we didn't really talk
+24:25.8 about, but that DCI application I talked
+24:27.9 about, which was just sending data
+24:29.2 traffic between data centers, you're
+24:31.4 going to be able to fairly soon
+24:33.4 coherently connect up clusters in
+24:37.3 different data centers and have them
+24:38.8 operate as one.
+24:40.8 >> So, this era of connectivity, I'm
+24:42.9 telling you, is going to unleash a whole
+24:45.2 new wave of innovation. It's going to
+24:48.7 enable new use cases. that's going to
+24:50.3 enable costs to come down, performance
+24:52.2 to go up. Um, none of this has happened
+24:55.0 yet. So when you hear about, oh, the
+24:57.1 scale up market is going to be big.
+24:59.8 Yeah, because it's the next way you can
+25:02.3 actually drive the scale of compute
+25:04.6 that's required by the AI market. So
+25:08.2 that's why I think it's still very early
+25:10.3 and we're still looking at right now
+25:12.2 like for example CPO, give you one last
+25:14.0 one. Yeah,
+25:15.8 >> that's coming
+25:17.8 and we have certain customers that are
+25:19.1 going to adopt it. But like what's hit
+25:20.5 us in the last like six months is that
+25:22.9 NPO or near package optics probably will
+25:27.3 hit first in a bigger way and then CPO
+25:30.2 is coming. So it's all coming,
+25:32.6 >> but it's just not going to come at once.
+25:35.4 So I I think there's there's many many
+25:37.7 years in front of us here. And I mean
+25:40.1 I'm just getting off of our annual
+25:41.9 strategic review. We do it once a year.
+25:43.9 this time of the year, every year since
+25:45.7 2016. I was CEO for five weeks, put it
+25:48.2 together, reviewed the whole portfolio,
+25:50.5 deep dive. I'm doing it right now. And
+25:53.2 I'm telling you, I've never seen
+25:54.2 anything like this in terms of the TAM
+25:55.9 in front of us, all the solutions we can
+25:58.0 go after. So from our standpoint, we're
+26:01.2 very early innings in what we can go do
+26:03.4 uh as a company, but also where the AI
+26:06.2 market is in terms of its kind of
+26:08.2 technological advancement relative to
+26:10.3 the to the silicon that's um that's
+26:12.6 that's required.
+26:14.3 >> It's a great answer. So I'll I'll
+26:16.5 summate it for our audience that if the
+26:18.0 game is really long, if you're willing
+26:19.8 to acknowledge that this is like a
+26:21.4 cricket game that can go like two days,
+26:23.3 it's the early innings. If it's a
+26:25.0 shorter game, maybe maybe I was right
+26:26.5 and we're in the pregame. I'm not
+26:27.6 putting words in your mouth, but the the
+26:29.2 the the fact is is utility like where
+26:32.8 actually industries and stuff are using
+26:34.1 it is really just getting started. You
+26:36.1 know, the buildout is probably like you
+26:38.0 said a little bit further along. Matt
+26:40.2 Murphy, chairman and CEO. Thank you,
+26:42.5 Matt, so much for joining us.
+26:44.5 >> Yeah, great to see you guys. Thanks for
+26:45.8 having me on.
+26:46.6 >> And everybody, stay tuned. Day two, it's
+26:49.3 on. Stick with us.
