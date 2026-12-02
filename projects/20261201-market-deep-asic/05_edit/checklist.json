@@ -1,8 +1,8 @@
 {
  "project": "20261201-market-deep-asic",
  "manual_version": "171",
- "checked": "2026-12-01T16:35:31",
- "pass": false,
+ "checked": "2026-12-02T19:21:43",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -107,7 +107,7 @@
    "level": "MUST",
    "item": "자료 화면마다 credit·url",
    "ok": true,
-   "detail": "6개, 빠짐 []"
+   "detail": "9개, 빠짐 []"
   },
   {
    "gate": "G2",
@@ -121,14 +121,14 @@
    "level": "참고",
    "item": "자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐)",
    "ok": true,
-   "detail": "3종"
+   "detail": "5종"
   },
   {
    "gate": "G3",
    "level": "MUST",
    "item": "팩트시트 + 출처 링크 3개 이상",
    "ok": true,
-   "detail": "링크 12개"
+   "detail": "링크 15개"
   },
   {
    "gate": "G3",
@@ -373,7 +373,7 @@
    "level": "MUST",
    "item": "v36: 팩트시트 '## 영상 소스' — 인터뷰·방송 원본 후보 1줄+ (못 찾으면 '없음: 이유') (09 §3-5)",
    "ok": true,
-   "detail": "2줄"
+   "detail": "5줄"
   },
   {
    "gate": "G3",
@@ -387,14 +387,14 @@
    "level": "MUST",
    "item": "v36: 대본에 인사이트 장면 (\"insight\": true — 화면에 '의견' 표시, 사실과 구분) (09 §3-4)",
    "ok": true,
-   "detail": "6개"
+   "detail": "9개"
   },
   {
    "gate": "G4",
    "level": "참고",
    "item": "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)",
    "ok": true,
-   "detail": "장면 6 · 팩트시트 5줄 · 국내 ✗ 해외 ✓"
+   "detail": "장면 9 · 팩트시트 5줄 · 국내 ✗ 해외 ✓"
   },
   {
    "gate": "G4",
@@ -450,7 +450,7 @@
    "level": "참고",
    "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
    "ok": true,
-   "detail": "14.2분"
+   "detail": "15.3분"
   },
   {
    "gate": "G5",
@@ -485,7 +485,7 @@
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
    "ok": false,
-   "detail": "5/21"
+   "detail": "8/24"
   },
   {
    "gate": "G5",
@@ -534,14 +534,14 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 812초"
+   "detail": "최장 880초"
   },
   {
    "gate": "G5",
    "level": "참고",
    "item": "장 전환 없이 이어지는 가장 긴 구간",
-   "ok": true,
-   "detail": "최장 199초"
+   "ok": false,
+   "detail": "최장 232초"
   },
   {
    "gate": "G5",
@@ -555,7 +555,7 @@
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "explain-stage 0.55 · 겹침 0 · 최장 연속 4"
+   "detail": "explain-stage 0.5 · 겹침 0 · 최장 연속 4"
   },
   {
    "gate": "G5",
@@ -639,7 +639,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 0.996, 'p95_abs_offset': 0.07, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.033}"
+   "detail": "{'within_0_5s': 0.993, 'p95_abs_offset': 0.1, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.1}"
   },
   {
    "gate": "G6",
@@ -653,7 +653,7 @@
    "level": "참고",
    "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": false,
-   "detail": "변화 5.3/분 · 정지 0.67"
+   "detail": "변화 8.3/분 · 정지 0.61"
   },
   {
    "gate": "G6",
@@ -673,28 +673,28 @@
    "gate": "G7",
    "level": "MUST",
    "item": "썸네일 A/B/C + 점검 ok",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G7",
    "level": "참고",
    "item": "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)",
-   "ok": false,
-   "detail": "혹 탄 \"어떤 GPU 보다 낫다\" vs "
+   "ok": true,
+   "detail": "ASIC 은 GPU 를 대체할까 — 브로"
   },
   {
    "gate": "G8",
    "level": "MUST",
    "item": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G8",
    "level": "MUST",
    "item": "episodes.md 기록",
-   "ok": false,
+   "ok": true,
    "detail": "ch-market-daily"
   }
  ]

@@ -40,7 +40,7 @@ sourcing:
        covers: ["글로벌 속보", "기업 리포트", "경제 지표", "투자 일정(연준 등)"]}
 tts:   # 2026-11-13 사용자 선택 (docs/08-voice.md §2차 후보 8명): Teo — 오래 듣기 편한 차분한 중저음. 예비 Sung-ho (AgA5UKT9OrVg7jxVBZd4)
   backend: elevenlabs
-  elevenlabs: {voice_id: 0mlAtfsvMzFpppUuNWkV, model_id: eleven_v4, language_code: ko, stability: 0.55, speed: 1.0}
+  elevenlabs: {voice_id: 0mlAtfsvMzFpppUuNWkV, model_id: eleven_v4_turbo, language_code: ko, stability: 0.55, speed: 1.0}
   # 키 없이: ElevenLabs 커넥터로 장(章)별 2~3덩어리 생성 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
   # 크레딧: 원고 1자 ≈ 0.85 크레딧/테이크 (2,500~3,300자에서 2,100~2,800 측정). 롱폼을 매일 만들면 월 1만 무료 한도로는 부족
 youtube:   # 유튜브 올리기·관리 (python -m ytflow yt-publish, docs/24-youtube-publish.md)
