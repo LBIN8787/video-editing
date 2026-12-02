@@ -99,7 +99,7 @@
 ## 6. 결말 — vs 두 의견 (억지 반박 없이 같은 종류끼리)
 - A 💭 모건스탠리 무어: "ASIC 대 GPU 구도는 안 믿는다. 다만 TPU는 경쟁력 있고 점유율을 지킨다" → 승자 고르기보다 '둘 다 큰다'.
 - B 💭 Counterpoint/Omdia 쪽: "2028년 맞춤 칩이 개수로 GPU를 추월" → 구조적 이동.
-- (보강 필요) 이름 있는 반대 시각 1명 더: 엔비디아 경영진 또는 ASIC 회의론 애널리스트의 **원문 발언** 확보 → 인터뷰 먼저 원칙상 본인 영상 우선.
+- ✅(12-02 보강) 칩 회사 밖의 제3자 원본: 딜런 파텔(세미애널리시스) — "어느 칩이 나은지는 하드웨어·소프트웨어 공동 설계에 달렸다", "모두가 자기 ASIC 을 갖지만 파이의 대부분은 엔비디아·TPU·트레이니엄" (§9).
 
 **기준선 신호 (시청자가 앞으로 볼 것)**
 1. 브로드컴 4분기 실적(12월 예정, 날짜 확인 필요): 2027년 AI 매출 1,150억 달러 유지/상향 여부, 고객 수
@@ -147,6 +147,15 @@
   - "even in ASICs margins are really quite high. Nvidia's margin is 70%, let's say. But ASIC margins are 65%. What are you really saving?"
   - "It allows for the invention of new algorithms a lot more easily, because it's a programmable system."
   - 발언 당시 CEO — 라벨은 '발언 당시 엔비디아 CEO' 만. 사임은 ASIC 전망과 연결 근거가 없어 대본에서 다루지 않음(사용자 12-01)
+
+- ✅(원본 영상·받아쓰기 12-02) 혹 탄, CNBC 매드 머니 짐 크레이머 인터뷰 (2026-09-14 공개) [영상](https://www.youtube.com/watch?v=7r1mfWVFfqk) 약 6:30~6:50
+  - "The algorithm guys, the data scientists who tell you the kind of workloads they need architected, and you create a chip that matches the kind of workloads they need, your chip will perform anytime much better than a general purpose GPU."
+- ✅(원본 영상·받아쓰기 12-02) 혹 탄, 블룸버그 테크 인터뷰 (2026-06-05 공개) [영상](https://www.youtube.com/watch?v=pYMsjVcvlAw) 10:40~11:01
+  - "it's a journey towards creating custom AI-accelerated silicon to basically optimize on the workload to replace what is the de facto now, which tends to be Nvidia. We do that, but we only have a few customers, to be exact, six."
+- ✅(원본 영상·받아쓰기 12-02) 딜런 파텔(세미애널리시스 창업자), 세쿼이아 캐피털 Training Data (2026-06-30 공개) [영상](https://www.youtube.com/watch?v=f6D_aiy8qyU) 34:15~34:35 / 50:34~50:47
+  - "I could with a straight face argue with you that GPUs are way better than TPUs or TPUs are way better than GPUs. But it comes down to hardware software co-design. … the way OpenAI's models are headed, it would be a terrible decision for them to use TPUs potentially. And the way that Anthropic and Google's models are headed, it's actually a terrible decision potentially for them to train with GPUs."
+  - "I think everyone will have their own ASIC program … because the market has gotten so big, niches will be carved out … even if the majority of the pie goes to NVIDIA and TPU and Trainium."
+  - 이해관계: 반도체 조사·자문 회사 대표 (칩을 팔지 않음) — 라벨 '세미애널리시스 창업자'
 
 ## 10. 쓰지 않는 것
 - "브로드컴이 엔비디아를 대체한다" (보고서는 추천 순위 교체일 뿐)
@@ -240,7 +249,10 @@
 | 누구 | 채널 | 영상 | 구간 | 권리 | 쓰임 |
 |---|---|---|---|---|---|
 | 젠슨 황 | Dwarkesh Patel 공식 | Dwarkesh Podcast (2026-04-15) https://www.youtube.com/watch?v=Hrbq66XqtCo | 38:05~38:17 / 21:41~21:58 / 37:23~37:31 / 38:39~38:51 | broadcast (구간 20초 이내, 합 46.8초) | 기 부딪힘 / GPU 논리 / 앤트로픽 하나뿐 / 뭘 아끼나 |
-| 혹 탄 | 브로드컴 IR 다시 듣기 | Q3 2026 Broadcom Earnings Conference Call (2026-09-02) | — | official — 단, 암호화 스트림이라 받지 않음 | 없음: 인용 카드로 (전사본 문장) |
+| 혹 탄 | 브로드컴 IR 다시 듣기 | Q3 2026 Broadcom Earnings Conference Call (2026-09-02) | — | official — 단, 암호화 스트림이라 받지 않음 | 음성 없음: '절반 비용'·고객 수는 10·11번 설명 장면에 자료(전사본)로 |
+| 혹 탄 | CNBC Television 공식 | Mad Money 인터뷰 (2026-09-14) https://www.youtube.com/watch?v=7r1mfWVFfqk | 약 6:30~6:50 (19초) | broadcast (20초 이내) | 1번 여는 발언 '범용 GPU 보다 훨씬 낫다' |
+| 혹 탄 | Bloomberg Tech 공식 | Broadcom CEO on the Biggest AI Chip Bets (2026-06-05) https://www.youtube.com/watch?v=pYMsjVcvlAw | 10:40~11:01 (20.4초) | broadcast | 17번 '고객 여섯 곳, 엔비디아를 대신하려는 여정' |
+| 딜런 파텔 | Sequoia Capital 공식 | Training Data (2026-06-30) https://www.youtube.com/watch?v=f6D_aiy8qyU | 34:15~34:35 / 50:34~50:47 | broadcast | 24번 '모델 설계에 달렸다' / 26번 '파이의 대부분' |
 
 ## 해석 (💬 — 근거 번호와 함께)
 - 맞춤 칩은 빼앗기보다 나눠 갖는 중: 성장 속도는 브로드컴(+221%), 크기는 엔비디아(6.4배) — §3·직접 계산.

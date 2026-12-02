@@ -5,7 +5,8 @@
     → 원리 → 한쪽 사슬·숫자 → 다른 쪽 사슬·숫자 → 중간 점검 → 뒤집기 → versus → 볼 날짜 → 틀릴 경우 → 내 계좌 → 닫기.
 근거: 01_research/factsheet.md (§3·§9), 받아쓰기 04_assets/footage/_src/Hrbq66XqtCo.tr.json (faster-whisper small.en, 단어 시각)
 뺀 것 (사용자 12-01): 젠슨 황 사임 이야기·발언 뒤 주가 비교 — ASIC 전망과 연결 근거가 없음 (factsheet §11).
-혹 탄 원본: 브로드컴 IR 다시 듣기가 암호화 스트림이라 파일로 받지 않음 → 인용 카드(사용자 12-01 "인용카드를 쓰거나 자료사진을 첨부").
+혹 탄 원본: 브로드컴 IR 다시 듣기는 암호화 스트림이라 받지 않음 → 같은 주장을 한 CNBC·블룸버그 인터뷰 원본(12-02 사용자: 주제에 맞는 원본 영상이 있으면 그것으로).
+제3자: 딜런 파텔(SemiAnalysis) 세쿼이아 인터뷰 — 칩 회사 밖의 분석가 (12-02 사용자: 딜런 파텔·제3자 좋음).
 공식 사진은 CC BY-SA(금지 라이선스)라 쓰지 않고, 2장 표지는 구글 TPU v4 사진(CC BY 4.0).
 """
 import json
@@ -22,44 +23,73 @@ DW_CREDIT = "Dwarkesh Patel 공식 채널 (YouTube, Dwarkesh Podcast) · 2026.04
 DW_TITLE = "Jensen Huang – Nvidia's moat, TPUs, ASICs, China (Dwarkesh Podcast)"
 JH, JH_ROLE = "젠슨 황", "발언 당시 엔비디아 CEO"
 HT, HT_ROLE = "혹 탄", "브로드컴 CEO"
+DP, DP_ROLE = "딜런 파텔", "세미애널리시스 창업자 (반도체 조사 회사)"
 
 # ── 받아쓰기 단어 → 문장 시각 ───────────────────────────────
 W = [w for s in json.loads((SRC / f"{VID}.tr.json").read_text(encoding="utf-8")) for w in s["words"]]
 
 
-def t_of(first: str, near: float) -> float:
+def t_of(first: str, near: float, words=None) -> float:
     """near 초 근처에서 first 로 시작하는 단어의 시작 시각 (받아쓰기에 없으면 near 그대로)."""
-    c = [w for w in W if abs(w["s"] - near) < 2.5 and w["w"].strip().lower().startswith(first.lower())]
+    c = [w for w in (words or W) if abs(w["s"] - near) < 2.5 and w["w"].strip().lower().startswith(first.lower())]
     return min(c, key=lambda w: abs(w["s"] - near))["s"] if c else near
 
 
 footage, cuts = {}, {}
 
 
-def jclip(key, subs, end, ch_role=JH_ROLE):
-    """subs = [(시작 단어, 근처 초, 원문, 번역)] · end = 마지막 단어 끝 초. 방송 인용: 한 구간 20초 이내."""
-    times = [t_of(f, n) for f, n, _, _ in subs]
+# 다른 원본 (2026-12-02 사용자: 혹 탄은 주제에 맞는 원본 영상이 있으면 그것으로, 딜런 파텔·제3자도 좋음)
+# 각 원본은 _src/<name>.mp4 (그 구간만 받은 파일, 영어 원음 — 자동 더빙 음성 아님) + <name>.tr.json (faster-whisper small.en)
+# off = 받은 파일의 시작이 원본 영상에서 몇 초인지 (footage 의 start/end 는 원본 영상 기준으로 적음)
+SOURCES = {
+    "dw": {"vid": VID, "file": f"{VID}.webm", "off": 0.0, "who": JH, "credit": DW_CREDIT, "title": DW_TITLE, "date": "2026-04-15 (현지)"},
+    "cnbc_tan": {"vid": "7r1mfWVFfqk", "file": "cnbc_tan.mp4", "off": 365.0, "who": HT,
+                 "credit": "CNBC Television 공식 채널 (YouTube, Mad Money 짐 크레이머 인터뷰) · 2026.09.14 공개(현지)",
+                 "title": "Broadcom CEO Hock Tan goes one-on-one with Jim Cramer", "date": "2026-09-14 (현지)",
+                 # 방송 하단 자막 띠(MAD MONEY·티커)가 우리 이름 자막과 겹침 → 위 70% 만 잘라 키움 (12-02 프레임 검수)
+                 "vf": "crop=1344:756:150:0,scale=1920:1080"},
+    "bbg_tan": {"vid": "pYMsjVcvlAw", "file": "bbg_tan.mp4", "off": 600.0, "who": HT,
+                "credit": "Bloomberg Tech 공식 채널 (YouTube) · 2026.06.05 공개(현지)",
+                "title": "Broadcom CEO on the Biggest AI Chip Bets", "date": "2026-06-05 (현지)"},
+    "seq_dylan_a": {"vid": "f6D_aiy8qyU", "file": "seq_dylan_a.mp4", "off": 2040.0, "who": "딜런 파텔",
+                    "credit": "Sequoia Capital 공식 채널 (YouTube, Training Data) · 2026.06.30 공개(현지)",
+                    "title": "Why Hardware-Software Co-Design Is AI's Real 100x: Dylan Patel of SemiAnalysis", "date": "2026-06-30 (현지)"},
+    "seq_dylan_b": {"vid": "f6D_aiy8qyU", "file": "seq_dylan_b.mp4", "off": 2970.0, "who": "딜런 파텔",
+                    "credit": "Sequoia Capital 공식 채널 (YouTube, Training Data) · 2026.06.30 공개(현지)",
+                    "title": "Why Hardware-Software Co-Design Is AI's Real 100x: Dylan Patel of SemiAnalysis", "date": "2026-06-30 (현지)"},
+}
+_WORDS = {}
+
+
+def words_of(src):
+    if src == "dw":
+        return W
+    if src not in _WORDS:
+        _WORDS[src] = [w for s in json.loads((SRC / f"{src}.tr.json").read_text(encoding="utf-8")) for w in s["words"]]
+    return _WORDS[src]
+
+
+def jclip(key, subs, end, ch_role=JH_ROLE, src="dw"):
+    """subs = [(시작 단어, 근처 초, 원문, 번역)] · end = 마지막 단어 끝 초 (받은 파일 기준). 방송 인용: 한 구간 20초 이내."""
+    S_ = SOURCES[src]
+    times = [t_of(f, n, words_of(src)) for f, n, _, _ in subs]
     a, b = times[0], end
     assert b - a <= 20.5, (key, b - a)
     pa, pb = max(0.0, a - 0.5), b + 0.5
-    footage[key] = {"file": f"{key}.mp4", "url": f"https://www.youtube.com/watch?v={VID}",
-                    "start": f"{int(pa // 60)}:{pa % 60:04.1f}", "end": f"{int(pb // 60)}:{pb % 60:04.1f}",
-                    "who": JH, "rights": "broadcast", "credit": DW_CREDIT, "title": DW_TITLE, "date": "2026-04-15 (현지)",
+    oa, ob = pa + S_["off"], pb + S_["off"]
+    footage[key] = {"file": f"{key}.mp4", "url": f"https://www.youtube.com/watch?v={S_['vid']}",
+                    "start": f"{int(oa // 60)}:{oa % 60:04.1f}", "end": f"{int(ob // 60)}:{ob % 60:04.1f}",
+                    "who": S_["who"], "rights": "broadcast", "credit": S_["credit"], "title": S_["title"], "date": S_["date"],
                     "license": "인용 · 공식 채널 · 한 구간 20초 이내"}
     out = FD / f"{key}.mp4"
     if not out.exists():
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{pa:.2f}", "-i", str(SRC / f"{VID}.webm"), "-t", f"{pb - pa:.2f}",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{pa:.2f}", "-i", str(SRC / S_["file"]), "-t", f"{pb - pa:.2f}",
+                        *(["-vf", S_["vf"]] if S_.get("vf") else []), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", str(out)], check=True)
     sub = [{"t": round(times[k] - a, 2), "en": en, "ko": ko} for k, (_, _, en, ko) in enumerate(subs)]
     return {"src": key, "lang": "en", "cuts": [{"find": u["en"], "ko": u["ko"]} for u in sub]}, \
         [{"key": sub[0]["en"], "start": round(a - pa, 2), "end": round(b - pa, 2), "score": 1, "subs": sub}]
 
 
-footage["tan_call"] = {"file": "tan_call.mp4", "url": "https://investors.broadcom.com/events/event-details/q3-2026-broadcom-earnings-conference-call",
-                       "who": HT, "rights": "official", "credit": "Broadcom 2026 회계연도 3분기 실적 발표 콜 · 2026.09.02(현지)",
-                       "title": "Q3 2026 Broadcom Earnings Conference Call", "date": "2026-09-02 (현지)",
-                       "license": "음성: 다시 듣기가 암호화 스트림이라 받지 않음 → 인용 카드",
-                       "note": "원본 음성 없음 — 문장은 Motley Fool 전사본(비공식). 공식 사진은 CC BY-SA 라 쓰지 않음(금지 라이선스)"}
 footage["tpu_photo"] = {"file": "tpu_photo.mp4", "url": "https://commons.wikimedia.org/wiki/File:TPU_v4.png", "who": "",
                         "rights": "public", "credit": "구글 TPU v4 패키지(가운데 맞춤 칩 + HBM 4개) · Jouppi 외, arXiv 2304.01433 · CC BY 4.0 (Wikimedia Commons)",
                         "title": "TPU v4", "date": "2023", "license": "CC BY 4.0 — 출처 표시",
@@ -85,15 +115,16 @@ BITE_OVER = [("quote", "원본 영상이 있어 본인 목소리로 — 글 카�
              ("motionboard", "설명 무대가 먼저 오면 내레이션이 주장을 대신 요약하게 됨 — 발언 → 의문 → 설명")]
 
 # ───────────── 기 — 붙잡기 ─────────────
+clip, cut = jclip("t_cnbc", [
+    ("The", 25.54, "The algorithm guys, the data scientists who tell you the kind of workloads they need architected,", "알고리즘을 짜는 사람들, 데이터 과학자들이 어떤 작업을 돌려야 하는지 알려 주면,"),
+    ("and", 32.4, "and you create a chip that matches the kind of workloads they need.", "그 작업에 꼭 맞는 칩을 만듭니다."),
+    ("your", 38.5, "Your chip will perform anytime much better than a general purpose GPU.", "그 칩은 언제든 범용 GPU 보다 훨씬 낫습니다.")], 43.9, src="cnbc_tan")
 add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
-     "label": OPN + "브로드컴 3분기 실적 발표 콜 (2026.09.02 현지) · 입장: 맞춤 칩이 GPU 보다 낫다 · 문장: 비공식 전사본",
-     "clip": {"src": "tan_call", "lang": "en", "cuts": [
-         {"find": "The lesson here is when you co-develop a chip that is optimized for your particular LLM workloads, you will outperform any GPU.",
-          "ko": "자기 모델에 맞춰 설계한 칩은 어떤 GPU 보다 앞섭니다."},
-         {"find": "… you can do all this at half the cost of a GPU.", "ko": "그것도 GPU 의 절반 비용으로 됩니다."}]},
-     "beats": [{"say": "지난 9월, 브로드컴의 실적 발표. 고객 회사와 함께 설계하는 맞춤 칩을 두고, 혹 탄 CEO 는 이렇게 말했습니다."}],
-     "decide": D("said", "bite", "기 = 결론이 분명한 이름 있는 사람의 말로 연다 — 음성 원본을 받을 수 없어 인용 카드",
-                 "'맞춤 칩이 GPU 보다 낫고 싸다'는 강한 주장을 먼저 듣는다", ["manual/19-market-base.md#4"], BITE_OVER)}, 0)
+     "label": OPN + "CNBC 매드 머니 인터뷰 (2026.09.14 공개) · 입장: 맞춤 칩이 GPU 보다 낫다",
+     "clip": clip, "show_en": True,
+     "beats": [{"say": "지난 9월, 브로드컴 실적 발표 뒤 한 방송 인터뷰. 최고 수준의 AI 모델을 만드는 회사와 칩을 함께 설계한다는 이야기를 하며, 혹 탄 CEO 는 이렇게 말했습니다."}],
+     "decide": D("said", "bite", "기 = 결론이 분명한 이름 있는 사람의 말로 연다 — 실적 콜 다시 듣기는 암호화 스트림이라, 같은 주장을 한 방송 인터뷰 원본으로",
+                 "'맞춤 칩이 GPU 보다 낫다'는 강한 주장을 본인 목소리로 먼저 듣는다", ["manual/19-market-base.md#4"], BITE_OVER)}, 0, cut)
 
 add({"type": "motionboard", "title": "맞춤 칩이란, 그리고 얼마나 컸나",
      "label": "브로드컴 3분기 실적 콜(2026.09.02) — 2026 회계연도 AI 반도체 매출 약 580억 달러(실적 + 4분기 전망), 2027 회계연도 약 1,150억 달러는 회사 제시 목표",
@@ -188,7 +219,7 @@ add({"type": "motionboard", "title": "왜 하필 지금 — 학습에서 추론�
 
 # ───────────── 승 2 — 맞춤 칩 쪽 ─────────────
 add({"type": "chapter", "num": "2", "title": "맞춤 칩 쪽 — 혹 탄의 사슬", "icon": "cpu", "look": "photo", "bg": "photo", "bg_src": "tpu_photo",
-     "beats": [{"say": "그럼 혹 탄은 무엇을 근거로 어떤 GPU 보다 낫다고 했는지 보겠습니다."}]}, 2)
+     "beats": [{"say": "그럼 혹 탄은 무엇을 근거로 GPU 보다 낫다고 했는지 보겠습니다."}]}, 2)
 
 add({"type": "motionboard", "title": "혹 탄의 사슬 — 내 모델에 맞추면",
      "label": "해석 · 혹 탄 발언(브로드컴 3분기 콜 2026.09.02)을 고리로 나눔 · '절반 비용'은 회사의 주장으로 제3자 검증 없음",
@@ -275,14 +306,25 @@ add({"type": "bite", "insight": True, "who": JH, "role": JH_ROLE,
      "beats": [{"say": "그리고 그는 맞춤 칩의 고객 자체를 의심했습니다. 구글 TPU 가 크는 건 앤트로픽 덕분일 뿐이라며, 이렇게 말했습니다."}],
      "decide": D("said", "bite", "2장 고객 목록과 정면으로 부딪히는 짧은 한 마디", "같은 고객 숫자를 두고 두 사람이 다르게 읽는 것을 듣는다", ["manual/19-market-base.md#3"], BITE_OVER)}, 3, cut)
 
+clip, cut = jclip("t_bbg", [
+    ("it's", 40.88, "For them, it's a journey towards creating custom AI-accelerated silicon,", "고객들에게 이건 맞춤 AI 칩을 만들어 가는 여정입니다."),
+    ("to", 47.46, "to optimize on the workload, to replace what is the de facto now, which tends to be Nvidia.", "자기 작업에 맞춰, 지금의 사실상 표준, 대개 엔비디아를 대신하려는 겁니다."),
+    ("We", 57.16, "We do that, but we only have a few customers. To be exact, six.", "다만 그런 고객은 몇 곳뿐입니다. 정확히는 여섯 곳입니다.")], 61.3, ch_role=HT_ROLE, src="bbg_tan")
+add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
+     "label": OPN + "블룸버그 테크 인터뷰 (2026.06.05 공개) · 입장: 맞춤 칩 고객 여섯 곳이 엔비디아를 대신하려 한다",
+     "clip": clip, "show_en": True,
+     "beats": [{"say": "두 달 뒤, 혹 탄의 셈은 달랐습니다. 6월 블룸버그 인터뷰에서 그는 고객을 이렇게 셌습니다."}],
+     "decide": D("said", "bite", "'앤트로픽은 하나뿐'에 대한 상대의 답을 같은 원본 형식으로 바로 붙임 — 한쪽 목소리만 듣지 않게",
+                 "같은 고객 숫자를 두고 두 사람이 하나와 여섯으로 다르게 센다는 것을 듣는다", ["manual/19-market-base.md#3"], BITE_OVER)}, 3, cut)
+
 add({"type": "motionboard", "title": "중간 점검 — 누구 편인가",
-     "label": "해석 · 💬 가설 · 젠슨 황 발언 2026.04.15 → 브로드컴 3분기 콜 2026.09.02 (고객 6곳, 오픈AI 2위)",
+     "label": "해석 · 💬 가설 · 젠슨 황 2026.04.15 → 혹 탄 블룸버그 2026.06.05 (고객 여섯 곳) → 브로드컴 3분기 콜 2026.09.02 (오픈AI 2위)",
      "els": {
          "l": {"kind": "card", "x": 560, "y": 360, "icon": "trending-up", "label": "성장 속도 · 고객 발표", "value": "맞춤 칩 쪽", "w": 560},
          "r": {"kind": "card", "x": 1360, "y": 360, "icon": "chart-bar", "label": "매출 크기", "value": "GPU 쪽", "w": 560},
          "s": {"kind": "card", "x": 960, "y": 690, "icon": "scale", "label": "둘 다 맞는 숫자", "value": "그런데 고객은 소수", "w": 560}},
      "beats": [
-         {"say": "그가 이 말을 한 건 4월입니다. 다섯 달 뒤 혹 탄은 맞춤 칩 고객이 여섯 곳이고, 오픈AI 가 두 번째 고객이 될 거라고 밝혔습니다. 다만 오픈AI 물량은 내년부터 들어갈 계획이고, 같은 인터뷰에서 젠슨 황은 오픈AI 가 대부분 엔비디아를 쓴다고 답했습니다. 성장 속도와 고객 발표는 맞춤 칩 편입니다.", "do": ["l"], "at": {"l": "여섯"}},
+         {"say": "하나와 여섯. 그리고 9월 실적 발표에서 혹 탄은 오픈AI 가 두 번째로 큰 고객이 될 거라고까지 밝혔습니다. 다만 오픈AI 물량은 내년부터 들어갈 계획이고, 4월 인터뷰에서 젠슨 황은 오픈AI 가 대부분 엔비디아를 쓴다고 답했습니다. 성장 속도와 고객 발표는 맞춤 칩 편입니다.", "do": ["l"], "at": {"l": "오픈AI"}},
          {"say": "하지만 매출의 크기는 여전히 GPU 편이고, 맞춤 칩 고객이 칩을 따로 만들 만큼 큰 몇 곳에 몰려 있다는 그의 지적도 여전히 유효합니다.", "do": ["r", "s"], "at": {"r": "크기는", "s": "몰려"}},
          {"say": "그렇다면 남는 질문은, 맞춤 칩이 적어도 싸기는 한가입니다."}],
      "decide": D("explain", "motionboard", "승 끝의 중간 점검 저울 (19 §4) — 4월 발언 뒤 9월 숫자로 확인, 다음 의문으로 넘기는 다리", "어느 쪽 말이 어디까지 맞았는지 구분한다",
@@ -339,18 +381,41 @@ add({"type": "motionboard", "title": "최선호주를 바꾼 사람의 한 문�
 add({"type": "chapter", "num": "5", "title": "갈리는 고리, 그리고 12월 10일", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "j_claims",
      "beats": [{"say": "그렇다면 두 사람이 정확히 어디서 갈리는지 보겠습니다."}]}, 5)
 
+clip, cut = jclip("d_codesign", [
+    ("And", 15.06, "I could, with a straight face, argue that GPUs are way better than TPUs, or TPUs are way better than GPUs.", "GPU 가 TPU 보다 훨씬 낫다고도, TPU 가 GPU 보다 훨씬 낫다고도 저는 진지하게 주장할 수 있습니다."),
+    ("But", 21.04, "But it comes down to hardware-software co-design.", "결국은 하드웨어와 소프트웨어를 함께 설계하느냐입니다."),
+    ("So", 22.88, "The way OpenAI's models are headed, it would potentially be a terrible decision for them to use TPUs.", "오픈AI 모델이 가는 방향이면, TPU 를 쓰는 건 끔찍한 선택일 수 있습니다."),
+    ("And", 28.14, "And the way Anthropic and Google's models are headed, it's potentially a terrible decision for them to train with GPUs.", "앤트로픽과 구글 모델이 가는 방향이면, GPU 로 학습하는 게 끔찍한 선택일 수 있습니다.")], 34.5, ch_role=DP_ROLE, src="seq_dylan_a")
+add({"type": "bite", "insight": True, "who": DP, "role": DP_ROLE,
+     "label": OPN + "세쿼이아 캐피털 Training Data 인터뷰 (2026.06.30 공개) · 칩 회사 밖의 분석가 · 입장: 어느 칩이 나은지는 모델 설계에 달렸다",
+     "clip": clip, "show_en": True,
+     "beats": [{"say": "칩을 팔지 않는 사람의 말을 먼저 듣겠습니다. 반도체 조사 회사 세미애널리시스를 세운 분석가 딜런 파텔. 6월 한 투자사 인터뷰에서 이렇게 말했습니다."}],
+     "decide": D("said", "bite", "결 앞에 이해관계가 없는 제3자 원본 — 두 CEO 의 말만으로 판정하지 않게, 갈리는 고리(모델)를 남의 목소리로 먼저",
+                 "누가 맞나가 아니라 '어떤 모델이냐'에 달렸다는 것을 칩 회사 밖의 사람에게서 듣는다", ["manual/19-market-base.md#4-1"], BITE_OVER)}, 5, cut)
+
 add({"type": "versus", "insight": True, "title": "갈리는 고리 — AI 모델은 얼마나 빨리 바뀌나",
-     "label": "혹 탄: 브로드컴 3분기 콜 2026.09.02 · 젠슨 황: Dwarkesh 팟캐스트 2026.04.15 · 의견이며 사실이 아닙니다",
+     "label": "혹 탄: CNBC 매드 머니 2026.09.14 · 젠슨 황: Dwarkesh 팟캐스트 2026.04.15 · 의견이며 사실이 아닙니다",
      "even": True,
-     "left": {"value": "맞춤 칩이 어떤 GPU 보다 앞선다", "label": "혹 탄 · 브로드컴 CEO (맞춤 칩 설계)", "icon": "cpu"},
+     "left": {"value": "맞춤 칩이 범용 GPU 보다 훨씬 낫다", "label": "혹 탄 · 브로드컴 CEO (맞춤 칩 설계)", "icon": "cpu"},
      "right": {"value": "엔비디아보다 낫기는 어렵다", "label": "젠슨 황 · 발언 당시 엔비디아 CEO (GPU)", "icon": "layers"},
      "beats": [
-         {"say": "두 사람의 결론을 나란히 놓겠습니다. 혹 탄은 자기 모델에 맞춰 설계한 칩이 어떤 GPU 보다 앞선다고 했고, 젠슨 황은 엔비디아보다 나은 걸 만들기는 쉽지 않다고 했습니다."},
+         {"say": "두 사람의 결론을 나란히 놓겠습니다. 혹 탄은 작업에 맞춰 만든 칩이 범용 GPU 보다 언제든 훨씬 낫다고 했고, 젠슨 황은 엔비디아보다 나은 걸 만들기는 쉽지 않다고 했습니다."},
          {"question": "갈리는 고리 — AI 모델은 얼마나 빨리 바뀌나",
-          "say": "가설로 보면, 둘이 갈리는 고리는 하나입니다. AI 모델이 얼마나 빨리 바뀌느냐. 같은 모델을 오래, 크게 돌리는 회사가 늘면 깔아 둔 전용 라인이 남고 맞춤 칩이 유리합니다. 모델이 자주 바뀌면 수년 걸려 깐 라인이 낡고, GPU 가 유리합니다."},
+          "say": "딜런 파텔의 말처럼 어느 칩이 나은지는 모델이 어디로 가느냐에 달려 있습니다. 그래서 가설로 보면, 둘이 갈리는 고리는 하나입니다. AI 모델이 얼마나 빨리 바뀌느냐. 같은 모델을 오래, 크게 돌리는 회사가 늘면 깔아 둔 전용 라인이 남고 맞춤 칩이 유리합니다. 모델이 자주 바뀌면 수년 걸려 깐 라인이 낡고, GPU 가 유리합니다."},
          {"say": "두 사람 다 자기 자리가 있습니다. 혹 탄은 맞춤 칩을 설계해 파는 회사의 대표이고, 젠슨 황은 GPU 를 파는 회사를 이끌었습니다. 그래서 누가 맞는지는 말이 아니라 숫자로 봐야 합니다."}],
      "decide": D("compare", "versus", "결의 의견 정리 = 대조되는 두 의견 versus 한 장면 (19 §4-1) — 같은 질문에 반대 결론, 각자의 이해관계를 같은 무게로",
                  "'어디서 갈리나'(모델 변화 속도)와 이해관계를 가져간다", ["manual/19-market-base.md#4-1"])}, 5)
+
+clip, cut = jclip("d_pie", [
+    ("And", 64.5, "And because the market has gotten so big, niches will be carved out.", "시장이 워낙 커져서, 틈새가 생길 겁니다."),
+    ("And", 68.3, "And so that makes it possible for companies to have their niche and actually make money,", "그래서 회사들이 자기 틈새를 갖고 실제로 돈을 벌 수 있습니다."),
+    ("even", 72.86, "even if the majority of the pie goes to NVIDIA and TPU and Trainium.", "파이의 대부분이 엔비디아와 TPU, 트레이니엄에 가더라도요.")], 76.6, ch_role=DP_ROLE, src="seq_dylan_b")
+add({"type": "bite", "insight": True, "who": DP, "role": DP_ROLE,
+     "label": OPN + "세쿼이아 캐피털 Training Data 인터뷰 (2026.06.30 공개) · 입장: 모두가 자기 맞춤 칩을 갖지만 파이의 대부분은 엔비디아·TPU·트레이니엄",
+     "clip": clip, "show_en": True,
+     "beats": [{"say": "그럼 판 전체는 어떤 모양이 될까. 같은 인터뷰에서 딜런 파텔은 큰 회사마다 자기 맞춤 칩에 수십억 달러씩 쓰게 될 거라면서도, 이렇게 내다봤습니다."}],
+     "decide": D("said", "bite", "versus 바로 뒤, 답('나눠 갖는 중')과 같은 그림을 그린 제3자의 원본 — 결론을 내레이션의 주장만으로 두지 않고, 다음 '볼 숫자'로 넘기는 다리",
+                 "빼앗기보다 나눠 갖는다는 그림을 칩 회사 밖의 사람 목소리로 확인한다", ["manual/19-market-base.md#4"], BITE_OVER)}, 5, cut)
 
 add({"type": "checklist", "title": "12월 10일 아침 (한국, 콜 7시) — 브로드컴 4분기에서 볼 것 둘",
      "label": "브로드컴 IR 공지 (12.09 수 미국 장 마감 뒤 발표, 콜 오후 5시 ET = 한국 12.10 오전 7시) · 4분기 AI 반도체 매출 전망 217억 달러: 3분기 콜(2026.09.02) · 내년 경로·고객 수는 추적표(signal_watch)에서",
@@ -358,13 +423,13 @@ add({"type": "checklist", "title": "12월 10일 아침 (한국, 콜 7시) — �
      "rows": [{"label": "4분기 AI 반도체 매출 — 회사 전망 217억 달러 대비", "state": "warn", "t": "217억"},
               {"label": "새 세대 맞춤 칩이 일정대로 나오나 — 바뀌는 모델을 따라가나", "state": "warn", "t": "새 세대"}],
      "beats": [
-         {"say": "그 첫 숫자가 한국 시간 12월 10일 아침, 브로드컴 4분기 실적입니다. 볼 것은 둘입니다. 첫째, 4분기 AI 반도체 매출이 회사 전망 217억 달러에 못 미쳤는지, 넘었는지.", "upto": 1},
+         {"say": "그 무게를 가늠할 첫 숫자가 한국 시간 12월 10일 아침, 브로드컴 4분기 실적입니다. 볼 것은 둘입니다. 첫째, 4분기 AI 반도체 매출이 회사 전망 217억 달러에 못 미쳤는지, 넘었는지.", "upto": 1},
          {"say": "둘째, 구글 TPU 와 오픈AI 칩의 새 세대가 일정대로 나오는지. 모델이 바뀌는 속도를 맞춤 칩이 따라가고 있는지, 갈리는 고리에 가장 가까운 신호입니다.", "upto": 2}],
      "decide": D("say-vs-do", "checklist", "결-3 판가름 — 날짜·숫자 기준선이 있는 줄 둘만 (README §2-9 ⑥ 끝은 목록이 아니라 정리로, 나머지는 signal_watch)", "12월 10일 아침 무엇을 보면 되는지 두 줄로",
                  ["manual/19-market-base.md#4", "manual/README.md"], [("bars", "아직 나오지 않은 숫자라 막대로 세울 값이 없음")])}, 5)
 
 add({"type": "checklist", "title": "이 가설이 틀릴 수 있는 경우 둘",
-     "label": "가설 · 💬 이 가설에 대한 반례 · 고객 쏠림: 브로드컴 3분기 콜(고객 여섯 곳) · 모델 구조 변화 속도: 갈리는 고리(#23)",
+     "label": "가설 · 💬 이 가설에 대한 반례 · 고객 쏠림: 브로드컴 3분기 콜(고객 여섯 곳) · 모델 구조 변화 속도: 갈리는 고리(#25)",
      "x": 150, "text_w": 1150, "skin": "dark-doc",
      "rows": [{"label": "큰 고객 한 곳이 바뀌면 — 맞춤 칩 쪽이 흔들림", "state": "warn", "t": "한 곳"},
               {"label": "모델 구조가 몇 년 그대로면 — GPU 쪽이 더 빨리 밀림", "state": "no", "t": "그대로"}],
@@ -414,18 +479,18 @@ for sc in scenes:
 spec = {
     "asof": "2026년 12월 1일",
     "opinion_tag": False,
-    "title": "혹 탄 \"어떤 GPU 보다 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
+    "title": "혹 탄 \"GPU 보다 훨씬 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
     "brand": "market",
     "zoom": "off",
-    "core_message": "맞춤 칩(ASIC)은 브로드컴 AI 반도체 매출이 최근 분기 1년 새 3.2배로 빠르게 크지만 크기는 엔비디아 데이터센터의 6분의 1 수준이다. 혹 탄은 '어떤 GPU 보다 낫다', 젠슨 황은 '엔비디아보다 낫기 어렵다'고 하고, 둘이 갈리는 고리는 'AI 모델이 얼마나 빨리 바뀌나'다. 브로드컴을 최선호주로 올린 모건스탠리도 대결 구도는 믿지 않는다고 했다 — 지금은 빼앗기보다 나눠 갖는 중이고, 12월 10일 브로드컴 실적이 다음 확인이다.",
+    "core_message": "맞춤 칩(ASIC)은 브로드컴 AI 반도체 매출이 최근 분기 1년 새 3.2배로 빠르게 크지만 크기는 엔비디아 데이터센터의 6분의 1 수준이다. 혹 탄은 'GPU 보다 훨씬 낫다', 젠슨 황은 '엔비디아보다 낫기 어렵다'고 하고, 둘이 갈리는 고리는 'AI 모델이 얼마나 빨리 바뀌나'다. 브로드컴을 최선호주로 올린 모건스탠리도 대결 구도는 믿지 않는다고 했다 — 지금은 빼앗기보다 나눠 갖는 중이고, 12월 10일 브로드컴 실적이 다음 확인이다.",
     "question": "맞춤 칩(ASIC)은 GPU 의 자리를 빼앗을까 — 무엇을 보면 되나?",
     "logic": [
-        "여는 장면: 혹 탄 '어떤 GPU 보다 앞선다·절반 비용'(인용) → 맞춤 칩이란·브로드컴 AI 매출 → 젠슨 황 '엔비디아보다 낫기 어렵다'(원본) → 속도 vs 크기 표 → 질문 + 모건스탠리의 한 문장 + 12/10",
+        "여는 장면: 혹 탄 '범용 GPU 보다 훨씬 낫다'(CNBC 원본) → 맞춤 칩이란·브로드컴 AI 매출 → 젠슨 황 '엔비디아보다 낫기 어렵다'(원본) → 속도 vs 크기 표 → 질문 + 모건스탠리의 한 문장 + 12/10",
         "1) 원리: CPU·GPU·ASIC 주방 사다리 → 학습에서 추론으로, 비트코인과의 차이",
         "2) 맞춤 칩 쪽: 혹 탄의 사슬(내 모델에 맞추면, 조건) → 고객 여섯 곳 → 회사 목표 경로",
-        "3) GPU 쪽: 황 '프로그램할 수 있어 새 알고리즘이 쉽다'(원본) → 황의 사슬 → '앤트로픽은 하나뿐'(원본) → 중간 점검",
+        "3) GPU 쪽: 황 '프로그램할 수 있어 새 알고리즘이 쉽다'(원본) → 황의 사슬 → '앤트로픽은 하나뿐'(원본) → 혹 탄 '고객 여섯 곳'(블룸버그 원본) → 중간 점검",
         "4) 전: 황 '뭘 아끼나'(원본) → 확인되는 숫자(마진 78→73%, 개수 vs 금액) → 모건스탠리 '대결 구도는 믿지 않는다' + 엔비디아의 그록",
-        "5) 결: versus 모델이 얼마나 빨리 바뀌나 → 12/10 브로드컴 볼 것 넷 → 틀릴 경우 넷 → 한국 계좌 HBM → 처음 질문으로 닫기"],
+        "5) 결: 딜런 파텔 '모델 설계에 달렸다'(제3자 원본) → versus 모델이 얼마나 빨리 바뀌나 → 딜런 파텔 '파이의 대부분은 엔비디아·TPU·트레이니엄'(원본) → 12/10 브로드컴 볼 것 둘 → 틀릴 경우 둘 → 한국 계좌 HBM → 처음 질문으로 닫기"],
     "compare_to": [
         {"value": "브로드컴 AI 반도체 매출 167억 달러 (최근 분기)", "to": "엔비디아 데이터센터 매출 1,076억 달러 (최근 분기)"},
         {"value": "브로드컴 AI 매출 +221%", "to": "엔비디아 데이터센터 +110%"},
@@ -446,9 +511,9 @@ spec = {
         {"term": "HBM", "plain": "칩 옆에 쌓아 붙이는 고속 메모리"},
         {"term": "최선호주(톱픽)", "plain": "증권사가 업종에서 가장 먼저 추천하는 종목 — 다른 종목 매도 의견은 아님"}],
     "package": {
-        "title": "혹 탄 \"어떤 GPU 보다 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
+        "title": "혹 탄 \"GPU 보다 훨씬 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
         "title_options": [
-            "혹 탄 \"어떤 GPU 보다 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
+            "혹 탄 \"GPU 보다 훨씬 낫다\" vs 젠슨 황 \"앤트로픽은 하나뿐\" — 맞춤 칩은 GPU 자리를 빼앗을까",
             "모건스탠리는 왜 엔비디아 대신 브로드컴을 골랐을까 — '대결 구도는 안 믿는다'",
             "ASIC 은 GPU 를 대체할까 — 브로드컴의 1년, 엔비디아의 석 달"],
         "title_why": ["인물 대결형 + 이름 + 따옴표 결론", "주어 + 질문 + 뒤집기 문장", "주어 + 질문 + 크기 비교"],
@@ -465,7 +530,7 @@ spec = {
         "vocabulary": ["bite", "motionboard", "compare", "checklist", "bars", "versus", "chapter", "outro"],
         "refs": ["manual/19-market-base.md", "manual/09-market-daily.md#5-00-1", "projects/20261130-market-deep-ai-moat/02_script/make_hybrid.py"],
         "why": "질문이 'ASIC 이 GPU 자리를 빼앗나'라서 두 당사자의 맞선 결론(원본)과 그 사슬, 그리고 속도 vs 크기라는 어긋남을 한 편 안에서 맞대야 한다",
-        "intent": "시청자는 혹 탄과 젠슨 황의 말을 듣고, 지금은 빼앗기보다 나눠 갖기이며 갈리는 고리가 '모델 변화 속도'라는 것과 12월 10일 볼 숫자 넷을 들고 간다"},
+        "intent": "시청자는 혹 탄과 젠슨 황, 그리고 칩 회사 밖의 분석가 딜런 파텔의 말을 듣고, 지금은 빼앗기보다 나눠 갖기이며 갈리는 고리가 '모델 변화 속도'라는 것과 12월 10일 볼 숫자 넷을 들고 간다"},
     "scenes": scenes,
 }
 
