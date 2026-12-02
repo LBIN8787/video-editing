@@ -245,7 +245,7 @@ python -m ytflow style-pick <프로젝트>   # topic_brief.json → 영상 전�
 | 꼭 기억할 **한 문장** (결론·훅) | `kinetic` (단어가 말과 함께) | `card_type` | 9분 내내 kinetic |
 | AI 에게 **어떻게 시키는지** (프롬프트·답) | `chat` (재구성 예시 표시) | `footage`(실제 화면) | 지어낸 대화 |
 | **설치·실행 명령** | `terminal` (실제 실행 기록만) | `footage`(터미널 녹화) | |
-| 화면의 **한 곳**을 가리킨다 | `zoomshot` (카메라 줌 + 테두리) | layers `mark` | 가리킬 곳 없이 줌을 거듭하기 (어지러움) |
+| 화면의 **한 곳**을 가리킨다 | `zoomshot` (카메라 줌 + 테두리, 영어 원문이면 focus 마다 `ko` 로 한글 뜻 판 — 2026-12-02 사용자) | layers `mark` | 가리킬 곳 없이 줌을 거듭하기 (어지러움) · 영어 문장을 뜻 없이 확대만 · 네모가 문장과 어긋남(원문 프레임 좌표로) |
 | **여러 나라**가 나온다 | `choropleth` | `journey` | 출처 없는 값 |
 | 따라 하기 **단계** | `footage`(화면 녹화) + `vox` 주석 | `checklist` | |
 

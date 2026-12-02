@@ -428,6 +428,13 @@ def run(path: Path, upto: str = "G8") -> Report:
         except Exception:
             pass
         if spec.get("scenes"):   # v15 카테고리 개성 (05 §0-7)
+            # 2026-12-02 사용자: "자료 확대장면 영어는 한글로 무슨 뜻인지 적어주세요" — 확대한 문장마다 ko(한글 뜻) 판
+            zf = [f for s in spec["scenes"] if s.get("type") == "zoomshot" for f in (s.get("focus") or [])
+                  if re.search(r"[A-Za-z]{3,}", " ".join(str(f.get(k, "")) for k in ("label", "text", "quote"))) or not f.get("ko")]
+            nok = [f for f in zf if not f.get("ko")]
+            if any(s.get("type") == "zoomshot" for s in spec["scenes"]):
+                R.add("G5", "SHOULD", "자료 확대(zoomshot): 영어 원문을 확대하면 focus 마다 ko(한글 뜻) — 화면 아래 '원문 뜻' 판 (05 §2 표, 2026-12-02 사용자)",
+                      not nok, f"ko 없는 확대 {len(nok)}곳")
             R.add("G5", "SHOULD", "v15: 카테고리 개성 — hybrid.json 에 brand (장 표지·인과 지도·듀오톤이 카테고리답게)",
                   bool(spec.get("brand") or any(s.get("brand") for s in spec["scenes"])), spec.get("brand", ""))
             fo = spec.get("footage") or {}
