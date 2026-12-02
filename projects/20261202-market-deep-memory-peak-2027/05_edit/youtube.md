@@ -32,7 +32,7 @@
 ① 산제이 메흐로트라 · 개빈 베이커 — iConnections 공식 채널 (YouTube) · TomorrowX 서밋(오스틴) 대담, 진행 개빈 베이커 · 2026.11.20 공개 · 「Why AI Needs Memory: Micron's Sanjay Mehrotra and Scott DeBoer | TomorrowX Summit」 · 공개 2026-11-20 공개(현지, 서밋 11월 중순) https://www.youtube.com/watch?v=-f_cCCYMwYw
 ② 산제이 메흐로트라 — CNBC Television 공식 채널 (YouTube) · Mad Money 2026.10.1 · 「Micron 'delivered an exceptional quarter,' says CEO Sanjay Mehrotra」 · 공개 2026-10-01 (현지) https://www.youtube.com/watch?v=i_BS-znnyYk
 ③ Computerworld — Computerworld 2026.10.1 — 마이크론 4분기(FY26) 실적 발표 준비 원고 인용 원문 화면 · 인용 · 「Memory squeeze set to tighten through 2028, Micron says」 · 공개 2026-10-01 https://computerworld.com/article/4229635/memory-squeeze-set-to-tighten-through-2028-micron-says-3.html
-④ 야후 — 야후 파이낸스(구루포커스) 2026.11.25 — BNP 파리바 11.24(화) 노트 보도, 노트 원문은 유료 원문 화면 · 인용 · 「Micron Stock Just Got a Brutal Downgrade -- BNP Paribas Slashes Price Target 54%」 · 공개 2026-11-25 https://finance.yahoo.com/markets/stocks/articles/micron-stock-just-got-brutal-114708173.html
+④ 야후 — 야후 파이낸스(구루포커스) 2026.11.25 — BNP 파리바 11.24(화) 노트 보도 원문 화면 · 인용 · 「Micron Stock Just Got a Brutal Downgrade -- BNP Paribas Slashes Price Target 54%」 · 공개 2026-11-25 https://finance.yahoo.com/markets/stocks/articles/micron-stock-just-got-brutal-114708173.html
 ⑤ 머니투데이 — 머니투데이 영문 2026.11.18 — 골드만삭스 11.17 보고서 보도 원문 화면 · 인용 · 「Goldman Sachs cuts KOSPI target to 7,500 from 12,000; What changed?」 · 공개 2026-11-18 https://www.mt.co.kr/en/stock/2026/11/18/2026111813420114599
 ⑥ TrendForce — TrendForce 보도자료 2026.11.27 원문 화면 · 인용 · 「Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028」 · 공개 2026-11-27 https://www.trendforce.com/presscenter/news/20261127-13327.html
 
