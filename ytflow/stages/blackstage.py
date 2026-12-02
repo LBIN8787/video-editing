@@ -20,7 +20,9 @@
    "beats": [{"say": "...", "show": ["me", "ai"], "at": {"ai": "AI"}},
              {"say": "...", "show": ["w1"], "hide": ["t1"], "move": {"mail": [1200, 540]}},
              {"say": "...", "clear": true, "show": [...]}]}
-  kind: obj · text · tag · box · wire · arrow · window · chat · code · mark · cross · face · img
+  kind: obj · text · tag · note · box · wire · arrow · window · chat · code · mark · cross · face · img
+        photo(emoji·labels·say) · shot(웹 캡처) · insert(갑툭튀 전체 화면, dur)
+  박자: show · hide · clear · move · shake · strike(취소선) · punch(펀치 줌) · reveal(드래그 선택으로 숨은 글씨)
 """
 from __future__ import annotations
 
@@ -148,6 +150,53 @@ def _el(D, key: str, el: dict, pos: dict) -> tuple[str, str]:
     x, y = float(el.get("x", W / 2)), float(el.get("y", HH / 2))
     i = f"bs_{key}"
     base = f'position:absolute;left:{x:.0f}px;top:{y:.0f}px;'
+    if k in ("photo", "insert", "shot"):
+        # 실사 사진 (병맛 장치): 이모지로 얼굴 가리기 · 사진 위에 밈식 글씨 붙이기 · 따옴표 대사 · 캡처 창(주소 줄)
+        if k == "insert":   # 갑툭튀 전체 화면 컷 (검은 화면 가득, 위·아래 밈 글씨)
+            w, h = W, HH
+            x, y = W / 2, HH / 2
+            base = f'position:absolute;left:{x:.0f}px;top:{y:.0f}px;z-index:40;background:#000;'
+        else:
+            w = float(el.get("w", 640))
+            h = float(el.get("h", w * float(el.get("ratio", 0.66))))
+        pos[key] = (x, y, w, h)
+        fit = "contain" if k == "insert" else "cover"
+        img = (f'<img src="assets/{_e(el["src"])}" style="position:absolute;left:0;top:{44 if k == "shot" else 0}px;width:100%;'
+               f'height:{h - (44 if k == "shot" else 0):.0f}px;object-fit:{fit};object-position:{el.get("focus", "50% 50%")}">')
+        over = ""
+        for m in el.get("emoji", []):   # 얼굴 위 이모지 (x·y·s 는 사진 폭·높이 대비 비율)
+            es = float(m.get("s", 0.2)) * w
+            over += (f'<div style="position:absolute;left:{float(m["x"]) * w - es / 2:.0f}px;top:{float(m["y"]) * h - es / 2:.0f}px;'
+                     f'font-size:{es * 0.86:.0f}px;line-height:1;font-family:\'Segoe UI Emoji\',\'Noto Color Emoji\',sans-serif">{m["e"]}</div>')
+        for lb in el.get("labels", []):   # 사진 위에 붙인 글씨 (흰 글씨 + 검은 테두리, 밈식)
+            fs = int(lb.get("size", 44))
+            over += (f'<div style="position:absolute;left:{float(lb["x"]) * w:.0f}px;top:{float(lb["y"]) * h:.0f}px;transform:translate(-50%,-50%);'
+                     f'white-space:nowrap;font-family:sans-x;font-size:{fs}px;color:{_c(lb.get("color"))};'
+                     f'-webkit-text-stroke:{max(2, fs // 12)}px #000;paint-order:stroke fill">{_e(lb["text"])}</div>')
+        for n, cap in enumerate(el.get("meme", [])):   # 전체 화면 컷의 위·아래 큰 글씨
+            fs = int(el.get("msize", 84))
+            over += (f'<div style="position:absolute;left:50%;{"top:40px" if n == 0 else "bottom:40px"};transform:translateX(-50%);white-space:nowrap;'
+                     f'font-family:sans-x;font-size:{fs}px;color:#fff;-webkit-text-stroke:{fs // 10}px #000;paint-order:stroke fill">{_e(cap)}</div>')
+        if k == "shot":   # 웹 캡처: 주소 줄 + 오른쪽 아래 출처
+            over = (f'<div style="position:absolute;left:0;top:0;width:100%;height:44px;background:#E3E6EA;display:flex;align-items:center;padding:0 16px;gap:9px">'
+                    + "".join(f'<span style="width:13px;height:13px;border-radius:50%;background:{c}"></span>' for c in ("#FF5C5C", "#FFB23F", "#5EE38B"))
+                    + f'<span style="margin-left:14px;padding:3px 16px;border-radius:14px;background:#fff;font-family:sans;font-size:20px;color:#3A3F48">{_e(el.get("url", ""))}</span></div>' + over)
+        say = ""
+        if el.get("say"):   # 사진 속 사람이 하는 말 (따옴표, 사진 옆)
+            side = el.get("say_side", "right")
+            sx = f"left:{w + 24:.0f}px" if side == "right" else (f"right:{w + 24:.0f}px" if side == "left" else "left:50%;transform:translateX(-50%)")
+            sy = f"top:{h * 0.35:.0f}px" if side in ("right", "left") else f"top:{h + 18:.0f}px"
+            say = (f'<div style="position:absolute;{sx};{sy};white-space:nowrap;font-family:sans-x;font-size:{el.get("say_size", 44)}px;color:#fff">'
+                   f'“{_e(el["say"])}”</div>')
+        frame = ("box-shadow:0 18px 44px rgba(0,0,0,.75);" + ("outline:8px solid #fff;" if el.get("frame") == "white" else "")
+                 + (f"transform:rotate({el['rot']}deg);" if el.get("rot") else "")) if k != "insert" else ""
+        return (f'<div id="{i}" style="{base}width:{w:.0f}px;height:{h:.0f}px">'
+                f'<div style="position:absolute;inset:0;overflow:hidden;border-radius:{8 if k == "shot" else 2}px;{frame}">{img}{over}</div>{say}</div>'), ("cut" if k == "insert" else "pop")
+    if k == "note":   # 검은 꼬리표 (▼ 가리킴 · 짧은 의역 한마디) — 흰 테두리 없이 검은 바탕 흰 글씨
+        size = int(el.get("size", 40))
+        pos[key] = (x, y, len(str(el["text"])) * size * 0.9, size * 1.4)
+        return (f'<div id="{i}" style="{base}white-space:nowrap;font-family:sans-x;font-size:{size}px;line-height:1.25;color:#fff;'
+                f'background:#000;padding:4px 14px;border:2px solid #000">{_e(el["text"])}</div>'), "fade"
     if k in ("obj", "face", "img"):
         s = float(el.get("s", 260))
         pos[key] = (x, y, s, s)
@@ -164,7 +213,9 @@ def _el(D, key: str, el: dict, pos: dict) -> tuple[str, str]:
         pos[key] = (x, y, tw, size * 1.3)
         sty = (f'background:#FFFFFF;color:#000;padding:6px 22px;border-radius:6px;' if k == "tag" else f'color:{_c(el.get("color"))};')
         return (f'<div id="{i}" style="{base}white-space:nowrap;font-family:{el.get("font", "sans-x")};font-size:{size}px;line-height:1.25;{sty}'
-                f'text-align:center">{"<br>".join(_e(t) for t in str(el["text"]).split(chr(10)))}</div>'), "fade"
+                f'text-align:center">{"<br>".join(_e(t) for t in str(el["text"]).split(chr(10)))}'
+                f'<div id="{i}_s" style="position:absolute;left:-4%;top:52%;width:108%;height:{max(4, size // 11)}px;background:{_c(el.get("scolor", "red"))};'
+                f'transform-origin:left center"></div></div>'), "fade"
     if k == "box":
         w, h = float(el["w"]), float(el["h"])
         pos[key] = (x, y, w, h)
@@ -183,7 +234,7 @@ def _el(D, key: str, el: dict, pos: dict) -> tuple[str, str]:
                 faint = isinstance(ln, dict)
                 t = ln["text"] if faint else ln
                 st = (f'color:{ln.get("color", "#E9EBEE")};font-size:{ln.get("size", 20)}px;' if faint else f'color:{fg};font-size:{34 if n == 0 else 30}px;')
-                body += f'<div id="{i}_l{n}" style="font-family:{"sans-x" if n == 0 else "sans"};{st}margin:0 0 14px;white-space:nowrap">{_e(t)}</div>'
+                body += f'<div id="{i}_l{n}" style="font-family:{"sans-x" if n == 0 else "sans"};{st}margin:0 0 14px;white-space:nowrap;display:table;padding:0 4px">{_e(t)}</div>'
         elif k == "chat":
             for n, m in enumerate(el.get("msgs", [])):
                 me = m.get("who") == "user"
@@ -258,6 +309,16 @@ def s_blackstage(D, sc: dict, bt: list, dur: float):
     D.media.insert(0, f'<div style="position:absolute;left:0;top:0;width:{W}px;height:{HH}px;background:#000"></div>')
     D.css.append("html,body{background:#000!important}")
     els = sc.get("els", {})
+    work, proj = getattr(D, "_work", None), sc.get("_project_dir")
+    if work is not None and proj:   # 실사 사진·캡처는 프로젝트 04_assets/ 아래에서 장면 작업 폴더로
+        import shutil
+        from pathlib import Path
+        for el in els.values():
+            if el.get("src"):
+                src, dst = Path(proj) / "04_assets" / el["src"], Path(work) / "assets" / el["src"]
+                if src.exists() and not dst.exists():
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(src, dst)
     pos: dict = {}
     kinds: dict = {}
     # 1) 위치가 있는 요소부터 HTML (전선·화살표는 끝점이 필요해서 뒤에)
@@ -268,6 +329,8 @@ def s_blackstage(D, sc: dict, bt: list, dur: float):
         D.items.append(h)
         kinds[key] = how
         D.js.append(f'tl.set("#bs_{key}",{{xPercent:-50,yPercent:-50,opacity:0}},0);')
+        if el["kind"] == "text":   # 취소선은 처음엔 길이 0 (CSS transform 대신 GSAP 로 — 렌더 도구 경고)
+            D.js.append(f'tl.set("#bs_{key}_s",{{scaleX:0}},0);')
     for key, el in els.items():
         if el["kind"] not in ("wire", "arrow"):
             continue
@@ -322,6 +385,11 @@ def s_blackstage(D, sc: dict, bt: list, dur: float):
                 D.js.append(f'tl.set("#bs_{key}",{{opacity:1}},{t:.2f});tl.to("#bs_{key}_p",{{strokeDashoffset:0,duration:0.35,ease:"power1.inOut"}},{t:.2f});')
             elif how == "wire":
                 D.js.append(f'tl.to("#bs_{key}",{{strokeDashoffset:0,duration:0.5,ease:"power1.inOut"}},{t:.2f});')
+            elif how == "cut":   # 갑툭튀: 한 프레임에 나타나고, dur 초(기본 박자 끝) 뒤 한 프레임에 사라짐
+                D.js.append(f'tl.set("#bs_{key}",{{opacity:1}},{t:.2f});')
+                end = t + float(els[key].get("dur", 0)) if els[key].get("dur") else t0 + d + 0.1
+                D.js.append(f'tl.set("#bs_{key}",{{opacity:0}},{end:.2f});')
+                continue   # 화면에 남지 않으니 shown 에 넣지 않음
             elif how == "arrow":
                 D.js.append(f'tl.set("#bs_{key}",{{opacity:1}},{t:.2f});tl.to("#bs_{key}_b",{{strokeDashoffset:0,duration:0.3}},{t:.2f});'
                             f'tl.to("#bs_{key}_h",{{opacity:1,duration:0.1}},{t + 0.27:.2f});')
@@ -329,6 +397,17 @@ def s_blackstage(D, sc: dict, bt: list, dur: float):
         for key, xy in (b.get("move") or {}).items():   # 물건이 옮겨 감 (메일이 AI 에게 등)
             x0, y0 = pos[key][:2]
             D.js.append(f'tl.to("#bs_{key}",{{x:{xy[0] - x0:.0f},y:{xy[1] - y0:.0f},duration:0.6,ease:"power2.inOut"}},{t0 + 0.15:.2f});')
+        for key in b.get("strike", []):   # 취소선 (틀린 말·실패)
+            D.js.append(f'tl.to("#bs_{key}_s",{{scaleX:1,duration:0.25,ease:"power1.out"}},{t0 + 0.2:.2f});')
+        for key in b.get("punch", []):   # 펀치 줌: 툭 커졌다 머묾 (농담 강조)
+            D.js.append(f'tl.to("#bs_{key}",{{scale:1.1,duration:0.12,ease:"power2.out"}},{t0 + 0.1:.2f});')
+        for ref in b.get("reveal", []):   # 드래그 선택: 창의 줄이 위에서부터 파랗게 선택되며 숨은 글씨가 드러남
+            key = ref.split(":")[0]
+            rows = len(els[key].get("lines", []))
+            for r in range(rows):
+                ln = els[key]["lines"][r]
+                fs = ",fontSize:20" if isinstance(ln, dict) else ""
+                D.js.append(f'tl.to("#bs_{key}_l{r}",{{backgroundColor:"#2F6BFF",color:"#FFFFFF"{fs},duration:0.05}},{t0 + 0.15 + r * 0.12:.2f});')
         for key in b.get("shake", []):   # 놀람: 살짝 흔들기
             D.js.append(f'tl.fromTo("#bs_{key}",{{rotation:-4}},{{rotation:4,duration:0.07,repeat:5,yoyo:true,ease:"none"}},{t0 + 0.1:.2f});'
                         f'tl.set("#bs_{key}",{{rotation:0}},{t0 + 0.5:.2f});')
