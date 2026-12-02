@@ -127,7 +127,7 @@ J_BOX = ("jan_4.jpg", (60, 0, 880, 720))
 
 
 def thumb_a():
-    return person(*T_BOX, "브로드컴 CEO 혹 탄", "맞춤 칩이", "GPU 보다 훨씬 낫다", "훨씬 낫다", GOLD, CN)
+    return person(*T_BOX, "브로드컴 CEO 혹 탄", "ASIC이", "GPU 보다 훨씬 낫다", "훨씬 낫다", GOLD, CN)
 
 
 def thumb_b():
