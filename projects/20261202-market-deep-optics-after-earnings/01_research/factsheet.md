@@ -170,3 +170,18 @@
 - HSBC '50% 희석' 원 보고서, 무어헤드 발언, 모틀리풀의 워런트·해지 수수료·520억(S-4 원문 확인 전)
 - 엔비디아 각 20억 달러 투자(1차 확인 전)
 - 크리도 '50%'를 매출 비중으로 단정
+
+## 14. 12-03 추가 — 다음 날 정규장·공식 녹취·녹음 출처
+- ✅ **12/2(수) 정규장 종가** (모틀리풀 https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-marvell-rises-on-record-revenue-and-raised-outlook/ · StockTitan · stockanalysis.com): 마벨 153.92달러 **+0.16%**(장 전 -7~8% → 회복) · 크리도 113.02달러 **-3.42%**(시간외 약 -12% → 축소, 24/7 Wall St. '이익률 전망이 망친 분기') · 루멘텀 587.32달러 +1.20% · 아리스타 198.88달러 +1.62%(단일 출처)
+  - **고친 것:** '기록 실적인데 주가가 빠졌다'(§2)는 시간외 기준 — 정규장으로는 마벨 보합, 크리도만 하락. 영상은 '시간외에 빠졌다가, 다음 날 마벨은 되돌리고 크리도는 덜 빠졌다'로. -42%(10/28 대비)는 12/2 종가로 약 -38.8%(💬 153.92 ÷ 251.65).
+- ✅ **마벨 공식 녹취** — 회사가 SEC 에 낸 '교정 녹취'(Form 425, 루멘텀 거래 관련) https://www.sec.gov/Archives/edgar/data/0001835632/000110465926133817/tm2630233d7_425.htm — 아래 문장 1차 확인(글자 그대로):
+  - 머피(준비 발언) "The transition from copper to optics in scale-up networks is happening now." · "While copper and optical will coexist for a period of time, customers are already planning…"
+  - 머피(벤 라이츠, 멜리어스) "…a business where our revenues are effectively zero today." · "We're really in preproduction." · CY28 설비투자 가정 "…probably in the 15%, 20% range off of the huge ramp we've seen over the last few years."
+  - 머피(준비 발언) "…decisively shifted towards Ethernet-based architectures for scale-up networking…" · "…we believe there is no longer a market for dedicated UAL switches." · (톰 오말리, 바클레이스) "…as they say in the networking business, Ethernet always wins."
+  - 머피(스리니 파주리, RBC) "No, it's still very tight from a capacity standpoint." · "We haven't seen really any fundamental relief there per se." · "the demand environment remains very, very strong."
+  - 머피(시미언 레오폴드, 레이먼드제임스) "…somewhere between 85% and 90% of the transceivers and modules that are shipped…" "…are going into the Big 4 US hyperscalers…" — **§3 의 ⚠️ 를 ✅ 로**
+  - 머피(비벡 아리아, BofA) "…it is at the first inning on companies adopting and implementing scale-up optical networking…" — ✅
+  - 머피(준비 발언) 고객이 "single supplier instead of their current piecemeal approach" · "driving hard to close the transaction by the end of calendar 2027" · 영업이익률 "exceed 50%" · FY28 "over $22 billion" · 데이터센터 FY28 +100% · 더른 "above the 58% level we indicated a quarter ago" · 재고 16.4억 · 선급금 약 10억
+- **녹음(목소리) 출처:**
+  - 마벨: IR 행사 페이지 https://investor.marvell.com/news-events/ir-calendar/detail/20261201-q3-2027-marvell-technology-inc-earnings-conference-call → 웹캐스트(Chorus Call) https://event.choruscall.com/mediaframe/webcast.html?webcastid=AZWBShVf — **등록 양식(이름·이메일·회사) 필요**, 다시 듣기 가능 여부 미확인. 전화 다시 듣기 12/8 까지. 공식 유튜브 업로드 없음.
+  - 크리도: 보도자료 '다시 듣기는 investors.credosemi.com' — 행사 주소·등록 여부 미확인(페이지가 스크립트로 열림). 공식 유튜브 없음.
