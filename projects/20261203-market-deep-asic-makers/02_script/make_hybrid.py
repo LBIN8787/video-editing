@@ -29,15 +29,15 @@ SOURCES = {
                 "credit": "Bloomberg Live 공식 채널 (YouTube) · 2026.06.05 공개(현지)", "title": "Broadcom CEO on the Biggest AI Chip Bets", "date": "2026-06-05 (현지)"},
     "tan_div": {"vid": "CaK1eNKF9nY", "off": 1030.0, "who": HT, "rights": "broadcast", "max": 20.5,
                 "credit": "Bloomberg Live 공식 채널 (YouTube) · 2026.06.05 공개(현지)", "title": "Broadcom CEO on the Biggest AI Chip Bets", "date": "2026-06-05 (현지)"},
-    "mm_next": {"vid": "KIz7svOhq4s", "off": 195.0, "who": MM, "rights": "company", "max": 45,
+    "mm_next": {"vid": "KIz7svOhq4s", "off": 195.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_know": {"vid": "KIz7svOhq4s", "off": 915.0, "who": MM, "rights": "company", "max": 45,
+    "mm_know": {"vid": "KIz7svOhq4s", "off": 915.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_attach": {"vid": "KIz7svOhq4s", "off": 1015.0, "who": MM, "rights": "company", "max": 45,
+    "mm_attach": {"vid": "KIz7svOhq4s", "off": 1015.0, "who": MM, "rights": "company", "max": 60,
                   "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_zero": {"vid": "KIz7svOhq4s", "off": 1188.0, "who": MM, "rights": "company", "max": 45,
+    "mm_zero": {"vid": "KIz7svOhq4s", "off": 1188.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "gar_trn": {"vid": "Q4zmoZfJdEs", "off": 1715.0, "who": MG, "rights": "company", "max": 45,
+    "gar_trn": {"vid": "Q4zmoZfJdEs", "off": 1715.0, "who": MG, "rights": "company", "max": 60,
                 "credit": "Amazon Web Services 공식 채널 (YouTube, re:Invent 2026 CEO 키노트) · 2026.12.02 공개(현지)", "title": "AWS re:Invent 2026 - CEO Keynote with Matt Garman", "date": "2026-12-01 키노트 (현지)"},
     "mm_books": {"vid": "8Lz9unzEW4g", "off": 25.0, "who": MM, "rights": "broadcast", "max": 20.5,
                  "credit": "CNBC Television 공식 채널 (YouTube, Mad Money) · 2025.12.10 공개(현지) — 1년 전 발언", "title": "'Those orders are in the books,' says Marvell CEO on lost business speculation", "date": "2025-12-10 (현지)"},
@@ -151,14 +151,13 @@ ZOOM_OVER = [("quote", "인용 카드가 아니라 원문 화면이 있음 (시�
 
 # ───────────── 기 — 붙잡기 ─────────────
 clip, cut = jclip("t_cot", "tan_cot", [
-    ("Customer own tooling that Google is trying to create, which is trying to design it themselves with the help of perhaps some smaller partners",
-     "구글이 만들려는 '고객 자체 설계', 곧 작은 파트너들의 도움을 받아 칩을 직접 설계하려는 것 말입니다."),
-    ("MediaTek, like that.", "미디어텍 같은 곳입니다."),
-    ("So, we just compete against my own customer in a different part of it.", "그러니 우리는 다른 영역에서 우리 고객과 경쟁합니다.")])
+    ("But they basically they're working for Google to try to achieve customer-owned tooling", "그들은 구글이 칩을 직접 설계하도록 돕고 있습니다."),
+    ("So we just compete against my own customer in a different part of it", "그러니 우리는 다른 영역에서 우리 고객과 경쟁하는 셈입니다."),
+    ("and the whole idea is to be able to create differentiated product and technology That beats what they have", "핵심은 그들이 가진 것보다 나은, 차별화된 제품과 기술을 만드는 것입니다.")])
 add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
      "label": OPN + "블룸버그 테크 행사 인터뷰 (2026.06.05 공개) · 입장: 구글이 직접 설계하려 해도, 우리가 더 잘 만들어 이긴다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "올해 6월, 블룸버그 행사 무대. 구글이 칩 설계를 점점 직접 하려는 게 걱정되지 않느냐는 질문에, 구글 TPU 를 함께 만들어 온 브로드컴의 혹 탄 CEO 는 이렇게 답했습니다."}],
+     "beats": [{"say": "올해 6월, 블룸버그 행사 무대. 구글이 칩 설계를 점점 직접 하려는 게 밤잠을 설치게 하지 않느냐는 질문에, 구글 TPU 를 함께 만들어 온 브로드컴의 혹 탄 CEO 는 미디어텍 같은 작은 파트너들을 짚은 뒤 이렇게 말했습니다."}],
      "decide": D("said", "bite", "기-1 = 이름 있는 사람의 결론 발언 — 설계 파트너 1위의 CEO 가 '고객이 경쟁자가 된다'고 스스로 말한 장면이 흥미(뜻밖)와 신뢰(당사자)를 함께 줌",
                  "'고객이 직접 칩을 만들면?'이라는 영상 전체의 긴장을 본인 목소리로 먼저 듣는다", ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 0, cut)
 
@@ -285,10 +284,8 @@ add({"type": "motionboard", "title": "구글 TPU — 누가 무엇을",
                  ["manual/09-market-daily.md#5-1"], [("checklist", "세 회사가 같은 고객의 다른 층이라는 구조가 핵심 — 목록이면 층이 안 보임")])}, 2)
 
 clip, cut = jclip("t_div", "tan_div", [
-    ("about five, six of those divisions happen to be very important in creating AI chips and AI clusters.",
-     "그 가운데 대여섯 개 사업부가 AI 칩과 AI 클러스터를 만드는 데 아주 중요합니다."),
-    ("So all became that way and one of them is networking as you say for switching switching gear and that's taking off like rocket.",
-     "그중 하나가 말씀하신 네트워킹, 스위치 장비인데, 로켓처럼 날아오르고 있습니다.")])
+    ("five six of those divisions happen to be very important in creating AI chips and AI clusters.", "그 가운데 대여섯 개 사업부가 AI 칩과 AI 클러스터를 만드는 데 아주 중요합니다."),
+    ("And one of them is networking as you say for switching switching gear and that's taking off like rocket.", "그중 하나가 말씀하신 네트워킹, 스위치 장비인데, 로켓처럼 날아오르고 있습니다.")])
 add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
      "label": OPN + "블룸버그 테크 행사 인터뷰 (2026.06.05 공개) · 입장: 칩만이 아니라 칩을 잇는 장비까지 — 우리는 각 분야 1등",
      "clip": clip, "show_en": True,
@@ -297,15 +294,12 @@ add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 2, cut)
 
 clip, cut = jclip("t_nv", "tan_cot", [
-    ("And all this is very nice, but it's been helped by the fact that the competitor the real competitor facing all this is the GPU out of Nvidia.",
-     "다 좋은데, 여기엔 도움이 되는 사정이 있습니다. 이 모든 것의 진짜 경쟁자는 엔비디아 GPU 입니다."),
-    ("And as long as Nvidia keeps coming up generation after generation that is superb technology, Google has to create very equivalent technology to match that.",
-     "엔비디아가 세대마다 뛰어난 기술을 내놓는 한, 구글도 그에 맞먹는 기술을 만들어야 합니다."),
-    ("And that's where we come up.", "바로 거기서 우리가 나섭니다.")])
+    ("and as long as Nvidia keeps coming up generation after generation that is superb technology", "엔비디아가 세대마다 뛰어난 기술을 내놓는 한,"),
+    ("Google has to create very Equivalent technology to match that and this way we come up", "구글도 그에 맞먹는 기술을 만들어야 합니다. 바로 거기서 우리가 나섭니다.")])
 add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
      "label": OPN + "블룸버그 테크 행사 인터뷰 (2026.06.05 공개) · 입장: 엔비디아가 빨리 달리는 한, 구글은 우리가 필요하다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "그리고 앞의 대답은 이렇게 이어졌습니다. 고객이 직접 하려 해도 브로드컴이 필요한 이유입니다."}],
+     "beats": [{"say": "그리고 앞의 대답은 이렇게 이어졌습니다. 이 모든 것의 진짜 경쟁자는 엔비디아 GPU 라며, 고객이 직접 하려 해도 브로드컴이 필요한 이유를 댔습니다."}],
      "decide": D("said", "bite", "혹 탄 논리의 핵심 고리 — 고객이 배워도 엔비디아 속도를 따라가려면 몸통 기술 1등이 필요하다", "브로드컴 쪽 판단의 근거(엔비디아의 속도)를 본인 목소리로",
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 2, cut)
 
@@ -344,13 +338,12 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_rate", "start
                  ["manual/09-market-daily.md#3-5"], ZOOM_OVER)}, 3)
 
 clip, cut = jclip("m_books", "mm_books", [
-    ("and what I would say is look we have deep key relationships with all the major US hyperscalers", "제가 말씀드리고 싶은 건, 우리는 미국의 큰 클라우드 회사 모두와 깊은 관계가 있습니다."),
-    ("that's right at AWS and it was actually a year ago when I was on your show we we had just announced that", "맞습니다, AWS 입니다. 1년 전 이 방송에 나왔을 때 막 발표했습니다."),
-    ("which was to buy AI custom products from us networking products", "우리에게서 AI 맞춤 칩과 네트워크 제품을 사는 계약입니다.")])
+    ("And it was actually a year ago when I was on your show. We had just announced that", "1년 전 이 방송에 나왔을 때 막 발표했습니다."),
+    ("which was to buy a custom products from us. Networking products.", "우리에게서 맞춤 칩과 네트워크 제품을 사는 계약입니다.")])
 add({"type": "bite", "insight": True, "who": MM, "role": MM_ROLE,
      "label": OPN + "CNBC 매드 머니 (2025.12.10 공개 — 1년 전 발언) · 입장: 아마존 일감을 잃었다는 보도는 틀렸다, 주문은 장부에 있다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "그럼 아마존 안에서 마벨의 자리는 어디일까. 1년 전, 마벨이 아마존 일감을 잃었다는 보도가 나오자 머피는 주문은 이미 장부에 있다며 반박했고, 이렇게 덧붙였습니다."}],
+     "beats": [{"say": "그럼 아마존 안에서 마벨의 자리는 어디일까. 1년 전, 마벨이 큰 일감을 잃었다는 보도가 나오자 머피는 주문은 이미 장부에 있다며 반박했습니다. 그리고 미국 큰 클라우드 회사 모두와 깊은 관계가 있다며, 그중 AWS 와 맺은 계약을 이렇게 설명했습니다."}],
      "decide": D("said", "bite", "고리 3의 맞서는 쪽(B) — 직접 만드는 고객 안에서도 파트너가 남는 자리(맞춤 칩 + 네트워킹)를 당사자가 직접, 날짜가 1년 전임을 라벨에", "아마존 안의 마벨 자리를 본인 말로",
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 3, cut)
 
@@ -381,12 +374,15 @@ add({"type": "chapter", "num": "4", "title": "마벨의 답 — 칩 옆, 그리�
      "beats": [{"say": "그럼 본체의 크기에서 밀리는 마벨은 어디서 버티는지 보겠습니다."}]}, 4)
 
 clip, cut = jclip("m_attach", "mm_attach", [
-    ("But there's another category that we basically called out and defined ourselves which we called XPU attach.", "그런데 우리가 직접 이름 붙인 범주가 하나 더 있습니다. XPU 어태치, 붙는 칩입니다."),
-    ("Which is all of the key custom silicon components around the XPU", "AI 칩 주변의 핵심 맞춤 칩 전부를 말합니다."),
-    ("if you think about these different ecosystems that have now developed the TPU ecosystem the tranium M ecosystem, the MTIA ecosystem.", "이제 생겨난 생태계들을 보시면, TPU 생태계, 트레이니엄 생태계, MTIA 생태계가 있습니다."),
-    ("which can get up into the $500,000 $2,000 content level per accelerator.", "가속기 하나에 500달러에서 2,000달러어치까지 들어갈 수 있습니다.")])
+    ("But there's another category that we basically called out and defined ourselves, which we called XPU Attach,", "그런데 우리가 직접 이름 붙인 범주가 하나 더 있습니다. XPU 어태치, 붙는 칩입니다."),
+    ("which is all of the key custom silicon components around the XPU, which some of those, Daniel, are memory expansion.", "AI 칩 주변의 핵심 맞춤 칩 전부를 말합니다. 메모리 확장 칩이 그 예입니다."),
+    ("But also, we see the next or the network interface products also being customized, security products. I can go on and on.", "네트워크 연결 제품도, 보안 제품도 맞춤으로 바뀌고 있습니다. 끝도 없습니다."),
+    ("And so that whole category, which was looked at is, oh, maybe that's just too small. It's too nascent.", "이 범주 전체를 두고 너무 작다, 너무 이르다고들 했습니다."),
+    ("Our design wind momentum here is significant.", "하지만 여기서 우리가 따낸 설계 수주는 상당합니다."),
+    ("And if you think about these different ecosystems that have now developed, the TPU ecosystem, the Tranium ecosystem, the MTIA ecosystem, there's several of these now.", "이제 생겨난 생태계들을 보시면, TPU 생태계, 트레이니엄 생태계, MTIA 생태계, 여럿이 있습니다."),
+    ("And by the way, we also do XPU Attach, which can work with somebody else's custom XPU, or a merchant GPU, by the way.", "그리고 우리 붙는 칩은 다른 회사의 맞춤 칩에도, 시중 GPU 에도 붙습니다.")])
 add({"type": "bite", "insight": True, "who": MM, "role": MM_ROLE,
-     "label": OPN + "식스 파이브 서밋 인터뷰 (마벨 공식 채널, 2026.09.14 공개) · 입장: 본체만 보지 마라 — 붙는 칩 시장이 따로 있다 · '$500,000' 은 '500달러'의 말실수로 보임(받아쓰기 그대로)",
+     "label": OPN + "식스 파이브 서밋 인터뷰 (마벨 공식 채널, 2026.09.14 공개) · 입장: 본체만 보지 마라 — 붙는 칩 시장이 따로 있다",
      "clip": clip, "show_en": True,
      "beats": [{"say": "머피는 사람들이 칩 본체만 이야기할 때, 다른 곳을 가리켰습니다."}],
      "decide": D("said", "bite", "고리 4의 발언(A) — 마벨이 본체 대신 고른 자리를 본인이 정의하는 장면, TPU·트레이니엄·MTIA 를 한 문장에", "마벨의 경쟁력 = 여러 고객의 '옆자리'",
