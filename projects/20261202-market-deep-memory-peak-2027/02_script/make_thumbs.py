@@ -140,7 +140,7 @@ def thumb_b():
 
 
 def thumb_c():
-    return person(*C_BOX, "메모리 호황", "언제 끝나나", "12월 17일", "12월 17일", GOLD, CR)
+    return person(*C_BOX, "메모리 호황, 언제 끝나나", "첫 판가름", "12월 17일", "12월 17일", GOLD, CR)
 
 
 if __name__ == "__main__":
