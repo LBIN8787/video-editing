@@ -541,7 +541,14 @@ def s_zoomshot(D, sc, bt, dur):
         D.items.append(f'<div id="{o}" style="position:absolute;left:{sx - 8:.0f}px;top:{sy - 8:.0f}px;width:{bw * z + 16:.0f}px;height:{bh * z + 16:.0f}px;'
                        f'border:3px solid {D.red};border-radius:10px;opacity:0"></div>')
         D.js.append(f'tl.to("#{o}",{{opacity:1,duration:0.25}},{at + 0.9:.2f});tl.to("#{o}",{{opacity:0,duration:0.25}},{bt[k][0] + bt[k][1]:.2f});')
-        if f.get("label"):
+        if f.get("ko"):   # 2026-12-02 사용자: "자료 확대장면 영어는 한글로 무슨 뜻인지 적어주세요" — 확대한 영어 문장의 뜻을 아래 판에 (윗줄을 덮던 딱지 대신)
+            kp = D._id()
+            D.items.append(f'<div id="{kp}" style="position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:744px;max-width:1560px;padding:18px 34px 20px;'
+                           f'border-radius:12px;background:rgba(22,24,28,.92);border-left:8px solid {D.red};color:#fff;font-family:sans;font-size:40px;'
+                           f'line-height:1.42;opacity:0;box-shadow:0 6px 24px rgba(0,0,0,.35)">'
+                           f'<div style="font-size:24px;color:#ffb4a8;margin-bottom:6px;letter-spacing:1px">원문 뜻</div>{_e(f["ko"])}</div>')
+            D.js.append(f'tl.to("#{kp}",{{opacity:1,duration:0.3}},{at + 1.0:.2f});tl.to("#{kp}",{{opacity:0,duration:0.25}},{bt[k][0] + bt[k][1]:.2f});')
+        elif f.get("label"):
             lb = D._id()
             D.items.append(f'<div id="{lb}" style="position:absolute;left:{sx - 8:.0f}px;top:{max(sy - 58, 20):.0f}px;padding:6px 14px;border-radius:6px;'
                            f'background:{D.red};color:#fff;font-family:sans;font-size:26px;opacity:0;white-space:nowrap">{_e(f["label"])}</div>')
