@@ -43,10 +43,13 @@ def bite(ch, src, who, role, label, cuts, say, d):
              "show_lower": False, "show_en": True, "beats": [{"say": say}], "decide": d})
 
 
+BOXES = {"src_gev": [0, 0, 0, 0], "src_lite": [314, 376, 847, 58], "src_msft": [314, 376, 476, 30]}   # scripts/deep_20261203_ai_bottleneck/capture_docs.py 가 잰 값
+
+
 def zoom(ch, src, label, flabel, say, d, insight=True):
     d.setdefault("differs", "같은 '말한 것' 상황이라도 영상 원본이 없고 글(녹취·공시)로 남은 원문 — 원문 화면 확대")
     add(ch, {"type": "zoomshot", "insight": insight, "clip": {"src": src, "start": 0}, "label": label,
-             "focus": [{"beat": 0, "box": [0, 0, 0, 0], "label": flabel}],
+             "focus": [{"beat": 0, "box": BOXES[src], "label": flabel}],
              "beats": [{"say": say}], "decide": d})
 
 
@@ -56,9 +59,9 @@ def mb(ch, label, title, els, beats, d):
 
 # ---------- 기 ----------
 bite(0, "nadella_power", "사티아 나델라", "마이크로소프트 CEO · BG2 (2025.10.31)", "BG2 팟캐스트 (2025.10.31 공개)",
-     [{"find": "", "ko": "지금 저희가 겪는 가장 큰 문제는 계산 능력이 남아도는 게 아니라 전력입니다."},
-      {"find": "", "ko": "칩 공급 문제가 아닙니다. 꽂을 '웜 셸'이 없다는 겁니다."},
-      {"find": "", "ko": "그러지 못하면, 꽂지 못한 칩이 창고에 쌓여 있게 됩니다."}],
+     [{"find": "and it's sort of the ability to get the builds done fast enough close to power", "ko": "그리고 전력 가까이에서 공사를 충분히 빨리 끝낼 수 있느냐의 문제입니다."},
+      {"find": "So if you can't do that, you may actually have a bunch of chips sitting in inventory that I can't plug in", "ko": "그러지 못하면, 꽂을 수 없는 칩이 재고로 쌓여 있게 될 수도 있습니다."},
+      {"find": "It's not a supply issue of chips. It's actually the fact that I don't have warm shells to plug into", "ko": "칩 공급 문제가 아닙니다. 꽂을 '웜 셸'이 없다는 겁니다."}],
      "칩이 모자란 게 아니라, 꽂을 데가 없다. AI 칩을 가장 많이 사는 회사 가운데 하나, 마이크로소프트의 CEO 사티아 나델라가 작년 10월 31일 한 팟캐스트에서 한 말입니다.",
      dec("conclusion", "bite", "기-1 결론 발언 — 영상이 따라갈 말을 본인 목소리로", "질문의 출발점을 그 말로 듣는다",
          [("quote", "원본 영상이 있으면 본인 목소리 (2026-11-27 사용자)"), ("motionboard", "설명이 먼저 오면 주장을 대신 요약하게 됨")]))
@@ -191,11 +194,13 @@ add(5, {"type": "bars", "skin": "dark-doc", "unit": "년", "label": "가설 — 
 # ---------- 전 ----------
 chapter(6, "6", "반대 — 전력은 풀린다, 2030년엔 장비", "rotate-ccw", "그런데 이 답에 정면으로 반대하는 사람이 있습니다.")
 bite(6, "patel_power", "딜런 파텔", "세미애널리시스 창업자 · 드와르케시 팟캐스트 (2026.3.13)", "Dwarkesh Podcast (2026.03.13 공개)",
-     [{"find": "", "ko": ""}],
+     [{"find": "Elon was the first to do this behind the meter gas and since then we've seen an explosion of different things that people are doing to get power", "ko": "일론이 처음으로 계량기 뒤에서 가스로 직접 발전하는 방식을 썼고, 그 뒤로 전력을 얻으려는 온갖 방법이 쏟아져 나왔습니다."},
+      {"find": "they're not easy but people are going to be able to do them and the supply chains are just way more simple than chips", "ko": "쉽지는 않지만 사람들은 해낼 것이고, 그 공급망은 칩보다 훨씬 단순합니다."}],
      "반도체 분석 회사 세미애널리시스의 딜런 파텔입니다. 올해 3월, 드와르케시 팟캐스트에서 그는 두 가지를 말했습니다.",
      dec("said", "bite", "반대 시각을 본인 목소리로, 같은 무게(19 §1-1)", "반대편의 논리를 그 사람 말로 듣는다", [("quote", "원본 영상이 있음")]))
 bite(6, "patel_asml", "딜런 파텔", "세미애널리시스 창업자 · 드와르케시 팟캐스트 (2026.3.13)", "Dwarkesh Podcast (2026.03.13 공개)",
-     [{"find": "", "ko": ""}], "",
+     [{"find": "ultimately by 28 29 the bottleneck falls to the lowest rung on the supply chain which is ASML", "ko": "결국 2028~29년이면 병목은 공급망의 가장 낮은 단, 바로 ASML 로 떨어집니다."},
+      {"find": "ASML makes the world's most complicated machine i.e. an EUV tool", "ko": "ASML 은 세상에서 가장 복잡한 기계, 그러니까 EUV 장비를 만듭니다."}], "",
      dec("said", "bite", "두 번째 주장(2030년 ASML)", "병목이 옮겨 간다는 그의 근거", [("quote", "원본 영상이 있음")]))
 mb(6, "드와르케시 팟캐스트 장 제목(2026.03.13) · 야누스 헨더슨 'Data center power: why the key risk is under-delivery, not overbuild'(2026.11) — 전력 인프라 투자 운용사의 추산", "전력을 돌아가는 길",
    {"p1": card(480, 280, "zap", "파텔 ①", "미국의 전력은 풀린다", 600),
@@ -284,11 +289,11 @@ spec = {
                  "ASIC": "고객이 자기 일에 맞춰 주문하는 맞춤 칩", "기가와트": "큰 원전 한 기가 내는 전기쯤", "장기계약": "몇 년 치 물량을 미리 약속한 계약",
                  "자가 발전": "전력망 대신 데이터센터 옆에서 전기를 직접 만드는 것", "ASML": "칩을 찍는 노광 장비를 만드는 네덜란드 회사"},
     "footage": {
-        "nadella_power": {"file": "nadella_power.mp4", "url": "", "start": "", "end": "", "who": "사티아 나델라", "rights": "broadcast",
+        "nadella_power": {"file": "nadella_power.mp4", "url": "https://www.youtube.com/watch?v=Gnl833wXRz0", "start": "18:31.7", "end": "18:51.5", "who": "사티아 나델라", "rights": "broadcast",
                           "credit": "BG2 Pod 공식 채널 (YouTube) · 2025.10.31 'All things AI w/ Sam Altman & Satya Nadella'", "date": "2025-10-31"},
-        "patel_power": {"file": "patel_power.mp4", "url": "https://youtu.be/mDG_Hx3BSUE", "start": "1:42:34", "end": "", "who": "딜런 파텔", "rights": "broadcast",
+        "patel_power": {"file": "patel_power.mp4", "url": "https://youtu.be/mDG_Hx3BSUE", "start": "1:47:40.9", "end": "1:47:55.7", "who": "딜런 파텔", "rights": "broadcast",
                         "credit": "Dwarkesh Patel 공식 채널 (YouTube) · 2026.03.13 'Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute'", "date": "2026-03-13"},
-        "patel_asml": {"file": "patel_asml.mp4", "url": "https://youtu.be/mDG_Hx3BSUE", "start": "0:34:34", "end": "", "who": "딜런 파텔", "rights": "broadcast",
+        "patel_asml": {"file": "patel_asml.mp4", "url": "https://youtu.be/mDG_Hx3BSUE", "start": "0:37:03", "end": "0:37:22.3", "who": "딜런 파텔", "rights": "broadcast",
                        "credit": "Dwarkesh Patel 공식 채널 (YouTube) · 2026.03.13", "date": "2026-03-13"},
         "cnbc_sca": {"file": "cnbc_sca.mp4", "url": "https://www.youtube.com/watch?v=i_BS-znnyYk", "start": "3:10.8", "end": "3:46.9", "who": "산제이 메흐로트라", "rights": "broadcast",
                      "credit": "CNBC Television 공식 채널 (YouTube) · Mad Money 2026.10.1", "title": "Micron 'delivered an exceptional quarter,' says CEO Sanjay Mehrotra", "date": "2026-10-01 (현지)"},

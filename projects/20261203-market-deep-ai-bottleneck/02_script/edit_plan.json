@@ -1,0 +1,1174 @@
+{
+ "project": "20261203-market-deep-ai-bottleneck",
+ "topic": "main",
+ "topic_name": "메인 (주제 없음)",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "칩이 모자란 게 아니라, 꽂을 데가 없다. AI 칩을 가장 많이 사는 회사 가운데 하나, 마이크로소프트의 CEO 사티아 나델라가 작년 10월 31일 한 팟캐스트에서 한 말입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 2,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "said",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "웜 셸은 전기와 냉각이 다 들어와서, 서버만 꽂으면 되는 데이터센터 건물을 말합니다. 그러니까 칩은 샀는데, 전기가 들어온 건물이 없다는 뜻입니다.",
+     "situations": [
+      "structure",
+      "said"
+     ],
+     "hits": [
+      "서버",
+      "데이터센터"
+     ]
+    },
+    {
+     "say": "그런데 요즘은 다른 쪽 회사들도 저마다 모자란다고 말합니다. 메모리 회사는 고객이 원하는 만큼 만들지 못한다고 하고, 광통신 부품 회사는 레이저 출하가 한참 밀렸다고 합니다.",
+     "situations": [
+      "said",
+      "structure"
+     ],
+     "hits": [
+      "말합니다"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 이겁니다. 광통신, 칩 설계, 메모리, 전력. 모두 모자라다면, 가장 오래 막혀 있을 곳은 어디일까. 결론부터 말하면, 지금 고치는 데 가장 오래 걸리는 곳은 전력입니다. 다만 막히는 곳은 한 자리에 머물지 않고, 시간이 지나며 옮겨 다닙니다.",
+     "situations": [
+      "cause",
+      "route"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "inset3d(실험)"
+    ],
+    "three_d": [
+     {
+      "set": "dc-rack",
+      "shot": "room",
+      "hits": [
+       "데이터센터"
+      ]
+     },
+     {
+      "set": "dc-rack",
+      "shot": "optic",
+      "hits": [
+       "광통신"
+      ]
+     }
+    ],
+    "inset": true
+   }
+  },
+  {
+   "scene": 3,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "먼저, 네 칸을 나눠 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 4,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "AI 데이터센터를 공장이라고 생각해 보겠습니다. 칩 설계는 일을 하는 기계입니다. 엔비디아의 GPU, 그리고 구글 같은 회사가 자기 일에 맞춰 따로 주문하는 맞춤 칩, ASIC 이 여기에 있습니다. 메모리는 기계 바로 옆에서 재료를 빠르게 대 주는 작업대, HBM 입니다. 광통신은 기계",
+     "situations": [
+      "structure",
+      "point"
+     ],
+     "hits": [
+      "데이터센터",
+      "공장",
+      "부품",
+      "칩 "
+     ]
+    },
+    {
+     "say": "이 영상에서는 막힌 정도를 하나로만 재 보겠습니다. 돈을 넣었을 때, 다시 넉넉해지기까지 몇 년이 걸리나. 다른 것으로 대신할 수 있으면 그 시간은 짧아집니다. 칸마다 이 시계를 하나씩 채워 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "inset3d(실험)"
+    ],
+    "three_d": [
+     {
+      "set": "dc-rack",
+      "shot": "room",
+      "hits": [
+       "데이터센터"
+      ]
+     },
+     {
+      "set": "dc-rack",
+      "shot": "optic",
+      "hits": [
+       "광통신"
+      ]
+     }
+    ],
+    "inset": true
+   }
+  },
+  {
+   "scene": 5,
+   "type": "cutaway3d",
+   "chapter": 1,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "실제 데이터센터에서 보면, 기계와 작업대는 서버 안에 함께 붙어 있고, 컨베이어는 서버와 서버, 장과 장 사이를 잇습니다. 그리고 이 모든 것이 전기 위에서 돌아갑니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "서버",
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 6,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "칩 설계부터 보겠습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "칩 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 7,
+   "type": "bars",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "main",
+   "also": [
+    "structure",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "가장 최근 한 분기, 엔비디아의 데이터센터 매출은 1,076억 달러였습니다. 같은 무렵 맞춤 칩을 만드는 브로드컴의 AI 반도체 매출은 167억 달러. 엔비디아가 여섯 배쯤 큽니다.",
+     "situations": [
+      "metric",
+      "structure"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "이 숫자가 말하는 건 크기보다 '다른 길이 이미 있다'는 겁니다. 엔비디아 칩이 모자라면, 큰 고객은 맞춤 칩으로 일부를 돌릴 수 있고, 실제로 그렇게 하고 있습니다. 대신할 길이 있는 칸은 오래 막히지 않습니다. 칩 설계의 시계는 칩 한 세대, 1~2년입니다.",
+     "situations": [
+      "compare",
+      "point"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "chart",
+    "bignum",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말하는 숫자가 그 순간 화면에 생긴다 (작업 기준, 09 §6 v27·v30)"
+  },
+  {
+   "scene": 8,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "다음은 광통신입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "광 부품 회사 루멘텀의 CEO 마이클 헐스턴은 8월 실적 발표에서, 빛 신호를 만드는 레이저의 출하가 고객 주문에 한참 뒤처져 있다고 했습니다. 주문은 있는데, 만들 수 있는 양이 못 따라간다는 뜻입니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "부품"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 10,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "explain",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그런데 광통신은 다시 넉넉해지는 길이 두 개 있습니다. 첫째, 늘리는 속도가 빠릅니다. 경쟁사 코히런트는 레이저 재료를 만드는 능력을 1년 만에 두 배로 늘렸다고 했습니다. 모자라긴 해도, 따라잡는 속도가 빠른 칸이라는 뜻입니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "이라는 뜻"
+     ]
+    },
+    {
+     "say": "둘째, 대신할 것이 있습니다. 서버를 쌓은 장 하나 안쪽처럼 짧은 거리는 아직 구리선이 빛 대신 데이터를 나릅니다. 그래서 광통신의 시계는 분기에서 1년 단위입니다.",
+     "situations": [
+      "structure",
+      "cause"
+     ],
+     "hits": [
+      "안쪽",
+      "서버"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "inset3d(실험)"
+    ],
+    "three_d": [
+     {
+      "set": "dc-rack",
+      "shot": "copper",
+      "hits": [
+       "구리",
+       "구리선"
+      ]
+     },
+     {
+      "set": "dc-rack",
+      "shot": "optic",
+      "hits": [
+       "광통신"
+      ]
+     },
+     {
+      "set": "dc-rack",
+      "shot": "scale",
+      "hits": [
+       "거리"
+      ]
+     }
+    ],
+    "inset": true
+   }
+  },
+  {
+   "scene": 11,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "세 번째, 메모리입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 12,
+   "type": "bite",
+   "chapter": 4,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "마이크론의 CEO 산제이 메흐로트라는 9월 실적 발표 다음 날, 이렇게 말했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 13,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "SK하이닉스도 10월, 2027년과 2028년에 만들 메모리의 절반 넘게를 이미 장기계약으로 묶었다고 밝혔습니다. 2년 뒤에 만들 물건의 절반 이상이 벌써 주인이 정해졌다는 뜻입니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "메모리가 광통신보다 오래 막히는 이유는 두 가지입니다. 하나, 이 메모리를 만드는 회사는 SK하이닉스, 삼성전자, 마이크론 세 곳뿐이라 다른 데서 구할 수가 없습니다. 둘, 크게 늘리려면 새 공장을 지어야 하는데, 공장은 짓는 데도 오래 걸리고, 다 지은 뒤에도 처음에는 적은 양만 나옵",
+     "situations": [
+      "cause",
+      "compare"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    },
+    {
+     "say": "다만 끝을 말하는 쪽도 있습니다. 시장조사업체 트렌드포스는 일반 D램 값이 2028년 초부터 내려갈 수 있다고 봤습니다. 공급이 따라잡기 시작하면 값이 먼저 움직인다는 뜻입니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "parallax-photo",
+     "status": "candidate"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 14,
+   "type": "chapter",
+   "chapter": 5,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "마지막, 전력입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 15,
+   "type": "zoomshot",
+   "chapter": 5,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "발전소에 들어가는 가스 터빈을 만드는 GE 버노바입니다. 10월 말 실적에서, 지금 이 회사의 터빈을 기다리는 줄은 122기가와트라고 밝혔습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "밝혔"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 16,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "1기가와트는 큰 원자력 발전소 한 기가 내는 전기와 비슷합니다. 그러니까 원전 100기 안팎의 전기를 만들 기계가 줄을 서 있는 셈입니다. 그런데 이 회사가 지난 분기에 실제로 내보낸 건 5기가와트였습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "줄에 122가 서 있고, 석 달에 5씩 빠져나간다면, 마지막 사람은 6년쯤 기다립니다. 실제로는 아직 확정되지 않은 예약도 섞여 있고 만드는 속도도 늘릴 계획이라, 이건 가장 길게 잡은 가설입니다. 그래도 몇 분기가 아니라 몇 년 단위라는 건 분명합니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 17,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "media",
+   "inset3d": false,
+   "situation_name": "보도·매체가 어떻게 다뤘나",
+   "origin": "main",
+   "also": [
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "전력이 돈으로 잘 풀리지 않는 이유는 세 가지입니다. 하나, 전기는 다른 것으로 대신할 수 없습니다. 칩은 다른 회사 칩을 쓰면 되지만, 전기 없이 도는 칩은 없습니다. 둘, 발전소와 송전선은 허가와 지역의 동의를 받아야 해서, 돈을 더 낸다고 그 절차가 빨라지지 않습니다. 셋, 터빈만",
+     "situations": [
+      "media",
+      "structure"
+     ],
+     "hits": [
+      "보도"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "newspapers",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "매체 판단을 단정",
+   "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
+  },
+  {
+   "scene": 18,
+   "type": "zoomshot",
+   "chapter": 5,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "나델라의 말 이후 9개월, 올해 7월. 마이크로소프트의 CFO 에이미 후드도 실적 발표에서, 고객이 원하는 양이 아직 쓸 수 있는 용량보다 많다고 했습니다. 건물과 전기가 여전히 따라오지 못한다는 이야기입니다.",
+     "situations": [
+      "compare",
+      "timeline"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 19,
+   "type": "bars",
+   "chapter": 5,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "지금까지 채운 시계를 나란히 놓으면 이렇습니다. 칩 설계 1~2년, 광통신 1년 안팎, 메모리 2~3년, 전력 길게는 6년. 가설로 보면, 지금 가장 단단한 병목은 전력입니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "칩 "
+     ]
+    },
+    {
+     "say": "그리고 이건 다른 칸에도 영향을 줍니다. 공장 전체의 속도는 가장 느린 곳이 정하기 때문입니다. 전기가 들어온 건물이 없으면, 칩과 메모리를 아무리 많이 사도 나델라의 말처럼 창고에 쌓입니다.",
+     "situations": [
+      "cause",
+      "structure"
+     ],
+     "hits": [
+      "때문"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 20,
+   "type": "chapter",
+   "chapter": 6,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 이 답에 정면으로 반대하는 사람이 있습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 21,
+   "type": "bite",
+   "chapter": 6,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "반도체 분석 회사 세미애널리시스의 딜런 파텔입니다. 올해 3월, 드와르케시 팟캐스트에서 그는 두 가지를 말했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 22,
+   "type": "bite",
+   "chapter": 6,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 23,
+   "type": "motionboard",
+   "chapter": 6,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "conclusion",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "정리하면 이렇습니다. 전력은 풀린다. 2030년에 가장 막히는 곳은 ASML, 칩을 찍어 내는 장비를 만드는 네덜란드 회사다.",
+     "situations": [
+      "open-scene",
+      "conclusion"
+     ],
+     "hits": [
+      "2030년"
+     ]
+    },
+    {
+     "say": "전력이 풀린다고 보는 근거는 돌아가는 길입니다. 전력망에 줄을 서는 대신, 데이터센터 바로 옆에 가스 엔진이나 연료전지를 놓고 전기를 직접 만드는 겁니다. 이걸 자가 발전이라고 합니다. 전력 인프라에 투자하는 운용사 야누스 헨더슨은, 2027년에 새로 들어설 데이터센터 두 곳 중 한 곳",
+     "situations": [
+      "open-scene",
+      "structure"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "parallax-photo",
+     "status": "candidate"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 24,
+   "type": "motionboard",
+   "chapter": 6,
+   "situation": "media",
+   "inset3d": false,
+   "situation_name": "보도·매체가 어떻게 다뤘나",
+   "origin": "main",
+   "also": [
+    "structure",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "GE 버노바의 줄에도 다른 면이 있습니다. 줄은 길지만, 올해 들어 줄이 길어지는 속도는 느려졌다고 보도됐습니다. 그리고 줄을 선 고객의 대부분은 데이터센터가 아니라 전통적인 전력회사라는 보도도 있습니다. 데이터센터가 터빈을 다 쥐고 있는 건 아니라는 뜻입니다.",
+     "situations": [
+      "media",
+      "structure"
+     ],
+     "hits": [
+      "보도"
+     ]
+    },
+    {
+     "say": "그러면 두 사람은 맞서는 걸까요. 다른 때를 보고 있습니다. 나델라는 지금, 전기가 들어온 건물을 말합니다. 파텔은 2030년, 칩을 찍는 장비를 말합니다. 하나가 풀리면, 그다음으로 느린 곳이 새 병목이 됩니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2030년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "newspapers",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "매체 판단을 단정",
+   "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
+  },
+  {
+   "scene": 25,
+   "type": "versus",
+   "chapter": 7,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그래서 물어야 할 건 '어디가 모자라나'가 아니라 '다시 넉넉해지기까지 몇 년이 걸리나'입니다. 한쪽은 나델라. 칩이 아니라, 꽂을 곳이 없다. 다른 쪽은 파텔. 전력은 풀린다, 2030년의 벽은 장비다. 둘을 가르는 건, 자가 발전이 얼마나 빨리 늘어나느냐입니다.",
+     "situations": [
+      "open-scene",
+      "cause"
+     ],
+     "hits": [
+      "2030년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "parallax-photo",
+     "status": "candidate"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 26,
+   "type": "motionboard",
+   "chapter": 7,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "main",
+   "also": [
+    "route",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "전력이 가장 단단하다는 가설이 틀린다면, 이런 게 보일 겁니다. 데이터센터가 자기 발전기로 전력망의 줄을 건너뛰고, 터빈을 기다리는 줄이 더 이상 길어지지 않는 것입니다.",
+     "situations": [
+      "route",
+      "structure"
+     ],
+     "hits": [
+      "건너"
+     ]
+    },
+    {
+     "say": "마지막으로 하나 나눠 둘 것이 있습니다. 병목이 단단하다는 것과, 그 회사 주가가 오른다는 건 다른 이야기입니다. 메모리는 2028년까지 모자랄 거라는 말이 나오는 동안에도, 마이크론 주가는 6월 고점에서 반 토막이 났다가 다시 올랐습니다. 가설로 보면, 주가는 지금 얼마나 모자라냐보다",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "올랐",
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "chart",
+    "bignum",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말하는 숫자가 그 순간 화면에 생긴다 (작업 기준, 09 §6 v27·v30)"
+  },
+  {
+   "scene": 27,
+   "type": "checklist",
+   "chapter": 7,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "앞으로 볼 날짜는 셋입니다. 12월 10일 아침, 브로드컴 실적. 칩을 대신할 길이 계속 넓어지는지. 12월 17일, 마이크론 실적. 메모리가 2028년까지 모자랄 거라는 말이 그대로인지. 그리고 1월 말, GE 버노바 실적. 터빈을 기다리는 줄이 아직도 길어지는지.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2028년",
+      "아침"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "parallax-photo",
+     "status": "candidate"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 7,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "가장 단단한 병목은, 다시 넉넉해지기까지 가장 오래 걸리는 곳입니다. 지금은 전력. 그다음 질문은, 그 시계를 누가 먼저 줄이느냐입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  }
+ ],
+ "coverage": 0.68,
+ "fit": 0.42,
+ "counts": {
+  "structure": 7,
+  "open-scene": 4,
+  "said": 3,
+  "metric": 2,
+  "media": 2,
+  "compare": 1
+ },
+ "defaults": {},
+ "card_gaps": 3
+}
