@@ -92,10 +92,17 @@ def _number(label: str) -> str:
     return ""
 
 
-def _beat_of(sc: dict, word: str) -> int:
+def _beat_of(sc: dict, word: str, r_i: int | None = None) -> int:
     for k, b in enumerate(sc.get("beats") or []):
         if word and word in (b.get("say") or ""):
             return k
+    # 낱말이 내레이션에 없으면 첫 박자로 보내지 않고 그 줄이 나오는 박자(upto)로 — 첫 박자로 가면 앞 줄 아이콘과 겹쳐 그려짐
+    # (2026-12-03 ASIC 1편 #33: 줄 t '공장' 이 말에 없어 셋째 아이콘이 첫 아이콘 위에 겹침 — 사용자 지적)
+    if r_i is not None:
+        for k, b in enumerate(sc.get("beats") or []):
+            if b.get("upto", 0) > r_i:
+                print(f"[gpass] ⚠️ 장면 {sc.get('id')} 줄 {r_i + 1}: t '{word}' 가 내레이션에 없음 — 박자 {k} 로 (대본의 t 를 실제 말한 낱말로 고치세요)")
+                return k
     return 0
 
 
@@ -119,7 +126,7 @@ def _checklist(sc: dict, n: int) -> None:
     prev, prev_icon = None, ""
     for r_i, r in enumerate(rows):
         word = r.get("t") or ""
-        k = _beat_of(sc, word)
+        k = _beat_of(sc, word, r_i)
         b = sc["beats"][k]
         hit = pick(r.get("label", ""), word, b.get("say") or "", avoid=prev_icon)
         if not hit:
