@@ -518,6 +518,20 @@ def s_terminal(D, sc, bt, dur):
     D.label(sc.get("label", ""))
 
 
+def zoom_focus(boxes: dict, i: int, beat: int, ko: str, view=(900, 300)) -> dict:
+    """원문 확대 focus 한 개 (대본 공용 — 2026-12-03 사용자: "매번 영상이 이랬다 저랬다", 대본마다 상자 함수를 복사하다 규칙이 빠짐).
+    boxes: doc_boxes.json 의 한 항목 {"boxes": [{"frag", "box": [x,y,w,h]}]} (1920×1080 기준, 원문에서 찾은 글자 상자).
+    → 카메라 자리(box)는 글자 주변을 view 크기 이상으로 넓혀 읽을 만큼만 확대, 테두리(mark)는 그 글자에 딱 맞게, ko 는 그 영어 문장의 한글 뜻(필수)."""
+    if not (ko or "").strip():
+        raise ValueError("zoom_focus: 영어 원문 확대는 한글 뜻(ko)이 필요합니다 (manual/05 §2, 2026-12-02 사용자)")
+    b = boxes["boxes"][i]
+    x, y, w, h = b["box"]
+    vw, vh = max(w + 120, view[0]), max(h + 80, view[1])
+    cx, cy = x + w / 2, y + h / 2
+    cam = [round(min(max(0, cx - vw / 2), W - vw)), round(min(max(0, cy - vh / 2), HH - vh)), round(vw), round(vh)]
+    return {"beat": beat, "box": cam, "mark": [x, y, w, h], "frag": b.get("frag", ""), "ko": ko.strip()}
+
+
 def s_zoomshot(D, sc, bt, dur):
     """화면 녹화 자동 줌: 자료 화면 위에서 카메라가 박자마다 지정한 네모로 다가가고, 그 자리를 얇은 선으로 표시.
     focus: [{beat, box:[x,y,w,h] (1920×1080 기준), label}] — 마지막엔 box 없이 {beat, out:true} 로 전체로 돌아올 수 있음"""
@@ -531,19 +545,23 @@ def s_zoomshot(D, sc, bt, dur):
         if f.get("out"):
             D.js.append(f'tl.to("#{i}",{{scale:1,x:0,y:0,duration:0.9,ease:"power2.inOut"}},{at:.2f});')
             continue
-        bx, by, bw, bh = f["box"]
+        bx, by, bw, bh = f["box"]   # 카메라가 다가갈 자리
         z = min(W / bw, HH / bh) * 0.82
         tx, ty = W / 2 - (bx + bw / 2) * z, HH / 2 - (by + bh / 2) * z
         tx, ty = min(0, max(tx, W - W * z)), min(0, max(ty, HH - HH * z))
         D.js.append(f'tl.to("#{i}",{{scale:{z:.3f},x:{tx:.1f},y:{ty:.1f},duration:0.9,ease:"power2.inOut"}},{at:.2f});')
         o = D._id()
-        sx, sy = bx * z + tx, by * z + ty
-        D.items.append(f'<div id="{o}" style="position:absolute;left:{sx - 8:.0f}px;top:{sy - 8:.0f}px;width:{bw * z + 16:.0f}px;height:{bh * z + 16:.0f}px;'
-                       f'border:3px solid {D.red};border-radius:10px;opacity:0"></div>')
+        # 테두리는 가리킬 글자(mark: 원문에서 찾은 글자 상자)에 딱 맞게 — 카메라 자리(box)를 그대로 두르면 빈 곳·옆 줄까지 덮어
+        # 상자가 글자와 어긋나 보임 (2026-12-02 사용자: "이 확대와 네모 강조가 너무 어긋나요", 12-03 같은 지적 재발)
+        mx, my, mw, mh = f.get("mark") or f["box"]
+        sx, sy = mx * z + tx, my * z + ty
+        D.items.append(f'<div id="{o}" style="position:absolute;left:{sx - 10:.0f}px;top:{sy - 8:.0f}px;width:{mw * z + 20:.0f}px;height:{mh * z + 16:.0f}px;'
+                       f'border:3px solid {D.red};border-radius:8px;opacity:0"></div>')
         D.js.append(f'tl.to("#{o}",{{opacity:1,duration:0.25}},{at + 0.9:.2f});tl.to("#{o}",{{opacity:0,duration:0.25}},{bt[k][0] + bt[k][1]:.2f});')
         if f.get("ko"):   # 2026-12-02 사용자: "자료 확대장면 영어는 한글로 무슨 뜻인지 적어주세요" — 확대한 영어 문장의 뜻을 아래 판에 (윗줄을 덮던 딱지 대신)
             kp = D._id()
-            D.items.append(f'<div id="{kp}" style="position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:744px;max-width:1560px;padding:18px 34px 20px;'
+            ktop = 744 if sy + mh * z + 16 < 720 else 110   # 뜻 판이 가리킬 글자를 덮지 않게: 글자가 아래쪽이면 판을 위로
+            D.items.append(f'<div id="{kp}" style="position:absolute;left:0;right:0;margin:0 auto;width:fit-content;top:{ktop}px;max-width:1560px;padding:18px 34px 20px;'
                            f'border-radius:12px;background:rgba(22,24,28,.92);border-left:8px solid {D.red};color:#fff;font-family:sans;font-size:40px;'
                            f'line-height:1.42;opacity:0;box-shadow:0 6px 24px rgba(0,0,0,.35)">'
                            f'<div style="font-size:24px;color:#ffb4a8;margin-bottom:6px;letter-spacing:1px">원문 뜻</div>{_e(f["ko"])}</div>')

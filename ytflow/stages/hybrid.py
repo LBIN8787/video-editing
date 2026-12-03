@@ -1096,7 +1096,7 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
     i = D._id()
     # 사진 위 글자가 읽히도록: 뒤를 살짝 흐리게 + 가운데 종이 카드
     # 장면에 "dark": true 면 차분한 모드처럼 어두운 판 — 시장 결-5 '검은 카드에 답 한 줄'(manual/16 §1, 2026-11-30 Fable 마벨 편 검수: 밝은 종이 바탕)
-    calm = getattr(D, "calm", False) or bool(sc.get("dark"))
+    calm = (getattr(D, "calm", False) or bool(sc.get("dark"))) and not sc.get("light")
     D.items.append(f'<div id="{i}" style="position:absolute;inset:0;background:{"rgba(0,0,0,.25)" if calm else "rgba(238,231,218,.35)"};backdrop-filter:blur(3px)"></div>')
     D.js.append(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:0.8}},0.6);')
     j = D._id()   # 차분한 모드: 어두운 반투명 판·흰 글자·곧은 가는 선 (밝은 종이에 밝은 글자가 묻히던 문제, 2026-11-21)
@@ -1440,6 +1440,12 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
     sc["_prices"] = project.dir("research") / "prices"
     if spec.get("brand") == "market" and sc.get("type") == "checklist":   # G 방식 (manual/09 §6, 2026-11-24): 지금 말하는 줄만 또렷하게
         sc.setdefault("focus", True)
+    if spec.get("brand") == "market" and sc.get("type") == "outro":
+        # 2026-12-03 사용자: "맨마지막부분 스타일이 이전과 다른거같아요 매번 좀 약간 달라지는데 하나로 통일하세요"
+        # → 같은 날 어두운 판도 렌더해 비교한 뒤 사용자: "흰색버전이 더 나은거같으니 앞으로 흰색버전으로 고정해주세요"
+        # → 시장 끝 장면은 대본의 dark 값·차분한 모드와 상관없이 늘 흰 종이 카드 한 가지
+        sc["dark"] = False
+        sc["light"] = True
     if sc["type"] == "usmap":
         sc["_states"] = us_states()
     D.bg_name = bg_name
