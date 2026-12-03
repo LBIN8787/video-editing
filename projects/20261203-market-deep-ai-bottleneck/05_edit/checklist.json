@@ -1,8 +1,8 @@
 {
  "project": "20261203-market-deep-ai-bottleneck",
  "manual_version": "178",
- "checked": "2026-12-03T21:48:46",
- "pass": false,
+ "checked": "2026-12-03T23:09:27",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -446,13 +446,6 @@
    "detail": "['헐']"
   },
   {
-   "gate": "G6",
-   "level": "참고",
-   "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
-   "ok": true,
-   "detail": "11.0분"
-  },
-  {
    "gate": "G5",
    "level": "SHOULD",
    "item": "배경: 한 가지 바탕으로 고정하지 않음 — 장면이 하는 일이 바뀌면 바탕도 바뀜 (05 §0-2)",
@@ -471,7 +464,7 @@
    "level": "참고",
    "item": "반복 피로: 글씨·도형뿐인 장면이 이어지는 구간 — 자료·지도·그림으로 보여 줄 수 있는지 다시 볼 곳 (05 §0-3)",
    "ok": false,
-   "detail": "최장 5연속 (장면 27)"
+   "detail": "최장 8연속 (장면 31)"
   },
   {
    "gate": "G5",
@@ -485,7 +478,7 @@
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
    "ok": false,
-   "detail": "9/21"
+   "detail": "9/24"
   },
   {
    "gate": "G5",
@@ -533,8 +526,8 @@
    "gate": "G5",
    "level": "참고",
    "item": "같은 장면 type 이 이어지는 구간 — 하는 일이 바뀌었는데 화면이 같지 않나",
-   "ok": true,
-   "detail": "[]"
+   "ok": false,
+   "detail": "['motionboard']"
   },
   {
    "gate": "G5",
@@ -562,7 +555,7 @@
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "explain-stage 0.6 · 겹침 0 · 최장 연속 2"
+   "detail": "explain-stage 0.67 · 겹침 0 · 최장 연속 5"
   },
   {
    "gate": "G5",
@@ -605,104 +598,6 @@
    "item": "edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움)",
    "ok": true,
    "detail": "python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md"
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "final.mp4",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)",
-   "ok": true,
-   "detail": "{}"
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa)",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa)",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "gate": "G6",
-   "level": "참고",
-   "item": "무대 화면: 한꺼번에 보이는 것·글자·멈춘 박자 (한 화면 한 생각인지 눈으로, 04 §0-5)",
-   "ok": true,
-   "detail": "{}"
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
-   "ok": true,
-   "detail": "{'within_0_5s': 0.967, 'p95_abs_offset': 0.13, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.1}"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "납품 점검(음량 등)",
-   "ok": true,
-   "detail": "completed"
-  },
-  {
-   "gate": "G6",
-   "level": "참고",
-   "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
-   "ok": false,
-   "detail": "변화 9.3/분 · 정지 0.65"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "최종 목소리 ElevenLabs",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "MUST",
-   "item": "제목 후보 3개 + 이유",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "MUST",
-   "item": "썸네일 A/B/C + 점검 ok",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "참고",
-   "item": "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)",
-   "ok": true,
-   "detail": "AI의 진짜 병목은 무엇일까 — 광통신·"
-  },
-  {
-   "gate": "G8",
-   "level": "MUST",
-   "item": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-   "ok": false,
-   "detail": ""
-  },
-  {
-   "gate": "G8",
-   "level": "MUST",
-   "item": "episodes.md 기록",
-   "ok": false,
-   "detail": "ch-market-daily"
   }
  ]
 }
