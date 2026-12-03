@@ -1,0 +1,259 @@
+<!doctype html><meta charset="utf-8"><title>3D 세트 asic-pkg — ASIC 칩 패키지·HBM·SerDes·붙는 칩·광</title>
+<style>html,body{margin:0;background:#0a1017;color:#e5ecf3}canvas{display:block}</style>
+<canvas id="out" width="1920" height="1080"></canvas><script>
+"use strict";
+const CFG=window.CFG||{}, S=CFG.scale||1.5, CHROME=CFG.chrome||'lite', LBL=s=>((CFG.labels||{})[s]??s);
+const W=1280,H=720, out=document.getElementById('out'), ctx=out.getContext('2d',{alpha:false});
+const surface=document.createElement('canvas'); surface.width=W*S;surface.height=H*S;
+const gl=surface.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true});
+if(!gl)throw Error('WebGL 2 unavailable');
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((t,v,i)=>t+v*b[i],0), mag=a=>Math.hypot(...a), unit=a=>mul(a,1/mag(a)), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,u)=>a+(b-a)*u, smooth=(a,b,t)=>{let u=clamp((t-a)/(b-a));return u*u*(3-2*u)}, mixV=(a,b,u)=>a.map((x,i)=>mix(x,b[i],u));
+function mm(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[4*c+r]=a[r]*b[4*c]+a[4+r]*b[4*c+1]+a[8+r]*b[4*c+2]+a[12+r]*b[4*c+3];return o}
+function view(eye,target){let z=unit(sub(eye,target)),x=unit(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+function persp(f,aspect,n=0.1,l=48){let q=1/Math.tan(f/2);return[q/aspect,0,0,0,0,q,0,0,0,0,(n+l)/(n-l),-1,0,0,2*n*l/(n-l),0];}
+function ortho(l,r,b,t,n,f){return[2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1];}
+const lightVP=mm(ortho(-5.5,5.5,-4.95,4.95,.1,21),view([-4.7,7.7,3.8],[0,0,0]));
+function shader(kind,src){let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+function program(v,f){let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
+const V='#version 300 es\n'+
+'layout(location=0) in vec3 p; layout(location=1) in vec3 n;layout(location=2) in vec3 ax;layout(location=3) in vec3 ay;layout(location=4) in vec3 az;layout(location=5) in vec3 at;layout(location=6) in vec4 ink;layout(location=7) in vec2 stuff;uniform mat4 vp,light;uniform vec3 shift; out vec3 P,N,Lp;out vec4 S,C;out vec2 M;void main(){mat3 a=mat3(ax,ay,az);P=a*p+at+shift;N=normalize(mat3(normalize(ax),normalize(ay),normalize(az))*n);Lp=p;C=ink;M=stuff;S=light*vec4(P,1.);gl_Position=vp*vec4(P,1.);}';
+const F='#version 300 es\n'+
+'precision highp float; in vec3 P,N,Lp;in vec4 S,C;in vec2 M;uniform vec3 eye;uniform float accent; uniform sampler2D shadow;out vec4 color;'+
+'float hash(vec2 v){return fract(sin(dot(v,vec2(91.13,43.71)))*43758.12);}'+
+'float sh(vec3 n){vec3 q=S.xyz/S.w*.5+.5;if(any(lessThan(q,vec3(.001)))||any(greaterThan(q,vec3(.999))))return 1.;float bia=.0007+.0015*(1.-max(dot(n,normalize(vec3(-4.7,6.7,3.8))),0.));float z=0.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++)z+=step(q.z-bia,texture(shadow,q.xy+vec2(a,b)/1536.).r);return z/9.;}'+
+'void main(){vec3 n=normalize(N),v=normalize(eye-P);vec3 base=C.rgb;float noise=hash(floor(P.xz*293.+P.y*911.))-.5;float m=M.x;float glow=M.y;'+
+'if(m>.5&&m<1.5){float grain=hash(vec2(floor(P.x*74.+P.z*45.),floor(P.y*460.)))-.5; float e=abs(n.x)>.7? max(abs(Lp.y),abs(Lp.z)):abs(n.y)>.7?max(abs(Lp.x),abs(Lp.z)):max(abs(Lp.x),abs(Lp.y));base*=1.+.10*grain+.09*noise;base+=base*smoothstep(.474,.500,e)*.29;}'+
+'if(m>1.5&&m<2.5){base*=.96+.13*noise;float d=distance(abs(Lp.xz),vec2(.477));if(d<.023)base+=vec3(.018,.044,.029);}'+
+'if(m>2.5&&m<3.5){vec2 q=P.xz;vec2 g=abs(fract(q/1.36+.5)-.5)*1.36; float joints=1.-smoothstep(.003,.018,min(g.x,g.y));float tiles=hash(floor(q/1.36+.5));base*=.91+.13*tiles+.08*noise;base=mix(base,base*.47,joints*.68);float a=length((q-vec2(-1.40,0.))/vec2(.90,.84));float b=length((q-vec2(1.40,0.))/vec2(.90,.84));base*=mix(.53,1.,smoothstep(.55,1.45,min(a,b)));}'+
+'if(m>3.5&&m<4.5&&abs(n.y)<.4){vec2 uv=abs(n.z)>.5?P.xy:P.zy;vec2 hole=fract(uv*vec2(30.,34.)+vec2(mod(floor(uv.y*34.),2.)*.5,0.))-.5;float mask=1.-smoothstep(.23,.41,length(hole));base*=1.-mask*.69;base*=1.+noise*.10;}'+
+'vec3 key=normalize(vec3(-4.7,6.7,3.8)),rim=normalize(vec3(3.3,3.5,-2.0)),fill=normalize(vec3(4.,2.,5.));float ks=max(dot(key,n),0.),rs=max(dot(rim,n),0.),fs=max(dot(fill,n),0.);float shadowK=ks>.02?mix(.33,1.,sh(n)):1.;float softbox=exp(-.041*pow(abs(P.x+.65),2.))*(.60+.40*smoothstep(-4.75,-.65,P.z));'+
+'vec3 radiance=base*(vec3(.135,.186,.234)+vec3(2.24,1.91,1.59)*ks*shadowK*mix(.38,1.0,softbox)+vec3(.29,.66,.93)*rs+vec3(.27,.36,.44)*fs);'+
+'float rough=m>3.5?14.:m>1.5?35.:24.;float g=pow(max(0.,dot(n,normalize(v+key))),rough);float r=pow(max(0.,dot(n,normalize(v+rim))),18.);'+
+'radiance+=vec3(.88,.97,1.)*(g*shadowK*.10+r*.061)*step(.5,m)+vec3(.27,.51,.67)*pow(1.-max(0.,dot(n,v)),3.)*.032*step(.5,m);radiance+=base*glow*2.;if(m>5.5&&m<6.5)radiance+=base*accent*(1.3+pow(1.-max(0.,dot(n,v)),2.)*.62);'+
+'float fog=smoothstep(9.,24.,distance(P,eye));radiance=mix(radiance,vec3(.013,.024,.044),fog*.77);'+
+'color=vec4(pow(max(vec3(0.),radiance/(vec3(1.)+radiance*.73)),vec3(.474)),C.a);}';
+const prog=program(V,F), depthProg=program(V,'#version 300 es\nprecision highp float;void main(){}');
+const loc=(p,k)=>gl.getUniformLocation(p,k);
+const uniforms=Object.fromEntries(['vp','light','eye','shadow','shift','accent'].map(k=>[k,loc(prog,k)]));
+const vtx=[],cv=[];
+for(const [n,a,b] of [[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]]){
+ let ps=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>mul(add(add(n,mul(a,u)),mul(b,v)),.5));for(const j of [0,1,2,0,2,3])vtx.push(...ps[j],...n);
+}
+for(let j=0;j<12;j++){let theta=j*Math.PI/6,next=theta+Math.PI/6,a=[Math.cos(theta),0,Math.sin(theta)],b=[Math.cos(next),0,Math.sin(next)];let pts=[[a,-.5],[b,-.5],[b,.5],[a,-.5],[b,.5],[a,.5]]; for(const [n,y] of pts)cv.push(n[0]*.5,y,n[2]*.5,...n);
+for(const y of [-.5,.5]){let n=[0,Math.sign(y),0];cv.push(0,y,0,...n,a[0]*.5,y,a[2]*.5,...n,b[0]*.5,y,b[2]*.5,...n);}}
+function bucket(mesh){let vao=gl.createVertexArray(),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);}
+gl.bindBuffer(gl.ARRAY_BUFFER,ib); const sizes=[3,3,3,3,4,2];let off=0;for(let i=0;i<sizes.length;i++){gl.enableVertexAttribArray(i+2);gl.vertexAttribPointer(i+2,sizes[i],gl.FLOAT,false,72,off);gl.vertexAttribDivisor(i+2,1);off+=sizes[i]*4;}return{vao,ib,n:0,verts:mesh.length/6};}
+const stB=bucket(vtx),stT=bucket(cv),dyB=bucket(vtx),dyT=bucket(cv),ghostB=bucket(vtx),ghostT=bucket(cv);
+function fill(b,f,mode=gl.STREAM_DRAW){gl.bindBuffer(gl.ARRAY_BUFFER,b.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(f),mode);b.n=f.length/18;}
+function draw(b){if(!b.n)return;gl.bindVertexArray(b.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,b.verts,b.n);}
+let boxes=[],tubes=[];
+const palette={};
+function hex(s){return (palette[s]??=s.match(/[\da-f]{2}/gi).map(x=>Math.pow(parseInt(x,16)/255,2.08)));}
+function ins(list,a,b,c,p,s,m,g){list.push(...a,...b,...c,...p,...(typeof s==='string'?hex(s):s),1,m,g);}
+function box(x,y,z,w,h,d,c,m=1,g=0){if(Math.min(w,h,d)>1e-5)ins(boxes,[w,0,0],[0,h,0],[0,0,d],[x,y,z],c,m,g);}
+function line(a,b,d,c,m=1,g=0){let v=sub(b,a);if(mag(v)<1e-5)return;let yn=unit(v),xn=unit(cross(Math.abs(yn[1])>.90?[1,0,0]:[0,1,0],yn)),zn=cross(xn,yn);ins(tubes,mul(xn,d),v,mul(zn,d),mixV(a,b,.5),c,m,g);}
+const path=(p,d,c,g=0,m=1)=>p.slice(1).forEach((q,i)=>line(p[i],q,d,c,m,g));
+function smoothTube(p,d,color){
+ const v=[],points=[],sides=16;
+ for(let j=0;j<p.length;j++){
+  const tang=unit(sub(p[Math.min(j+1,p.length-1)],p[Math.max(0,j-1)]));
+  const xx=unit(cross([1,0,0],tang)),yy=unit(cross(tang,xx));
+  points.push(Array.from({length:sides},(_,i)=>{let a=i*Math.PI*2/sides,n=add(mul(xx,Math.cos(a)),mul(yy,Math.sin(a)));return [...add(p[j],mul(n,d*.5)),...n];}));
+ }
+ for(let j=0;j<points.length-1;j++)for(let i=0;i<sides;i++){let n=(i+1)%sides;const a=points[j][i],b=points[j][n],c=points[j+1][n],d=points[j+1][i];v.push(...a,...b,...c,...a,...c,...d);}
+ const b=bucket(v),o=[];ins(o,[1,0,0],[0,1,0],[0,0,1],[0,0,0],color,6,0);fill(b,o,gl.STATIC_DRAW);return b;
+}
+function spline(p,seg=5){let a=[];for(let i=0;i<p.length-1;i++){let p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];for(let j=0;j<seg;j++){let t=j/seg;a.push(p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t*t+(-p0[k]+3*v-3*p2[k]+p3[k])*t*t*t)));}}a.push(p.at(-1));return a;}
+function rounded(p,r=.09){let q=[p[0]];for(let i=1;i<p.length-1;i++){let a=p[i-1],b=p[i],c=p[i+1],x=mixV(b,a,Math.min(.5,r/mag(sub(a,b)))),y=mixV(b,c,Math.min(.5,r/mag(sub(c,b))));for(let j=0;j<=5;j++){let u=j/5;q.push(add(add(mul(x,(1-u)*(1-u)),mul(b,2*u*(1-u))),mul(y,u*u)));}}q.push(p.at(-1));return q;}
+function travel(p,d){for(let i=1;i<p.length;i++){let m=mag(sub(p[i],p[i-1]));if(d<=m)return mixV(p[i-1],p[i],clamp(d/m));d-=m;}return p.at(-1);}
+function len(p){return p.slice(1).reduce((s,q,i)=>s+mag(sub(q,p[i])),0);}
+function pulse(p,dist,tail,color,hot,d){let l=len(p);if(dist<0||dist>l+tail)return;const steps=12;for(let j=0;j<steps;j++){let a=dist-tail*j/steps,b=dist-tail*(j+1)/steps;if(b>l||a<0)continue;let u=1-j/steps;line(travel(p,Math.max(0,b)),travel(p,Math.min(l,a)),d*(.50+.45*u),j<2?hot:color,0,.2+2*u);}}
+// ───────────── 세트 asic-pkg: ASIC 칩 패키지 해부 (개념 재현 · 구조와 비례 단순화 · 특정 제품 아님)
+// 샷: pkg 0 · brain 4.5 · body 8.5 · serdes 12.5 · hbm 17 · explode 21.5 · attach 26.5 · optic 31.5 · 끝 36.5
+const SEG=[['pkg',0],['brain',4.5],['body',8.5],['serdes',12.5],['hbm',17],['explode',21.5],['attach',26.5],['optic',31.5]];
+function segOf(t){let id='pkg';for(const [k,a] of SEG)if(t>=a)id=k;return id;}
+// 높이 (y): 보드 윗면 .04 · 기판 .07–.13 · 인터포저 .13–.16 · 칩 .16–.26 · HBM .16–.276
+const DIE={w:.78,d:.88,y0:.16,h:.10}, HB={w:.26,d:.34,x:.60,z:[-.42,0,.42]};
+const ATT=[{x:-1.45,z:1.95,n:'네트워크 카드 칩'},{x:1.25,z:1.95,n:'칩끼리 잇는 연결 칩'},{x:-1.45,z:-1.95,n:'메모리 확장 칩'},{x:1.25,z:-1.95,n:'보안·관리 보조 칩'}];
+const OPT={x:2.55,z:0};
+function explodeAmt(t){return smooth(21.7,23.0,t)*(1-smooth(25.6,26.4,t));}
+function off(t){const e=explodeAmt(t);return {top:.95*e,mid:.50*e,sub:.14*e};}
+function scene(t){
+ const o=off(t);
+ // 바닥·보드
+ box(0,-.24,0,14,.08,12,'141b24',0);
+ box(0,0,0,6.6,.08,5.4,'2c6450',2);
+ for(let i=0;i<26;i++){box(-3.1+i*.25,.042,2.62,.12,.004,.06,'b59a62',0);} // 보드 가장자리 단자
+ // 보드 위 작은 부품 (장식)
+ for(let i=0;i<18;i++){const a=i*1.7,x=-2.8+((i*37)%55)/10,z=-2.3+((i*53)%46)/10;if(Math.abs(x)<1.5&&Math.abs(z)<1.5)continue;if(Math.abs(x-OPT.x)<.6&&Math.abs(z)<.6)continue;box(x,.06,z,.10,.04,.05,i%3?'2b3036':'6b5b44',1);}
+ // 패키지 기판 + 볼
+ const ys=o.sub;
+ box(0,.10+ys,0,2.3,.06,2.3,'3a4048',1);
+ box(0,.132+ys,0,2.26,.004,2.26,'47505a',0);
+ for(let i=0;i<10;i++)for(const s of [-1,1]){box(-1.0+i*.22,.14+ys,s*1.06,.08,.02,.05,'a48d6a',1);box(s*1.06,.14+ys,-1.0+i*.22,.05,.02,.08,'a48d6a',1);} // 콘덴서
+ if(ys>.01)for(let i=0;i<9;i++)for(let j=0;j<9;j++)line([-1+i*.25,.045,-1+j*.25],[-1+i*.25,.07+ys,-1+j*.25],.03,'9b9b92',1);
+ // 인터포저
+ const ym=o.mid;
+ box(0,.145+ym,0,1.72,.03,1.30,'8b9196',1);
+ for(let i=0;i<6;i++)for(const s of [-1,1])line([s*.40,.162+ym,-.36+i*.144],[s*.47,.162+ym,-.36+i*.144],.006,'b08a4e',0);
+ // 계산 칩(본체)
+ const yt=o.top;
+ box(0,DIE.y0+DIE.h/2+yt,0,DIE.w,DIE.h,DIE.d,'4c5560',1);
+ box(0,DIE.y0+DIE.h+.002+yt,0,DIE.w-.04,.003,DIE.d-.04,'5d6a78',0);
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)box(-.24+i*.16,DIE.y0+DIE.h+.004+yt,-.27+j*.18,.12,.002,.14,'627387',0); // 계산 블록 격자
+ // SerDes 띠 (앞·뒤 가장자리), HBM 연결부 (좌우 가장자리)
+ for(const s of [-1,1]){box(0,DIE.y0+DIE.h+.005+yt,s*(DIE.d/2-.035),DIE.w-.08,.004,.05,'b59a62',0);box(s*(DIE.w/2-.03),DIE.y0+DIE.h+.005+yt,0,.04,.004,DIE.d-.12,'8f7d58',0);}
+ // HBM 스택
+ for(const s of [-1,1])for(const z of HB.z){
+  const x=s*HB.x;box(x,.17+yt,z,HB.w,.02,HB.d,'3c444c',1);
+  for(let k=0;k<8;k++)box(x,.186+k*.0118+yt,z,HB.w-.006,.0095,HB.d-.006,k%2?'59626c':'636d77',1);
+  box(x,.282+yt,z,HB.w-.01,.006,HB.d-.01,'7a8691',0);
+ }
+ // 보드 배선 (패키지 → 붙는 칩 · 광 부품)
+ for(const a of ATT){const zs=Math.sign(a.z);path([[a.x*.55,.043,zs*1.17],[a.x*.55,.043,zs*1.55],[a.x,.043,zs*1.62],[a.x,.043,a.z-zs*.30]],.012,'8a7450',0);}
+ path([[1.17,.043,0],[2.25,.043,0]],.016,'8a7450',0);
+ // 붙는 칩 — attach 샷에서 하나씩 나타남 (앞 샷에는 자리만 보이지 않게)
+ ATT.forEach((a,i)=>{const v=t>=26.5?smooth(26.9+i*.55,27.3+i*.55,t):(t<4.5?1:0);if(v<.02)return;const h=.07*v;box(a.x,.04+h/2+.002,a.z,.58,h,.58,'353b42',1);box(a.x,.045+h,a.z,.38,.02*v,.38,'5a6672',1);});
+ // 광 부품 + 광섬유
+ box(OPT.x,.08,OPT.z,.62,.08,.46,'3b4148',1);box(OPT.x-.05,.13,OPT.z,.38,.02,.32,'6c7780',1);box(OPT.x+.24,.11,OPT.z,.12,.06,.18,'9aa6ad',1);
+}
+const fiberPts=spline([[OPT.x+.30,.11,0],[2.95,.12,0],[3.3,.16,.05],[3.65,.10,.18],[4.2,-.05,.35],[5.0,-.18,.45]],8);
+const fiberTube=[smoothTube(fiberPts,.045,'3f7f90')];
+function glowBox(x,y,z,w,h,d,c,a){if(a>.01)box(x,y,z,w,h,d,c,0,a);}
+function lights(t){
+ const o=off(t),yt=o.top,ym=o.mid,ys=o.sub, top=DIE.y0+DIE.h+.007+yt;
+ // 본체 = 고객이 정하는 계산 (금색)
+ const brain=smooth(4.6,5.1,t)*(1-smooth(8.3,8.8,t))+smooth(29.0,29.3,t)*0;
+ if(brain>.01)for(let i=0;i<4;i++)for(let j=0;j<4;j++){const flick=.55+.45*Math.sin(t*5.3+i*1.7+j*2.3);glowBox(-.24+i*.16,top,-.27+j*.18,.12,.003,.14,'f0b45a',brain*(.7+.6*flick));}
+ // 몸통 기술 (청록) — body 샷 전체, serdes·hbm·explode 샷에서는 해당 부분만
+ const body=smooth(8.6,9.2,t)*(1-smooth(12.3,12.7,t));
+ const ser=Math.max(body,smooth(12.6,13.0,t)*(1-smooth(16.8,17.2,t)));
+ const hbm=Math.max(body,smooth(17.1,17.5,t)*(1-smooth(21.3,21.7,t)));
+ const pkg=Math.max(body,smooth(21.6,22.1,t)*(1-smooth(26.2,26.6,t)));
+ for(const s of [-1,1]){glowBox(0,top,s*(DIE.d/2-.035),DIE.w-.08,.004,.05,'6fe0e8',ser*1.4);glowBox(s*(DIE.w/2-.03),top,0,.04,.004,DIE.d-.12,'6fe0e8',hbm*1.2);}
+ for(const s of [-1,1])for(const z of HB.z)glowBox(s*HB.x,.286+yt,z,HB.w-.01,.004,HB.d-.01,'6fe0e8',hbm*.45);
+ if(pkg>.01){glowBox(0,.161+ym,0,1.72,.003,1.30,'6fe0e8',pkg*.16);glowBox(0,.134+ys,0,2.26,.003,2.26,'6fe0e8',pkg*.10);}
+ // SerDes 신호: 칩 가장자리 → 기판 → 보드
+ if(ser>.01||t>=26.5){
+  const k=t>=26.5?smooth(27.0,27.6,t):ser;
+  for(const s of [-1,1])for(let i=0;i<5;i++){
+   const x=-.30+i*.15, p=[[x,top,s*(DIE.d/2-.03)],[x,.134+ys,s*(DIE.d/2+.08)],[x*.9,.134+ys,s*1.12],[x*.9,.045,s*1.20],[x*.6,.045,s*1.55]];
+   for(let r=0;r<2;r++)pulse(p,((t*1.15+i*.23+r*.9)%1.8)*1.4,.22,'5fd3dd','dffcff',.014*k);
+  }
+ }
+ // HBM ↔ 칩 데이터
+ if(hbm>.01)for(const s of [-1,1])for(const z of HB.z)for(let r=0;r<3;r++){
+  const p=s>0?[[s*(HB.x-HB.w/2),.165+ym+(yt-ym)*.0,z],[s*(DIE.w/2),.165+ym,z*.8]]:[[s*(DIE.w/2),.165+ym,z*.8],[s*(HB.x-HB.w/2),.165+ym,z]];
+  const d=((t*.9+r*.37+z)%1.1)*.5; pulse(p,d,.10,'f0c070','fff2d0',.014*hbm);
+ }
+ // 붙는 칩으로 가는 배선
+ if(t>=26.5){
+  ATT.forEach((a,i)=>{const v=smooth(27.1+i*.55,27.5+i*.55,t)*(1-smooth(31.6,32.0,t));if(v<.01)return;const zs=Math.sign(a.z);const p=[[a.x*.55,.047,zs*1.17],[a.x*.55,.047,zs*1.55],[a.x,.047,zs*1.62],[a.x,.047,a.z-zs*.30]];
+   for(let r=0;r<2;r++)pulse(p,((t-27.1-i*.55)*1.3+r*.8)%2.2,.25,'5fd3dd','dffcff',.03*v);glowBox(a.x,.115,a.z,.38,.004,.38,'6fe0e8',v*.45);});
+ }
+ // 광: 전기(금색) → 광 부품 → 빛(청록)
+ const op=smooth(31.6,32.1,t);
+ if(op>.01){
+  for(let r=0;r<3;r++)pulse([[1.17,.05,0],[2.25,.05,0]],((t-31.6)*1.3+r*.45)%1.4,.22,'e8a860','fff0d0',.034*op);
+  glowBox(OPT.x-.05,.142,OPT.z,.38,.004,.32,'6fe0e8',op*.5);
+  for(let r=0;r<4;r++)pulse(fiberPts,((t-32.0)*1.9+r*.7)%3.2,.45,'6ee3ea','e8ffff',.06*op);
+  gl.uniform1f(uniforms.accent,op*1.1);
+ } else gl.uniform1f(uniforms.accent,0);
+}
+const color={soft:'#a2b3c3',white:'#eaf0f3',blue:'#8edee8',gold:'#f2c895'};
+const regular='"K3D","Malgun Gothic","NanumGothic","Noto Sans CJK KR",sans-serif', mono='"Cascadia Mono","Consolas",monospace';
+function label(c,s,x,y,size=18,ink=color.white,font=regular,w=600){c.font=w+' '+size+'px '+font;c.textBaseline='alphabetic';c.fillStyle=ink;c.fillText(s,x,y);}
+function stroke(c,a,b,col,ww=1){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=col;c.lineWidth=ww;c.stroke();}
+function point(vp,a){let o=[0,1,2,3].map(i=>vp[i]*a[0]+vp[4+i]*a[1]+vp[8+i]*a[2]+vp[12+i]);return [(o[0]/o[3]+1)*W/2,(1-o[1]/o[3])*H/2];}
+const cosmetic=document.createElement('canvas');cosmetic.width=W;cosmetic.height=H;
+const cc=cosmetic.getContext('2d');
+const grad=cc.createRadialGradient(W*.52,H*.45,H*.27,W*.52,H*.45,W*.62);grad.addColorStop(0,'rgba(4,9,16,0)');grad.addColorStop(.70,'rgba(5,10,20,.16)');grad.addColorStop(1,'rgba(4,8,15,.66)');cc.fillStyle=grad;cc.fillRect(0,0,W,H);
+const lower=cc.createLinearGradient(0,505,0,720);lower.addColorStop(0,'rgba(4,8,13,0)');lower.addColorStop(.46,'rgba(4,8,13,.37)');lower.addColorStop(1,'rgba(4,8,13,.75)');cc.fillStyle=lower;cc.fillRect(0,505,W,215);
+const themes={blue:'#8cdce7',gold:'#f3b775',soft:'#9dabbc',white:'#f1f0ec'};
+const CAM={
+ far:{eye:[5.2,4.4,6.6],aim:[0,.1,0],fov:34},
+ wide:{eye:[3.3,2.9,4.2],aim:[0,.12,0],fov:33},
+ near:{eye:[1.85,1.75,2.35],aim:[0,.2,0],fov:31},
+ serdes:{eye:[.95,.95,1.75],aim:[.05,.2,.52],fov:30},
+ hbm:{eye:[-1.75,.95,1.25],aim:[-.52,.22,.05],fov:29},
+ expl:{eye:[2.9,2.05,3.6],aim:[0,.62,0],fov:34},
+ board:{eye:[4.4,5.2,5.8],aim:[.3,0,0],fov:38},
+ optic:{eye:[3.55,1.55,2.35],aim:[2.35,.12,.1],fov:33}
+};
+function between(a,b,t){return{eye:mixV(a.eye,b.eye,t),aim:mixV(a.aim,b.aim,t),fov:mix(a.fov,b.fov,t)};}
+function camera(t){
+ if(t<4.5)return between(CAM.far,CAM.wide,smooth(0,4.3,t));
+ if(t<12.5)return between(CAM.wide,CAM.near,smooth(4.5,6.0,t));
+ if(t<17)return between(CAM.near,CAM.serdes,smooth(12.5,13.9,t));
+ if(t<21.5)return between(CAM.serdes,CAM.hbm,smooth(17,18.6,t));
+ if(t<26.5)return between(CAM.hbm,CAM.expl,smooth(21.5,22.9,t));
+ if(t<31.5)return between(CAM.expl,CAM.board,smooth(26.5,28.0,t));
+ return between(CAM.board,CAM.optic,smooth(31.5,33.0,t));
+}
+function matView(cam){return mm(persp(cam.fov*Math.PI/180,W/H,.04,45),view(cam.eye,cam.aim));}
+function callout(vp,anchor,s,ink,side=1,dy=0,opacity=1){
+ s=LBL(s);if(!s||CHROME==='none')return;
+ const FS=CHROME==='labels'?36:26,BH=Math.round(FS*1.5);
+ const p=point(vp,anchor);
+ if(p[0]<65||p[0]>W-65||p[1]<54||p[1]>560)return;
+ ctx.save();ctx.globalAlpha=clamp(opacity);ctx.font='700 '+FS+'px '+regular;
+ const w=ctx.measureText(s).width;
+ let ex=p[0]+side*44,ey=Math.max(94,Math.min(520,p[1]+dy));
+ if(side===1&&ex+w+35>W-32){ex=p[0]-44;side=-1;}
+ if(side===-1&&ex-w-32<32){ex=p[0]+44;side=1;}
+ const sx=side===1?ex+7:ex-w-7, tail=[side===1?sx+w+10:sx-10,ey];
+ const bgy=ey-BH;ctx.fillStyle='rgba(8,15,22,.80)';ctx.fillRect(sx-9,bgy,w+18,BH);
+ stroke(ctx,[p[0],p[1]],[ex,ey],ink,1.6);stroke(ctx,[ex,ey],tail,ink,1.4);
+ ctx.strokeStyle=ink;ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(p[0],p[1],5,0,Math.PI*2);ctx.stroke();
+ label(ctx,s,sx,ey-Math.round(FS*.38),FS,ink,regular,700);ctx.restore();
+}
+function legend(rows){
+ if(CHROME==='none'||CHROME==='labels')return;
+ let y=92;ctx.font='700 20px '+regular;const mw=Math.max(...rows.map(r=>ctx.measureText(LBL(r[0])||'').width));const x0=W-40-mw-44;for(const [txt0,ink] of rows){const txt=LBL(txt0);if(!txt)continue;ctx.save();ctx.fillStyle='rgba(6,12,19,.72)';ctx.fillRect(x0-12,y-24,mw+68,32);ctx.fillStyle=ink;ctx.fillRect(x0,y-11,30,8);label(ctx,txt,x0+40,y,20,ink,regular,700);ctx.restore();y+=34;}
+}
+const TITLES={pkg:['01','칩 패키지','AI 맞춤 칩 한 개를 열어 보면'],brain:['02','칩 본체','무엇을 계산할지 — 고객이 정함'],body:['03','몸통 기술','신호·메모리·패키징 — 설계 파트너'],
+ serdes:['04','고속 회로 SerDes','칩 밖으로 나가는 신호'],hbm:['05','맞춤 HBM','칩 옆에 쌓은 고속 메모리'],explode:['06','패키징','여러 칩을 한 덩어리로'],
+ attach:['07','붙는 칩','본체 옆에서 일을 나누는 칩들'],optic:['08','광','전기 신호를 빛으로 바꿔 멀리']};
+const INK={pkg:themes.soft,brain:themes.gold,body:themes.blue,serdes:themes.blue,hbm:themes.blue,explode:themes.blue,attach:themes.blue,optic:themes.blue};
+function overlay(t,vp){
+ ctx.drawImage(cosmetic,0,0);
+ const id=segOf(t),r=TITLES[id].slice(),o=(CFG.titles||{})[id],ink=INK[id];
+ if(o){if(o[0]!=null)r[1]=o[0];if(o[1]!=null)r[2]=o[1];}
+ if(CHROME!=='none'&&CHROME!=='labels'&&r[1]){ctx.save();ctx.translate(0,CFG.tagDy||0);ctx.font='700 21px '+regular;ctx.fillStyle='rgba(6,12,19,.84)';ctx.fillRect(35,31,82+ctx.measureText(r[1]).width,39);label(ctx,r[0],44,58,17,ink,mono,700);
+  stroke(ctx,[75,51],[96,51],ink,1.2);label(ctx,r[1],104,59,21,ink,regular,700);ctx.restore();}
+ if(CHROME==='full'){stroke(ctx,[35,602],[102,602],ink,2);label(ctx,r[2],35,648,38,themes.white,regular,700);label(ctx,'개념 재현 · 구조와 비례 단순화',37,684,21,'#afbdc4',regular,600);}
+ const ot=off(t),yt=ot.top,ym=ot.mid,ys=ot.sub,top=DIE.y0+DIE.h+yt;
+ const q=(a,b)=>smooth(a,a+.3,t)*(1-smooth(b-.25,b,t));
+ if(t<4.5){callout(vp,[0,top,0],'칩 본체',themes.white,1,-60,q(1.0,4.5));callout(vp,[-HB.x,.28+yt,-.42],'HBM',themes.white,-1,-70,q(1.6,4.5));callout(vp,[.9,.13,1.0],'패키지 기판',themes.white,1,40,q(2.2,4.5));}
+ if(t>=4.5&&t<8.5){callout(vp,[.1,top,-.1],'계산 회로 — 고객이 설계',themes.gold,1,-80,q(4.9,8.5));legend([['금색 = 고객(구글·아마존)이 정하는 부분',themes.gold]]);}
+ if(t>=8.5&&t<12.5){callout(vp,[.2,top,DIE.d/2-.03],'고속 회로 SerDes',themes.blue,1,40,q(8.9,12.5));callout(vp,[-HB.x,.29+yt,0],'맞춤 HBM 연결',themes.blue,-1,-60,q(9.5,12.5));callout(vp,[.8,.16,.55],'패키징',themes.blue,1,-30,q(10.1,12.5));
+  legend([['금색 = 고객이 정하는 부분',themes.gold],['청록 = 설계 파트너의 몸통 기술',themes.blue]]);}
+ if(t>=12.5&&t<17){callout(vp,[.05,top,DIE.d/2-.03],'SerDes — 칩 가장자리의 고속 회로',themes.blue,-1,-70,q(13.4,17));callout(vp,[-.1,.05,1.3],'칩 밖으로 나가는 신호',themes.blue,1,20,q(14.2,17));}
+ if(t>=17&&t<21.5){callout(vp,[-HB.x,.28+yt,0],'HBM — D램을 층층이 쌓은 메모리',themes.white,-1,-80,q(18.0,21.5));callout(vp,[-DIE.w/2-.06,.165+ym,.42],'칩 ↔ 메모리 데이터',themes.gold,1,-20,q(18.8,21.5));}
+ if(t>=21.5&&t<26.5){const e=explodeAmt(t);callout(vp,[.25,top,0],'계산 칩 + HBM',themes.white,1,-40,q(22.6,26.2)*e);callout(vp,[.75,.16+ym,.5],'인터포저 — 칩과 메모리를 잇는 판',themes.blue,1,0,q(23.2,26.2)*e);callout(vp,[1.05,.13+ys,1.05],'패키지 기판',themes.white,1,30,q(23.8,26.2)*e);}
+ if(t>=26.5&&t<31.5){ATT.forEach((a,i)=>callout(vp,[a.x,.12,a.z],a.n,themes.blue,a.x<0?-1:1,a.z>0?20:-50,q(27.0+i*.55,31.5)));callout(vp,[0,.26,0],'칩 본체',themes.white,1,-70,q(26.7,31.5));}
+ if(t>=31.5){callout(vp,[OPT.x-.05,.14,0],'광 부품 — 전기 신호를 빛으로',themes.blue,-1,-80,q(32.1,36.5));callout(vp,[3.3,.16,.05],'광섬유',themes.blue,1,-40,q(32.7,36.5));
+  legend([['금색 = 전기 신호',themes.gold],['청록 = 빛',themes.blue]]);}
+}
+const shadow=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadow);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const shadowFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadow,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('shadow buffer');
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+const lightV=mm(ortho(-4.2,4.2,-3.8,3.8,.1,21),view([-4.7,7.7,3.8],[0,0,0]));
+function frame(t,type='image/jpeg'){
+ const cam=camera(t),vp=matView(cam);
+ boxes=[];tubes=[];scene(t);fill(stB,boxes);fill(stT,tubes);
+ boxes=[];tubes=[];gl.useProgram(prog);lights(t);fill(dyB,boxes);fill(dyT,tubes);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.viewport(0,0,1536,1536);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(depthProg);gl.uniformMatrix4fv(loc(depthProg,'vp'),false,lightV);gl.uniform3f(loc(depthProg,'shift'),0,0,0);draw(stB);draw(stT);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.viewport(0,0,W*S,H*S);gl.clearColor(.030,.045,.066,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);
+ gl.uniformMatrix4fv(uniforms.vp,false,vp);gl.uniformMatrix4fv(uniforms.light,false,lightV);gl.uniform3fv(uniforms.eye,cam.eye);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadow);gl.uniform1i(uniforms.shadow,0);gl.uniform3f(uniforms.shift,0,0,0);
+ draw(stB);draw(stT);fiberTube.forEach(draw);draw(dyB);draw(dyT);
+ ctx.setTransform(S,0,0,S,0,0);ctx.drawImage(surface,0,0,W,H);overlay(t,vp);ctx.setTransform(1,0,0,1,0,0);
+ return out.toDataURL(type,.966).split(',')[1];
+}
+window.ready=(async()=>{if(CFG.font){try{const f=new FontFace('K3D','url('+CFG.font+')');await f.load();document.fonts.add(f);}catch(e){}}await document.fonts.ready;return true;})();
+window.frame=frame;window.checkProps=()=>({surface:gl.getParameter(gl.VERSION)});
+</script>
