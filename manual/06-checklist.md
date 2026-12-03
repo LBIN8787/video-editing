@@ -34,7 +34,7 @@ python -m ytflow check <프로젝트> --upto G4    # 대본까지만
 | 등급 | 항목 | 자동 |
 |---|---|---|
 | MUST | 쓰는 자료 화면마다 `credit` 과 `url` (라이선스 포함) | ✅ |
-| MUST | 라이선스가 CC BY·CC0·퍼블릭 도메인·공식 자료·직접 제작 (CC BY-SA·NC·ND, 다른 유튜버 영상 금지) | ✅ (credit 단어 검사) + EYE |
+| MUST | 라이선스가 CC BY·CC BY-SA·CC0·퍼블릭 도메인·공식 자료(회사·기관 보도자료 사진 포함)·직접 제작, 출처·라이선스 이름은 `credit` 에 (NC·ND 는 안 됨) (2026-12-03 사용자: "사진 출처는 CC BY-SA·보도자료 사진까지 넓혀주세요") | ✅ (credit 단어 검사) + EYE |
 | MUST | 봇 확인·차단 우회 안 함 | EYE |
 
 ## G3 사실 (`01_research/factsheet.md`)
