@@ -1,0 +1,127 @@
+{
+ "1": [
+  {
+   "key": "For every token that's generated, the model has to read the weights plus the conversational memory to generate the next token.",
+   "start": 0.5,
+   "end": 39.0,
+   "score": 1,
+   "subs": [
+    {
+     "t": 0.0,
+     "en": "For every token that's generated, the model has to read the weights plus the conversational memory to generate the next token.",
+     "ko": "글자(토큰)를 하나 만들 때마다, 모델은 가중치 전체와 대화 기억을 읽어야 다음 글자를 만들 수 있습니다."
+    },
+    {
+     "t": 9.22,
+     "en": "So decode speeds depend on how fast you can move data around in memory, not how much compute you have.",
+     "ko": "그래서 글자 생성 속도는 계산 능력이 아니라, 메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다."
+    },
+    {
+     "t": 16.74,
+     "en": "You essentially go from being compute bound to memory bandwidth bound.",
+     "ko": "계산에 묶이던 일이, 메모리 대역폭에 묶이는 일로 바뀝니다."
+    },
+    {
+     "t": 23.2,
+     "en": "That's why high-end chips like Trainium use HBM or high bandwidth memory.",
+     "ko": "그래서 트레이니엄 같은 고급 칩은 HBM, 고대역폭 메모리를 씁니다."
+    },
+    {
+     "t": 30.22,
+     "en": "HBM is much faster than traditional memory.",
+     "ko": "HBM 은 일반 메모리보다 훨씬 빠릅니다."
+    },
+    {
+     "t": 33.62,
+     "en": "But even the fastest HBM still limits how quickly you can generate tokens.",
+     "ko": "하지만 가장 빠른 HBM 도 글자를 만드는 속도를 여전히 제한합니다."
+    }
+   ]
+  }
+ ],
+ "10": [
+  {
+   "key": "Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
+   "start": 0.5,
+   "end": 13.16,
+   "score": 1,
+   "subs": [
+    {
+     "t": 0.0,
+     "en": "Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
+     "ko": "트레이니엄3 와 비교해 트레이니엄4 는 FP4 계산이 10배, 메모리 대역폭이 5배, 메모리 용량이 2배가 됩니다."
+    },
+    {
+     "t": 9.4,
+     "en": "all while being twice as power-efficient as Trainium 3.",
+     "ko": "전력 효율도 트레이니엄3 의 두 배입니다."
+    }
+   ]
+  }
+ ],
+ "16": [
+  {
+   "key": "That's where SRAM or on-chip memory comes into play.",
+   "start": 0.5,
+   "end": 50.89,
+   "score": 1,
+   "subs": [
+    {
+     "t": 0.0,
+     "en": "That's where SRAM or on-chip memory comes into play.",
+     "ko": "그래서 SRAM, 곧 칩 안의 메모리가 등장합니다."
+    },
+    {
+     "t": 4.44,
+     "en": "SRAM largely removes the memory access bottleneck, but SRAM costs more and takes up space on your chip.",
+     "ko": "SRAM 은 메모리 병목을 대부분 없애 주지만, 더 비싸고 칩의 자리를 차지합니다."
+    },
+    {
+     "t": 14.1,
+     "en": "So if you put too much SRAM on your chip, you end up compromising those other workloads like prefill or model training.",
+     "ko": "그래서 칩에 SRAM 을 너무 많이 넣으면, 질문 읽기나 모델 학습 같은 다른 일을 희생하게 됩니다."
+    },
+    {
+     "t": 35.52,
+     "en": "But we asked ourselves, what if we had more SRAM? A lot more.",
+     "ko": "그런데 우리는 물었습니다. SRAM 이 더 있다면? 훨씬 더."
+    },
+    {
+     "t": 42.75,
+     "en": "And that's why we built Trainium 3 SR, a brand new Trainium instance with specialized SRAM-based AI chips.",
+     "ko": "그래서 만든 게 트레이니엄3SR, SRAM 기반 AI 전용 칩을 쓴 새 트레이니엄입니다."
+    }
+   ]
+  }
+ ],
+ "21": [
+  {
+   "key": "I mean, the real big one is this is where the connectivity comes in, guys, just to kind of wrap this.",
+   "start": 0.5,
+   "end": 32.0,
+   "score": 1,
+   "subs": [
+    {
+     "t": 0.0,
+     "en": "I mean, the real big one is this is where the connectivity comes in, guys, just to kind of wrap this.",
+     "ko": "정말 큰 건, 바로 여기서 연결이 들어옵니다."
+    },
+    {
+     "t": 5.12,
+     "en": "You still haven't seen mass deployments of GPUs and AI accelerators scaled up.",
+     "ko": "GPU 와 AI 가속기를 크게 묶어 대량으로 까는 건 아직 보지 못했습니다."
+    },
+    {
+     "t": 17.96,
+     "en": "I mean, think about the compute and memory power that's going to get unlocked when you can gang up and daisy chain now,",
+     "ko": "칩들을 줄줄이 엮을 수 있게 되면 풀려날 계산과 메모리의 힘을 생각해 보십시오."
+    },
+    {
+     "t": 26.34,
+     "en": "you know, multiples of GPUs inside a rack, multiple racks and pods together.",
+     "ko": "랙 안의 여러 GPU, 여러 랙과 묶음까지입니다."
+    }
+   ]
+  }
+ ]
+}

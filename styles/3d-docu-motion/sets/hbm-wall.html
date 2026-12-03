@@ -1,0 +1,273 @@
+<!doctype html><meta charset="utf-8"><title>3D 세트 hbm-wall — 메모리 벽·HBM 적층·인터포저 선·칩 둘레·맞춤 바닥 다이·SRAM·나눠 담기</title>
+<style>html,body{margin:0;background:#0a1017;color:#e5ecf3}canvas{display:block}</style>
+<canvas id="out" width="1920" height="1080"></canvas><script>
+"use strict";
+const CFG=window.CFG||{}, S=CFG.scale||1.5, CHROME=CFG.chrome||'lite', LBL=s=>((CFG.labels||{})[s]??s);
+const W=1280,H=720, out=document.getElementById('out'), ctx=out.getContext('2d',{alpha:false});
+const surface=document.createElement('canvas'); surface.width=W*S;surface.height=H*S;
+const gl=surface.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true});
+if(!gl)throw Error('WebGL 2 unavailable');
+const add=(a,b)=>a.map((x,i)=>x+b[i]), sub=(a,b)=>a.map((x,i)=>x-b[i]), mul=(a,s)=>a.map(x=>x*s), dot=(a,b)=>a.reduce((t,v,i)=>t+v*b[i],0), mag=a=>Math.hypot(...a), unit=a=>mul(a,1/mag(a)), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const clamp=x=>Math.max(0,Math.min(1,x)), mix=(a,b,u)=>a+(b-a)*u, smooth=(a,b,t)=>{let u=clamp((t-a)/(b-a));return u*u*(3-2*u)}, mixV=(a,b,u)=>a.map((x,i)=>mix(x,b[i],u));
+function mm(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[4*c+r]=a[r]*b[4*c]+a[4+r]*b[4*c+1]+a[8+r]*b[4*c+2]+a[12+r]*b[4*c+3];return o}
+function view(eye,target){let z=unit(sub(eye,target)),x=unit(cross([0,1,0],z)),y=cross(z,x);return [x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1];}
+function persp(f,aspect,n=0.1,l=48){let q=1/Math.tan(f/2);return[q/aspect,0,0,0,0,q,0,0,0,0,(n+l)/(n-l),-1,0,0,2*n*l/(n-l),0];}
+function ortho(l,r,b,t,n,f){return[2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1];}
+const lightVP=mm(ortho(-5.5,5.5,-4.95,4.95,.1,21),view([-4.7,7.7,3.8],[0,0,0]));
+function shader(kind,src){let s=gl.createShader(kind);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+function program(v,f){let p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;}
+const V='#version 300 es\n'+
+'layout(location=0) in vec3 p; layout(location=1) in vec3 n;layout(location=2) in vec3 ax;layout(location=3) in vec3 ay;layout(location=4) in vec3 az;layout(location=5) in vec3 at;layout(location=6) in vec4 ink;layout(location=7) in vec2 stuff;uniform mat4 vp,light;uniform vec3 shift; out vec3 P,N,Lp;out vec4 S,C;out vec2 M;void main(){mat3 a=mat3(ax,ay,az);P=a*p+at+shift;N=normalize(mat3(normalize(ax),normalize(ay),normalize(az))*n);Lp=p;C=ink;M=stuff;S=light*vec4(P,1.);gl_Position=vp*vec4(P,1.);}';
+const F='#version 300 es\n'+
+'precision highp float; in vec3 P,N,Lp;in vec4 S,C;in vec2 M;uniform vec3 eye;uniform float accent; uniform sampler2D shadow;out vec4 color;'+
+'float hash(vec2 v){return fract(sin(dot(v,vec2(91.13,43.71)))*43758.12);}'+
+'float sh(vec3 n){vec3 q=S.xyz/S.w*.5+.5;if(any(lessThan(q,vec3(.001)))||any(greaterThan(q,vec3(.999))))return 1.;float bia=.0007+.0015*(1.-max(dot(n,normalize(vec3(-4.7,6.7,3.8))),0.));float z=0.;for(int a=-1;a<2;a++)for(int b=-1;b<2;b++)z+=step(q.z-bia,texture(shadow,q.xy+vec2(a,b)/1536.).r);return z/9.;}'+
+'void main(){vec3 n=normalize(N),v=normalize(eye-P);vec3 base=C.rgb;float noise=hash(floor(P.xz*293.+P.y*911.))-.5;float m=M.x;float glow=M.y;'+
+'if(m>.5&&m<1.5){float grain=hash(vec2(floor(P.x*74.+P.z*45.),floor(P.y*460.)))-.5; float e=abs(n.x)>.7? max(abs(Lp.y),abs(Lp.z)):abs(n.y)>.7?max(abs(Lp.x),abs(Lp.z)):max(abs(Lp.x),abs(Lp.y));base*=1.+.10*grain+.09*noise;base+=base*smoothstep(.474,.500,e)*.29;}'+
+'if(m>1.5&&m<2.5){base*=.96+.13*noise;float d=distance(abs(Lp.xz),vec2(.477));if(d<.023)base+=vec3(.018,.044,.029);}'+
+'if(m>2.5&&m<3.5){vec2 q=P.xz;vec2 g=abs(fract(q/1.36+.5)-.5)*1.36; float joints=1.-smoothstep(.003,.018,min(g.x,g.y));float tiles=hash(floor(q/1.36+.5));base*=.91+.13*tiles+.08*noise;base=mix(base,base*.47,joints*.68);float a=length((q-vec2(-1.40,0.))/vec2(.90,.84));float b=length((q-vec2(1.40,0.))/vec2(.90,.84));base*=mix(.53,1.,smoothstep(.55,1.45,min(a,b)));}'+
+'if(m>3.5&&m<4.5&&abs(n.y)<.4){vec2 uv=abs(n.z)>.5?P.xy:P.zy;vec2 hole=fract(uv*vec2(30.,34.)+vec2(mod(floor(uv.y*34.),2.)*.5,0.))-.5;float mask=1.-smoothstep(.23,.41,length(hole));base*=1.-mask*.69;base*=1.+noise*.10;}'+
+'vec3 key=normalize(vec3(-4.7,6.7,3.8)),rim=normalize(vec3(3.3,3.5,-2.0)),fill=normalize(vec3(4.,2.,5.));float ks=max(dot(key,n),0.),rs=max(dot(rim,n),0.),fs=max(dot(fill,n),0.);float shadowK=ks>.02?mix(.33,1.,sh(n)):1.;float softbox=exp(-.041*pow(abs(P.x+.65),2.))*(.60+.40*smoothstep(-4.75,-.65,P.z));'+
+'vec3 radiance=base*(vec3(.135,.186,.234)+vec3(2.24,1.91,1.59)*ks*shadowK*mix(.38,1.0,softbox)+vec3(.29,.66,.93)*rs+vec3(.27,.36,.44)*fs);'+
+'float rough=m>3.5?14.:m>1.5?35.:24.;float g=pow(max(0.,dot(n,normalize(v+key))),rough);float r=pow(max(0.,dot(n,normalize(v+rim))),18.);'+
+'radiance+=vec3(.88,.97,1.)*(g*shadowK*.10+r*.061)*step(.5,m)+vec3(.27,.51,.67)*pow(1.-max(0.,dot(n,v)),3.)*.032*step(.5,m);radiance+=base*glow*2.;if(m>5.5&&m<6.5)radiance+=base*accent*(1.3+pow(1.-max(0.,dot(n,v)),2.)*.62);'+
+'float fog=smoothstep(9.,24.,distance(P,eye));radiance=mix(radiance,vec3(.013,.024,.044),fog*.77);'+
+'color=vec4(pow(max(vec3(0.),radiance/(vec3(1.)+radiance*.73)),vec3(.474)),C.a);}';
+const prog=program(V,F), depthProg=program(V,'#version 300 es\nprecision highp float;void main(){}');
+const loc=(p,k)=>gl.getUniformLocation(p,k);
+const uniforms=Object.fromEntries(['vp','light','eye','shadow','shift','accent'].map(k=>[k,loc(prog,k)]));
+const vtx=[],cv=[];
+for(const [n,a,b] of [[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,1,0],[0,0,-1]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[0,0,-1],[1,0,0]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]]){
+ let ps=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>mul(add(add(n,mul(a,u)),mul(b,v)),.5));for(const j of [0,1,2,0,2,3])vtx.push(...ps[j],...n);
+}
+for(let j=0;j<12;j++){let theta=j*Math.PI/6,next=theta+Math.PI/6,a=[Math.cos(theta),0,Math.sin(theta)],b=[Math.cos(next),0,Math.sin(next)];let pts=[[a,-.5],[b,-.5],[b,.5],[a,-.5],[b,.5],[a,.5]]; for(const [n,y] of pts)cv.push(n[0]*.5,y,n[2]*.5,...n);
+for(const y of [-.5,.5]){let n=[0,Math.sign(y),0];cv.push(0,y,0,...n,a[0]*.5,y,a[2]*.5,...n,b[0]*.5,y,b[2]*.5,...n);}}
+function bucket(mesh){let vao=gl.createVertexArray(),vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,i*12);}
+gl.bindBuffer(gl.ARRAY_BUFFER,ib); const sizes=[3,3,3,3,4,2];let off=0;for(let i=0;i<sizes.length;i++){gl.enableVertexAttribArray(i+2);gl.vertexAttribPointer(i+2,sizes[i],gl.FLOAT,false,72,off);gl.vertexAttribDivisor(i+2,1);off+=sizes[i]*4;}return{vao,ib,n:0,verts:mesh.length/6};}
+const stB=bucket(vtx),stT=bucket(cv),dyB=bucket(vtx),dyT=bucket(cv),ghostB=bucket(vtx),ghostT=bucket(cv);
+function fill(b,f,mode=gl.STREAM_DRAW){gl.bindBuffer(gl.ARRAY_BUFFER,b.ib);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(f),mode);b.n=f.length/18;}
+function draw(b){if(!b.n)return;gl.bindVertexArray(b.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,b.verts,b.n);}
+let boxes=[],tubes=[];
+const palette={};
+function hex(s){return (palette[s]??=s.match(/[\da-f]{2}/gi).map(x=>Math.pow(parseInt(x,16)/255,2.08)));}
+function ins(list,a,b,c,p,s,m,g){list.push(...a,...b,...c,...p,...(typeof s==='string'?hex(s):s),1,m,g);}
+function box(x,y,z,w,h,d,c,m=1,g=0){if(Math.min(w,h,d)>1e-5)ins(boxes,[w,0,0],[0,h,0],[0,0,d],[x,y,z],c,m,g);}
+function line(a,b,d,c,m=1,g=0){let v=sub(b,a);if(mag(v)<1e-5)return;let yn=unit(v),xn=unit(cross(Math.abs(yn[1])>.90?[1,0,0]:[0,1,0],yn)),zn=cross(xn,yn);ins(tubes,mul(xn,d),v,mul(zn,d),mixV(a,b,.5),c,m,g);}
+const path=(p,d,c,g=0,m=1)=>p.slice(1).forEach((q,i)=>line(p[i],q,d,c,m,g));
+function smoothTube(p,d,color){
+ const v=[],points=[],sides=16;
+ for(let j=0;j<p.length;j++){
+  const tang=unit(sub(p[Math.min(j+1,p.length-1)],p[Math.max(0,j-1)]));
+  const xx=unit(cross([1,0,0],tang)),yy=unit(cross(tang,xx));
+  points.push(Array.from({length:sides},(_,i)=>{let a=i*Math.PI*2/sides,n=add(mul(xx,Math.cos(a)),mul(yy,Math.sin(a)));return [...add(p[j],mul(n,d*.5)),...n];}));
+ }
+ for(let j=0;j<points.length-1;j++)for(let i=0;i<sides;i++){let n=(i+1)%sides;const a=points[j][i],b=points[j][n],c=points[j+1][n],d=points[j+1][i];v.push(...a,...b,...c,...a,...c,...d);}
+ const b=bucket(v),o=[];ins(o,[1,0,0],[0,1,0],[0,0,1],[0,0,0],color,6,0);fill(b,o,gl.STATIC_DRAW);return b;
+}
+function spline(p,seg=5){let a=[];for(let i=0;i<p.length-1;i++){let p0=p[Math.max(0,i-1)],p1=p[i],p2=p[i+1],p3=p[Math.min(p.length-1,i+2)];for(let j=0;j<seg;j++){let t=j/seg;a.push(p1.map((v,k)=>.5*((2*v)+(-p0[k]+p2[k])*t+(2*p0[k]-5*v+4*p2[k]-p3[k])*t*t+(-p0[k]+3*v-3*p2[k]+p3[k])*t*t*t)));}}a.push(p.at(-1));return a;}
+function rounded(p,r=.09){let q=[p[0]];for(let i=1;i<p.length-1;i++){let a=p[i-1],b=p[i],c=p[i+1],x=mixV(b,a,Math.min(.5,r/mag(sub(a,b)))),y=mixV(b,c,Math.min(.5,r/mag(sub(c,b))));for(let j=0;j<=5;j++){let u=j/5;q.push(add(add(mul(x,(1-u)*(1-u)),mul(b,2*u*(1-u))),mul(y,u*u)));}}q.push(p.at(-1));return q;}
+function travel(p,d){for(let i=1;i<p.length;i++){let m=mag(sub(p[i],p[i-1]));if(d<=m)return mixV(p[i-1],p[i],clamp(d/m));d-=m;}return p.at(-1);}
+function len(p){return p.slice(1).reduce((s,q,i)=>s+mag(sub(q,p[i])),0);}
+function pulse(p,dist,tail,color,hot,d){let l=len(p);if(dist<0||dist>l+tail)return;const steps=12;for(let j=0;j<steps;j++){let a=dist-tail*j/steps,b=dist-tail*(j+1)/steps;if(b>l||a<0)continue;let u=1-j/steps;line(travel(p,Math.max(0,b)),travel(p,Math.min(l,a)),d*(.50+.45*u),j<2?hot:color,0,.2+2*u);}}
+// ───────────── 세트 hbm-wall: 메모리 벽 — 계산이 메모리를 기다림 · HBM 적층 · 인터포저 선 · 둘레 · 맞춤 바닥 다이 · SRAM · 나눠 담기
+// (개념 재현 · 구조와 비례 단순화 · 특정 제품 아님 — ASIC 2부작 2편 20261204-market-deep-asic-links)
+// 샷: wait 0 · stack 5 · lanes 10.5 · shore 15 · base 19.5 · sram 24 · split 28.5 · batch 35 · 끝 45
+const SEG=[['wait',0],['stack',5],['lanes',10.5],['shore',15],['base',19.5],['sram',24],['split',28.5],['batch',35]];
+function segOf(t){let id='wait';for(const [k,a] of SEG)if(t>=a)id=k;return id;}
+// 높이 (y): 보드 윗면 .04 · 기판 .07–.13 · 인터포저 .13–.16 · 칩 .16–.26 · HBM .16–.29
+const DIE={w:.78,d:.88,y0:.16,h:.10}, HB={w:.26,d:.32,x:.68,z:[-.38,0,.38]}, NL=12, LH=.0085;
+const S0={s:-1,z:.38};                  // 들어 올려 여는 스택 (앞 왼쪽)
+const SR=[1.95,2.75,3.55,4.35,5.15,5.95]; // SRAM 칩 줄 (x)
+function lift(t){return smooth(5.3,6.6,t)*(1-smooth(10.0,10.6,t));}
+function spread(t){return Math.max(smooth(5.8,7.0,t)*(1-smooth(9.8,10.5,t)), smooth(19.9,21.0,t)*(1-smooth(23.6,24.0,t))*.55);}
+function stackGeo(s,z,t){ // 스택 하나의 층 높이 목록 [바닥 다이, D램 1..12]
+ const me=(s===S0.s&&z===S0.z), L=me?lift(t):0, sp=me?spread(t):0, y0=.17+.26*L;
+ const ys=[y0];for(let k=0;k<NL;k++)ys.push(y0+.022+k*(LH+.0012+.019*sp));return {ys,me,L,sp};
+}
+const DRAM=['59626c','636d77'];
+function scene(t){
+ // 바닥·보드
+ box(0,-.24,0,16,.08,12,'141b24',0);
+ box(0,0,0,6.6,.08,5.4,'2c6450',2);
+ for(let i=0;i<26;i++){box(-3.1+i*.25,.042,2.62,.12,.004,.06,'b59a62',0);}
+ for(let i=0;i<14;i++){const x=-2.8+((i*37)%55)/10,z=-2.3+((i*53)%46)/10;if(Math.abs(x)<1.5&&Math.abs(z)<1.5)continue;if(x>1.4&&Math.abs(z)<.7)continue;box(x,.06,z,.10,.04,.05,i%3?'2b3036':'6b5b44',1);}
+ // 패키지 기판 + 인터포저
+ box(0,.10,0,2.3,.06,2.3,'3a4048',1);box(0,.132,0,2.26,.004,2.26,'47505a',0);
+ for(let i=0;i<10;i++)for(const s of [-1,1]){box(-1.0+i*.22,.14,s*1.06,.08,.02,.05,'a48d6a',1);box(s*1.06,.14,-1.0+i*.22,.05,.02,.08,'a48d6a',1);}
+ box(0,.145,0,1.86,.03,1.30,'8b9196',1);
+ // 인터포저 위 선 (HBM ↔ 칩) — 실제는 스택 하나에 1,024~2,048 가닥, 여기선 몇 가닥만
+ for(const s of [-1,1])for(const z of HB.z)for(let i=0;i<NL;i++){const zz=z-HB.d/2+.03+i*(HB.d-.06)/(NL-1);line([s*(DIE.w/2+.005),.1615,zz*.97],[s*(HB.x-HB.w/2-.005),.1615,zz],.0048,'c9a466',0);}
+ // 계산 칩(본체)
+ box(0,DIE.y0+DIE.h/2,0,DIE.w,DIE.h,DIE.d,'4c5560',1);
+ box(0,DIE.y0+DIE.h+.002,0,DIE.w-.04,.003,DIE.d-.04,'5d6a78',0);
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)box(-.24+i*.16,DIE.y0+DIE.h+.004,-.27+j*.18,.12,.002,.14,'627387',0);
+ for(let i=0;i<3;i++)for(let j=0;j<5;j++)box(-.16+i*.16,DIE.y0+DIE.h+.0045,-.36+j*.18,.026,.002,.12,'8a95a2',0); // SRAM 띠 (계산 블록 사이)
+ for(const s of [-1,1]){box(0,DIE.y0+DIE.h+.005,s*(DIE.d/2-.035),DIE.w-.08,.004,.05,'b59a62',0);box(s*(DIE.w/2-.03),DIE.y0+DIE.h+.005,0,.04,.004,DIE.d-.12,'8f7d58',0);}
+ // HBM 스택: 바닥 다이 + D램 12층 + TSV
+ for(const s of [-1,1])for(const z of HB.z){
+  const x=s*HB.x,g=stackGeo(s,z,t),ys=g.ys;
+  box(x,ys[0]+.01,z,HB.w,.02,HB.d,'3c444c',1);                       // 바닥 다이
+  for(let k=0;k<NL;k++)box(x,ys[k+1]+LH/2,z,HB.w-.006,LH,HB.d-.006,DRAM[k%2],1);
+  box(x,ys[NL]+LH+.004,z,HB.w-.01,.006,HB.d-.01,'7a8691',0);
+  if(g.me&&g.sp>.05){ // 벌어진 사이로 TSV (수직 통로) 와 범프
+   for(let i=0;i<5;i++)for(let j=0;j<4;j++){const px=x-HB.w/2+.04+i*(HB.w-.08)/4,pz=z-HB.d/2+.05+j*(HB.d-.10)/3;line([px,ys[0]+.02,pz],[px,ys[NL]+LH,pz],.0042,'c39a5c',1);}
+  }
+ }
+ // 보드 배선 (오른쪽으로 — split 샷의 칩 줄과 이어짐)
+ path([[1.17,.043,0],[1.65,.043,0]],.016,'8a7450',0);
+ // split: SRAM 칩 줄 (HBM 없음)
+ const sv=(t>=28.5&&t<35)?1:0;
+ if(sv){box(4.0,0,0,4.6,.08,2.4,'2c6450',2);
+  SR.forEach((x,i)=>{const v=smooth(29.4+i*.35,29.8+i*.35,t);if(v<.02)return;const h=.06*v;
+   box(x,.07+h/2,0,.58,h,.58,'3a4048',1);box(x,.10+h,0,.40,.07*v,.40,'4c5560',1);
+   for(let a=0;a<3;a++)for(let b=0;b<3;b++)box(x-.12+a*.12,.135+h+.07*v*0+.0,-.12+b*.12,.09,.003*v,.09,'8a95a2',0);
+   if(i<SR.length-1)path([[x+.30,.043,0],[SR[i+1]-.30,.043,0]],.014,'5e7f86',0);});
+  path([[1.65,.043,0],[SR[0]-.30,.043,0]],.016,'5e7f86',0);
+ }
+}
+const fiberTube=[];
+function glowBox(x,y,z,w,h,d,c,a){if(a>.01)box(x,y,z,w,h,d,c,0,a);}
+function lanePath(s,z,i){const zz=z-HB.d/2+.03+i*(HB.d-.06)/(NL-1);return s>0?[[s*(HB.x-HB.w/2-.005),.165,zz],[s*(DIE.w/2+.005),.165,zz*.97]]:[[s*(HB.x-HB.w/2-.005),.165,zz],[s*(DIE.w/2+.005),.165,zz*.97]];}
+function lights(t){
+ const top=DIE.y0+DIE.h+.007;
+ // wait: 데이터가 천천히 와서, 도착할 때만 계산 블록이 잠깐 번쩍 — 나머지는 기다림
+ const w=smooth(.4,1.0,t)*(1-smooth(4.8,5.2,t)), P=1.5;
+ if(w>.01){
+  for(const s of [-1,1])for(const z of HB.z){const p=lanePath(s,z,5+(z>0?1:0));const ph=((t+(s>0?.2:0))%P)/P;pulse(p,ph*.42,.06,'f0c070','fff2d0',.018*w);}
+  const ph=(t%P)/P, burst=Math.max(0,1-Math.abs(ph-.30)/.07);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)glowBox(-.24+i*.16,top,-.27+j*.18,.12,.003,.14,'f0b45a',w*(1.7*burst));
+ }
+ // stack: 벌어진 스택의 TSV 로 신호가 위아래로
+ const g=stackGeo(S0.s,S0.z,t);
+ if(g.sp>.1&&t<11){const x=S0.s*HB.x;for(let i=0;i<5;i++)for(let j=0;j<4;j++){const px=x-HB.w/2+.04+i*(HB.w-.08)/4,pz=S0.z-HB.d/2+.05+j*(HB.d-.10)/3;const p=[[px,g.ys[0]+.02,pz],[px,g.ys[NL]+LH,pz]];pulse(p,((t*.6+i*.13+j*.29)%1)*.6,.08,'f0c070','fff2d0',.012*g.sp);}}
+ // lanes: 인터포저 선 전부에 데이터
+ const ln=smooth(10.7,11.3,t)*(1-smooth(14.8,15.2,t));
+ if(ln>.01)for(const s of [-1,1])for(const z of HB.z)for(let i=0;i<NL;i++){const p=lanePath(s,z,i);pulse(p,((t*.55+i*.083+z*.7+(s>0?.31:0))%.5)*.5,.06,'f0c070','fff2d0',.016*ln);}
+  // shore: 둘레 — 좌우(메모리 자리) 흰색, 앞뒤(칩 밖 연결 자리) 청록
+ const sh=smooth(15.4,16.0,t)*(1-smooth(19.2,19.6,t));
+ if(sh>.01){for(const s of [-1,1]){glowBox(s*(DIE.w/2-.02),top+.002,0,.04,.004,DIE.d,'f4f6f8',sh*1.1);glowBox(0,top+.002,s*(DIE.d/2-.02),DIE.w,.004,.04,'6fe0e8',sh*1.5);}
+  for(const s of [-1,1])for(const z of HB.z)glowBox(s*HB.x,.30,z,HB.w-.01,.004,HB.d-.01,'f4f6f8',sh*.35);
+  for(const s of [-1,1])for(let i=0;i<5;i++){const x=-.30+i*.15,p=[[x,top,s*(DIE.d/2-.03)],[x,.134,s*(DIE.d/2+.10)],[x*.9,.134,s*1.12]];pulse(p,((t*1.1+i*.23)%1.4)*.7,.16,'5fd3dd','dffcff',.012*sh);}}
+ // base: 바닥 다이 금색 (고객 칩에 맞춘 회로), D램 층은 옅게
+ const bs=smooth(19.9,20.4,t)*(1-smooth(23.7,24.1,t));
+ if(bs>.01){const x=S0.s*HB.x;glowBox(x,g.ys[0]+.01,S0.z,HB.w+.004,.021,HB.d+.004,'f0b45a',bs*1.2);
+  for(let k=0;k<NL;k++)glowBox(x,g.ys[k+1]+LH/2,S0.z,HB.w-.004,LH*.6,HB.d-.004,'e8eef4',bs*.10);}
+ // sram: 칩 안 SRAM 띠 ↔ 계산 블록, 짧고 빠르게
+ const sr=smooth(24.4,25.0,t)*(1-smooth(28.6,29.0,t));
+ if(sr>.01){for(let i=0;i<3;i++)for(let j=0;j<5;j++)glowBox(-.16+i*.16,top+.001,-.36+j*.18,.026,.003,.12,'e8f4ff',sr*1.3);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)glowBox(-.24+i*.16,top,-.27+j*.18,.12,.003,.14,'f0b45a',sr*(.55+.45*Math.sin(t*9+i*1.7+j*2.3)));}
+ // split: SRAM 칩 줄 — 칩 안 메모리(흰색), 칩 사이 연결(청록)에 신호가 바쁘게
+ if(t>=28.5&&t<35){const sp=smooth(29.0,29.6,t);
+  SR.forEach((x,i)=>{const v=smooth(29.4+i*.35,29.8+i*.35,t);if(v<.02)return;for(let a=0;a<3;a++)for(let b=0;b<3;b++)glowBox(x-.12+a*.12,.20,-.12+b*.12,.09,.003,.09,'e8f4ff',v*.9);
+   const nx=i<SR.length-1?SR[i+1]-.30:null;if(nx){const k=smooth(31.0+i*.25,31.4+i*.25,t);for(let r=0;r<3;r++){pulse([[x+.30,.047,0],[nx,.047,0]],((t*1.4+r*.33)%1)*.4,.12,'5fd3dd','dffcff',.026*k);pulse([[nx,.047,0],[x+.30,.047,0]],((t*1.3+r*.41+.2)%1)*.4,.12,'5fd3dd','dffcff',.026*k);}}});
+  const k0=smooth(30.6,31.0,t);for(let r=0;r<3;r++)pulse([[1.17,.047,0],[SR[0]-.30,.047,0]],((t*1.2+r*.37)%1.2)*.9,.15,'5fd3dd','dffcff',.026*k0);
+  for(const s of [-1,1])for(const z of HB.z)glowBox(s*HB.x,.30,z,HB.w-.01,.004,HB.d-.01,'f4f6f8',sp*.30);
+  gl.uniform1f(uniforms.accent,0);
+ } else gl.uniform1f(uniforms.accent,0);
+ // batch: 여러 사람 질문을 묶어 한 번 읽기 — 데이터가 모든 선으로 쉬지 않고, 계산은 덜 기다림 / 대화 기억이 HBM 층을 아래부터 채움
+ if(t>=35){const bt=smooth(35.2,35.8,t);
+  for(const s of [-1,1])for(const z of HB.z)for(let i=0;i<NL;i+=2){const p=lanePath(s,z,i);pulse(p,((t*.7+i*.083+z*.7+(s>0?.31:0))%.5)*.5,.06,'f0c070','fff2d0',.016*bt);}
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++)glowBox(-.24+i*.16,top,-.27+j*.18,.12,.003,.14,'f0b45a',bt*(.45+.55*Math.max(0,Math.sin(t*6+i*1.3+j*2.1))));
+  const fill=smooth(37.0,44.0,t)*NL;
+  for(const s of [-1,1])for(const z of HB.z){const g2=stackGeo(s,z,t);for(let k=0;k<NL;k++){const a=clamp(fill-k);if(a>.01)glowBox(s*HB.x,g2.ys[k+1]+LH/2,z,HB.w+.004,LH*.9,HB.d+.004,'e8eef4',a*.55);}}}
+}
+const color={soft:'#a2b3c3',white:'#eaf0f3',blue:'#8edee8',gold:'#f2c895'};
+const regular='"K3D","Malgun Gothic","NanumGothic","Noto Sans CJK KR",sans-serif', mono='"Cascadia Mono","Consolas",monospace';
+function label(c,s,x,y,size=18,ink=color.white,font=regular,w=600){c.font=w+' '+size+'px '+font;c.textBaseline='alphabetic';c.fillStyle=ink;c.fillText(s,x,y);}
+function stroke(c,a,b,col,ww=1){c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.strokeStyle=col;c.lineWidth=ww;c.stroke();}
+function point(vp,a){let o=[0,1,2,3].map(i=>vp[i]*a[0]+vp[4+i]*a[1]+vp[8+i]*a[2]+vp[12+i]);return [(o[0]/o[3]+1)*W/2,(1-o[1]/o[3])*H/2];}
+const cosmetic=document.createElement('canvas');cosmetic.width=W;cosmetic.height=H;
+const cc=cosmetic.getContext('2d');
+const grad=cc.createRadialGradient(W*.52,H*.45,H*.27,W*.52,H*.45,W*.62);grad.addColorStop(0,'rgba(4,9,16,0)');grad.addColorStop(.70,'rgba(5,10,20,.16)');grad.addColorStop(1,'rgba(4,8,15,.66)');cc.fillStyle=grad;cc.fillRect(0,0,W,H);
+const lower=cc.createLinearGradient(0,505,0,720);lower.addColorStop(0,'rgba(4,8,13,0)');lower.addColorStop(.46,'rgba(4,8,13,.37)');lower.addColorStop(1,'rgba(4,8,13,.75)');cc.fillStyle=lower;cc.fillRect(0,505,W,215);
+const themes={blue:'#8cdce7',gold:'#f3b775',soft:'#9dabbc',white:'#f1f0ec'};
+function between(a,b,t){return{eye:mixV(a.eye,b.eye,t),aim:mixV(a.aim,b.aim,t),fov:mix(a.fov,b.fov,t)};}
+function matView(cam){return mm(persp(cam.fov*Math.PI/180,W/H,.04,45),view(cam.eye,cam.aim));}
+function callout(vp,anchor,s,ink,side=1,dy=0,opacity=1){
+ s=LBL(s);if(!s||CHROME==='none')return;
+ const FS=CHROME==='labels'?36:26,BH=Math.round(FS*1.5);
+ const p=point(vp,anchor);
+ if(p[0]<65||p[0]>W-65||p[1]<54||p[1]>560)return;
+ ctx.save();ctx.globalAlpha=clamp(opacity);ctx.font='700 '+FS+'px '+regular;
+ const w=ctx.measureText(s).width;
+ let ex=p[0]+side*44,ey=Math.max(94,Math.min(520,p[1]+dy));
+ if(side===1&&ex+w+35>W-32){ex=p[0]-44;side=-1;}
+ if(side===-1&&ex-w-32<32){ex=p[0]+44;side=1;}
+ const sx=side===1?ex+7:ex-w-7, tail=[side===1?sx+w+10:sx-10,ey];
+ const bgy=ey-BH;ctx.fillStyle='rgba(8,15,22,.80)';ctx.fillRect(sx-9,bgy,w+18,BH);
+ stroke(ctx,[p[0],p[1]],[ex,ey],ink,1.6);stroke(ctx,[ex,ey],tail,ink,1.4);
+ ctx.strokeStyle=ink;ctx.lineWidth=1.7;ctx.beginPath();ctx.arc(p[0],p[1],5,0,Math.PI*2);ctx.stroke();
+ label(ctx,s,sx,ey-Math.round(FS*.38),FS,ink,regular,700);ctx.restore();
+}
+function legend(rows){
+ if(CHROME==='none'||CHROME==='labels')return;
+ let y=92;ctx.font='700 20px '+regular;const mw=Math.max(...rows.map(r=>ctx.measureText(LBL(r[0])||'').width));const x0=W-40-mw-44;for(const [txt0,ink] of rows){const txt=LBL(txt0);if(!txt)continue;ctx.save();ctx.fillStyle='rgba(6,12,19,.72)';ctx.fillRect(x0-12,y-24,mw+68,32);ctx.fillStyle=ink;ctx.fillRect(x0,y-11,30,8);label(ctx,txt,x0+40,y,20,ink,regular,700);ctx.restore();y+=34;}
+}
+const CAM={
+ far:{eye:[4.6,3.9,5.8],aim:[0,.1,0],fov:34},
+ near:{eye:[1.75,1.55,2.25],aim:[0,.2,0],fov:31},
+ stack:{eye:[-2.0,1.05,2.0],aim:[-.62,.40,.30],fov:31},
+ lanes:{eye:[-.62,.80,.98],aim:[-.47,.16,.24],fov:30},
+ top:{eye:[.01,3.3,.45],aim:[0,.2,0],fov:31},
+ base:{eye:[-1.35,.55,1.45],aim:[-.66,.22,.34],fov:28},
+ sram:{eye:[.62,1.05,.92],aim:[0,.25,0],fov:30},
+ split:{eye:[2.4,4.4,6.6],aim:[2.9,.1,0],fov:38}
+};
+function camera(t){
+ if(t<5)return between(CAM.far,CAM.near,smooth(0,2.6,t));
+ if(t<10.5)return between(CAM.near,CAM.stack,smooth(5,6.4,t));
+ if(t<15)return between(CAM.stack,CAM.lanes,smooth(10.5,11.9,t));
+ if(t<19.5)return between(CAM.lanes,CAM.top,smooth(15,16.5,t));
+ if(t<24)return between(CAM.top,CAM.base,smooth(19.5,21.0,t));
+ if(t<28.5)return between(CAM.base,CAM.sram,smooth(24,25.4,t));
+ if(t>=35)return CAM.near;
+ return between(CAM.sram,CAM.split,smooth(28.5,30.6,t));
+}
+const TITLES={wait:['01','메모리 벽','계산이 메모리를 기다리는 시간'],stack:['02','HBM','D램을 층층이 쌓고 수직으로 뚫다'],lanes:['03','넓은 길','칩 바로 옆, 수천 가닥의 선'],
+ shore:['04','둘레의 한계','메모리와 연결이 자리를 나눠 씀'],base:['05','맞춤 HBM','바닥 다이를 고객 칩에 맞추다'],sram:['06','SRAM','칩 안의 작고 빠른 메모리'],split:['07','나눠 담기','칩이 늘면 연결이 바빠진다'],batch:['08','묶어 읽기','기다림은 줄고, 창고가 찬다']};
+const INK={wait:themes.gold,stack:themes.white,lanes:themes.gold,shore:themes.white,base:themes.gold,sram:themes.white,split:themes.blue,batch:themes.white};
+function overlay(t,vp){
+ ctx.drawImage(cosmetic,0,0);
+ const id=segOf(t),r=TITLES[id].slice(),o=(CFG.titles||{})[id],ink=INK[id];
+ if(o){if(o[0]!=null)r[1]=o[0];if(o[1]!=null)r[2]=o[1];}
+ if(CHROME!=='none'&&CHROME!=='labels'&&r[1]){ctx.save();ctx.translate(0,CFG.tagDy||0);ctx.font='700 21px '+regular;ctx.fillStyle='rgba(6,12,19,.84)';ctx.fillRect(35,31,82+ctx.measureText(r[1]).width,39);label(ctx,r[0],44,58,17,ink,mono,700);
+  stroke(ctx,[75,51],[96,51],ink,1.2);label(ctx,r[1],104,59,21,ink,regular,700);ctx.restore();}
+ if(CHROME==='full'){stroke(ctx,[35,602],[102,602],ink,2);label(ctx,r[2],35,648,38,themes.white,regular,700);label(ctx,'개념 재현 · 구조와 비례 단순화',37,684,21,'#afbdc4',regular,600);}
+ const top=DIE.y0+DIE.h, g=stackGeo(S0.s,S0.z,t);
+ const q=(a,b)=>smooth(a,a+.3,t)*(1-smooth(b-.012,b,t));
+ if(t<5){callout(vp,[.1,top,-.1],'계산 — 잠깐 일하고 오래 기다림',themes.gold,1,-80,q(1.4,5));callout(vp,[-(HB.x+DIE.w/2)/2-.03,.165,.38],'HBM → 칩: 데이터가 오는 길',themes.gold,-1,-40,q(2.2,5));
+  legend([['금색 = 계산·데이터 신호',themes.gold]]);}
+ if(t>=5&&t<10.5){const x=S0.s*HB.x;callout(vp,[x,g.ys[NL]+LH,S0.z],'D램 12층',themes.white,1,-60,q(6.4,10.5));callout(vp,[x-HB.w/2+.04,g.ys[5],S0.z+HB.d/2-.05],'TSV — 층을 뚫은 수직 통로',themes.gold,-1,0,q(7.2,10.5));callout(vp,[x,g.ys[0]+.01,S0.z+HB.d/2],'바닥 다이',themes.white,-1,40,q(8.0,10.5));}
+ if(t>=10.5&&t<15){callout(vp,[-(HB.x-HB.w/2+DIE.w/2)/2,.165,.38],'인터포저 위 선 — 스택 하나에 1,024~2,048 가닥',themes.gold,1,-90,q(11.6,15));callout(vp,[-HB.x,.30,.38],'HBM',themes.white,-1,-60,q(12.2,15));callout(vp,[-DIE.w/2+.05,top,.30],'칩 본체',themes.white,1,-40,q(12.6,15));}
+ if(t>=15&&t<19.5){callout(vp,[-DIE.w/2+.02,top,-.15],'좌우 둘레 — HBM 자리',themes.white,-1,-50,q(16.2,19.5));callout(vp,[.15,top,DIE.d/2-.02],'앞뒤 둘레 — 칩 밖 연결(SerDes) 자리',themes.blue,1,50,q(16.9,19.5));
+  legend([['흰색 = 메모리 자리',themes.white],['청록 = 칩 밖으로 나가는 연결',themes.blue]]);}
+ if(t>=19.5&&t<24){const x=S0.s*HB.x;callout(vp,[x+.05,g.ys[0]+.01,S0.z+HB.d/2],'바닥 다이 — 고객 칩에 맞춘 회로 (HBM4E~)',themes.gold,1,40,q(20.5,24));callout(vp,[x,g.ys[NL]+LH,S0.z],'D램 층 — 메모리 회사',themes.white,1,-70,q(21.2,24));
+  legend([['금색 = 고객이 정하는 부분',themes.gold]]);}
+ if(t>=24&&t<28.5){callout(vp,[-.16,top+.005,-.18],'SRAM — 칩 안 메모리: 가깝고 빠르다',themes.white,-1,-70,q(25.2,28.5));callout(vp,[.24,top,.27],'대신 칩 면적을 계산과 나눠 씀 — 작다',themes.gold,1,40,q(26.2,28.5));
+  legend([['흰색 = 칩 안 메모리(SRAM)',themes.white],['금색 = 계산',themes.gold]]);}
+ if(t>=28.5&&t<35){callout(vp,[0,.30,0],'HBM 칩 — 큰 용량',themes.white,-1,-60,q(30.0,35));callout(vp,[SR[2],.22,0],'SRAM 칩 — 모델을 조각내 나눠 담음',themes.white,1,-80,q(30.4,35));callout(vp,[(SR[3]+SR[4])/2,.05,0],'칩 사이 연결 — 글자 하나마다 주고받음',themes.blue,1,60,q(31.2,35));
+  legend([['흰색 = 칩 안 메모리',themes.white],['청록 = 칩 사이 연결',themes.blue]]);}
+ if(t>=35){callout(vp,[.1,top,-.1],'여러 사람 질문을 묶어 한 번에 — 덜 기다림',themes.gold,1,-80,q(35.6,45));callout(vp,[HB.x,.29,.38],'사람마다 대화 기억이 HBM 을 채움',themes.white,1,60,q(37.2,45));
+  legend([['금색 = 계산·데이터 신호',themes.gold],['흰색 = 대화 기억이 찬 메모리',themes.white]]);}
+}
+const shadow=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadow);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+const shadowFB=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadow,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('shadow buffer');
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+const lightV=mm(ortho(-4.2,4.2,-3.8,3.8,.1,21),view([-4.7,7.7,3.8],[0,0,0]));
+function frame(t,type='image/jpeg'){
+ const cam=camera(t),vp=matView(cam);
+ boxes=[];tubes=[];scene(t);fill(stB,boxes);fill(stT,tubes);
+ boxes=[];tubes=[];gl.useProgram(prog);lights(t);fill(dyB,boxes);fill(dyT,tubes);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFB);gl.viewport(0,0,1536,1536);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(depthProg);gl.uniformMatrix4fv(loc(depthProg,'vp'),false,lightV);gl.uniform3f(loc(depthProg,'shift'),0,0,0);draw(stB);draw(stT);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.viewport(0,0,W*S,H*S);gl.clearColor(.030,.045,.066,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);
+ gl.uniformMatrix4fv(uniforms.vp,false,vp);gl.uniformMatrix4fv(uniforms.light,false,lightV);gl.uniform3fv(uniforms.eye,cam.eye);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadow);gl.uniform1i(uniforms.shadow,0);gl.uniform3f(uniforms.shift,0,0,0);
+ draw(stB);draw(stT);fiberTube.forEach(draw);draw(dyB);draw(dyT);
+ ctx.setTransform(S,0,0,S,0,0);ctx.drawImage(surface,0,0,W,H);overlay(t,vp);ctx.setTransform(1,0,0,1,0,0);
+ return out.toDataURL(type,.966).split(',')[1];
+}
+window.ready=(async()=>{if(CFG.font){try{const f=new FontFace('K3D','url('+CFG.font+')');await f.load();document.fonts.add(f);}catch(e){}}await document.fonts.ready;return true;})();
+window.frame=frame;window.checkProps=()=>({surface:gl.getParameter(gl.VERSION)});
+</script>
