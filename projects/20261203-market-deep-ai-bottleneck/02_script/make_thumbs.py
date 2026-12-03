@@ -127,21 +127,41 @@ def person(src, box, keep, label, l1, l2, hl, hl_fill, cred, maxw=700):
 
 CR_N = "사진: BG2 Pod 공식 채널(2025.10.31) 정지 화면 · 인용"
 CR_P = "사진: Dwarkesh Patel 공식 채널(2026.03.13) 정지 화면 · 인용"
-N1 = ("nad_3.jpg", (300, 0, 1000, 720), [(420, 40, 760, 330), (330, 250, 980, 720)])
-N2 = ("nad_15.jpg", (250, 0, 950, 720), [(470, 40, 820, 330), (250, 250, 950, 720)])
-P1 = ("pat_10.jpg", (120, 0, 820, 720), [(330, 60, 620, 330), (150, 260, 820, 720)])
+
+
+def full(src, crop, label, l1, l2, hl, hl_fill, cred, maxw=640):
+    """인물 사진이 화면 전체를 채우는 판 (2026-12-03 사용자: 절반 판은 vs 구도용 — 한 사람 판은 원래대로 전체)
+    crop 은 원본 1280x720 기준, 왼쪽을 음수로 잡아 인물을 오른쪽으로 옮기고 빈 왼쪽은 같은 사진을 흐리게 채워 글씨 자리로."""
+    s = Image.open(TH / src).convert("RGB")
+    box = (1100, 600, 1280, 720)   # 원본 오른쪽 아래 채널 로고는 흐리게
+    s.paste(s.crop(box).filter(ImageFilter.GaussianBlur(14)), box[:2])
+    cw, ch = crop[2] - crop[0], crop[3] - crop[1]
+    ext = s.resize((cw, ch)).filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.5))
+    ext.paste(s, (-crop[0], -crop[1]))
+    im = grade(ext.resize((W, H), Image.LANCZOS))
+    im = left_dark(im, start=0.62).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    d.rectangle([48, 214, 56, 252], fill=hl_fill)
+    txt(im, (70, 206), label, 34, fill=GREY, weight="Bold", track=-0.02, main=False)
+    size = 112
+    while max(width_of(x, size) for x in (l1, l2)) > maxw:
+        size -= 4
+    txt(im, (44, 270), l1, size, track=-0.05)
+    txt(im, (44, 270 + size * 1.18), l2, size, track=-0.05, hl=hl, hl_fill=hl_fill)
+    credit(im, cred)
+    return im.convert("RGB")
 
 
 def thumb_a():
-    return person(*N1, "마이크로소프트 CEO 나델라", "\"칩이 아니라", "전력\"", "전력", GOLD, CR_N)
+    return full("nad_3.jpg", (-260, 0, 1020, 720), "마이크로소프트 CEO 나델라", "\"칩이 아니라", "전력\"", "전력", GOLD, CR_N)
 
 
 def thumb_b():
-    return person(*P1, "세미애널리시스 딜런 파텔", "\"전력은 풀린다\"", "벽은 ASML", "ASML", GOLD, CR_P)
+    return full("pat_10.jpg", (-420, 0, 860, 720), "세미애널리시스 딜런 파텔", "\"전력은 풀린다\"", "벽은 ASML", "ASML", GOLD, CR_P)
 
 
 def thumb_c():
-    return person(*N2, "광통신·HBM·ASIC·전력", "AI 병목,", "가장 오래 막히는 곳", "가장 오래", CRIMSON, CR_N)
+    return full("nad_15.jpg", (-300, 0, 980, 720), "광통신·HBM·ASIC·전력", "AI의 진짜", "병목은?", "병목", CRIMSON, CR_N)
 
 
 if __name__ == "__main__":
@@ -161,4 +181,4 @@ if __name__ == "__main__":
         sheet.paste(im.resize((640, 360)), (0, 10 + i * 370))
         sheet.paste(im.resize((168, 94)), (660, 10 + i * 370))
     sheet.save(OUT / "thumbnail_preview.png")
-    print(qa)
+    print(json.dumps(qa, ensure_ascii=True))
