@@ -5,7 +5,7 @@
 
   python -m ytflow company-photo list                       모음에 있는 회사·사진 수
   python -m ytflow company-photo pick <프로젝트> <회사>      최근 올린 썸네일과 겹치지 않는 사진 하나 → 04_assets/footage/raw/co_<회사>_<n>.jpg
-  python -m ytflow company-photo find "<검색어>"             위키미디어 공용에서 후보 찾기 (PD·CC0·CC BY 만)
+  python -m ytflow company-photo find "<검색어>"             위키미디어 공용에서 후보 찾기 (PD·CC0·CC BY·CC BY-SA)
   python -m ytflow company-photo add <회사> "File:…" --note "간판"   눈으로 확인한 후보를 모음에 더함
 
 모음: config/company_photos.yaml (이미지는 Git 에 두지 않음 — 쓸 때 내려받음, Drive 가 있으면 cache/company_photos 에 보관)
@@ -27,7 +27,7 @@ from .. import config
 LIB = config.ROOT / "config" / "company_photos.yaml"
 UA = {"User-Agent": "ytflow-thumb/1.0"}
 API = "https://commons.wikimedia.org/w/api.php?"
-OK_LICENSE = re.compile(r"^(CC0|Public domain|PD|CC BY \d|CC BY-\d|Attribution)", re.I)
+OK_LICENSE = re.compile(r"^(CC0|Public domain|PD|CC BY \d|CC BY-\d|CC BY-SA|Attribution)", re.I)
 
 
 def load() -> dict:
@@ -95,7 +95,7 @@ def pick(project_path: str | Path, company: str) -> dict:
 
 
 def find(query: str, limit: int = 15) -> list[dict]:
-    """위키미디어 공용 검색 — 라이선스(PD·CC0·CC BY, SA 제외)·크기(가로 1200+)로 거른 후보. 고르기는 눈으로."""
+    """위키미디어 공용 검색 — 라이선스(PD·CC0·CC BY·CC BY-SA, NC·ND 제외)·크기(가로 1200+)로 거른 후보. 고르기는 눈으로."""
     q = {"action": "query", "format": "json", "generator": "search", "gsrsearch": query + " filetype:bitmap",
          "gsrnamespace": 6, "gsrlimit": 30, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1920}
     d = json.loads(_get(API + urllib.parse.urlencode(q)))
@@ -104,7 +104,7 @@ def find(query: str, limit: int = 15) -> list[dict]:
         ii = p["imageinfo"][0]
         m = ii.get("extmetadata", {})
         lic = m.get("LicenseShortName", {}).get("value", "")
-        if "SA" in lic.upper() or not OK_LICENSE.search(lic) or ii.get("width", 0) < 1200:
+        if re.search(r"NC|ND", lic.upper()) or not OK_LICENSE.search(lic) or ii.get("width", 0) < 1200:
             continue
         out.append({"commons": p["title"], "license": lic,
                     "author": re.sub("<[^>]+>", "", m.get("Artist", {}).get("value", "")).strip()[:80] or "위키미디어 공용",
@@ -120,8 +120,8 @@ def add(company: str, title: str, note: str = "") -> dict:
         raise SystemExit(f"[company-photo] 없는 파일: {title}")
     ii = p["imageinfo"][0]
     lic = ii.get("extmetadata", {}).get("LicenseShortName", {}).get("value", "")
-    if "SA" in lic.upper() or not OK_LICENSE.search(lic):
-        raise SystemExit(f"[company-photo] 쓸 수 없는 라이선스: {lic} (PD·CC0·CC BY 만)")
+    if re.search(r"NC|ND", lic.upper()) or not OK_LICENSE.search(lic):
+        raise SystemExit(f"[company-photo] 쓸 수 없는 라이선스: {lic} (PD·CC0·CC BY·CC BY-SA 만)")
     slug = resolve(company) or re.sub(r"[^a-z0-9]", "", company.lower())
     if not slug:
         raise SystemExit("[company-photo] 회사 이름을 영문 id 로 주세요 (예: micron)")

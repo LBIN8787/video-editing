@@ -6,7 +6,7 @@
   항목마다 rights 를 저장하고, 'copyright' 표기가 있으면 쓰지 않습니다.
 - NASA images-api (퍼블릭 도메인) — media.py/clips 쪽에서 사용.
 - 위키미디어 공용(Commons) API: 주제에 맞는 사진 (v15 — 장 표지가 늘 NASA 사진이 되지 않게).
-  라이선스는 퍼블릭 도메인·CC0·CC BY 만 (CC BY-SA·NC·ND 는 거름). 출처 표기(credit)를 함께 저장.
+  라이선스는 퍼블릭 도메인·CC0·CC BY·CC BY-SA (NC·ND 는 거름, BY-SA 허용은 2026-12-03 사용자). 출처 표기(credit)를 함께 저장.
 - 스미스소니언 Open Access API (2026-11-15): 박물관 소장품 사진. 이미지마다 usage.access 가 'CC0' 인 것만.
   키: 환경변수 SI_API_KEY (api.data.gov 무료 키). 없으면 DEMO_KEY (시간당 30회 정도 — 가끔 쓰기엔 충분).
 
@@ -88,12 +88,12 @@ def still_to_clip(img: Path, out: Path, dur: float = 30.0, tone: str = "") -> Pa
     return out
 
 
-OK_LICENSE = ("public domain", "cc0", "cc by 1.0", "cc by 2.0", "cc by 2.5", "cc by 3.0", "cc by 4.0", "no restrictions", "pdm")
+OK_LICENSE = ("public domain", "cc0", "cc by 1.0", "cc by 2.0", "cc by 2.5", "cc by 3.0", "cc by 4.0", "cc by-sa", "no restrictions", "pdm")
 
 
 def license_ok(name: str) -> bool:
     n = (name or "").lower().strip()
-    if any(x in n for x in ("-sa", " sa ", "nc", "nd", "share")):
+    if any(x in n for x in ("nc", "nd", "noncommercial", "noderiv")):
         return False
     return any(n.startswith(x) for x in OK_LICENSE)
 
