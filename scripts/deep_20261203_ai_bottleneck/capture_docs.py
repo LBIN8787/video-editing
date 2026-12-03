@@ -10,7 +10,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 FD = ROOT / "projects/20261203-market-deep-ai-bottleneck/04_assets/footage"
 SRC = FD / "_src"
 SRC.mkdir(parents=True, exist_ok=True)
-GEV = "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm"
+GEV = "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance"  # SEC 는 자동 도구 403 → 회사 원문
 LITE = "https://www.fool.com/earnings/call-transcripts/2026/08/18/lumentum-lite-q4-2026-earnings-call-transcript/"
 MSFT = "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/"
 SHOTS = {
@@ -35,6 +35,9 @@ JS_FIND = """(frag) => {
   }
   return null;
 }"""
+import sys as _s
+ONLY = set(_s.argv[1:])
+if ONLY: SHOTS = {k: v for k, v in SHOTS.items() if k in ONLY}
 out = {}
 with sync_playwright() as pw:
     b = pw.chromium.launch()
@@ -71,4 +74,6 @@ with sync_playwright() as pw:
         print(key, bx)
         pg.close()
     b.close()
+_old = json.loads((SRC / "doc_boxes.json").read_text(encoding="utf-8")) if (SRC / "doc_boxes.json").exists() else {}
+_old.update(out); out = _old
 (SRC / "doc_boxes.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

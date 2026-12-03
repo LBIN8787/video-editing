@@ -1,8 +1,8 @@
 {
  "project": "20261203-market-deep-ai-bottleneck",
  "manual_version": "178",
- "checked": "2026-12-03T18:57:09",
- "pass": false,
+ "checked": "2026-12-03T19:53:14",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -106,8 +106,8 @@
    "gate": "G2",
    "level": "MUST",
    "item": "자료 화면마다 credit·url",
-   "ok": false,
-   "detail": "7개, 빠짐 ['nadella_power']"
+   "ok": true,
+   "detail": "7개, 빠짐 []"
   },
   {
    "gate": "G2",
@@ -128,7 +128,7 @@
    "level": "MUST",
    "item": "팩트시트 + 출처 링크 3개 이상",
    "ok": true,
-   "detail": "링크 5개"
+   "detail": "링크 6개"
   },
   {
    "gate": "G3",
@@ -162,14 +162,14 @@
    "gate": "G4",
    "level": "MUST",
    "item": "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G4",
    "level": "SHOULD",
    "item": "대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
@@ -386,7 +386,7 @@
    "gate": "G5",
    "level": "SHOULD",
    "item": "edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움)",
-   "ok": false,
+   "ok": true,
    "detail": "python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md"
   }
  ]

@@ -1,6 +1,6 @@
 # 체크리스트 — 20261203-market-deep-ai-bottleneck
 
-매뉴얼 v178 · 2026-12-03T18:57:09 · **MUST 실패 2개**
+매뉴얼 v178 · 2026-12-03T19:53:14 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -18,16 +18,16 @@
 | G1 | SHOULD | 무엇이 띄우나(driver: 소재·각도·형식 + 근거) | ⚠️ | 인물+숫자 · 이름 있는 사람 다섯의 원본·녹취 + GE 버노바 SEC 공시 |
 | G2 | SHOULD | 시장: SAVE(오선) 시장 소식 알림 확인 기록 — 상태 '확인함' 또는 '확인 못 함: 이유' (01_research/save_check.md) | ⚠️ | save_check.md 없음 (python -m ytflow daily 가 만듦) |
 | G2 | SHOULD | 시장: SAVE 실제로 확인함 (항목 1개 이상) | ⚠️ |  · 항목 0 |
-| G2 | MUST | 자료 화면마다 credit·url | ❌ | 7개, 빠짐 ['nadella_power'] |
+| G2 | MUST | 자료 화면마다 credit·url | ✅ | 7개, 빠짐 [] |
 | G2 | MUST | 금지 라이선스(SA·NC·ND) 없음 | ✅ | [] |
 | G2 | 참고 | 자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐) | ✅ | 6종 |
-| G3 | MUST | 팩트시트 + 출처 링크 3개 이상 | ✅ | 링크 5개 |
+| G3 | MUST | 팩트시트 + 출처 링크 3개 이상 | ✅ | 링크 6개 |
 | G3 | SHOULD | 확인 상태 표시(✅/⚠️) | ✅ |  |
 | G3 | SHOULD | '쓰지 않는 것' 목록 | ✅ |  |
 | G4 | SHOULD | 목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4) | ⚠️ |  |
 | G4 | MUST | core_message·question·logic | ✅ |  |
-| G4 | MUST | 근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자) | ❌ |  |
-| G4 | SHOULD | 대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7) | ⚠️ |  |
+| G4 | MUST | 근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자) | ✅ |  |
+| G4 | SHOULD | 대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7) | ✅ |  |
 | G4 | MUST | 쉬운 대본: 숫자엔 비교 기준, 낯선 개념엔 비유, 과거 사례, 어려운 말 풀이가 있다 | ✅ | {'compare_to': 3, 'analogies': 3, 'past_cases': 1, 'glossary': 7} |
 | G4 | MUST | 투자 권유 표현 0개 | ✅ | [] |
 | G4 | MUST | 레퍼런스 채널 이름 0개 | ✅ | [] |
@@ -58,7 +58,7 @@
 | G5 | SHOULD | 그래픽 팩이 브랜드에 맞는 스타일 등록부 안 (styles/recipes) | ✅ | paper-sketch / 등록부 ['blueprint', 'clean-flat', 'clean-white', 'corkboard', 'crum |
 | G5 | SHOULD | style-pick 기록 (상황에 맞춘 스타일 선택) | ⚠️ | python -m ytflow style-pick <프로젝트> |
 | G5 | MUST | 연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9) | ✅ | python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md |
-| G5 | SHOULD | edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움) | ⚠️ | python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md |
+| G5 | SHOULD | edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움) | ✅ | python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사(EYE)는 manual/06-checklist.md 끝의 5가지를 확인하세요.

@@ -43,7 +43,7 @@ def bite(ch, src, who, role, label, cuts, say, d):
              "show_lower": False, "show_en": True, "beats": [{"say": say}], "decide": d})
 
 
-BOXES = {"src_gev": [0, 0, 0, 0], "src_lite": [314, 376, 847, 58], "src_msft": [314, 376, 476, 30]}   # scripts/deep_20261203_ai_bottleneck/capture_docs.py 가 잰 값
+BOXES = {"src_gev": [358, 376, 730, 29], "src_lite": [314, 376, 847, 58], "src_msft": [314, 376, 476, 30]}   # scripts/deep_20261203_ai_bottleneck/capture_docs.py 가 잰 값
 
 
 def zoom(ch, src, label, flabel, say, d, insight=True):
@@ -156,7 +156,7 @@ mb(4, "SK하이닉스 3분기 실적(2026.10.28) · 마이크론 FY26 4분기 �
 
 # ---------- 승-4 전력 ----------
 chapter(5, "5", "전력 — 시계 길게는 6년", "zap", "마지막, 전력입니다.")
-zoom(5, "src_gev", "원문: GE 버노바 3분기 보도자료(2026.10.28, SEC 8-K) https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm",
+zoom(5, "src_gev", "원문: GE 버노바 3분기 보도자료(2026.10.28, 회사 뉴스룸 · 같은 글이 SEC 8-K) https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance",
      "가스 터빈 줄(수주잔고+예약): 122GW",
      "발전소에 들어가는 가스 터빈을 만드는 GE 버노바입니다. 10월 말 실적에서, 지금 이 회사의 터빈을 기다리는 줄은 122기가와트라고 밝혔습니다.",
      dec("said", "zoomshot", "공시 원문이 근거 — 숫자를 원문 문장째", "줄 길이가 회사 공시라는 것을 본다", [("bignum", "큰 숫자 카드 대신 실제 자료 (11-26 사용자)")]), insight=False)
@@ -192,7 +192,7 @@ add(5, {"type": "bars", "skin": "dark-doc", "unit": "년", "label": "가설 — 
         "decide": dec("ratio", "bars", "기억할 한 장면 — 새 정보 없이 앞에서 채운 시계 모아 보기", "네 칸의 순서를 한 장으로 기억한다", [("checklist", "길이의 비교는 같은 눈금 막대")])})
 
 # ---------- 전 ----------
-chapter(6, "6", "반대 — 전력은 풀린다, 2030년엔 장비", "rotate-ccw", "그런데 이 답에 정면으로 반대하는 사람이 있습니다.")
+chapter(6, "6", "반대 — 전력은 풀린다, 2028~29년엔 장비", "rotate-ccw", "그런데 이 답에 정면으로 반대하는 사람이 있습니다.")
 bite(6, "patel_power", "딜런 파텔", "세미애널리시스 창업자 · 드와르케시 팟캐스트 (2026.3.13)", "Dwarkesh Podcast (2026.03.13 공개)",
      [{"find": "Elon was the first to do this behind the meter gas and since then we've seen an explosion of different things that people are doing to get power", "ko": "일론이 처음으로 계량기 뒤에서 가스로 직접 발전하는 방식을 썼고, 그 뒤로 전력을 얻으려는 온갖 방법이 쏟아져 나왔습니다."},
       {"find": "they're not easy but people are going to be able to do them and the supply chains are just way more simple than chips", "ko": "쉽지는 않지만 사람들은 해낼 것이고, 그 공급망은 칩보다 훨씬 단순합니다."}],
@@ -201,16 +201,16 @@ bite(6, "patel_power", "딜런 파텔", "세미애널리시스 창업자 · 드�
 bite(6, "patel_asml", "딜런 파텔", "세미애널리시스 창업자 · 드와르케시 팟캐스트 (2026.3.13)", "Dwarkesh Podcast (2026.03.13 공개)",
      [{"find": "ultimately by 28 29 the bottleneck falls to the lowest rung on the supply chain which is ASML", "ko": "결국 2028~29년이면 병목은 공급망의 가장 낮은 단, 바로 ASML 로 떨어집니다."},
       {"find": "ASML makes the world's most complicated machine i.e. an EUV tool", "ko": "ASML 은 세상에서 가장 복잡한 기계, 그러니까 EUV 장비를 만듭니다."}], "",
-     dec("said", "bite", "두 번째 주장(2030년 ASML)", "병목이 옮겨 간다는 그의 근거", [("quote", "원본 영상이 있음")]))
+     dec("said", "bite", "두 번째 주장(2028~29년 ASML)", "병목이 옮겨 간다는 그의 근거", [("quote", "원본 영상이 있음")]))
 mb(6, "드와르케시 팟캐스트 장 제목(2026.03.13) · 야누스 헨더슨 'Data center power: why the key risk is under-delivery, not overbuild'(2026.11) — 전력 인프라 투자 운용사의 추산", "전력을 돌아가는 길",
    {"p1": card(480, 280, "zap", "파텔 ①", "미국의 전력은 풀린다", 600),
-    "p2": card(1440, 280, "scan", "파텔 ② 2030년 가장 막히는 곳", "ASML — 칩을 찍는 장비", 660),
+    "p2": card(1440, 280, "scan", "파텔 ② 2028~29년 가장 막히는 곳", "ASML — 칩을 찍는 장비", 660),
     "grid": card(480, 560, "utility-pole", "보통의 길", "전력망에 줄 서기", 560),
     "self": card(1440, 560, "flame", "돌아가는 길 = 자가 발전", "데이터센터 옆 가스 엔진·연료전지", 660),
     "ar": {"kind": "arrow", "from": "grid", "to": "self", "label": "건너뛰기"},
     "jh": text(960, 800, "야누스 헨더슨 추산: 2027년 새 데이터센터 두 곳 중 한 곳쯤", 38)},
-   [{"say": "정리하면 이렇습니다. 전력은 풀린다. 2030년에 가장 막히는 곳은 ASML, 칩을 찍어 내는 장비를 만드는 네덜란드 회사다.",
-     "do": ["p1", "p2"], "at": {"p1": "전력은", "p2": "2030년에"}},
+   [{"say": "정리하면 이렇습니다. 전력은 풀린다. 2028~29년쯤 가장 막히는 곳은 ASML, 칩을 찍어 내는 장비를 만드는 네덜란드 회사다.",
+     "do": ["p1", "p2"], "at": {"p1": "전력은", "p2": "2028~29년"}},
     {"say": "전력이 풀린다고 보는 근거는 돌아가는 길입니다. 전력망에 줄을 서는 대신, 데이터센터 바로 옆에 가스 엔진이나 연료전지를 놓고 전기를 직접 만드는 겁니다. 이걸 자가 발전이라고 합니다. 전력 인프라에 투자하는 운용사 야누스 헨더슨은, 2027년에 새로 들어설 데이터센터 두 곳 중 한 곳쯤은 이렇게 전기를 얻을 거라고 추산했습니다.",
      "do": [{"hide": "p1"}, {"hide": "p2"}, "grid", "self", "ar", "jh"], "at": {"grid": "전력망에", "self": "데이터센터 바로", "ar": "자가 발전", "jh": "야누스"}}],
    dec("cause", "motionboard", "반대 원리(돌아가는 길)를 용어 풀이와 함께 — 이해관계 밝힘", "전력 시계를 줄이는 길이 있다는 것을 안다",
@@ -219,20 +219,20 @@ mb(6, "유틸리티다이브 보도(2026.10.28~29, GE 버노바 3분기 콜) —
    {"slow": card(480, 330, "trending-down", "줄이 길어지는 속도", "올해 들어 느려짐 (보도)", 600),
     "who": card(1440, 330, "users", "줄 선 고객 대부분", "전통 전력회사 (보도)", 600),
     "now": card(480, 640, "building", "나델라 — 지금", "전기가 들어온 건물", 560),
-    "later": card(1440, 640, "scan", "파텔 — 2030년", "칩을 찍는 장비", 560),
+    "later": card(1440, 640, "scan", "파텔 — 2028~29년", "칩을 찍는 장비", 560),
     "ar": {"kind": "arrow", "from": "now", "to": "later", "label": "하나가 풀리면 다음 칸"}},
    [{"say": "GE 버노바의 줄에도 다른 면이 있습니다. 줄은 길지만, 올해 들어 줄이 길어지는 속도는 느려졌다고 보도됐습니다. 그리고 줄을 선 고객의 대부분은 데이터센터가 아니라 전통적인 전력회사라는 보도도 있습니다. 데이터센터가 터빈을 다 쥐고 있는 건 아니라는 뜻입니다.",
      "do": ["slow", "who"], "at": {"slow": "속도는", "who": "고객의"}},
-    {"say": "그러면 두 사람은 맞서는 걸까요. 다른 때를 보고 있습니다. 나델라는 지금, 전기가 들어온 건물을 말합니다. 파텔은 2030년, 칩을 찍는 장비를 말합니다. 하나가 풀리면, 그다음으로 느린 곳이 새 병목이 됩니다.",
+    {"say": "그러면 두 사람은 맞서는 걸까요. 다른 때를 보고 있습니다. 나델라는 지금, 전기가 들어온 건물을 말합니다. 파텔은 2028~29년, 칩을 찍는 장비를 말합니다. 하나가 풀리면, 그다음으로 느린 곳이 새 병목이 됩니다.",
      "do": [{"hide": "slow"}, {"hide": "who"}, "now", "later", "ar"], "at": {"now": "나델라는", "later": "파텔은", "ar": "하나가 풀리면"}}],
    dec("compare", "motionboard", "전(轉) — 두 말이 다른 시점을 가리킨다는 정리", "병목은 옮겨 다닌다는 것을 안다", [("versus", "맞대기는 결에서 한 번")],
-       differs="결의 versus 와 같은 비교 상황이지만 여기는 보도 두 줄 + 시점 차이(지금 vs 2030)의 정리 — 맞대기는 결에서 한 번만"))
+       differs="결의 versus 와 같은 비교 상황이지만 여기는 보도 두 줄 + 시점 차이(지금 vs 2028~29)의 정리 — 맞대기는 결에서 한 번만"))
 
 # ---------- 결 ----------
 add(7, {"type": "versus", "insight": True, "mid": "vs", "label": "BG2 2025.10.31 · Dwarkesh Podcast 2026.03.13 장 제목 원문 · " + OP,
         "left": {"value": "칩이 아니라, 꽂을 곳이 없다", "label": "사티아 나델라 · 마이크로소프트 CEO (2025.10.31)", "icon": "plug"},
-        "right": {"value": "전력은 풀린다, 2030년의 벽은 장비", "label": "딜런 파텔 · 세미애널리시스 (2026.3.13)", "icon": "scan"},
-        "beats": [{"say": "그래서 물어야 할 건 '어디가 모자라나'가 아니라 '다시 넉넉해지기까지 몇 년이 걸리나'입니다. 한쪽은 나델라. 칩이 아니라, 꽂을 곳이 없다. 다른 쪽은 파텔. 전력은 풀린다, 2030년의 벽은 장비다. 둘을 가르는 건, 자가 발전이 얼마나 빨리 늘어나느냐입니다."}],
+        "right": {"value": "전력은 풀린다, 2028~29년의 벽은 장비", "label": "딜런 파텔 · 세미애널리시스 (2026.3.13)", "icon": "scan"},
+        "beats": [{"say": "그래서 물어야 할 건 '어디가 모자라나'가 아니라 '다시 넉넉해지기까지 몇 년이 걸리나'입니다. 한쪽은 나델라. 칩이 아니라, 꽂을 곳이 없다. 다른 쪽은 파텔. 전력은 풀린다, 2028~29년의 벽은 장비다. 둘을 가르는 건, 자가 발전이 얼마나 빨리 늘어나느냐입니다."}],
         "decide": dec("compare", "versus", "결의 의견 정리는 대조되는 두 의견 versus (19 §4-1)", "누가 맞나가 아니라 무엇이 가르나를 가져간다", [("checklist", "두 시각의 맞대기")],
                       differs="전의 motionboard 는 보도·시점 정리, 결은 두 사람 주장을 따옴표 큰 말로 한 번 맞대기 (19 §4-1)")})
 mb(7, "가설 — 틀리는 경우 · 병목 ≠ 주가(마이크론 6월 고점 대비 11월 말 반 토막 후 반등, 야후 종가)", "가설이 틀린다면 · 그리고 주가는 다른 질문",
@@ -273,14 +273,31 @@ for sc in S:
         d["differs"] = f"같은 '{d['situation']}' 상황이라도 앞은 {prev}, 여기는 {WHY_PICK.get(d['pick'], d['pick'])}"
     _last.setdefault(d["situation"], d["pick"])
 
+# edit-plan 1순위를 버린 이유 (decisions.py 규칙) — 추천은 낱말 맞추기라 틀릴 수 있음
+_EP = P.with_name("edit_plan.json")
+NOT_REC = {"cutaway3d": "추천이 틀림 — 위치·공간이 아니라 발언·숫자·이유가 이 장면의 내용 (맞는 3D 세트도 없음)",
+           "mechanism": "추천이 틀림 — 작동 원리가 아니라 발언·숫자가 내용",
+           "motionboard": "원본 발언·원문·같은 눈금 막대가 있어 설명 무대보다 근거를 직접",
+           "bars": "같은 눈금으로 견줄 크기가 아니라 이유·발언",
+           "zoomshot": "원문 화면이 아니라 뜻을 풀어 주는 자리"}
+if _EP.exists():
+    _rec = {e["scene"]: e.get("recommended_scenes") or [] for e in json.loads(_EP.read_text(encoding="utf-8")).get("scenes", [])}
+    for sc in S:
+        r = _rec.get(sc["id"])
+        d = sc.get("decide")
+        if not r or not d or r[0] == sc["type"]:
+            continue
+        if all(o["id"] != r[0] for o in d["over"]):
+            d["over"].append({"id": r[0], "why_not": NOT_REC.get(r[0], "추천이 틀림 — 이 장면의 내용과 맞지 않음")})
+
 U = "https://www.sec.gov/Archives/edgar/data/0001996810/000199681026000162/gevpressrelease3q26.htm"
 spec = {
     "asof": "2026년 12월 3일", "opinion_tag": False, "brand": "market", "zoom": "off",
     "title": "AI 인프라 가장 단단한 병목은? 광통신·칩·메모리·전력의 '시계'",
     "question": "광통신·칩 설계·메모리·전력 — AI 인프라에서 가장 오래 막혀 있을 곳은 어디인가",
-    "core_message": "넷 다 모자라지만 단단함은 '다시 넉넉해지기까지 몇 년'이다. 칩 설계 1~2년(대신할 회사), 광통신 1년 안팎(빠른 증설·구리), 메모리 2~3년(세 회사·새 공장), 전력 길게는 6년(GE 버노바 터빈 줄 122GW·분기 출하 5GW, 가설) — 지금 가장 단단한 칸은 전력(가설). 다만 파텔은 '전력은 풀린다, 2030년엔 ASML'이라 보고, 자가 발전이 2027년 새 데이터센터의 절반쯤(야누스 헨더슨 추산) — 병목은 시간표를 따라 옮겨 다닌다.",
+    "core_message": "넷 다 모자라지만 단단함은 '다시 넉넉해지기까지 몇 년'이다. 칩 설계 1~2년(대신할 회사), 광통신 1년 안팎(빠른 증설·구리), 메모리 2~3년(세 회사·새 공장), 전력 길게는 6년(GE 버노바 터빈 줄 122GW·분기 출하 5GW, 가설) — 지금 가장 단단한 칸은 전력(가설). 다만 파텔은 '전력은 풀린다, 2028~29년엔 ASML'이라 보고, 자가 발전이 2027년 새 데이터센터의 절반쯤(야누스 헨더슨 추산) — 병목은 시간표를 따라 옮겨 다닌다.",
     "logic": ["모두 모자란다", "잣대: 다시 넉넉해지기까지 몇 년 + 대신할 것", "칩 1~2년 · 광 1년 안팎 · 메모리 2~3년 · 전력 길게는 6년(가설)",
-              "가장 느린 칸이 전체 속도를 정한다", "반대: 자가 발전·2030년 장비 — 병목은 옮겨 다닌다", "판가름: 자가 발전 속도, 볼 날짜 셋"],
+              "가장 느린 칸이 전체 속도를 정한다", "반대: 자가 발전·2028~29년 장비 — 병목은 옮겨 다닌다", "판가름: 자가 발전 속도, 볼 날짜 셋"],
     "compare_to": {"122GW": "큰 원전 100기 안팎", "5GW": "지난 분기 실제 출하", "1,076억 달러": "브로드컴 167억 달러(여섯 배쯤)"},
     "analogies": [{"a": "AI 데이터센터 = 공장 (칩 = 기계, 메모리 = 작업대, 광통신 = 컨베이어, 전력 = 전기)", "to": "네 칸"},
                   {"a": "터빈 줄 서기", "to": "수주잔고 ÷ 출하 속도"}, {"a": "시계", "to": "다시 넉넉해지기까지 걸리는 시간"}],
@@ -295,9 +312,9 @@ spec = {
                         "credit": "Dwarkesh Patel 공식 채널 (YouTube) · 2026.03.13 'Dylan Patel — Deep dive on the 3 big bottlenecks to scaling AI compute'", "date": "2026-03-13"},
         "patel_asml": {"file": "patel_asml.mp4", "url": "https://youtu.be/mDG_Hx3BSUE", "start": "0:37:03", "end": "0:37:22.3", "who": "딜런 파텔", "rights": "broadcast",
                        "credit": "Dwarkesh Patel 공식 채널 (YouTube) · 2026.03.13", "date": "2026-03-13"},
-        "cnbc_sca": {"file": "cnbc_sca.mp4", "url": "https://www.youtube.com/watch?v=i_BS-znnyYk", "start": "3:10.8", "end": "3:46.9", "who": "산제이 메흐로트라", "rights": "broadcast",
+        "cnbc_sca": {"file": "cnbc_sca.mp4", "url": "https://www.youtube.com/watch?v=i_BS-znnyYk", "start": "3:25.8", "end": "3:30.6", "who": "산제이 메흐로트라", "rights": "broadcast",
                      "credit": "CNBC Television 공식 채널 (YouTube) · Mad Money 2026.10.1", "title": "Micron 'delivered an exceptional quarter,' says CEO Sanjay Mehrotra", "date": "2026-10-01 (현지)"},
-        "src_gev": {"file": "src_gev.mp4", "url": U, "who": "GE 버노바", "credit": "GE Vernova 3분기 보도자료 (SEC 8-K, 2026.10.28) 원문 화면", "license": "공시 원문", "rights": "quote", "cover": False},
+        "src_gev": {"file": "src_gev.mp4", "url": "https://www.gevernova.com/news/ge-vernova-reports-strong-third-quarter-2026-financial-performance", "who": "GE 버노바", "credit": "GE Vernova 뉴스룸 3분기 보도자료 (2026.10.28, SEC 8-K 와 같은 글) 원문 화면", "license": "공시 원문", "rights": "quote", "cover": False},
         "src_lite": {"file": "src_lite.mp4", "url": "https://www.fool.com/earnings/call-transcripts/2026/08/18/lumentum-lite-q4-2026-earnings-call-transcript/", "who": "모틀리풀",
                      "credit": "모틀리풀 녹취 — 루멘텀 FY26 4분기 실적 콜(2026.08.11) 원문 화면 · 인용", "license": "인용 · 공개 자료 일부", "rights": "quote", "cover": False},
         "src_msft": {"file": "src_msft.mp4", "url": "https://www.fool.com/earnings/call-transcripts/2026/08/07/microsoft-msft-q4-2026-earnings-call-transcript/", "who": "모틀리풀",

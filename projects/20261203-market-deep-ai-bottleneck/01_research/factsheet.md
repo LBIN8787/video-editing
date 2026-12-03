@@ -71,3 +71,8 @@
 - 파텔의 EUV 대수·GW 숫자(요약본) — 원본 구간 확인 전에는 안 씀.
 - 나델라 '창고' 발언의 정확한 초 — 받아쓰기 전에는 '약 18분'.
 - 젠슨 황 발언: 11/12 CEO 사임 발표 ✅(앞 편) — 이 편에서는 안 씀(지금의 대표 아님).
+
+## 7. 렌더 단계 정정 (2026-12-03)
+- 파텔 ASML 발언: 장 제목은 'by 2030'이지만 본인 말(0:37:03~0:37:22)은 "by '28, '29 the bottleneck falls to the lowest rung on the supply chain, which is ASML" → 대본·화면을 본인 말 기준 '2028~29년'으로 고침.
+- 파텔 전력 발언(1:47:41~1:47:56): 자가 발전(behind the meter gas)은 쉽지 않지만 사람들이 해낼 것이고 공급망이 칩보다 훨씬 단순하다는 취지.
+- 나델라 BG2 https://www.youtube.com/watch?v=Gnl833wXRz0 18:31.7~18:51.5 — 'not a compute glut, but power' 문장은 18:28 쯤이라 20초 구간 밖.
