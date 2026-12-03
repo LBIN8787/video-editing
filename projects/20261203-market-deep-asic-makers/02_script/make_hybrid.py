@@ -21,25 +21,25 @@ OPN = "의견이며 사실이 아닙니다 · "
 
 HT, HT_ROLE = "혹 탄", "브로드컴 CEO"
 MM, MM_ROLE = "맷 머피", "마벨 CEO"
-MG, MG_ROLE = "맷 가먼", "AWS(아마존 클라우드) CEO"
+MG, MG_ROLE = "맷 가먼", "AWS(아마존 클라우드) CEO · 12월 1일 리인벤트"
 
 # name: 받은 구간 파일(_src/<name>.mp4, get_sources.py) — off = 그 파일의 시작이 원본 영상에서 몇 초인지
 SOURCES = {
-    "tan_cot": {"vid": "CaK1eNKF9nY", "off": 90.0, "who": HT, "rights": "broadcast", "max": 20.5,
+    "tan_cot": {"vf": "crop=1138:640:71:0,scale=1920:1080", "vid": "CaK1eNKF9nY", "off": 90.0, "who": HT, "rights": "broadcast", "max": 20.5,
                 "credit": "Bloomberg Live 공식 채널 (YouTube) · 2026.06.05 공개(현지)", "title": "Broadcom CEO on the Biggest AI Chip Bets", "date": "2026-06-05 (현지)"},
-    "tan_div": {"vid": "CaK1eNKF9nY", "off": 1030.0, "who": HT, "rights": "broadcast", "max": 20.5,
+    "tan_div": {"vf": "crop=1138:640:71:0,scale=1920:1080", "vid": "CaK1eNKF9nY", "off": 1030.0, "who": HT, "rights": "broadcast", "max": 20.5,
                 "credit": "Bloomberg Live 공식 채널 (YouTube) · 2026.06.05 공개(현지)", "title": "Broadcom CEO on the Biggest AI Chip Bets", "date": "2026-06-05 (현지)"},
-    "mm_next": {"vid": "KIz7svOhq4s", "off": 195.0, "who": MM, "rights": "company", "max": 60,
+    "mm_next": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 195.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_know": {"vid": "KIz7svOhq4s", "off": 915.0, "who": MM, "rights": "company", "max": 60,
+    "mm_know": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 915.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_attach": {"vid": "KIz7svOhq4s", "off": 1015.0, "who": MM, "rights": "company", "max": 60,
+    "mm_attach": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 1015.0, "who": MM, "rights": "company", "max": 60,
                   "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
-    "mm_zero": {"vid": "KIz7svOhq4s", "off": 1188.0, "who": MM, "rights": "company", "max": 60,
+    "mm_zero": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 1188.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)", "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
     "gar_trn": {"vid": "Q4zmoZfJdEs", "off": 1715.0, "who": MG, "rights": "company", "max": 60,
                 "credit": "Amazon Web Services 공식 채널 (YouTube, re:Invent 2026 CEO 키노트) · 2026.12.02 공개(현지)", "title": "AWS re:Invent 2026 - CEO Keynote with Matt Garman", "date": "2026-12-01 키노트 (현지)"},
-    "mm_books": {"vid": "8Lz9unzEW4g", "off": 25.0, "who": MM, "rights": "broadcast", "max": 20.5,
+    "mm_books": {"vf": "crop=871:490:200:0,scale=1920:1080", "vid": "8Lz9unzEW4g", "off": 25.0, "who": MM, "rights": "broadcast", "max": 20.5,
                  "credit": "CNBC Television 공식 채널 (YouTube, Mad Money) · 2025.12.10 공개(현지) — 1년 전 발언", "title": "'Those orders are in the books,' says Marvell CEO on lost business speculation", "date": "2025-12-10 (현지)"},
 }
 _W = {}
@@ -95,13 +95,15 @@ def jclip(key, src, subs):
     out = FD / f"{key}.mp4"
     if not out.exists():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{pa:.2f}", "-i", str(SRC / f"{src}.mp4"), "-t", f"{pb - pa:.2f}",
-                        "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2",
+                        "-vf", S_.get("vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2"),
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", str(out)], check=True)
     sub = [{"t": round(s - a, 2), "en": en, "ko": ko} for (s, _), (en, ko) in zip(spans, subs)]
     return {"src": key, "lang": "en", "cuts": [{"find": u["en"], "ko": u["ko"]} for u in sub]}, \
         [{"key": sub[0]["en"], "start": round(a - pa, 2), "end": round(b - pa, 2), "score": 1, "subs": sub}]
 
 
+DIFFERS = {17: "#4 는 두 회사 같은 항목을 맞대는 표(compare), 여기는 아마존이 직접 밝힌 숫자 한 줄을 원문 그대로 — 비교 대상이 아니라 1차 출처의 문장 자체가 근거라서",
+           23: "#4 는 두 회사 비교 표, 여기는 한 회사 세 분기의 같은 단위 흐름이라 막대"}
 DOCS = {
     "src_mrvl_goog": ("https://investor.marvell.com/sec-filings/all-sec-filings/content/0001193125-26-356217/d412696d8k.htm",
                       "마벨 8-K 공시 (2026.08.19, 회사 IR 게시본) — 구글과의 맞춤 칩 계약·워런트 원문 일부 · 인용"),
@@ -178,7 +180,7 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_mrvl_goog", "star
      "label": "원문: 마벨 8-K 공시 (2026.08.19 제출, 회사 IR 게시본) — 7월 29일 구글과 상업 계약, 워런트 58,970,907주·행사가 206.58달러, 5억 달러마다 1/240 확정",
      "focus": [{"beat": 0, "box": [546, 336, 828, 74], "delay": 4.0, "label": "7월 29일 — 구글과 맞춤 칩 계약"},
                {"beat": 1, "box": [546, 376, 828, 36], "delay": 0.4, "label": "TPU 생태계에 붙는 칩"},
-               {"beat": 2, "box": [546, 476, 828, 82], "delay": 0.4, "label": "5억 달러마다 240번으로 나눠 확정"}],
+               {"beat": 2, "box": [546, 476, 828, 82], "delay": 0.4, "label": "약 5,900만 주 · 5억 달러마다 240분의 1 · 최대 1,200억 달러"}],
      "beats": [
          {"say": "그런데 그 인터뷰 뒤 두 달이 채 안 된 7월 29일, 구글의 맞춤 칩 파트너에 이름이 하나 더 올라옵니다. 마벨입니다. 마벨이 8월에 낸 공시에는 구글과 맞춤 반도체 개발 계약을 맺은 사실이 적혀 있습니다."},
          {"say": "무엇을 만드나. TPU 생태계에 붙는 칩들이라고 적혀 있습니다. 추론 가속기, 저장장치 컨트롤러, 네트워크 카드, 메모리 연결 칩 같은 것들입니다. TPU 본체가 아니라, 그 옆에 붙는 칩입니다."},
@@ -214,7 +216,7 @@ add({"type": "motionboard", "title": "이 영상의 질문",
                  ["manual/09-market-daily.md#5-00"], [("kinetic", "큰 글자 연출은 쓰지 않음 (11-27 사용자)")])}, 0)
 
 # ───────────── 승 1 — ASIC 은 누가 무엇을 만드나 ─────────────
-add({"type": "chapter", "num": "1", "title": "ASIC 은 누가 무엇을 만드나", "icon": "layers", "look": "photo", "bg": "photo", "bg_src": "src_mrvl_ip",
+add({"type": "chapter", "num": "1", "title": "ASIC 은 누가 무엇을 만드나", "icon": "layers", "look": "photo", "bg": "photo", "bg_src": "m_know",
      "beats": [{"say": "먼저, 맞춤 칩 ASIC 은 실제로 누가 무엇을 만드는지부터 보겠습니다."}]}, 1)
 
 add({"type": "motionboard", "title": "식당으로 보면 — 메뉴, 주방, 공장",
@@ -262,7 +264,7 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_mrvl_ip", "start"
                  ["manual/09-market-daily.md#5-00"], ZOOM_OVER)}, 1)
 
 # ───────────── 승 2 — 구글 TPU ─────────────
-add({"type": "chapter", "num": "2", "title": "구글 TPU — 본체와 주변을 나눠 맡기다", "icon": "cpu", "look": "photo", "bg": "photo", "bg_src": "src_mrvl_goog",
+add({"type": "chapter", "num": "2", "title": "구글 TPU — 본체와 주변을 나눠 맡기다", "icon": "cpu", "look": "photo", "bg": "photo", "bg_src": "t_div",
      "beats": [{"say": "그럼 구글은 TPU 를 실제로 어떻게 나눠 맡기고 있는지 보겠습니다."}]}, 2)
 
 add({"type": "motionboard", "title": "구글 TPU — 누가 무엇을",
@@ -275,7 +277,7 @@ add({"type": "motionboard", "title": "구글 TPU — 누가 무엇을",
          "a1": {"kind": "arrow", "from": "g", "to": "b"},
          "a2": {"kind": "arrow", "from": "g", "to": "m"},
          "a3": {"kind": "arrow", "from": "g", "to": "k"},
-         "t": {"kind": "text", "x": 960, "y": 820, "text": "앤트로픽: 2027년부터 브로드컴을 통해 약 3.5GW 의 TPU", "size": 40, "color": "navy"}},
+         "t": {"kind": "text", "x": 960, "y": 820, "text": "앤트로픽: 2027년부터 브로드컴을 통해 약 3.5GW 의 TPU", "size": 40}},
      "beats": [
          {"say": "올해 4월, 브로드컴은 공시를 하나 냈습니다. 구글의 미래 TPU 세대를 개발하고 공급하는 장기계약, 그리고 구글의 차세대 AI 서버 랙에 들어갈 네트워크 장비 같은 부품을 2031년까지 공급하는 계약입니다. 본체는 여전히 브로드컴입니다.", "do": ["g", "a1", "b"], "at": {"b": "2031년"}},
          {"say": "같은 공시에는 앤트로픽이 2027년부터 브로드컴을 통해 약 3.5기가와트어치 TPU 를 쓴다는 내용도 있습니다. 대형 원자력 발전소 세 기 남짓의 전기를 먹는 규모입니다.", "do": ["t"], "at": {"t": "3.5기가와트"}},
@@ -304,7 +306,7 @@ add({"type": "bite", "insight": True, "who": HT, "role": HT_ROLE,
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 2, cut)
 
 # ───────────── 승 3 — 아마존 트레이니엄 ─────────────
-add({"type": "chapter", "num": "3", "title": "아마존 트레이니엄 — 직접 만드는 쪽", "icon": "server", "look": "photo", "bg": "photo", "bg_src": "src_aws_trn4",
+add({"type": "chapter", "num": "3", "title": "아마존 트레이니엄 — 직접 만드는 쪽", "icon": "server", "look": "photo", "bg": "photo", "bg_src": "g_trn",
      "beats": [{"say": "아마존은 구글과 조금 다른 길을 걷고 있습니다."}]}, 3)
 
 clip, cut = jclip("g_trn", "gar_trn", [
@@ -322,7 +324,7 @@ add({"type": "bite", "insight": True, "who": MG, "role": MG_ROLE,
 
 add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_trn4", "start": 0},
      "label": "원문: 아마존 'Trainium3SR' 발표 (2026.12.01) — 트레이니엄4는 트레이니엄3 대비 연산 10배·메모리 대역폭 5배·메모리 용량 2배, 2027년 하반기 · 설계: 아마존 자회사 안나푸르나 랩스",
-     "focus": [{"beat": 0, "box": box("src_aws_trn4", 0, [700, 360, 600, 60]), "delay": 3.0, "label": "트레이니엄4 — 연산 10배 (회사 목표)"}],
+     "focus": [{"beat": 0, "box": [570, 372, 800, 40], "delay": 3.0, "label": "2015년 인수 안나푸르나 설계 · 트레이니엄4 연산 10배 · 대역폭 5배 · 2027년 하반기 (회사 목표)"}],
      "beats": [
          {"say": "트레이니엄은 아마존이 2015년에 산 이스라엘 칩 회사, 안나푸르나 랩스가 설계합니다. 이번에 아마존은 다음 세대 트레이니엄4 가 지금 세대보다 연산은 10배, 메모리 대역폭은 5배가 된다는 목표를 내놨습니다. 2027년 하반기 목표입니다."},
          {"say": "눈여겨볼 건 숫자 순서입니다. 연산을 10배로 늘리려면 메모리와 연결도 함께 늘어야 합니다. 칩 하나의 성능보다 그 주변이 따라오느냐가 관건이라는 뜻입니다. 이 이야기는 2편에서 자세히 하겠습니다."}],
@@ -330,7 +332,7 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_trn4", "start
 
 add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_rate", "start": 0},
      "label": "원문: 아마존 'Trainium3SR' 발표 (2026.12.01) — 트레이니엄·그래비톤·나이트로를 합친 자체 칩 사업 '2026년 2분기 연 250억 달러 매출 속도 돌파', 3분기 세 자릿수 성장 · 트레이니엄만 따로는 공개 안 함",
-     "focus": [{"beat": 0, "box": box("src_aws_rate", 0, [980, 360, 300, 60]), "delay": 3.0, "label": "자체 칩 — 연 250억 달러 속도 (2분기)"}],
+     "focus": [{"beat": 0, "box": [546, 335, 826, 106], "delay": 3.0, "label": "자체 칩 — 연 250억 달러 속도 (2분기)"}],
      "beats": [
          {"say": "크기도 작지 않습니다. 아마존은 트레이니엄과 서버용 칩 그래비톤, 네트워크 칩 나이트로를 합친 자체 칩 사업이 올해 2분기에 연 250억 달러 매출 속도를 넘었다고 밝혔습니다."},
          {"say": "트레이니엄만 따로 떼어 공개하진 않았지만, 단순 비교로 마벨 회사 전체의 1년 매출보다 큰 칩 사업을, 고객인 아마존이 직접 굴리고 있는 셈입니다."}],
@@ -348,12 +350,12 @@ add({"type": "bite", "insight": True, "who": MM, "role": MM_ROLE,
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 3, cut)
 
 add({"type": "zoomshot", "insight": True, "clip": {"src": "src_tf_sell", "start": 0},
-     "label": "원문: 트렌드포스 (2026.11.30) — 블룸버그(11.29) 인용: 아마존이 자체 AI 칩을 외부 고객에게 직접 팔 준비, 완제품 시스템 첫 출하 2027년 말 예상 · 보도이며 아마존 공식 발표 아님",
-     "focus": [{"beat": 0, "box": box("src_tf_sell", 0, [780, 360, 300, 60]), "delay": 3.0, "label": "외부 고객에게 직접 판매 준비 (보도)"},
-               {"beat": 1, "box": box("src_tf_sell", 1, [730, 470, 140, 60]), "delay": 0.4, "label": "첫 출하 2027년 말 (보도)"}],
+     "label": "원문: 트렌드포스 (2026.11.30) — 블룸버그(11.29) 인용: 외부 고객 직접 판매 준비, 완제품 시스템 첫 출하 2027년 말 예상 · 재시 CEO 3분기 콜(10.29) '2027년 후반부터 AWS 밖에서도' — SBS Biz 2026.10.30 보도 인용(영어 원문 녹취 미확인)",
+     "focus": [{"beat": 0, "box": [368, 376, 744, 56], "delay": 3.0, "label": "10월 29일 재시 CEO · 11월 29일 블룸버그 — 외부 고객에게 직접 판매"},
+               {"beat": 1, "box": [368, 485, 744, 32], "delay": 0.4, "label": "완제품 첫 출하 2027년 말 (보도)"}],
      "beats": [
-         {"say": "그리고 미국 시간 11월 29일, 블룸버그 보도가 나왔습니다. 아마존이 트레이니엄을 자기 데이터센터 밖, 다른 회사에 직접 팔 준비를 하고 있다는 내용입니다."},
-         {"say": "완제품 시스템의 첫 출하는 2027년 말로 예상됩니다. 아직 아마존의 공식 발표는 아닙니다. 보도대로라면, 칩을 맡기던 고객이 칩을 파는 회사가 되려는 것입니다."}],
+         {"say": "그리고 아마존은 한 걸음 더 나갑니다. 국내 매체 보도에 따르면 앤디 재시 CEO 는 미국 시간 10월 29일 실적 발표에서, 고객 요청이 이어져 2027년 후반부터 트레이니엄을 AWS 밖에서도 쓸 수 있게 하겠다고 밝혔습니다. 11월 29일 블룸버그는 아마존이 이미 다른 회사 데이터센터에서 트레이니엄을 시험하고 있다고 전했습니다."},
+         {"say": "완제품 시스템의 첫 출하는 2027년 말로 예상된다는 보도입니다. 칩을 맡기던 고객이, 칩을 파는 회사가 되려는 것입니다."}],
      "decide": D("point", "zoomshot", "고리 3의 끝 — 고객이 판매자가 되는 신호를 보도 원문으로 (보도임을 라벨·말로)", "'셰프가 식당 체인을 차린다'는 변화",
                  ["manual/09-market-daily.md#3-5"], ZOOM_OVER)}, 3)
 
@@ -370,7 +372,7 @@ add({"type": "motionboard", "title": "중간 점검 — 지금까지",
      "decide": D("explain", "motionboard", "승 중간 점검 한 줄 — 고리 셋이 지난 뒤 판의 기울기", "두 회사의 자리(크기 vs 넓이)를 잡는다", ["manual/09-market-daily.md#5-00"])}, 3)
 
 # ───────────── 승 4 — 마벨의 답 ─────────────
-add({"type": "chapter", "num": "4", "title": "마벨의 답 — 칩 옆, 그리고 빛", "icon": "cable", "look": "photo", "bg": "photo", "bg_src": "src_mrvl_lite",
+add({"type": "chapter", "num": "4", "title": "마벨의 답 — 칩 옆, 그리고 빛", "icon": "cable", "look": "photo", "bg": "photo", "bg_src": "m_attach",
      "beats": [{"say": "그럼 본체의 크기에서 밀리는 마벨은 어디서 버티는지 보겠습니다."}]}, 4)
 
 clip, cut = jclip("m_attach", "mm_attach", [
@@ -388,7 +390,7 @@ add({"type": "bite", "insight": True, "who": MM, "role": MM_ROLE,
      "decide": D("said", "bite", "고리 4의 발언(A) — 마벨이 본체 대신 고른 자리를 본인이 정의하는 장면, TPU·트레이니엄·MTIA 를 한 문장에", "마벨의 경쟁력 = 여러 고객의 '옆자리'",
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 4, cut)
 
-add({"type": "bars", "title": "마벨 데이터센터 매출 — 분기",
+add({"type": "bars", "title": "마벨 데이터센터 매출 — 분기 (FY28 회사 전망 약 220억 달러, +80%)",
      "label": "마벨 3분기 FY27 실적 자료 (2026.12.01) — 3분기 FY26 15.18억 → 2분기 FY27 21.72억 → 3분기 FY27 26.50억 달러 · 4분기 회사 전체 매출 전망 39억, FY28 약 220억(+80%) · 맞춤 사업 FY28 '2배 넘게' (회사 전망)",
      "unit": "억 달러", "emph": 2, "skin": "dark-doc",
      "items": [{"label": "1년 전 분기", "value": 15.18, "text": "15.2억", "t": "15억"},
@@ -402,26 +404,26 @@ add({"type": "bars", "title": "마벨 데이터센터 매출 — 분기",
 
 add({"type": "zoomshot", "insight": True, "clip": {"src": "src_mrvl_lite", "start": 0},
      "label": "원문: 마벨·루멘텀 합병 발표 (2026.11.02, 8-K 첨부 99.1) — 전부 주식, 루멘텀 1주당 마벨 4.5주, 기업가치 약 1,150억 달러, 마감 2028년 상반기 예정(주주·규제 승인 필요)",
-     "focus": [{"beat": 0, "box": box("src_mrvl_lite", 1, [546, 355, 823, 126]), "delay": 3.0, "label": "루멘텀 — 약 1,150억 달러, 전부 주식"},
-               {"beat": 1, "box": box("src_mrvl_lite", 2, [790, 745, 280, 40]), "delay": 0.4, "label": "머피: 광 연결로의 근본적 구조 전환"}],
+     "focus": [{"beat": 0, "box": box("src_mrvl_lite", 1, [546, 355, 823, 126]), "delay": 3.0, "label": "루멘텀 — 약 1,150억 달러, 전부 주식 · 마감 2028년 상반기 예정"},
+               {"beat": 1, "box": [546, 745, 826, 60], "delay": 0.4, "label": "머피: 광 연결로의 근본적 구조 전환"}],
      "beats": [
          {"say": "그리고 11월 2일, 마벨은 훨씬 큰 베팅을 했습니다. 광통신 부품 회사 루멘텀을 약 1,150억 달러에 사기로 했습니다. 현금이 아니라 전부 주식으로, 마감은 2028년 상반기 예정입니다."},
          {"say": "머피의 표현으로는, AI 인프라가 빛으로 잇는 쪽으로 근본적인 구조 전환을 겪고 있습니다. 칩 본체 대신, 칩과 칩 사이를 잇는 빛에 회사를 건 셈입니다. 왜 빛인가는 2편의 주제입니다."}],
      "decide": D("point", "zoomshot", "고리 4의 끝 — 말(붙는 칩·연결)과 행동(1,150억 인수)이 맞는지 원문으로", "마벨이 '사이'에 회사를 걸었다는 것", ["manual/09-market-daily.md#5-00"], ZOOM_OVER)}, 4)
 
 # ───────────── 전 — 뒤집기 ─────────────
-add({"type": "chapter", "num": "5", "title": "그런데 — 말과 행동", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "src_mrvl_goog2",
+add({"type": "chapter", "num": "5", "title": "그런데 — 말과 행동", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "t_cot",
      "beats": [{"say": "그런데 여기서 처음 장면으로 돌아가 보겠습니다."}]}, 5)
 
 add({"type": "motionboard", "title": "혹 탄의 말 vs 고객의 행동",
-     "label": "해석 · 혹 탄 발언(블룸버그 2026.06.05) · 브로드컴 8-K(2026.04.06) · 마벨 8-K(2026.08.19) · 아마존 발표(2026.12.01) · 블룸버그 보도(2026.11.29) · 가설 표시",
+     "label": "해석 · 혹 탄 발언(블룸버그 2026.06.05) · 브로드컴 8-K(2026.04.06) · 마벨 8-K(2026.08.19) · 아마존 발표(2026.12.01) · 재시 3분기 콜(10.29, SBS Biz 보도) · 블룸버그 보도(2026.11.29) · 가설 표시",
      "els": {
          "s": {"kind": "card", "x": 480, "y": 300, "icon": "message-circle", "label": "혹 탄의 말", "value": "고객 자체 설계는 작은 파트너와 — 우리가 더 잘 만든다", "w": 640},
-         "d": {"kind": "card", "x": 1440, "y": 300, "icon": "file-text", "label": "고객의 행동", "value": "구글: 본체는 묶고 주변은 나눔 / 아마존: 직접 설계 + 판매 준비(보도)", "w": 680},
+         "d": {"kind": "card", "x": 1440, "y": 300, "icon": "file-text", "label": "고객의 행동", "value": "구글: 본체는 묶고 주변은 나눔 / 아마존: 직접 설계 + 2027 후반 외부 판매 계획", "w": 680},
          "k": {"kind": "text", "x": 960, "y": 620, "text": "갈리는 고리: 고객이 몸통 기술을 얼마나 빨리 배우나", "size": 52, "color": "red"},
          "h": {"kind": "text", "x": 960, "y": 760, "text": "(가설 · 이 채널의 해석)", "size": 30, "color": "muted"}},
      "beats": [
-         {"say": "혹 탄은 고객의 직접 설계를 작은 파트너와의 일로 말했습니다. 하지만 고객의 행동은 그보다 큽니다. 구글은 4월에 본체를 브로드컴에 2031년까지 묶어 뒀지만, 7월에는 주변을 마벨에 최대 1,200억 달러 한도로 나눴습니다. 아마존은 아예 직접 설계하고, 보도에 따르면 이제 바깥에 팔 준비까지 하고 있습니다.", "do": ["s", "d"], "at": {"s": "혹 탄은", "d": "행동"}},
+         {"say": "혹 탄은 고객의 직접 설계를 작은 파트너와의 일로 말했습니다. 하지만 고객의 행동은 그보다 큽니다. 구글은 4월에 본체를 브로드컴에 2031년까지 묶어 뒀지만, 7월에는 주변을 마벨에 최대 1,200억 달러 한도로 나눴습니다. 아마존은 아예 직접 설계하고, 2027년 후반부터는 바깥에 팔겠다고 합니다.", "do": ["s", "d"], "at": {"s": "혹 탄은", "d": "행동"}},
          {"say": "그래서 질문은 누가 더 많이 파느냐에서, 다른 것으로 바뀝니다. 고객이 몸통 기술을 얼마나 빨리 배우느냐. 메뉴를 정하던 셰프가 배관까지 직접 깔 수 있게 되면, 본체를 대신 만들어 주는 자리부터 흔들립니다. 반대로 배관 일이 너무 어렵고 빨리 바뀌면, 시공사의 자리는 단단해집니다. 이 채널의 가설입니다.", "do": ["k", "h"], "at": {"k": "배우느냐"}}],
      "decide": D("say-vs-do", "motionboard", "전-2 ① 말과 행동 — 혹 탄의 말과 고객(구글·아마존)의 공시·발표를 나란히, 전-3 갈리는 고리 한 줄", "'누가 크냐'에서 '고객이 얼마나 빨리 배우나'로 질문이 바뀌는 순간",
                  ["manual/09-market-daily.md#5-00"], [("versus", "두 사람의 의견이 아니라 말과 행동의 대조 — versus 는 결에서 한 번")])}, 5)
@@ -504,6 +506,8 @@ OVER_FILL = {
 }
 for sc in scenes:
     dc = sc.get("decide")
+    if dc and sc["id"] in DIFFERS:
+        dc["differs"] = DIFFERS[sc["id"]]
     if dc and not dc.get("over"):
         dc["over"] = [{"id": a, "why_not": w} for a, w in OVER_FILL.get(dc["pick"], [("motionboard", "이 장면의 말에는 다른 종류가 맞지 않음")])]
 
