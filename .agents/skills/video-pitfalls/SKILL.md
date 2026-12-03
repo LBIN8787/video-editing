@@ -32,6 +32,8 @@ YTFLOW_TTS=edge YTFLOW_ONLY=<새 장면> python -m ytflow hybrid projects/<프�
 | 11 | 새 세션이 이전 편 자료를 못 찾음 (12-03) | 업로드 전 편은 main 에 없음 | 인계 글(HANDOFF)에 브랜치와 `git show origin/<브랜치>:<경로>` 를 적음 |
 | 12 | `manual-lock acquire` 가 'manual_guard.py 없음'으로 실패 (12-03) | 작업 폴더 git 설정의 `core.hooksPath` 가 절대 경로 | `git config --worktree core.hooksPath .githooks` (상대 경로) |
 | 13 | 세부 기준을 AGENTS.md 에 적음 (12-03) | 최상위 파일에 넣으면 잘 보일 거라 생각 | AGENTS.md 는 모든 작업 공통 규칙만, 기준은 manual/ |
+| 14 | 고쳤다고 한 겹침이 완성본에 그대로 (12-04 ASIC 1편 #33 더빙본) | 렌더(긴 백그라운드)가 코드 수정(gpass)보다 **먼저 시작** — 이미 읽어 들인 옛 코드로 장면을 만듦 | 렌더 중에 코드를 고치면 그 렌더는 버리고 다시 돌림(바뀐 장면만 새로 렌더됨). 업로드 전 고친 장면의 `04_assets/hb/scene_NNN/index.html` 시각이 수정 시각보다 뒤인지, 프레임으로 확인 |
+| 15 | 끝 장면 면책 줄이 카드·화면 밖으로 잘리고 답 한 줄은 아주 작음 (12-04 ASIC 1편 #35) | 흰 카드로 고정(엔진)하면서 흰 카드 쪽 글자 크기 맞춤이 없었음 — 긴 답·긴 면책 줄에서 깨짐 | 엔진 `s_outro` 흰 카드: 긴 답은 '—' 앞뒤 두 줄, 면책 줄은 작고 옅게 너비 맞춤. 렌더 뒤 `overlap_qa` 의 outro 줄 0건 |
 
 ## 업로드 전
 - `preflight --looked` — 프레임 모음을 직접 보고(겹침·잘림·화면 숫자 = 자막 숫자) 통과.

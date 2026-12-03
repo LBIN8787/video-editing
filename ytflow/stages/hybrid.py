@@ -1104,6 +1104,20 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
             else "background:#FBF8F1;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:rotate(-0.8deg)")
     D.items.append(f'<div id="{j}" style="position:absolute;left:{W / 2 - 600:.0f}px;top:360px;width:1200px;height:380px;{card}"></div>')
     D.js.append(f'tl.fromTo("#{j}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.6,ease:"power2.out"}},0.7);')
+    if not calm and not sc.get("dark"):
+        # 흰 카드(시장 끝 장면 고정): 긴 답 한 줄은 '—' 앞뒤 두 줄로, 면책 줄은 작고 옅게 카드 안에
+        # (2026-12-04 ASIC 1편: 제목이 한 줄에 눌려 작아지고, 56px 빨간 면책 줄이 카드 밖·화면 밖으로 잘림)
+        t_ = sc["title"]
+        head, _, tail = t_.partition(" — ")
+        if fit(FT("title"), t_, 120, 1080).size >= 64 or not tail:
+            D.text(W / 2, 470, t_, FT("title"), min(120, fit(FT("title"), t_, 120, 1080).size), D.ink, at=0.9)
+        else:
+            D.text(W / 2, 440, head, FT("title"), min(84, fit(FT("title"), head, 84, 1080).size), D.ink, at=0.9)
+            D.text(W / 2, 525, tail, FT("title"), min(52, fit(FT("title"), tail, 52, 1080).size), D.ink, at=1.1)
+        D.rough("line", [W / 2 - 300, 590, W / 2 + 300, 595], D.red, 5, at=1.4, dur=0.5)
+        sub = sc.get("sub", "")
+        D.text(W / 2, 660, sub, FT("note"), min(32, fit(FT("note"), sub, 32, 1080).size), "#6B6F76", at=1.8)
+        return
     D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), "#F2EFE8" if sc.get("dark") else D.ink, at=0.9)
     if sc.get("dark"):   # 답 한 줄이 가장 크게 — 면책 줄은 작고 옅게 (2026-11-30 Fable: 빨간 면책 줄이 답보다 큼)
         D.text(W / 2, 640, sc.get("sub", ""), FT("note"), 30, "#A9AEB6", at=1.8)

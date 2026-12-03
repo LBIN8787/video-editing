@@ -1,6 +1,6 @@
 # 체크리스트 — 20261203-market-deep-asic-makers
 
-매뉴얼 v180 · 2026-12-03T22:06:46 · **MUST 실패 2개**
+매뉴얼 v180 · 2026-12-03T22:07:14 · **MUST 실패 1개**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@
 | G5 | SHOULD | 핵심 단어 띄우기에 문장을 쓰지 않음 — 자막과 같은 내용을 위에 반복하지 않음 (v3) | ✅ | [] |
 | G5 | SHOULD | 그래픽 팩이 브랜드에 맞는 스타일 등록부 안 (styles/recipes) | ✅ | paper-sketch / 등록부 ['blueprint', 'clean-flat', 'clean-white', 'corkboard', 'crum |
 | G5 | SHOULD | style-pick 기록 (상황에 맞춘 스타일 선택) | ⚠️ | python -m ytflow style-pick <프로젝트> |
-| G5 | MUST | 연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9) | ❌ | ["장면 10: 같은 상황 'explain' 인데 장면 2 은 'motionboard', 여기는 'cutaway3d' — differs 에 이유 |
+| G5 | MUST | 연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9) | ✅ | python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md |
 | G5 | SHOULD | edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움) | ⚠️ | python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md |
 | G6 | MUST | final.mp4 | ✅ |  |
 | G6 | MUST | 레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why) | ✅ | {} |
