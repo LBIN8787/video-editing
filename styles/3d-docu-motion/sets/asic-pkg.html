@@ -77,7 +77,7 @@ function segOf(t){let id='pkg';for(const [k,a] of SEG)if(t>=a)id=k;return id;}
 const DIE={w:.78,d:.88,y0:.16,h:.10}, HB={w:.26,d:.34,x:.60,z:[-.42,0,.42]};
 const ATT=[{x:-1.45,z:1.95,n:'네트워크 카드 칩'},{x:1.25,z:1.95,n:'칩끼리 잇는 연결 칩'},{x:-1.45,z:-1.95,n:'메모리 확장 칩'},{x:1.25,z:-1.95,n:'보안·관리 보조 칩'}];
 const OPT={x:2.55,z:0};
-function explodeAmt(t){return smooth(21.7,23.0,t)*(1-smooth(25.6,26.4,t));}
+function explodeAmt(t){return t>=26.5?0:smooth(21.7,23.0,t);} // 분해 뒤 장면 끝까지 유지 (다음 attach 샷은 컷)
 function off(t){const e=explodeAmt(t);return {top:.95*e,mid:.50*e,sub:.14*e};}
 function scene(t){
  const o=off(t);
@@ -130,7 +130,7 @@ function lights(t){
  const body=smooth(8.6,9.2,t)*(1-smooth(12.3,12.7,t));
  const ser=Math.max(body,smooth(12.6,13.0,t)*(1-smooth(16.8,17.2,t)));
  const hbm=Math.max(body,smooth(17.1,17.5,t)*(1-smooth(21.3,21.7,t)));
- const pkg=Math.max(body,smooth(21.6,22.1,t)*(1-smooth(26.2,26.6,t)));
+ const pkg=Math.max(body,t<26.5?smooth(21.6,22.1,t):0);
  for(const s of [-1,1]){glowBox(0,top,s*(DIE.d/2-.035),DIE.w-.08,.004,.05,'6fe0e8',ser*1.4);glowBox(s*(DIE.w/2-.03),top,0,.04,.004,DIE.d-.12,'6fe0e8',hbm*1.2);}
  for(const s of [-1,1])for(const z of HB.z)glowBox(s*HB.x,.286+yt,z,HB.w-.01,.004,HB.d-.01,'6fe0e8',hbm*.45);
  if(pkg>.01){glowBox(0,.161+ym,0,1.72,.003,1.30,'6fe0e8',pkg*.16);glowBox(0,.134+ys,0,2.26,.003,2.26,'6fe0e8',pkg*.10);}
@@ -224,14 +224,14 @@ function overlay(t,vp){
   stroke(ctx,[75,51],[96,51],ink,1.2);label(ctx,r[1],104,59,21,ink,regular,700);ctx.restore();}
  if(CHROME==='full'){stroke(ctx,[35,602],[102,602],ink,2);label(ctx,r[2],35,648,38,themes.white,regular,700);label(ctx,'개념 재현 · 구조와 비례 단순화',37,684,21,'#afbdc4',regular,600);}
  const ot=off(t),yt=ot.top,ym=ot.mid,ys=ot.sub,top=DIE.y0+DIE.h+yt;
- const q=(a,b)=>smooth(a,a+.3,t)*(1-smooth(b-.25,b,t));
+ const q=(a,b)=>smooth(a,a+.3,t)*(1-smooth(b-.012,b,t)); // 샷 끝(b-0.02)에 멈춰도 이름표 유지 — 말이 길면 세트 시각이 끝에서 멈춤
  if(t<4.5){callout(vp,[0,top,0],'칩 본체',themes.white,1,-60,q(1.0,4.5));callout(vp,[-HB.x,.28+yt,-.42],'HBM',themes.white,-1,-70,q(1.6,4.5));callout(vp,[.9,.13,1.0],'패키지 기판',themes.white,1,40,q(2.2,4.5));}
  if(t>=4.5&&t<8.5){callout(vp,[.1,top,-.1],'계산 회로 — 고객이 설계',themes.gold,1,-80,q(4.9,8.5));legend([['금색 = 고객(구글·아마존)이 정하는 부분',themes.gold]]);}
  if(t>=8.5&&t<12.5){callout(vp,[.2,top,DIE.d/2-.03],'고속 회로 SerDes',themes.blue,1,40,q(8.9,12.5));callout(vp,[-HB.x,.29+yt,0],'맞춤 HBM 연결',themes.blue,-1,-60,q(9.5,12.5));callout(vp,[.8,.16,.55],'패키징',themes.blue,1,-30,q(10.1,12.5));
   legend([['금색 = 고객이 정하는 부분',themes.gold],['청록 = 설계 파트너의 몸통 기술',themes.blue]]);}
  if(t>=12.5&&t<17){callout(vp,[.05,top,DIE.d/2-.03],'SerDes — 칩 가장자리의 고속 회로',themes.blue,-1,-70,q(13.4,17));callout(vp,[-.1,.05,1.3],'칩 밖으로 나가는 신호',themes.blue,1,20,q(14.2,17));}
  if(t>=17&&t<21.5){callout(vp,[-HB.x,.28+yt,0],'HBM — D램을 층층이 쌓은 메모리',themes.white,-1,-80,q(18.0,21.5));callout(vp,[-DIE.w/2-.06,.165+ym,.42],'칩 ↔ 메모리 데이터',themes.gold,1,-20,q(18.8,21.5));}
- if(t>=21.5&&t<26.5){const e=explodeAmt(t);callout(vp,[.25,top,0],'계산 칩 + HBM',themes.white,1,-40,q(22.6,26.2)*e);callout(vp,[.75,.16+ym,.5],'인터포저 — 칩과 메모리를 잇는 판',themes.blue,1,0,q(23.2,26.2)*e);callout(vp,[1.05,.13+ys,1.05],'패키지 기판',themes.white,1,30,q(23.8,26.2)*e);}
+ if(t>=21.5&&t<26.5){const e=explodeAmt(t);callout(vp,[.25,top,0],'계산 칩 + HBM',themes.white,1,-40,q(22.6,26.5)*e);callout(vp,[.75,.16+ym,.5],'인터포저 — 칩과 메모리를 잇는 판',themes.blue,1,0,q(23.2,26.5)*e);callout(vp,[1.05,.13+ys,1.05],'패키지 기판',themes.white,1,30,q(23.8,26.5)*e);}
  if(t>=26.5&&t<31.5){ATT.forEach((a,i)=>callout(vp,[a.x,.12,a.z],a.n,themes.blue,a.x<0?-1:1,a.z>0?20:-50,q(27.0+i*.55,31.5)));callout(vp,[0,.26,0],'칩 본체',themes.white,1,-70,q(26.7,31.5));}
  if(t>=31.5){callout(vp,[OPT.x-.05,.14,0],'광 부품 — 전기 신호를 빛으로',themes.blue,-1,-80,q(32.1,36.5));callout(vp,[3.3,.16,.05],'광섬유',themes.blue,1,-40,q(32.7,36.5));
   legend([['금색 = 전기 신호',themes.gold],['청록 = 빛',themes.blue]]);}
