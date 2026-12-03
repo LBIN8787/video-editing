@@ -1,7 +1,7 @@
 {
  "project": "20261203-market-deep-asic-makers",
- "manual_version": "177",
- "checked": "2026-12-03T13:39:49",
+ "manual_version": "180",
+ "checked": "2026-12-03T22:06:46",
  "pass": false,
  "rows": [
   {
@@ -15,7 +15,7 @@
    "gate": "G0",
    "level": "SHOULD",
    "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
-   "ok": false,
+   "ok": true,
    "detail": "manual/graph.json"
   },
   {
@@ -177,7 +177,7 @@
    "level": "MUST",
    "item": "쉬운 대본: 숫자엔 비교 기준, 낯선 개념엔 비유, 과거 사례, 어려운 말 풀이가 있다",
    "ok": true,
-   "detail": "{'compare_to': 4, 'analogies': 3, 'past_cases': 1, 'glossary': 10}"
+   "detail": "{'compare_to': 4, 'analogies': 6, 'past_cases': 1, 'glossary': 14}"
   },
   {
    "gate": "G4",
@@ -387,14 +387,14 @@
    "level": "MUST",
    "item": "v36: 대본에 인사이트 장면 (\"insight\": true — 화면에 '의견' 표시, 사실과 구분) (09 §3-4)",
    "ok": true,
-   "detail": "16개"
+   "detail": "19개"
   },
   {
    "gate": "G4",
    "level": "참고",
    "item": "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)",
    "ok": true,
-   "detail": "장면 16 · 팩트시트 4줄 · 국내 ✓ 해외 ✓"
+   "detail": "장면 19 · 팩트시트 4줄 · 국내 ✓ 해외 ✓"
   },
   {
    "gate": "G4",
@@ -450,7 +450,7 @@
    "level": "참고",
    "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
    "ok": true,
-   "detail": "17.2분"
+   "detail": "19.5분"
   },
   {
    "gate": "G5",
@@ -484,8 +484,8 @@
    "gate": "G5",
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
-   "ok": false,
-   "detail": "15/26"
+   "ok": true,
+   "detail": "18/29"
   },
   {
    "gate": "G5",
@@ -527,7 +527,7 @@
    "level": "참고",
    "item": "반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나",
    "ok": true,
-   "detail": "62%"
+   "detail": "56%"
   },
   {
    "gate": "G5",
@@ -541,7 +541,7 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 985초"
+   "detail": "최장 1124초"
   },
   {
    "gate": "G5",
@@ -555,14 +555,14 @@
    "level": "SHOULD",
    "item": "스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1)",
    "ok": true,
-   "detail": "6종 ['data-report', 'explain-stage', 'hybrid-causal', 'paper-column', 'screen-zoom', 'source-cut']"
+   "detail": "7종 ['?cutaway3d', 'data-report', 'explain-stage', 'hybrid-causal', 'paper-column', 'screen-zoom', 'source-cut']"
   },
   {
    "gate": "G5",
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "source-cut 0.32 · 겹침 0 · 최장 연속 3"
+   "detail": "source-cut 0.28 · 겹침 0 · 최장 연속 3"
   },
   {
    "gate": "G5",
@@ -596,8 +596,8 @@
    "gate": "G5",
    "level": "MUST",
    "item": "연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9)",
-   "ok": true,
-   "detail": "python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md"
+   "ok": false,
+   "detail": "[\"장면 10: 같은 상황 'explain' 인데 장면 2 은 'motionboard', 여기는 'cutaway3d' — differs 에 이유\", \"장면 24: 같은 상황 'explain' 인데 장면 2 은 'motionboard', 여기는 'cutaway3d' — differs 에 이유\", \"장면 27: 같은 상황 'explain' 인데 장면 2 은 'motionboard', 여기는 'cutaway3d' — differs 에 이유\"]"
   },
   {
    "gate": "G5",
@@ -646,7 +646,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 0.99, 'p95_abs_offset': 0.09, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.033}"
+   "detail": "{'within_0_5s': 0.991, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.1}"
   },
   {
    "gate": "G6",
@@ -660,7 +660,7 @@
    "level": "참고",
    "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": false,
-   "detail": "변화 12.7/분 · 정지 0.54"
+   "detail": "변화 12.1/분 · 정지 0.54"
   },
   {
    "gate": "G6",
