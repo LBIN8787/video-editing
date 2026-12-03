@@ -33,7 +33,7 @@
 > 화면 주석: 마벨 회계연도 2028 = 2027년 2월 ~ 2028년 1월
 
 [6 checklist 증거] 둘째, 공급 부족이 이익률로 남아 있는가. 마벨의 3분기 매출총이익률은 58.4%였고, 재무책임자 댄 더른은 내년 회계연도를 59~60%로 잡으며 이렇게 말했습니다.
-[7 bite 댄 더른] 한 분기 전 말씀드린 58% 수준보다 높은 숫자입니다.  (…above the 58% level we indicated a quarter ago.)
+[7 bite 댄 더른] 내년 회계연도 비GAAP 매출총이익률은 이번 4분기 전망과 같은 59~60% 범위로 봅니다. 한 분기 전 말씀드린 58% 수준보다 높습니다.  (we now expect our fiscal 2028 non-GAAP gross margin to be in the same 59 to 60% range as our fiscal fourth quarter guidance for 2027, and above the 58% level we indicated a quarter ago.)
 [8 bite 증거] 공급이 풀려 전망이 오른 것이냐는 RBC 분석가 스리니 파주리의 질문에, 머피의 답입니다.
 [8 bite 맷 머피] 아니요, 생산능력 면에서는 여전히 매우 빠듯합니다. 근본적으로 풀린 것은 아직 보지 못했습니다. 수요는 여전히 아주, 아주 강합니다.  (No, it's still very tight from a capacity standpoint. We haven't seen really any fundamental relief there per se. … the demand environment remains very, very strong.)
 
@@ -54,7 +54,7 @@
 [13 chapter 마디] 이 숫자들이 뜻하는 첫 번째는, 연결이 GPU 보다 빨리 자라기 시작했다는 것입니다.
 
 [14 bars 증거] 마벨의 데이터센터 매출은 1년 전보다 2분기 46%, 3분기 75% 늘었고, 다음 분기에는 두 배를 넘길 것으로 봤습니다. 그 가운데 가장 큰 덩어리, 랙과 랙 사이를 빛으로 잇는 사업을 머피는 이렇게 설명했습니다.
-[15 bite 맷 머피] 스케일아웃 연결은 여전히 우리의 가장 큰 사업이고, 믿기 어려울 만큼 빠른 속도로 계속 크고 있습니다. 1.6테라 제품은 대량 생산에 들어가 크게 늘고 있습니다.  (Scale-out interconnect remains our largest business, and it is continuing to grow at an incredibly strong pace. … our 1.6T business is in high-volume production and is ramping significantly…)
+[15 bite 맷 머피] 1.6테라 제품은 대량 생산에 들어가 크게 늘고 있습니다. … 스케일아웃 연결은 여전히 우리의 가장 큰 사업이고, 믿기 어려울 만큼 빠른 속도로 계속 크고 있습니다.  (…our 1.6T business is in high-volume production and is ramping significantly. … Scale-out interconnect remains our largest business and it is continuing to grow at an incredibly strong pace…)
 [16 bite 증거] 그리고 데이터센터와 데이터센터를 잇는 세 번째 층에 대해서는 이렇게 말했습니다.
 [16 bite 맷 머피] 스케일어크로스 매출은 벌써 연 10억 달러 속도에 다가가고 있습니다. 이전에 말씀드린 내년 회계연도보다 훨씬 이릅니다.  (…our scale-across revenue is already approaching a $1 billion annual run rate… well ahead of the fiscal 2028 timing…)
 [17 motionboard 증거] 다른 칸도 같은 방향입니다. 광섬유 회사 코닝은 10월 실적 발표에서 생성형 AI 관련 매출이 1년 새 두 배가 넘었다며, 그 증가가 GPU 출하 증가보다 빨랐다고 적었습니다.
@@ -97,7 +97,7 @@
 [27 chapter 마디] 마지막 의미가 가장 중요합니다. 연결 전체는 커지는데, 그 돈이 몇 곳의 고객에게 몰려 있습니다.
 
 [28 bite 증거] 중국 수출 규제의 영향을 묻는 레이먼드제임스 분석가 시미언 레오폴드의 질문에, 머피는 광모듈이 어디로 가는지부터 짚었습니다.
-[28 bite 맷 머피] 출하되는 광모듈의 85%에서 90% 정도가 미국 4대 하이퍼스케일러로 갑니다.  (…somewhere between 85% and 90% of the transceivers and modules that are shipped are going into the Big 4 US hyperscalers…)
+[28 bite 맷 머피] 출하되는 광모듈의 85%에서 90% 정도가 미국 4대 하이퍼스케일러로, 또는 미국 안으로 갑니다. 네오클라우드로 가는 것이 아닙니다.  (somewhere between 85 and 90% of the transceivers and modules that are shipped are going into the big four US hyperscalers or they're going into the US, they're not going into the neo clouds.)
 [29 motionboard 증거] 크리도는 한 고객이 매출의 약 절반, 데이터센터와 데이터센터를 잇는 시에나는 두 고객이 매출의 41.7%였습니다. 이 업종의 매출은 대형 클라우드 몇 곳이 내년에 얼마를 쓰기로 하느냐로 정해집니다.
 
 [30 bite 증거] 그 고객들의 투자가 언제까지 늘지는, 처음에 들은 라이츠의 질문에 대한 머피의 답에 있습니다. 마벨의 장기 전망은 고객의 설비투자 증가율을
