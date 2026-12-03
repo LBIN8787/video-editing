@@ -10,7 +10,7 @@ description: 아카이브 다큐 편집 스타일(자료 사진·영상 전체 �
   - `kb`: `clip{src,start}`, `move`(in/out/left/right/up), `stamp`("1918 · 프랑스 서부전선" — 사진 원래 설명의 날짜·장소 그대로), `label`(출처)
   - `card_type`: `lines[]`(줄마다 타자기), `by`(인용 출처)
 - **리듬 (기본):** kb 2~3장면 → card_type 1장면. kb 한 장면이 길면 `move` 를 바꾼 kb 로 나눕니다.
-- **자료:** `python -m ytflow archive search "<영문>"` → `archive.still_to_clip()` 로 16:9 영상. credit·url 필수 (CC BY·CC0·퍼블릭 도메인만).
+- **자료:** `python -m ytflow archive search "<영문>"` → `archive.still_to_clip()` 로 16:9 영상. credit·url 필수 (CC BY·CC BY-SA·CC0·퍼블릭 도메인).
 - **만들기:** `edit.yaml` 의 `skin: dark-doc` → `python -m ytflow hybrid <프로젝트>` → `python -m ytflow check <프로젝트>`.
 - **시험작:** `projects/20261107-style-archive` (`styles/demos/archive.json`).
 - **혼자 쓰지 않기:** 다른 스타일 장면과 섞어 씁니다 (`manual/05-style-matching.md` §0-1).

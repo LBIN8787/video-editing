@@ -29,7 +29,8 @@ HYPE = ["충격", "소름", "경악", "역대급", "미쳤다", "이거면 끝"]
 UNFINISHED = ["재확인 필요", "TODO", "TBD", "확인 필요]", "XXX"]
 REF_NAMES = ["미주일기", "식스시그마", "머니크루", "AI비즈PT", "로제타"]
 ISSUE_BANNED = ["범인은", "충들", "틀딱", "한남", "김치녀", "짱깨", "쪽바리", "빨갱이", "토착왜구", "매국노"]   # 단정·집단 비하 (manual/08 §6)
-BAD_LICENSE = ["CC BY-SA", "CC-BY-SA", "BY-NC", "BY-ND", "CC BY-NC", "CC BY-ND", "All rights reserved"]
+# CC BY-SA 는 허용 (2026-12-03 사용자: "사진 출처는 CC BY-SA·보도자료 사진까지 넓혀주세요") — 출처·라이선스 이름 표기 필수
+BAD_LICENSE = ["BY-NC", "BY-ND", "CC BY-NC", "CC BY-ND", "All rights reserved"]
 FOOTAGE_TYPES = {"footage", "kb", "journey", "outro"}
 
 
@@ -150,7 +151,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         drawn = not foot and any(x.get("type") in ("story", "stage") for x in spec.get("scenes", []))   # 그림판(story)만으로 그린 영상: 자료 화면 없음 (manual/04 §0-4)
         R.add("G2", "MUST", "자료 화면마다 credit·url", bool(foot and not miss) or drawn, f"{len(foot)}개, 빠짐 {miss}" + (" · 직접 그린 그림판" if drawn else ""))
         bad = [k for k, v in foot.items() if any(b.lower() in (v.get("credit", "")).lower() for b in BAD_LICENSE)]
-        R.add("G2", "MUST", "금지 라이선스(SA·NC·ND) 없음", not bad, bad)
+        R.add("G2", "MUST", "금지 라이선스(NC·ND) 없음", not bad, bad)
         srcs = {v.get("url") for v in foot.values()}
         R.add("G2", "참고", "자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐)", not longform or len(srcs) >= 3, f"{len(srcs)}종")
 

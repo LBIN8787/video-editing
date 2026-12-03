@@ -49,7 +49,7 @@
 **고정 틀 (2026-11-25, manual/09 §7-1 ⑭):** 브리핑 A = `{"layout": "brief_tab", "company": "엔비디아", "image": {"file": "04_assets/footage/raw/co_nvidia_0.jpg"}, "top": "11월 25일 (수)", "headline": "반도체 7.9% 급락, 복귀 효과 식었다", "hl": ["7.9% 급락"], "credit": "사진: … · CC BY 2.0"}` — `headline` 은 그날 장의 짧은 핵심 한 줄. 분석 A = `{"layout": "analysis_frame", "image": {...}, "person": {"name": "젠슨 황", "role": "엔비디아 CEO"}, "kicker": "젠슨 황 복귀 하루", "lines": ["돌아오자", "+9,560억 달러"], "hl": ["9,560억"], "top": "11월 24일 (화)", "credit": "…"}`.
 **유명 인물 (2026-11-20, docs/55 — 분석 편):** 사건의 당사자(CEO·창업자·투자 대가·중앙은행 수장)가 있으면 A 는 `layout: person` —
 `{"layout": "person", "image": {"file": "04_assets/footage/raw/<이름>.jpg"}, "person": {"name": "젠슨 황", "role": "엔비디아 CEO"}, "top": "날짜 · 사건", "lines": ["두 줄", "숫자 하나"], "hl": ["숫자"], "quote": "원본 발언 한 마디(선택)", "credit": "사진: 저작자 · CC BY 2.0"}`.
-얼굴은 렌더러가 찾아 화면 높이의 40~50% 로 자름(`face_h`). 제목 후보 1번은 그 이름을 앞 20자 안에. 정치인을 배경으로 붙이지 않음, 사생활 금지, 사진은 PD·CC0·CC BY 만.
+얼굴은 렌더러가 찾아 화면 높이의 40~50% 로 자름(`face_h`). 제목 후보 1번은 그 이름을 앞 20자 안에. 정치인을 배경으로 붙이지 않음, 사생활 금지, 사진은 PD·CC0·CC BY·CC BY-SA 또는 회사·기관 보도자료 사진.
 
 ### 올릴 썸네일 고르기 (2026-11-20)
 `thumbnail` 단계가 A/B/C 에 근거 점수(docs/49·55)를 매겨 `05_edit/thumbnail_pick.json` 에 남기고 `yt-publish` 가 기본으로 그것을 올림 — 규칙 `manual/09-market-daily.md` §7-1 ⑦. 사람이 정하려면 `package.thumb_pick`.
