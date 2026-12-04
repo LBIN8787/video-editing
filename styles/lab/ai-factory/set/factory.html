@@ -297,7 +297,7 @@ function frameQueue(t) {
   const n122 = Math.round(122 * io(t, 5.9, 9.2));
   counter(`${n122}GW`, '터빈을 기다리는 줄', io(t, 5.9, 6.4) * (1 - io(t, 15.2, 15.8)));
   text('한 칸 = 1GW', 1640, 296, {size: 26, color: '#93a0ad', a: io(t, 7.0, 7.6) * (1 - io(t, 15.2, 15.8))});
-  tag('터빈 공장', [-8.4, 2.0, -1.2], {a: io(t, 10.9, 11.5) * (1 - io(t, 15.2, 15.8)), dy: -50, size: 30});
+  tag('터빈 공장', [-7.2, 0.9, -0.2], {a: io(t, 10.9, 11.5) * (1 - io(t, 15.2, 15.8)), dy: -40, size: 30});
   tag('지난 분기 실제로 내보낸 것  5GW', [-5.5, 0.6, 1.55], {a: io(t, 13.4, 14.0) * (1 - io(t, 15.3, 15.9)), dy: -96, size: 34, color: '#ffd27a', lineColor: 'rgba(255,210,122,0.7)'});
   // 줄마다 'n년째' — 분기 훑기와 같이
   for (let r = 0; r < 7; r++) {
@@ -642,6 +642,7 @@ function frameWhy(t) {
   { const m = F.m[2]; m.position.y = 0.2 + out * 1.8; m.visible = out < 0.98; if (out > 0.01) fade(m, 1 - out); }
   Wy.tr.visible = t > 23.4; Wy.tr.position.y = Math.max(0, (1 - io(t, 23.6, 24.6)) * 1.5);
   F.m.forEach(m => { m.userData.lamp.material.emissiveIntensity = 0.25 + 1.6 * (1 - cut); });
+  Wy.gate.visible = t > 14.6;
   Wy.coins.forEach((c, k) => { const a = io(t, 18.6 + k * 0.12, 18.9 + k * 0.12); c.visible = a > 0.01; });
   composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
   counter('이유 셋', '전력이 돈으로 잘 풀리지 않는', io(t, 0.6, 1.2) * (1 - io(t, 4.0, 4.6)));

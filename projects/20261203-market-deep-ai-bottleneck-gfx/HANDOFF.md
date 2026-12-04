@@ -36,3 +36,4 @@
 - 시안 검수 페이지(사용자 판정 대기): https://claude.ai/artifact/F9xwqNRunMVHEEpGGpHaYN · 렌더 Drive `refs/lab/ai-factory/ours/`.
 - 렌더 재료(목소리·hb_*.mp4)는 worktree `focused-cohen-ec9ffa` 의 프로젝트 폴더에 있음 — 최종 렌더는 거기서(또는 연결해서).
 - 남은 일: 판정 → 통과면 #4(공장 짓기·칸 소개)·#10·#13·#17 을 같은 세트에 → 섞은 최종판 → 제목·썸네일 결정.
+- (12-04 저녁) 사용자 통과("네 그대로 만들어주세요") → 같은 세트로 #4·#10·#13·#17 제작, 섞은 최종판 843초 렌더(focused-cohen 작업 폴더의 재료로, 바뀐 6장면만). overlap 0 · sync-qa 통과. 결정 페이지 https://claude.ai/artifact/QRgZ6W75eassfsYLSrqXCm — D4·제목·썸네일 사용자 결정 대기. 통과 뒤: 비공개 업로드 → Drive 보관 → main 합치기(manual/feedback.yaml 은 잠금 잡고 같이).
