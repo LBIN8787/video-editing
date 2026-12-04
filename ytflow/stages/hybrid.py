@@ -26,7 +26,7 @@ from pathlib import Path
 from .. import config
 from ..project import Project
 from . import hyper, paper
-from .paper import FT, fit
+from .paper import F, FT, fit
 import numpy as np
 
 W, HH = 1920, 1080
@@ -365,7 +365,10 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     if len(bt) > 1:
         t1 = bt[1][0]
         if not sc.get("even"):   # 오른쪽 동그라미는 '주장 vs 근거'일 때만 — 같은 무게의 두 의견이면 생략
-            D.circle(W * 0.72, 520, 210, 130, at=t1 + 0.3)
+            # 동그라미는 글자 너비에 맞춤 — 고정 크기(210)면 긴 값이 동그라미 선에 잘려 보임 (2026-12-04 ASIC 2편 'SRAM 칩은 보완 — 하이브리드로')
+            _f = fit(FT("value"), R["value"], 150 if getattr(D, "calm", False) else 210, 620)
+            _f = F(FT("value"), min(_f.size, 150 if getattr(D, "calm", False) else 210))
+            D.circle(W * 0.72, 520, max(210, _f.getlength(R["value"]) / 2 + 60), max(90, _f.size * 0.75 + 30), at=t1 + 0.3)
         q = sc["beats"][1].get("question", "")
         if q:
             D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=t1 + 1.0)
@@ -435,7 +438,9 @@ def _versus_timed(D: HDoc, sc: dict, bt: list, L: dict, R: dict, rcol: str):
         if it.get("then"):
             tt = when(side + "then", tend)
             D.text(x, 640, it["then"], FT("label"), 40, D.red, at=tt)
-            D.circle(x, 500, 380, 85, at=tt - 0.1)   # 지금 말하는 쪽을 동그라미 — 두 쪽 다 같은 방식으로 (같은 무게)
+            _v = f'“{it["value"]}”' if sc.get("quotes", True) else it["value"]
+            _f = F(FT("value"), min(110, fit(FT("value"), _v, 110, 700).size))
+            D.circle(x, 500, max(200, min(_f.getlength(_v) / 2 + 50, 440)), 85, at=tt - 0.1)   # 지금 말하는 쪽을 동그라미 — 두 쪽 다 같은 방식으로 (같은 무게), 글자 너비에 맞춤
         if it.get("label"):
             D.text(x, 712, it["label"], FT("label"), 36, "#9aa0ab", at=when(side + "stake", tend + 0.3))
 
@@ -1105,6 +1110,20 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
             else "background:#FBF8F1;box-shadow:0 18px 40px rgba(0,0,0,.28);transform:rotate(-0.8deg)")
     D.items.append(f'<div id="{j}" style="position:absolute;left:{W / 2 - 600:.0f}px;top:360px;width:1200px;height:380px;{card}"></div>')
     D.js.append(f'tl.fromTo("#{j}",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.6,ease:"power2.out"}},0.7);')
+    if not calm and not sc.get("dark"):
+        # 흰 카드(시장 끝 장면 고정): 긴 답 한 줄은 '—' 앞뒤 두 줄로, 면책 줄은 작고 옅게 카드 안에
+        # (2026-12-04 ASIC 1편: 제목이 한 줄에 눌려 작아지고, 56px 빨간 면책 줄이 카드 밖·화면 밖으로 잘림)
+        t_ = sc["title"]
+        head, _, tail = t_.partition(" — ")
+        if fit(FT("title"), t_, 120, 1080).size >= 64 or not tail:
+            D.text(W / 2, 470, t_, FT("title"), min(120, fit(FT("title"), t_, 120, 1080).size), D.ink, at=0.9)
+        else:
+            D.text(W / 2, 440, head, FT("title"), min(84, fit(FT("title"), head, 84, 1080).size), D.ink, at=0.9)
+            D.text(W / 2, 525, tail, FT("title"), min(52, fit(FT("title"), tail, 52, 1080).size), D.ink, at=1.1)
+        D.rough("line", [W / 2 - 300, 590, W / 2 + 300, 595], D.red, 5, at=1.4, dur=0.5)
+        sub = sc.get("sub", "")
+        D.text(W / 2, 660, sub, FT("note"), min(32, fit(FT("note"), sub, 32, 1080).size), "#6B6F76", at=1.8)
+        return
     D.text(W / 2, 470, sc["title"], FT("title"), min(120, fit(FT("title"), sc["title"], 120, 1080).size), "#F2EFE8" if sc.get("dark") else D.ink, at=0.9)
     if sc.get("dark"):   # 답 한 줄이 가장 크게 — 면책 줄은 작고 옅게 (2026-11-30 Fable: 빨간 면책 줄이 답보다 큼)
         D.text(W / 2, 640, sc.get("sub", ""), FT("note"), 30, "#A9AEB6", at=1.8)
