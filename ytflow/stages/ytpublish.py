@@ -39,7 +39,7 @@ DEFAULTS = {
     "public_stats": True,
     "notify_subscribers": True,
     "publish_time": "10:00",        # 한국 시간. 이미 지났으면 바로 공개
-    "privacy": "public",            # 예약 시간이 지났을 때의 공개 상태 (public | unlisted | private)
+    "privacy": "private",           # 예약 시간이 지났을 때의 공개 상태 (public | unlisted | private)
     "playlists": {},                 # 종류 → 재생목록 이름 (없으면 만든다)
     "captions": True,
     "synthetic_media": False,       # '변경되거나 합성된 콘텐츠' — 실제처럼 보이는 합성이 있으면 true
