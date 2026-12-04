@@ -41,8 +41,15 @@ def open_page(pw, shot: str):
     pg.on("console", lambda m: print("[page]", m.text) if m.type in ("error", "warning") else None)
     pg.on("pageerror", lambda e: print("[pageerror]", e))
     pg.add_init_script(f"window.CFG={json.dumps({'shot': shot, 'font': '/ytflow/assets/fonts/NanumGothic-ExtraBold.ttf'})}")
-    pg.goto(f"http://127.0.0.1:{port}/styles/lab/ai-factory/set/factory.html")
-    pg.wait_for_function("window.ready !== undefined", timeout=60000)
+    for k in range(4):   # 가끔 모듈 하나가 연결 거부로 안 읽혀 멈춤 → 다시 읽기 (2026-12-04)
+        pg.goto(f"http://127.0.0.1:{port}/styles/lab/ai-factory/set/factory.html")
+        try:
+            pg.wait_for_function("window.ready !== undefined", timeout=20000)
+            break
+        except Exception:
+            print(f"[retry] 페이지 다시 읽기 {k + 1}")
+    else:
+        raise RuntimeError("세트 페이지를 읽지 못함")
     pg.evaluate("window.ready")
     print("[gpu]", pg.evaluate("window.gpu()"))
     return b, pg
@@ -55,7 +62,7 @@ def jpeg(pg, t: float, q: float = 0.92) -> bytes:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("shot", choices=["queue", "detour"])
+    ap.add_argument("shot", choices=["queue", "detour", "factory", "optic", "memory", "why"])
     ap.add_argument("--stills", default="")
     ap.add_argument("--video", action="store_true")
     ap.add_argument("--out", default="")

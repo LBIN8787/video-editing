@@ -157,18 +157,18 @@ function lithoGhost() {
   return ghostOf(s, C.coral, 0.9, true);
 }
 // 전선 (곡선) + 흐르는 전기 알갱이
-function wire(points, glow = false) {
+function wire(points, color = C.goldHot, nb = 18, r = 0.025, tubeColor = 0x5a6068) {
   const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
-  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, 0.025, 8), new THREE.MeshStandardMaterial({color: 0x5a6068, roughness: 0.5, metalness: 0.4}));
-  const g = new THREE.Group(); g.add(tube); g.userData.curve = curve; g.userData.tube = tube;
-  const beads = []; for (let i = 0; i < 18; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 8), new THREE.MeshBasicMaterial({color: C.goldHot, transparent: true})); g.add(b); beads.push(b); }
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 120, r, 8), new THREE.MeshStandardMaterial({color: tubeColor, roughness: 0.5, metalness: 0.4}));
+  const g = new THREE.Group(); g.add(tube); g.userData.curve = curve; g.userData.tube = tube; g.userData.color = color;
+  const beads = []; for (let i = 0; i < nb; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(r * 2.4, 12, 8), new THREE.MeshBasicMaterial({color, transparent: true})); g.add(b); beads.push(b); }
   g.userData.beads = beads; return g;
 }
 function flow(w, t, amount, speed = 0.25, dashed = false) {
   const {curve, beads} = w.userData;
   beads.forEach((b, i) => { const u = ((i / beads.length) + t * speed) % 1; b.position.copy(curve.getPointAt(u)); b.visible = amount > 0.01;
     b.material.opacity = amount * (dashed ? (Math.floor(i) % 2 ? 0.25 : 1) : 1); b.scale.setScalar(dashed ? 0.8 : 1); });
-  w.userData.tube.material.emissive = new THREE.Color(C.gold); w.userData.tube.material.emissiveIntensity = amount * (dashed ? 0.15 : 0.55);
+  w.userData.tube.material.emissive = new THREE.Color(w.userData.color); w.userData.tube.material.emissiveIntensity = amount * (dashed ? 0.15 : 0.55);
 }
 
 // ------------------------------------------------------------------ 글자 (2D 위에 얹음) — 크기 두 단계 + 큰 숫자 하나
@@ -196,7 +196,7 @@ function ring(v, r, a, color = '#ffd27a', dashed = false) {
 function counter(big, small, a, x = 1640, y = 150, color = '#ffd27a') {   // 오른쪽 위 계수기 (왼쪽 위는 장 표시 자리)
   if (a <= 0.01) return; text(big, x, y, {size: 88, color, a}); if (small) text(small, x, y + 66, {size: 30, color: '#c7d1db', a});
 }
-function stamp(s, a) { text(s, 60, 112, {size: 24, color: '#93a0ad', a: a * 0.9, align: 'left', weight: 700}); }   // 왼쪽 위 장 표시 아래 '개념 재현'
+function stamp(s, a) { ctx.save(); ctx.font = `700 24px ${FONT}`; const w = ctx.measureText(s).width; ctx.globalAlpha = a * 0.55; ctx.fillStyle = '#0b0f14'; ctx.fillRect(48, 94, w + 24, 36); ctx.restore(); text(s, 60, 112, {size: 24, color: '#a9b5c1', a: a * 0.95, align: 'left', weight: 700}); }   // 왼쪽 위 장 표시 아래 '개념 재현'
 
 // ------------------------------------------------------------------ 카메라: 키프레임 사이를 부드럽게 (한 번에 한 축이 주로 움직이도록 키를 짬)
 function camAt(keys, t) {
@@ -397,9 +397,276 @@ function frameDetour(t) {
   stamp('개념 재현 · 전망은 점선', 1);
 }
 
+// ================================================================== 공장 본체 (#4 · #10 · #13 · #17 공통)
+// 칩 기계(GPU 4 · 맞춤 칩 ASIC 2) + 옆 HBM 작업대 + 기계 사이 빛 컨베이어(청록) + 변전소에서 들어오는 전기(금색)
+const F = {cols: [-3.0, -0.4, 2.2], rows: [-1.2, 1.0]};
+function chipMachine(asic = false) {
+  const g = new THREE.Group();
+  const base = box(1.15, 0.12, 0.8, M.dark); base.position.y = 0.06; g.add(base);
+  const body = box(1.0, 0.42, 0.66, asic ? new THREE.MeshStandardMaterial({color: 0x5b6672, metalness: 0.5, roughness: 0.4}) : M.steel); body.position.y = 0.33; g.add(body);
+  if (!asic) { for (let i = 0; i < 7; i++) { const f = box(0.03, 0.16, 0.56, M.dark); f.position.set(-0.4 + i * 0.135, 0.62, 0); g.add(f); } }
+  else { const lid = box(0.62, 0.05, 0.5, new THREE.MeshStandardMaterial({color: 0xc9d1d9, roughness: 0.35, metalness: 0.3})); lid.position.y = 0.57; g.add(lid);
+         const die = box(0.26, 0.03, 0.26, M.dark); die.position.y = 0.61; g.add(die); }
+  const lamp = box(0.6, 0.04, 0.02, M.cyanGlow.clone()); lamp.position.set(0, 0.3, 0.335); g.add(lamp); g.userData.lamp = lamp;
+  return shadowy(g);
+}
+function hbmBench() {
+  const g = new THREE.Group(); const t = box(0.5, 0.3, 0.6, M.dark); t.position.y = 0.15; g.add(t);
+  const plates = []; for (let i = 0; i < 5; i++) { const p = box(0.34, 0.05, 0.34, new THREE.MeshStandardMaterial({color: 0xbfc6ce, metalness: 0.75, roughness: 0.3})); p.position.set(0, 0.33 + i * 0.075, 0); g.add(p); plates.push(p); }
+  g.userData.plates = plates; return shadowy(g);
+}
+function hbmStack(mat) { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const p = box(0.3, 0.05, 0.3, mat || new THREE.MeshStandardMaterial({color: 0xbfc6ce, metalness: 0.75, roughness: 0.3})); p.position.y = 0.03 + i * 0.07; g.add(p); } return shadowy(g); }
+function plantBox(w, h, d, mat = M.clay) { const g = new THREE.Group(); const b = box(w, h, d, mat); b.position.y = h / 2; g.add(b); const r = box(w + 0.1, 0.06, d + 0.1, M.dark); r.position.y = h + 0.03; g.add(r); return shadowy(g); }
+function transformer() {
+  const g = new THREE.Group(); const b = box(1.3, 0.9, 0.8, new THREE.MeshStandardMaterial({color: 0x56606b, metalness: 0.45, roughness: 0.45})); b.position.y = 0.45; g.add(b);
+  for (let i = 0; i < 6; i++) { const f = box(0.04, 0.7, 0.3, M.dark); f.position.set(-0.5 + i * 0.2, 0.45, 0.55); g.add(f); }
+  for (let i = 0; i < 3; i++) { const bu = cyl(0.05, 0.08, 0.5, M.clay, 12); bu.position.set(-0.35 + i * 0.35, 1.15, 0); g.add(bu); }
+  return shadowy(g);
+}
+function buildFactory() {
+  F.root = new THREE.Group(); scene.add(F.root);
+  F.floor = box(9.8, 0.2, 5.8, new THREE.MeshStandardMaterial({color: 0x242a32, roughness: 0.7})); F.floor.position.set(-0.4, 0.1, -0.1); shadowy(F.floor); F.root.add(F.floor);
+  F.wallB = box(9.8, 0.9, 0.08, M.clay); F.wallB.position.set(-0.4, 0.65, -3.0); shadowy(F.wallB); F.root.add(F.wallB);
+  F.wallL = box(0.08, 0.9, 5.8, M.clay); F.wallL.position.set(-5.3, 0.65, -0.1); shadowy(F.wallL); F.root.add(F.wallL);
+  F.m = []; F.b = [];
+  F.rows.forEach((z, r) => F.cols.forEach((x, c) => {
+    const m = chipMachine(c === 2); m.position.set(x, 0.2, z); scene.add(m); F.m.push(m); m.userData.home = [x, 0.2, z]; m.userData.asic = c === 2;
+    const b = hbmBench(); b.position.set(x + 0.95, 0.2, z); scene.add(b); F.b.push(b);
+  }));
+  // 빛 컨베이어: 같은 줄 이웃끼리 + 두 줄 사이
+  F.conv = [];
+  F.rows.forEach(z => { for (let c = 0; c < 2; c++) { const x0 = F.cols[c] + 0.5, x1 = F.cols[c + 1] - 0.5;
+    const w = wire([[x0, 0.62, z], [(x0 + x1) / 2, 1.0, z], [x1, 0.62, z]], C.cyan, 3, 0.016, 0x1d3a3e); scene.add(w); F.conv.push(w); } });
+  for (let c = 0; c < 3; c++) { const x = F.cols[c] - 0.25; const w = wire([[x, 0.62, F.rows[0] + 0.35], [x, 0.95, -0.1], [x, 0.62, F.rows[1] - 0.35]], C.cyan, 3, 0.016, 0x1d3a3e); scene.add(w); F.conv.push(w); F.cross = F.cross || []; F.cross.push(w); }
+  F.copper = wire([[F.cols[0] - 0.25, 0.62, F.rows[0] + 0.35], [F.cols[0] - 0.25, 1.0, -0.1], [F.cols[0] - 0.25, 0.62, F.rows[1] - 0.35]], 0xd08a4c, 3, 0.026, 0x8a5a33); scene.add(F.copper);
+  // 전기: 변전소 → 벽 → 바닥 금색 띠 (줄마다)
+  F.sub = plantBox(1.2, 0.6, 1.0, M.dark); F.sub.position.set(-6.6, 0, -2.2); scene.add(F.sub);
+  F.feed = wire([[-6.0, 0.45, -2.2], [-5.6, 0.7, -2.2], [-5.25, 0.3, -2.2]], C.goldHot, 8, 0.035); scene.add(F.feed);
+  F.strips = F.rows.map(z => { const s = box(8.6, 0.02, 0.06, M.glow.clone()); s.position.set(-0.6, 0.21, z + 0.5); scene.add(s); return s; });
+  F.spine = box(0.06, 0.02, 3.4, M.glow.clone()); F.spine.position.set(-4.9, 0.21, -0.6); scene.add(F.spine);
+}
+// 상태를 한꺼번에: rise(바닥·벽), chips(0~1), asic, hbm, conv, power
+function factoryState(t, s) {
+  const rise = s.rise ?? 1; F.root.scale.set(1, Math.max(0.001, rise), 1); F.root.visible = rise > 0.01;
+  F.m.forEach((m, i) => { const on = m.userData.asic ? (s.asic ?? 1) : (s.chips ?? 1); const k = clamp(on * 1.15 - (i % 3) * 0.05);
+    m.visible = k > 0.01; const [x, y, z] = m.userData.home; m.position.set(x + (s.dx?.[i] || 0), y + (1 - ease(k)) * 1.6, z);
+    m.userData.lamp.material.emissiveIntensity = 0.25 + 1.6 * (s.power ?? 1) * (s.lit ?? 1); });
+  F.b.forEach((b, i) => { const k = s.hbm ?? 1; b.visible = k > 0.01; b.position.x = F.m[i].userData.home[0] + 0.95 + (1 - ease(k)) * 1.2;
+    b.userData.plates.forEach((p, j) => { p.visible = k * 5 > j + 0.2; }); });
+  const conv = s.conv ?? 1; F.conv.forEach(w => { w.visible = conv > 0.01; flow(w, t, conv, 0.5); w.userData.tube.material.emissiveIntensity = conv * 0.9; });
+  const cu = s.copper ?? 0; F.copper.visible = cu > 0.01; flow(F.copper, t, cu, 0.35); if (cu > 0.01) F.cross[0].visible = false;
+  const pw = s.power ?? 1; F.sub.visible = (s.sub ?? 1) > 0.01; F.feed.visible = F.sub.visible; flow(F.feed, t, pw, 0.3);
+  [...F.strips, F.spine].forEach(x => { x.visible = pw > 0.01; x.material.emissiveIntensity = 1.4 * pw; });
+}
+// 2D 시계(반원 눈금 0~6년) — 칸마다 같은 모양, 범위는 띠, 회사·전망 말은 점선
+function gauge(cx, cy, r, a, {range = null, title = '', color = '#ffd27a', dash = null, sub = ''} = {}) {
+  if (a <= 0.01) return; ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(6, r * 0.16); ctx.strokeStyle = 'rgba(232,238,245,0.16)'; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI); ctx.stroke();
+  const ang = y => Math.PI + Math.PI * Math.min(6, y) / 6;
+  if (range) { ctx.strokeStyle = color; ctx.beginPath(); ctx.arc(cx, cy, r, ang(range[0]), ang(range[0] + (range[1] - range[0]) * (range[2] ?? 1))); ctx.stroke(); }
+  if (dash) { ctx.setLineDash([r * 0.12, r * 0.12]); ctx.lineWidth = Math.max(3, r * 0.06); ctx.strokeStyle = color; ctx.beginPath(); ctx.arc(cx, cy, r + r * 0.2, ang(dash[0]), ang(dash[1])); ctx.stroke(); ctx.setLineDash([]); }
+  ctx.fillStyle = 'rgba(232,238,245,0.7)'; ctx.font = `700 ${Math.max(18, Math.round(r * 0.22))}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [0, 2, 4, 6].forEach(y => { const q = ang(y); ctx.fillText(y === 6 ? '6년' : String(y), cx + Math.cos(q) * (r + r * 0.36), cy + Math.sin(q) * (r + r * 0.36)); });
+  ctx.restore();
+  if (title) text(title, cx, cy + Math.max(26, r * 0.36), {size: Math.max(28, Math.round(r * 0.36)), a});
+  if (sub) text(sub, cx, cy - r * 0.22, {size: Math.max(30, Math.round(r * 0.4)), a, color});
+}
+function gaugeAt(v, r, a, o = {}) { const [x, y, ok] = scr(v); if (ok) gauge(x, y, r, a, o); }
+
+// ------------------------------------------------------------------ #4 공장 짓기 · 네 칸 소개
+const FK = [
+  {t: 0.0, p: [-0.4, 10.0, 13.6], l: [-0.8, 0, -0.4], f: 30, d: 15.5},
+  {t: 3.6, p: [-0.4, 10.0, 13.6], l: [-0.8, 0, -0.4], f: 30, d: 15.5},
+  {t: 6.0, p: [-0.2, 4.6, 7.2], l: [-0.4, 0.5, -0.4], f: 30, d: 7.6},
+  {t: 14.8, p: [0.4, 4.4, 6.8], l: [0.0, 0.5, -0.4], f: 30, d: 7.2},
+  {t: 16.6, p: [-1.6, 3.2, 5.4], l: [-2.0, 0.5, -0.6], f: 30, d: 5.4},
+  {t: 21.0, p: [-1.4, 3.2, 5.2], l: [-1.9, 0.5, -0.6], f: 30, d: 5.3},
+  {t: 22.6, p: [-1.0, 5.2, 7.0], l: [-1.0, 0.6, -0.2], f: 30, d: 7.4},
+  {t: 26.4, p: [-1.0, 5.2, 7.0], l: [-1.0, 0.6, -0.2], f: 30, d: 7.4},
+  {t: 29.6, p: [-1.8, 8.6, 11.2], l: [-1.8, 0, -1.0], f: 30, d: 12.8},
+  {t: 49.0, p: [-1.7, 9.0, 11.8], l: [-1.8, 0, -1.0], f: 30, d: 13.4},
+];
+function frameFactory(t) {
+  bokeh.uniforms.focus.value = camAt(FK, t);
+  factoryState(t, {rise: io(t, 0.3, 1.8), chips: io(t, 4.3, 5.6), asic: io(t, 12.3, 13.4), hbm: io(t, 16.2, 18.4), conv: io(t, 22.1, 23.4),
+                   power: io(t, 28.4, 30.0), sub: io(t, 26.7, 28.0), lit: 1});
+  composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
+  const end = 1 - io(t, 31.6, 32.4);
+  tag('AI 데이터센터 = 공장', [-0.4, 1.3, -3.0], {a: io(t, 0.8, 1.6) * (1 - io(t, 3.8, 4.4)), dy: -60, size: 36});
+  tag('칩 설계 — 일을 하는 기계', [-0.4, 1.0, -1.2], {a: io(t, 5.2, 5.8) * (1 - io(t, 15.6, 16.2)), dy: -80, size: 34});
+  tag('엔비디아 GPU', [-3.0, 0.9, 1.0], {a: io(t, 8.4, 9.0) * (1 - io(t, 15.6, 16.2)), dy: -60, size: 30});
+  tag('맞춤 칩 ASIC', [2.2, 0.9, 1.0], {a: io(t, 12.6, 13.2) * (1 - io(t, 15.6, 16.2)), dy: -60, size: 30});
+  tag('메모리 HBM — 바로 옆 작업대', [-2.05, 0.75, -1.2], {a: io(t, 18.9, 19.5) * (1 - io(t, 21.6, 22.2)), dy: -90, size: 34});
+  tag('광통신 — 기계를 잇는 빛 컨베이어', [-1.7, 1.05, -1.2], {a: io(t, 23.9, 24.5) * (1 - io(t, 27.0, 27.6)), dy: -70, size: 34, color: '#7fe3e6', lineColor: 'rgba(127,227,230,0.7)'});
+  tag('전력 — 공장을 돌리는 전기', [-6.6, 0.7, -2.2], {a: io(t, 28.6, 29.2) * end, dy: -70, size: 34, color: '#ffd27a', lineColor: 'rgba(255,210,122,0.7)'});
+  counter('몇 년?', '돈을 넣어 다시 넉넉해지기까지', io(t, 36.4, 37.0) * (1 - io(t, 44.4, 45.0)));
+  text('다른 것으로 대신할 수 있으면 → 짧아짐', 1640, 300, {size: 28, a: io(t, 41.3, 41.9) * (1 - io(t, 44.4, 45.0)), color: '#c7d1db'});
+  // 칸마다 빈 시계 — 위쪽 한 줄, 칸까지 가는 가는 선
+  [['전력', [-6.6, 0.7, -2.2]], ['메모리', [-2.05, 0.75, 1.0]], ['광통신', [-1.7, 1.0, -1.2]], ['칩 설계', [0.9, 0.9, -1.2]]].forEach(([n, v], k) => {
+    const a = io(t, 45.2 + k * 0.35, 45.7 + k * 0.35); if (a <= 0.01) return; const gx = 420 + k * 360, gy = 250; const [x, y] = scr(v);
+    ctx.save(); ctx.globalAlpha = a * 0.6; ctx.strokeStyle = '#c7d1db'; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(gx, gy + 18); ctx.lineTo(x, y); ctx.stroke(); ctx.restore();
+    gauge(gx, gy, 66, a, {title: n}); });
+  stamp('개념 재현 · 칸의 크기·배치는 단순화', 1);
+}
+
+// ------------------------------------------------------------------ #10 광통신: 빨리 늘지만 아직 모자라고, 짧은 거리는 구리
+const O = {};
+function buildOptic() {
+  buildFactory();
+  O.tray = plantBox(2.5, 0.12, 1.3, M.dark); O.tray.position.set(6.4, 0, -0.9); scene.add(O.tray);
+  O.chips = []; for (let k = 0; k < 16; k++) { const c = box(0.17, 0.08, 0.17, M.cyanGlow.clone()); c.position.set(5.48 + (k % 8) * 0.264, 0.17, -1.2 + Math.floor(k / 8) * 0.55); shadowy(c); scene.add(c); O.chips.push(c); }
+  O.shelf = plantBox(3.0, 0.1, 0.7, M.dark); O.shelf.position.set(6.6, 0, 1.0); scene.add(O.shelf);
+  O.boxes = []; for (let k = 0; k < 10; k++) { const b = box(0.24, 0.24, 0.3, new THREE.MeshStandardMaterial({color: 0x8f98a2, roughness: 0.9})); b.position.set(5.3 + k * 0.29, 0.22, 1.0); shadowy(b); scene.add(b); O.boxes.push(b); }
+  const lf = new THREE.Group(); const lb = box(2.2, 1.0, 1.4, M.clay); lb.position.y = 0.5; lf.add(lb); O.lum = ghostOf(lf, C.ghost, 0.85, true); O.lum.position.set(6.8, 0, 3.8); scene.add(O.lum);
+}
+const OK = [
+  {t: 0.0, p: [-1.0, 5.2, 7.0], l: [-1.0, 0.6, -0.2], f: 30, d: 7.4},
+  {t: 3.4, p: [-1.0, 5.2, 7.0], l: [-1.0, 0.6, -0.2], f: 30, d: 7.4},
+  {t: 5.4, p: [6.4, 5.0, 5.6], l: [6.4, 0.2, -0.2], f: 30, d: 6.6},
+  {t: 19.6, p: [6.5, 5.0, 5.8], l: [6.5, 0.2, -0.1], f: 30, d: 6.8},
+  {t: 22.0, p: [-2.4, 4.0, 4.6], l: [-3.0, 0.6, -0.1], f: 30, d: 5.0},
+  {t: 28.8, p: [-2.4, 4.0, 4.4], l: [-3.0, 0.6, -0.1], f: 30, d: 4.9},
+  {t: 30.6, p: [6.6, 4.4, 9.4], l: [6.8, 0.4, 3.0], f: 30, d: 7.2},
+  {t: 35.0, p: [6.6, 4.4, 9.4], l: [6.8, 0.4, 3.0], f: 30, d: 7.2},
+  {t: 36.8, p: [0.6, 9.0, 12.6], l: [0.6, 0, -0.4], f: 30, d: 14.5},
+  {t: 39.5, p: [0.6, 9.2, 12.9], l: [0.6, 0, -0.4], f: 30, d: 14.8},
+];
+function frameOptic(t) {
+  bokeh.uniforms.focus.value = camAt(OK, t);
+  factoryState(t, {copper: io(t, 26.4, 27.2), lit: 1});
+  const dbl = io(t, 8.2, 9.2);
+  O.chips.forEach((c, k) => { const a = k < 8 ? io(t, 4.6 + k * 0.08, 5.0 + k * 0.08) : io(t, 8.2 + (k - 8) * 0.08, 8.6 + (k - 8) * 0.08); c.visible = a > 0.01; c.position.y = 0.17 + (1 - a) * 0.6; });
+  O.boxes.forEach((b, k) => { const a = io(t, 12.6 + k * 0.25, 13.0 + k * 0.25); b.visible = a > 0.01; b.position.y = 0.22 + (1 - a) * 0.8; });
+  setOpacity(O.lum, io(t, 31.6, 32.4));
+  composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
+  tag('광통신 — 늘리는 속도가 빠른 칸', [-1.7, 1.05, -1.2], {a: io(t, 0.6, 1.2) * (1 - io(t, 3.6, 4.2)), dy: -70, size: 34, color: '#7fe3e6', lineColor: 'rgba(127,227,230,0.7)'});
+  tag('레이저 칩 원료(인듐인) 생산능력', [6.4, 0.3, -0.9], {a: io(t, 5.2, 5.8) * (1 - io(t, 10.8, 11.4)), dy: -110, size: 32});
+  counter('1년 새 ×2', '코히런트 (2026.11 실적 발표)', dbl * (1 - io(t, 10.8, 11.4)));
+  tag('2027년 물량', [5.3, 0.4, 1.0], {a: io(t, 12.4, 13.0) * (1 - io(t, 20.2, 20.8)), dy: -60, size: 30});
+  counter('주문 다 참', '빨리 늘려도 아직 넉넉하지 않음', io(t, 15.2, 15.8) * (1 - io(t, 20.2, 20.8)));
+  tag('장 하나 안쪽 짧은 거리 = 구리선', [F.cols[0] - 0.25, 1.0, -0.1], {a: io(t, 26.6, 27.2) * (1 - io(t, 29.4, 30.0)), dy: -90, size: 34, color: '#f0a868', lineColor: 'rgba(240,168,104,0.8)'});
+  tag('루멘텀 미국 새 레이저 공장 — 2028년 가동', [6.8, 1.0, 3.8], {a: io(t, 32.4, 33.0) * (1 - io(t, 35.6, 36.2)), dy: -50, size: 32, color: '#c7d1db'});
+  gauge(1640, 210, 84, io(t, 36.4, 37.0), {title: '광통신', range: [1, 2, io(t, 37.6, 38.4)], sub: '1~2년', color: '#7fe3e6'});
+  stamp('개념 재현 · 코히런트 2026.11 콜 · 루멘텀 2026 발표', 1);
+}
+
+// ------------------------------------------------------------------ #13 메모리: 주인 정해진 물량 · 세 회사뿐 · 새 공장은 느리게
+const Mm = {};
+function buildMemory() {
+  buildFactory();
+  Mm.rows = []; [-1.3, -0.4].forEach((z, r) => { for (let k = 0; k < 10; k++) { const s = hbmStack(); s.position.set(4.9 + k * 0.42, 0, z); scene.add(s);
+    const crate = box(0.36, 0.42, 0.36, new THREE.MeshStandardMaterial({color: 0x39424c, roughness: 0.6, transparent: true, opacity: 0.85})); crate.position.set(4.9 + k * 0.42, 0.21, z); shadowy(crate); scene.add(crate);
+    Mm.rows.push({s, crate, r, k}); } });
+  Mm.makers = [-0.5, 1.0, 2.5].map((x, i) => { const p = plantBox(1.1, 0.7, 0.9); p.position.set(5.0 + i * 1.5, 0, 1.4); scene.add(p); return p; });
+  Mm.fab = plantBox(2.0, 1.1, 1.4); Mm.fab.position.set(6.4, 0, 3.4); scene.add(Mm.fab);
+  Mm.out = []; for (let k = 0; k < 12; k++) { const s = hbmStack(); s.scale.setScalar(0.8); s.position.set(7.8 + (k % 6) * 0.34, 0, 3.0 + Math.floor(k / 6) * 0.42); scene.add(s); Mm.out.push(s); }
+}
+const MK = [
+  {t: 0.0, p: [-1.6, 3.2, 5.4], l: [-2.0, 0.5, -0.6], f: 30, d: 5.4},
+  {t: 1.8, p: [6.8, 4.6, 4.4], l: [6.8, 0.2, -0.8], f: 30, d: 5.9},
+  {t: 13.0, p: [6.9, 4.6, 4.6], l: [6.9, 0.2, -0.7], f: 30, d: 6.0},
+  {t: 17.6, p: [6.4, 4.4, 5.8], l: [6.6, 0.3, 1.2], f: 30, d: 5.6},
+  {t: 26.4, p: [6.4, 4.4, 5.8], l: [6.6, 0.3, 1.2], f: 30, d: 5.6},
+  {t: 28.4, p: [7.2, 4.4, 8.0], l: [7.4, 0.4, 3.2], f: 30, d: 5.8},
+  {t: 42.0, p: [7.3, 4.5, 8.2], l: [7.5, 0.4, 3.2], f: 30, d: 6.0},
+  {t: 44.0, p: [1.6, 9.0, 13.0], l: [1.6, 0, 0.0], f: 30, d: 14.8},
+  {t: 66.1, p: [1.6, 9.4, 13.6], l: [1.6, 0, 0.0], f: 30, d: 15.4},
+];
+function frameMemory(t) {
+  bokeh.uniforms.focus.value = camAt(MK, t);
+  factoryState(t, {lit: 1});
+  Mm.rows.forEach(({s, crate, r, k}) => { const a = io(t, 1.0 + k * 0.05, 1.5 + k * 0.05); s.visible = a > 0.01;
+    const sold = k < 6 && r === 0 || k < 6 && r === 1; const c = sold ? io(t, 5.4 + k * 0.14 + r * 0.4, 5.9 + k * 0.14 + r * 0.4) : 0; crate.visible = c > 0.01; crate.position.y = 0.21 + (1 - c) * 0.9; });
+  Mm.makers.forEach((m, i) => { const a = io(t, 19.4 + i * 0.9, 20.0 + i * 0.9); m.visible = a > 0.01; m.scale.set(1, Math.max(0.001, a), 1); });
+  const build = io(t, 28.6, 33.0); Mm.fab.visible = build > 0.01; Mm.fab.scale.set(1, Math.max(0.001, build), 1);
+  Mm.out.forEach((s, k) => { const st = k < 2 ? 34.2 + k * 1.2 : 38.6 + (k - 2) * 0.28; const a = io(t, st, st + 0.4); s.visible = a > 0.01; s.position.y = (1 - a) * 0.5; });
+  composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
+  const [rx, ry] = scr([6.8, 0.6, -1.3]);
+  text('2027년 생산분', rx - 330, ry - 10, {size: 26, a: io(t, 1.4, 2.0) * (1 - io(t, 12.8, 13.4)), align: 'left', color: '#c7d1db'});
+  const [rx2, ry2] = scr([6.8, 0.6, -0.4]);
+  text('2028년 생산분', rx2 - 350, ry2 - 4, {size: 26, a: io(t, 2.8, 3.4) * (1 - io(t, 12.8, 13.4)), align: 'left', color: '#c7d1db'});
+  tag('계약됨', [4.9, 0.45, -1.3], {a: io(t, 6.4, 7.0) * (1 - io(t, 12.8, 13.4)), dy: -60, size: 28, color: '#c7d1db'});
+  counter('절반 넘게', '이미 장기계약 — 주인이 정해짐 (SK하이닉스)', io(t, 5.6, 6.2) * (1 - io(t, 12.8, 13.4)));
+  counter('이유 둘', '메모리가 광통신보다 오래 막히는', io(t, 13.6, 14.2) * (1 - io(t, 17.4, 18.0)));
+  ['SK하이닉스', '삼성전자', '마이크론'].forEach((n, i) => tag(n, [5.0 + i * 1.5 - 0.5, 0.8, 1.4], {a: io(t, 20.3 + i * 0.9, 20.9 + i * 0.9) * (1 - io(t, 26.6, 27.2)), dy: -50, size: 30}));
+  counter('세 곳뿐', '다른 데서 구할 수 없음', io(t, 23.4, 24.0) * (1 - io(t, 26.6, 27.2)));
+  tag('새 공장', [6.4, 1.2, 3.4], {a: io(t, 29.0, 29.6) * (1 - io(t, 42.0, 42.6)), dy: -60, size: 32});
+  counter('짓는 데 오래', '다 지어도 처음엔 적게', io(t, 31.0, 31.6) * (1 - io(t, 36.2, 36.8)));
+  counter('몇 분기 뒤에야', '의미 있는 양 (마이크론)', io(t, 37.0, 37.6) * (1 - io(t, 42.0, 42.6)));
+  gauge(1640, 210, 84, io(t, 42.8, 43.4) * (1 - io(t, 53.0, 53.8)), {title: '메모리', range: [2, 4, io(t, 44.4, 45.4)], sub: '2~4년', color: '#ffd27a'});
+  text('SK하이닉스: 모자란 상황이 2030년까지', 1640, 352, {size: 26, a: io(t, 48.0, 48.6) * (1 - io(t, 51.2, 51.8)), color: '#c7d1db'});
+  // 다른 쪽: 일반 D램 값 — 숫자 없는 개념 선, 전망 구간은 점선
+  const pa = io(t, 53.8, 54.6);
+  if (pa > 0.01) {
+    const x0 = 1260, x1 = 1840, y0 = 470, y1 = 260; ctx.save(); ctx.globalAlpha = pa * 0.82; ctx.fillStyle = '#0d1116'; ctx.fillRect(x0 - 40, y0 - 280, x1 - x0 + 80, 380); ctx.globalAlpha = pa; ctx.strokeStyle = 'rgba(232,238,245,0.35)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+    ctx.strokeStyle = '#e8eef5'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0, y0 - 40); ctx.bezierCurveTo(x0 + 160, y0 - 60, x0 + 260, y1 + 40, x0 + 330, y1 + 20); ctx.stroke();
+    const k = io(t, 57.5, 59.6); ctx.setLineDash([14, 10]); ctx.strokeStyle = '#ff8f80'; ctx.beginPath(); ctx.moveTo(x0 + 330, y1 + 20); ctx.lineTo(x0 + 330 + 250 * k, y1 + 20 + 150 * k); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+    text('일반 D램 값 (개념)', x0, y0 - 240, {size: 28, a: pa, align: 'left'});
+    text('2028년 초', x0 + 330, y0 + 30, {size: 24, a: io(t, 57.5, 58.1), color: '#c7d1db'});
+    text('내려갈 수 있다 — 트렌드포스 전망', x1, y0 + 72, {size: 28, a: io(t, 59.2, 59.8), align: 'right', color: '#ff8f80'});
+  }
+  stamp('개념 재현 · SK하이닉스 3분기 실적 · 마이크론 · 트렌드포스 2026.11', 1);
+}
+
+// ------------------------------------------------------------------ #17 전력이 돈으로 안 풀리는 이유 셋
+const Wy = {};
+function buildWhy() {
+  buildFactory();
+  Wy.spare = chipMachine(false); Wy.spare.position.set(4.4, 0.2, -1.2); scene.add(Wy.spare);
+  Wy.plant = coolingTower(); Wy.plant.scale.setScalar(0.55); Wy.plant.position.set(-11.6, 0, -1.4); scene.add(Wy.plant);
+  Wy.py = [pylon(), pylon()]; Wy.py[0].position.set(-10.0, 0, 0.6); Wy.py[1].position.set(-8.4, 0, 0.6); Wy.py.forEach(p => scene.add(p));
+  Wy.gate = box(0.1, 0.9, 2.0, M.coral); Wy.gate.position.set(-7.4, 0.45, 0.6); shadowy(Wy.gate); scene.add(Wy.gate);
+  Wy.coins = []; for (let k = 0; k < 9; k++) { const c = cyl(0.22, 0.22, 0.07, M.clay, 24); c.position.set(-6.8, 0.035 + k * 0.075, 2.0); scene.add(c); Wy.coins.push(shadowy(c)); }
+  Wy.tr = transformer(); Wy.tr.position.set(-6.6, 0, 0.6); scene.add(Wy.tr);
+}
+const WK = [
+  {t: 0.0, p: [-0.4, 8.6, 12.0], l: [-0.8, 0, -0.4], f: 30, d: 13.6},
+  {t: 3.6, p: [-0.4, 8.6, 12.0], l: [-0.8, 0, -0.4], f: 30, d: 13.6},
+  {t: 5.4, p: [2.6, 4.6, 5.4], l: [2.8, 0.5, -1.0], f: 30, d: 6.0},
+  {t: 10.0, p: [2.6, 4.6, 5.4], l: [2.8, 0.5, -1.0], f: 30, d: 6.0},
+  {t: 11.4, p: [-0.6, 8.0, 11.0], l: [-1.0, 0, -0.4], f: 30, d: 12.6},
+  {t: 13.4, p: [-0.6, 8.0, 11.0], l: [-1.0, 0, -0.4], f: 30, d: 12.6},
+  {t: 15.4, p: [-8.8, 4.4, 8.6], l: [-8.8, 0.9, 0.0], f: 30, d: 8.4},
+  {t: 22.0, p: [-8.6, 4.4, 8.4], l: [-8.6, 0.9, 0.0], f: 30, d: 8.2},
+  {t: 24.0, p: [-5.4, 3.4, 5.4], l: [-6.4, 0.6, 0.4], f: 30, d: 5.4},
+  {t: 34.7, p: [-5.2, 3.5, 5.6], l: [-6.3, 0.6, 0.4], f: 30, d: 5.6},
+];
+function frameWhy(t) {
+  bokeh.uniforms.focus.value = camAt(WK, t);
+  const out = io(t, 8.8, 9.8), into = io(t, 9.6, 10.8);   // 칩: 바꿔 끼우기
+  const dx = []; Wy.spare.position.x = 4.6 - into * 2.4; Wy.spare.visible = into > 0.01;
+  const cut = io(t, 11.6, 12.0) * (1 - io(t, 13.6, 14.2));   // 전기를 빼면 다 멈춤
+  factoryState(t, {dx, power: 1 - cut, lit: 1});
+  { const m = F.m[2]; m.position.y = 0.2 + out * 1.8; m.visible = out < 0.98; if (out > 0.01) fade(m, 1 - out); }
+  Wy.tr.visible = t > 23.4; Wy.tr.position.y = Math.max(0, (1 - io(t, 23.6, 24.6)) * 1.5);
+  F.m.forEach(m => { m.userData.lamp.material.emissiveIntensity = 0.25 + 1.6 * (1 - cut); });
+  Wy.coins.forEach((c, k) => { const a = io(t, 18.6 + k * 0.12, 18.9 + k * 0.12); c.visible = a > 0.01; });
+  composer.render(); ctx.drawImage(renderer.domElement, 0, 0);
+  counter('이유 셋', '전력이 돈으로 잘 풀리지 않는', io(t, 0.6, 1.2) * (1 - io(t, 4.0, 4.6)));
+  counter('하나', '대신할 것이 없다', io(t, 4.5, 5.1) * (1 - io(t, 13.6, 14.2)));
+  tag('칩은 다른 회사 칩으로 바꿔 끼우면 됨', [2.4, 1.0, -1.2], {a: io(t, 9.0, 9.6) * (1 - io(t, 11.2, 11.8)), dy: -80, size: 32});
+  tag('전기는 — 대신할 것이 없음', [-5.0, 0.3, -0.6], {a: io(t, 11.8, 12.4) * (1 - io(t, 13.8, 14.4)), dy: -150, size: 36, color: '#ff8f80', lineColor: 'rgba(255,143,128,0.8)'});
+  counter('둘', '허가와 지역의 동의', io(t, 14.2, 14.8) * (1 - io(t, 22.4, 23.0)));
+  tag('발전소 · 송전선', [-10.8, 1.4, -0.4], {a: io(t, 15.4, 16.0) * (1 - io(t, 22.4, 23.0)), dy: -30, size: 30});
+  tag('허가 · 지역 동의', [-7.4, 0.95, 0.6], {a: io(t, 16.6, 17.2) * (1 - io(t, 22.4, 23.0)), dy: -70, size: 32, color: '#ff8f80', lineColor: 'rgba(255,143,128,0.8)'});
+  tag('돈을 더 내도 절차는 그대로', [-6.8, 0.7, 2.0], {a: io(t, 19.4, 20.0) * (1 - io(t, 22.4, 23.0)), dy: -90, size: 30});
+  counter('셋', '터빈만이 아니다', io(t, 22.9, 23.5) * (1 - io(t, 26.2, 26.8)));
+  tag('큰 변압기 — 전기를 데이터센터에 맞게', [-6.6, 1.4, 0.6], {a: io(t, 26.4, 27.0), dy: -60, size: 32});
+  const ba = io(t, 30.4, 31.0);
+  if (ba > 0.01) { const x0 = 1180, x1 = 1840, y = 170, k = io(t, 31.0, 33.4); const q = x => x0 + (x1 - x0) * x / 3;
+    ctx.save(); ctx.globalAlpha = ba; ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(x0, y, x1 - x0, 20);
+    ctx.fillStyle = '#e8b54a'; ctx.fillRect(x0, y, (q(2.5) - x0) * k, 20); ctx.globalAlpha = ba * 0.55; ctx.fillRect(q(2.5), y, (q(3) - q(2.5)) * clamp((k - 0.8) * 5), 20); ctx.restore();
+    ['주문', '1년', '2년', '3년'].forEach((s, i) => text(s, q(i), y + 46, {size: 24, a: ba, color: '#c7d1db'}));
+    text('받기까지 2년 반~3년 (보도된 조사)', x1, y - 36, {size: 30, a: io(t, 32.0, 32.6), align: 'right', color: '#ffd27a'}); }
+  stamp('개념 재현 · 변압기 대기는 보도된 조사(우드매켄지)', 1);
+}
+
 // ------------------------------------------------------------------
-if (SHOT === 'queue') buildQueue(); else buildDetour();
+const SHOTS = {queue: [buildQueue, frameQueue], detour: [buildDetour, frameDetour], factory: [buildFactory, frameFactory], optic: [buildOptic, frameOptic], memory: [buildMemory, frameMemory], why: [buildWhy, frameWhy]};
+SHOTS[SHOT][0]();
 window.ready = (async () => { if (CFG.font) { try { const f = new FontFace('K3D', `url(${CFG.font})`); await f.load(); document.fonts.add(f); } catch (e) {} } await document.fonts.ready; return true; })();
-window.frame = (t, q = 0.9) => { (SHOT === 'queue' ? frameQueue : frameDetour)(t); return out.toDataURL('image/jpeg', q); };
+window.frame = (t, q = 0.9) => { SHOTS[SHOT][1](t); return out.toDataURL('image/jpeg', q); };
 window.gpu = () => { const g = renderer.getContext(); const e = g.getExtension('WEBGL_debug_renderer_info'); return e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; };
 </script>
