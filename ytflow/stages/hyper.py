@@ -188,6 +188,11 @@ class Doc:
         from .icons import svg_markup
         mk = svg_markup(name, size, color) if name else None
         if not mk:
+            if name:   # 없는 아이콘 이름은 빈칸으로 조용히 빠졌음 (2026-12-04 사용자: versus 오른쪽 아이콘 'scan' 이 아예 없음)
+                import sys
+                print(f"[icon] ⚠️ 아이콘 '{name}' 없음 — ytflow/assets/icons 에서 고르세요", file=sys.stderr)
+                if isinstance(getattr(self, "qa", None), list):
+                    self.qa.append(f"아이콘 '{name}' 없음")
             return self.t
         i = self._id()
         self.items.append(f'<div id="{i}" class="i" style="left:{cx - size / 2:.0f}px;top:{cy - size / 2:.0f}px">{mk}</div>')
