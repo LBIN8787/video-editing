@@ -706,6 +706,46 @@ def s_quote(D: HDoc, sc: dict, bt: list, dur: float):
     D.lower(sc.get("who", ""), sc.get("role", ""), t0 + 0.6)
 
 
+def _auto_keep(spec: dict) -> None:
+    """같은 제목의 체크리스트가 다른 장면(원본 발언 등)을 사이에 두고 이어지면, 뒤 장면에 keep(앞에서 이미 나온 줄 수)을 채운다.
+    2026-12-04 사용자: "너무 슬라이드쇼같아요" — 같은 판이 장면마다 처음부터 다시 그려졌다. keep 을 대본에 손으로 적는 방식은
+    다음 편에서 빠지므로 렌더러가 채운다. 대본에 keep 을 적었으면 그대로 둔다."""
+    last: dict[str, int] = {}
+    for sc in spec.get("scenes", []):
+        if sc.get("type") != "checklist":
+            continue
+        key = (sc.get("title") or "").strip()
+        n = len(sc.get("rows") or [])
+        if key and key in last and "keep" not in sc:
+            sc["keep"] = min(last[key], n)
+        ups = [b["upto"] for b in sc.get("beats", []) if "upto" in b]
+        last[key] = max(ups) if ups else n
+
+
+def _checklist_auto_upto(rows: list, beats: list) -> list[int]:
+    """박자에 upto 가 없을 때 줄을 대본에 맞춰 하나씩 (2026-12-04 사용자: "너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어").
+    예전 기본값은 첫 박자에 줄 전부 — 대본 쓰는 쪽이 upto 를 빠뜨리면 한꺼번에 놓였다.
+    줄의 핵심 낱말(t)을 말하는 박자에서, 낱말이 없는 줄은 박자에 고르게 나눠. 어느 박자든 upto 를 적으면 그대로 따른다."""
+    n, nb = len(rows), max(1, len(beats))
+    if any("upto" in b for b in beats):
+        out, last = [], 0
+        for b in beats:
+            last = b.get("upto", last if last else n)
+            out.append(last)
+        return out
+    says = [b.get("say", "") for b in beats]
+    due = []
+    for i, r in enumerate(rows):
+        k = next((j for j, sy in enumerate(says) if r.get("t") and r["t"] in sy), None)
+        due.append(k if k is not None else min(nb - 1, (i * nb) // max(1, n)))
+    out, need = [], 0
+    for k in range(nb):
+        while need < n and due[need] <= k:   # 순서대로: 앞 줄이 나오기 전에 뒷줄이 나오지 않음
+            need += 1
+        out.append(need if k < nb - 1 else n)
+    return out
+
+
 def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):
     D.label(sc.get("label", ""))
     D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""))
@@ -718,8 +758,9 @@ def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):
     rows_at = []
     from . import motion2
     n0 = len(D.items)
+    auto = _checklist_auto_upto(rows, sc["beats"])
     for k_b, (b, (t0, d)) in enumerate(zip(sc["beats"], bt)):
-        upto = b.get("upto", len(rows))
+        upto = b.get("upto", auto[k_b])
         for r_i in range(shown, upto):
             r = rows[r_i]
             y = y0 + r_i * rh
@@ -1733,6 +1774,7 @@ def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
         ch = chapters.get(sc.get("chapter"))
         if ch and sc["type"] != "chapter":
             sc["_chnum"], sc["_chtitle"] = ch["num"], ch["title"]
+    _auto_keep(spec)   # 같은 체크리스트 판이 발언 사이로 이어지면 앞에서 나온 줄은 다시 그리지 않음 (2026-12-04)
     try:   # docs/50: PC 에서 받은 원본 구간이 Drive 에 있으면 먼저 가져옴 (없으면 조용히 넘어가고 인용 카드)
         from . import cliplane
         cliplane.pull(project)
