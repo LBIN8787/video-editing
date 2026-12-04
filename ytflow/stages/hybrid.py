@@ -718,6 +718,22 @@ def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):
     rows_at = []
     from . import motion2
     n0 = len(D.items)
+    # "keep": n — 앞 장면에서 이미 나온 줄 n 개는 처음부터 그대로 있음 (같은 판이 발언을 사이에 두고 이어질 때 다시 그리지 않음).
+    # 2026-12-04 사용자: "이부분 너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어 나타내주세요"
+    keep = min(int(sc.get("keep", 0) or 0), len(rows))
+    for r_i in range(keep):
+        r = rows[r_i]
+        y = y0 + r_i * rh
+        D.rough("rectangle", [xl, y - 30, 60, 60], D.ink, 3, at=0.02, dur=0.05)
+        D.text(xl + 100, y, r["label"], FT("box"), fit(FT("box"), r["label"], 46, tw).size, D.ink, at=0.02, anchor="lm")
+        st = r.get("state")
+        if st in ("yes", "ok"):
+            D.rough("linearPath", [[[xl + 10, y], [xl + 25, y + 20], [xl + 56, y - 26]]], "#2E7D4F", 6, at=0.02, dur=0.05)
+        elif st == "warn":
+            D.icon("triangle-alert", xl + 30, y, 44, "#C77B12", at=0.02)
+        elif st == "date":
+            D.text(1500, y, r.get("value", ""), FT("value"), 52, D.red, at=0.02, anchor="lm")
+    shown = keep
     for k_b, (b, (t0, d)) in enumerate(zip(sc["beats"], bt)):
         upto = b.get("upto", len(rows))
         for r_i in range(shown, upto):

@@ -988,6 +988,8 @@ def checklist_pics(D, sc: dict, bt: list):
             pos = [(CX - 170, 470), (CX + 170, 470), (CX - 170, 730), (CX + 170, 730)] if n == 4 else \
                   [(CX - 170, 470), (CX + 170, 470), (CX, 730)] if n == 3 else [(CX, 470), (CX, 730)]
             for j, (it, (x, y)) in enumerate(zip(its, pos)):
+                if it.get("hide"):   # 아직 말하지 않은 칸은 자리도 비워 둠 (2026-12-04 '슬라이드쇼 같다')
+                    continue
                 col = {"ok": GRN, "warn": REDC}.get(it.get("side"), INKC)
                 tagc = "#1E5A37" if col == "#2E7D4F" else col   # 밝은 바탕의 초록 꼬리표 대비 4.5:1 (11-25 contrast_aa)
                 tag = (f'<div style="margin-top:8px;padding:3px 12px;border-radius:8px;background:{col}1F;font-family:heavy,sans-x;font-size:22px;color:{tagc}">'
@@ -997,6 +999,9 @@ def checklist_pics(D, sc: dict, bt: list):
                          f'justify-content:center;gap:4px;padding:12px;text-align:center;opacity:0;z-index:5">{svg_markup(it.get("icon", "search"), 60, col) or ""}'
                          f'<div style="font-family:heavy,sans-x;font-size:27px;line-height:1.25;color:{col}">{_e(it["text"])}</div>{tag}</div>',
                          at + j * 0.08, "opacity:0,scale:.9", "opacity:0.3,scale:.94", 0.4)
+                if it.get("on"):     # 앞 장면에서 이미 켜진 칸: 처음부터 켜진 채로
+                    D.js.append(f'tl.to("#{ci}",{{opacity:1,scale:1,duration:0.15}},{at + j * 0.08 + 0.42:.2f});')
+                    continue
                 ti, _ = cue(it["t"], it.get("beat"))
                 ti = max(ti, at + j * 0.08 + 0.45)   # 흐리게 까는 동작이 끝난 뒤에 켬
                 D.js.append(f'tl.to("#{ci}",{{opacity:1,scale:1.06,duration:0.25,ease:"power2.out"}},{ti:.2f});'
