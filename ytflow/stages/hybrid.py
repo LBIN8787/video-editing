@@ -355,7 +355,7 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
         D.icon(it["icon"], x, 300, 120, col, at=at)
         D.text(x, 520, it["value"], FT("value"), min(150 if getattr(D, "calm", False) else 210, fit(FT("value"), it["value"], 210, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
-        D.text(x, 680, it["label"], FT("label"), 40, "#5a5f6a", at=at + 0.4)
+        D.text(x, 680, it["label"], FT("label"), min(40, fit(FT("label"), it["label"], 40, 800).size), "#5a5f6a", at=at + 0.4)   # 긴 출처 줄이 가운데서 서로 겹치던 문제 (2026-12-04)
     # 가운데 말: 같은 종류끼리 맞붙일 때만 'vs'. 말과 시장(발언 ↔ 가격)처럼 종류가 다르면 '그런데',
     # 같은 사건을 두 사람이 다르게 읽은 것이면 비움 (2026-11-22 사용자: "vs가 들어갈 자리가 아니지 않나요?")
     mid = sc.get("mid", "vs")
@@ -1082,9 +1082,10 @@ def s_compare(D: HDoc, sc: dict, bt: list, dur: float):
             r = sc["rows"][k]
             y = 440 + k * sc.get("row_h", 170)   # 줄이 넷이면 140 — 170 이면 넷째 줄이 자막 자리(y≈953)에 닿음 (2026-11-30)
             at = t0 + 0.3
-            D.text(cx[0], y, r["label"], FT("label"), 42, "#5a5f6a", at=at)
-            D.text(cx[1], y, r["a"], FT("title"), 56, D.ink, at=at + 0.3)
-            D.text(cx[2], y, r["b"], FT("title"), 56, D.red, at=at + 0.8)
+            # 칸 너비(460px)에 맞춰 글자 크기를 줄임 — 긴 값이 옆 칸과 겹치던 문제 (2026-12-04 ASIC 2편 #7)
+            D.text(cx[0], y, r["label"], FT("label"), min(42, fit(FT("label"), r["label"], 42, 420).size), "#5a5f6a", at=at)
+            D.text(cx[1], y, r["a"], FT("title"), min(56, fit(FT("title"), r["a"], 56, 430).size), D.ink, at=at + 0.3)
+            D.text(cx[2], y, r["b"], FT("title"), min(56, fit(FT("title"), r["b"], 56, 430).size), D.red, at=at + 0.8)
             D.marker(cx[2] - 200, y + 10, 400, 40, at=at + 1.0)
             D.sfx.append(("pencil", at + 1.0))
         shown = upto
@@ -1117,7 +1118,7 @@ def s_outro(D: HDoc, sc: dict, bt: list, dur: float):
         D.js.append(f'tl.fromTo("#{_u}",{{scaleX:0}},{{scaleX:1,duration:0.7,ease:"power2.out"}},1.4);')
     else:
         D.rough("line", [W / 2 - 420, 560, W / 2 + 420, 566], D.red, 6, at=1.4, dur=0.5)
-    D.text(W / 2, 640, sc.get("sub", ""), FT("note"), 56, D.red, at=1.8)
+    D.text(W / 2, 640, sc.get("sub", ""), FT("note"), min(56, fit(FT("note"), sc.get("sub", "") or " ", 56, 1100).size), D.red, at=1.8)   # 카드(1200px) 밖으로 넘치지 않게 (2026-12-04)
 
 
 def s_people(D: HDoc, sc: dict, bt: list, dur: float):
