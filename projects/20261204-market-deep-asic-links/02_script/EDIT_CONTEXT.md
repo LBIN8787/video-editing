@@ -97,10 +97,10 @@
 | 7 | compare | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `hbm-wall:wait` (기다); `hbm-wall:split` (조각) |
 | 14 | motionboard | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `asic-pkg:hbm` (HBM, 메모리); `hbm-wall:base` (맞춤, HBM4E) |
 | 19 | motionboard | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `asic-pkg:hbm` (HBM, 메모리); `hbm-wall:shore` (한계); `hbm-wall:sram` (SRAM) |
-| 20 | versus | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `hbm-wall:sram` (SRAM) |
+| 20 | versus | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `hbm-wall:sram` (SRAM); `hbm-wall:batch` (창고) |
 | 22 | motionboard | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `hbm-wall:split` (나눠, 여러 칩, 연결, 칩 사이); 🟡`dc-rack:room` (랙); 🟡`dc-rack:optic` (빛으로) |
 | 23 | motionboard | 구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나) | cutaway3d · inset3d(실험) | `hbm-wall:split` (연결, 칩 사이); `hbm-wall:shore` (자리); `hbm-wall:sram` (SRAM) |
-| 25 | checklist | 어디서 어디로 움직였다 | cutaway3d · journey · usmap | `hbm-wall:sram` (SRAM) |
+| 25 | checklist | 어디서 어디로 움직였다 | cutaway3d · journey · usmap | `hbm-wall:batch` (대화 기억, 창고); `hbm-wall:sram` (SRAM) |
 
 고르는 법 — 구조·공간·안쪽(무엇이 어디에 있고 어떻게 이어지나) → `cutaway3d` (세트·샷: `python -m ytflow cutaway3d list`) · 돈·물건이 도는 원리 → `mechanism` · 값 사이 차이·몫·이후 누적 → `spread`·`share`·`afterline` · 말에 맞춰 생기는 사물 → `motionboard` · 원인→결과 → `map_causal`. (실험) 카드를 남기고 그 아래 창에 3D → 박자 `shot3d` + 장면 `inset3d` — 기준 아님, 쓰면 D3 에서 따로 판정.
 

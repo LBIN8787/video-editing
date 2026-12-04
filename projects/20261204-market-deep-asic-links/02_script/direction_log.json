@@ -6,10 +6,15 @@
    "type": "bite",
    "situation": "said",
    "pick": "bite",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "quote",
-    "motionboard"
+    "motionboard",
+    "cutaway3d"
    ],
    "why": "기-1 = 이름 있는 사람의 결론 발언 — 칩을 직접 만드는 회사의 CEO 가 '가장 빠른 HBM 도 한계'라고 스스로 말한 장면이 흥미(뜻밖)와 신뢰(당사자)를 함께 줌",
    "intent": "'왜 메모리가 병목인가'라는 영상 전체의 원리를 본인 목소리로 먼저 듣는다",
@@ -24,10 +29,12 @@
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "map_causal",
+    "analogy"
+   ],
    "over": [
-    "checklist",
-    "kinetic"
+    "map_causal"
    ],
    "why": "발언 바로 뒤 낯선 말(디코드·메모리 대역폭)을 원인 → 결과 두 칸으로 — 쉬운 말 먼저(13 §5-1)",
    "intent": "가먼 말의 뜻과 아마존의 답(SRAM 칩)을 잡는다",
@@ -42,10 +49,15 @@
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "quote",
-    "checklist"
+    "checklist",
+    "cutaway3d"
    ],
    "why": "기-1 의 근거 — 발언을 회사가 글로 다시 쓴 1차 원문",
    "intent": "말이 아니라 회사의 공식 문장임을 본다",
@@ -60,10 +72,14 @@
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
-   "rec": [],
+   "rec": [
+    "newspapers",
+    "quote"
+   ],
    "over": [
     "quote",
-    "checklist"
+    "checklist",
+    "newspapers"
    ],
    "why": "기-2 부딪힘 = 결론(HBM 의 한계 → SRAM 칩)과 어긋나는 행동 하나 — 같은 회사가 같은 주에 HBM 을 더 산다는 보도 원문",
    "intent": "'HBM 이 밀려나나, 더 커지나'의 긴장을 원문으로",
@@ -78,7 +94,11 @@
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "kinetic"
    ],
@@ -95,9 +115,12 @@
    "type": "compare",
    "situation": "ratio",
    "pick": "compare",
-   "rec": [],
+   "rec": [
+    "zoomshot"
+   ],
    "over": [
-    "bars"
+    "bars",
+    "zoomshot"
    ],
    "why": "승-1 원리 사슬 1(무엇이 병목인가 — 템플릿 §2-1) — 같은 칩·같은 글자를 계산 쪽 vs 메모리 쪽 두 칸으로, 가설 표시",
    "intent": "'기다린다'가 비유가 아니라 숫자로 250배임을 본다",
@@ -113,9 +136,14 @@
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
-   "rec": [],
+   "rec": [
+    "versus",
+    "bite",
+    "compare"
+   ],
    "over": [
-    "motionboard"
+    "motionboard",
+    "versus"
    ],
    "why": "승-1 풀이 — '계산이 메모리를 기다린다'를 칩 안의 자리로: HBM → 칩 길에 데이터가 올 때만 계산 블록이 번쩍 (템플릿 §2 '쓴다' 1 — 어디에 있고 어떻게 이어지나)",
    "intent": "메모리 벽을 글자가 아니라 눈으로",
@@ -131,10 +159,15 @@
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "quote",
-    "checklist"
+    "checklist",
+    "cutaway3d"
    ],
    "why": "승-1 확인 — 한 칩의 계산을 20년 추세로 넓히는 1차 원문(논문 초록), 연결까지 셋의 순서를 한 번에",
    "intent": "병목의 순서(계산 > 메모리 > 연결)가 우연이 아니라 20년 추세임을",
@@ -167,9 +200,13 @@
    "type": "bars",
    "situation": "ratio",
    "pick": "bars",
-   "rec": [],
+   "rec": [
+    "map_causal",
+    "analogy"
+   ],
    "over": [
-    "compare"
+    "compare",
+    "map_causal"
    ],
    "why": "승-1 확인 — 같은 단위(배수) 셋을 막대로, 목표·잣대 차이는 라벨과 말로",
    "intent": "다음 칩에서도 계산 > 메모리 길 > 용량 순서",
@@ -184,7 +221,11 @@
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "zoomshot",
     "motionboard"
@@ -203,9 +244,13 @@
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "newspapers",
+    "quote"
+   ],
    "over": [
-    "checklist"
+    "checklist",
+    "newspapers"
    ],
    "why": "승-2 확인 — 맞춤 HBM 이 실제 고객(메타·엔비디아·아마존)과 메모리 회사 셋의 관계로 어떻게 나타나나, 보도는 '보도'로",
    "intent": "한국 메모리 회사가 ASIC 과 이어지는 자리를 관계 한 장으로",
@@ -238,9 +283,14 @@
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
-   "rec": [],
+   "rec": [
+    "versus",
+    "bars",
+    "compare"
+   ],
    "over": [
-    "motionboard"
+    "motionboard",
+    "versus"
    ],
    "why": "전 원리 사슬 3(SRAM 의 장점과 대가는 어디서 오나) — 칩 안 메모리 → 작다 → 나눠 담기 → 칩 사이 연결, '자리와 연결'이라 3D (템플릿 §2 '쓴다' 1)",
    "intent": "SRAM 이 메모리 벽을 없애는 게 아니라 연결로 옮긴다는 것을 눈으로",
@@ -256,13 +306,18 @@
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "quote",
-    "checklist"
+    "checklist",
+    "cutaway3d"
    ],
    "why": "전-2 ③ 원리를 거꾸로 — SRAM 칩도 HBM 칩과 네트워크가 있어야 일한다는 1차 원문",
-   "intent": "'HBM 을 뺀 칩'이 실제로는 'HBM 칩과 짝'이라는 것",
+   "intent": "'SRAM 으로 글자를 쓰는 칩'이 실제로는 'HBM 칩과 짝'이라는 것",
    "refs": [
     "manual/09-market-daily.md#5-00"
    ],
@@ -274,9 +329,13 @@
    "type": "motionboard",
    "situation": "say-vs-do",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "newspapers",
+    "quote"
+   ],
    "over": [
-    "versus"
+    "versus",
+    "newspapers"
    ],
    "why": "전-2 ① 말과 행동 — 같은 회사의 같은 주 발표·보도를 나란히, 전-3 갈리는 고리 한 줄",
    "intent": "'HBM 이 끝나나'에서 '일을 어떻게 나누나'로 질문이 바뀌는 순간",
@@ -291,9 +350,12 @@
    "type": "versus",
    "situation": "compare",
    "pick": "versus",
-   "rec": [],
+   "rec": [
+    "newspapers",
+    "quote"
+   ],
    "over": [
-    "motionboard"
+    "newspapers"
    ],
    "why": "전-3·두 시각 — 같은 질문(SRAM 이 HBM 을 대신하나)에 결론이 반대인 매체 vs 메모리 회사를 같은 무게로, 이해관계·시점을 말로",
    "intent": "'어디서 갈리나'(빠른 답의 몫)를 가져간다",
@@ -308,7 +370,11 @@
    "type": "bite",
    "situation": "said",
    "pick": "bite",
-   "rec": [],
+   "rec": [
+    "bite",
+    "footage",
+    "quote"
+   ],
    "over": [
     "quote",
     "motionboard"
@@ -326,7 +392,11 @@
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
    "over": [
     "cutaway3d"
    ],
@@ -344,10 +414,12 @@
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
-   "rec": [],
+   "rec": [
+    "map_causal",
+    "analogy"
+   ],
    "over": [
-    "checklist",
-    "kinetic"
+    "map_causal"
    ],
    "why": "결-1·2 — 기-3 질문을 같은 말로 다시 묻고 조건 두 갈래로 답, 갈래마다 원리에서 나온 이유",
    "intent": "처음 질문에 대한 답 한 장",
@@ -362,7 +434,11 @@
    "type": "checklist",
    "situation": "say-vs-do",
    "pick": "checklist",
-   "rec": [],
+   "rec": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
    "over": [
     "bars"
    ],
@@ -379,9 +455,13 @@
    "type": "checklist",
    "situation": "say-vs-do",
    "pick": "checklist",
-   "rec": [],
+   "rec": [
+    "bite",
+    "footage",
+    "quote"
+   ],
    "over": [
-    "motionboard"
+    "bite"
    ],
    "why": "결-4 약점 — 창고 쪽·빠른 답 쪽·값 쪽에 반례를 하나씩",
    "intent": "한쪽 편이 아닌 위험을 함께",

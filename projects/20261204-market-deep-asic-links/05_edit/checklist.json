@@ -1,8 +1,8 @@
 {
  "project": "20261204-market-deep-asic-links",
  "manual_version": "182",
- "checked": "2026-12-03T23:11:50",
- "pass": false,
+ "checked": "2026-12-04T13:02:28",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -44,7 +44,7 @@
    "level": "MUST",
    "item": "트리거·왜 지금",
    "ok": true,
-   "detail": "트레이니엄3SR(HBM 없는 SRAM 칩, 12-01) · 트레이니엄4 메모리 목표(12-01) · 아마존-삼성·SK하이닉스 HBM4·HBM4E(12-03 한국경제) · 마이크론 1분기 실적 12-18 06:30 KST"
+   "detail": "트레이니엄3SR(SRAM 칩이 디코드, 12-01) · 트레이니엄4 메모리 목표(12-01) · 아마존-삼성·SK하이닉스 HBM4·HBM4E(12-03 한국경제) · 마이크론 1분기 실적 12-18 06:30 KST"
   },
   {
    "gate": "G1",
@@ -128,7 +128,7 @@
    "level": "MUST",
    "item": "팩트시트 + 출처 링크 3개 이상",
    "ok": true,
-   "detail": "링크 11개"
+   "detail": "링크 13개"
   },
   {
    "gate": "G3",
@@ -146,6 +146,13 @@
   },
   {
    "gate": "G4",
+   "level": "SHOULD",
+   "item": "목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
    "level": "MUST",
    "item": "core_message·question·logic",
    "ok": true,
@@ -155,14 +162,14 @@
    "gate": "G4",
    "level": "MUST",
    "item": "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G4",
    "level": "SHOULD",
    "item": "대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
@@ -211,7 +218,7 @@
    "gate": "G4",
    "level": "SHOULD",
    "item": "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)",
-   "ok": true,
+   "ok": false,
    "detail": ""
   },
   {
@@ -239,7 +246,7 @@
    "gate": "G3",
    "level": "MUST",
    "item": "시간대: 팩트시트에 현지(ET)·한국(KST) 시각을 함께 적음 — 날짜·장 구분 착각 방지 (09 §3-6, 2026-11-22 사용자)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
@@ -247,7 +254,7 @@
    "level": "MUST",
    "item": "매일 시장: 이야기마다 원인 종류(이슈·보고서·전망·실적)와 1차 출처를 팩트시트에",
    "ok": true,
-   "detail": "['실적']"
+   "detail": "['보고서', '실적']"
   },
   {
    "gate": "G1",
@@ -260,15 +267,15 @@
    "gate": "G3",
    "level": "MUST",
    "item": "v26: 팩트시트 '## 자료 지도' — 서로 다른 종류(보고서·발언·행동)를 맞대고, 자료마다 의미 칸 (03 §0-2)",
-   "ok": false,
-   "detail": "9줄 {'보고서': 0, '발언': 3, '행동': 0} 의미빈칸"
+   "ok": true,
+   "detail": "10줄 {'보고서': 2, '발언': 3, '행동': 3} 의미✓"
   },
   {
    "gate": "G3",
    "level": "참고",
    "item": "v26: 자료 지도 분량 (종류별 줄 수)",
-   "ok": false,
-   "detail": "9줄 {'보고서': 0, '발언': 3, '행동': 0}"
+   "ok": true,
+   "detail": "10줄 {'보고서': 2, '발언': 3, '행동': 3}"
   },
   {
    "gate": "G3",
@@ -303,7 +310,7 @@
    "level": "MUST",
    "item": "v28: topic_brief hub_event — 시장을 흔든 사건이 있으면 중심축, 없으면 '없음: 이유' (03 §0-3)",
    "ok": true,
-   "detail": "AWS re:Invent 2026 (12-01 현지): HBM 을 쓰지 "
+   "detail": "AWS re:Invent 2026 (12-01 현지): 글자 생성(디코드"
   },
   {
    "gate": "G3",
@@ -323,43 +330,43 @@
    "gate": "G3",
    "level": "MUST",
    "item": "v26: 팩트시트 '## 매체 프레임' — 매체끼리 어떻게 다르게 읽었나 (제목·강조점·빠진 것, 03 §0-2)",
-   "ok": false,
-   "detail": "0곳"
+   "ok": true,
+   "detail": "4곳"
   },
   {
    "gate": "G3",
    "level": "참고",
    "item": "v26: 매체 프레임 범위 (국내·해외를 함께 보면 프레임 차이가 더 잘 보임)",
-   "ok": false,
-   "detail": "0곳"
+   "ok": true,
+   "detail": "4곳"
   },
   {
    "gate": "G3",
    "level": "MUST",
    "item": "v28: 매체 프레임에 '입장' 칸 (낙관·우려·중립, 03 §0-3)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G4",
    "level": "MUST",
    "item": "v26: 대본에 매체가 어떻게 다뤘나 + 말과 행동 맞대기 (03 §0-2)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G3",
    "level": "MUST",
    "item": "v143: 팩트시트 '## 인사이트' — 이름·직함 있는 사람의 판단(찬반이 갈리면 반박도), 원문·근거·출처 (09 §3-4)",
-   "ok": false,
-   "detail": "0줄 · 입장 [] · 국내 ✗ 해외 ✗"
+   "ok": true,
+   "detail": "5줄 · 입장 ['낙관', '우려', '중립'] · 국내 ✓ 해외 ✓"
   },
   {
    "gate": "G3",
    "level": "SHOULD",
    "item": "중립: 이름 있는 시각이 한쪽만이 아님 — 입장 둘 이상(낙관·우려·중립) (19 §1-1)",
-   "ok": false,
-   "detail": "입장 [] · 0줄"
+   "ok": true,
+   "detail": "입장 ['낙관', '우려', '중립'] · 5줄"
   },
   {
    "gate": "G3",
@@ -372,8 +379,8 @@
    "gate": "G3",
    "level": "SHOULD",
    "item": "v42: 팩트시트 '## CEO 소식' — 오늘 이야기와 이어지는 경영진의 말·행동 1줄+, 원문·공시 출처 (09 §3-4-2)",
-   "ok": false,
-   "detail": "0줄"
+   "ok": true,
+   "detail": "2줄"
   },
   {
    "gate": "G4",
@@ -386,8 +393,8 @@
    "gate": "G4",
    "level": "참고",
    "item": "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)",
-   "ok": false,
-   "detail": "장면 12 · 팩트시트 0줄 · 국내 ✗ 해외 ✗"
+   "ok": true,
+   "detail": "장면 12 · 팩트시트 5줄 · 국내 ✓ 해외 ✓"
   },
   {
    "gate": "G4",
@@ -400,8 +407,8 @@
    "gate": "G4",
    "level": "MUST",
    "item": "v27: 말로 숫자를 늘어놓는 순간 화면이 따라 바뀜 — 말은 많은데 화면이 멈춘 박자 없음 (manual/09 §6)",
-   "ok": false,
-   "detail": "['9-1', '9-2', '13-2']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "gate": "G6",
@@ -443,7 +450,7 @@
    "level": "참고",
    "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
    "ok": true,
-   "detail": "0.0분"
+   "detail": "16.3분"
   },
   {
    "gate": "G5",
@@ -538,6 +545,20 @@
   },
   {
    "gate": "G5",
+   "level": "참고",
+   "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
+   "ok": false,
+   "detail": "최장 956초"
+  },
+  {
+   "gate": "G5",
+   "level": "참고",
+   "item": "장 전환 없이 이어지는 가장 긴 구간",
+   "ok": false,
+   "detail": "최장 474초"
+  },
+  {
+   "gate": "G5",
    "level": "SHOULD",
    "item": "스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1)",
    "ok": true,
@@ -548,7 +569,7 @@
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "explain-stage 0.33 · 겹침 0 · 최장 연속 2"
+   "detail": "explain-stage 0.27 · 겹침 0 · 최장 연속 2"
   },
   {
    "gate": "G5",
@@ -575,43 +596,50 @@
    "gate": "G5",
    "level": "SHOULD",
    "item": "style-pick 기록 (상황에 맞춘 스타일 선택)",
-   "ok": false,
+   "ok": true,
    "detail": "python -m ytflow style-pick <프로젝트>"
   },
   {
    "gate": "G5",
    "level": "MUST",
    "item": "연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9)",
-   "ok": false,
-   "detail": "[\"장면 11: 같은 상황 'ratio' 인데 장면 7 은 'compare', 여기는 'bars' — differs 에 이유\", \"장면 24: 같은 상황 'say-vs-do' 인데 장면 19 은 'motionboard', 여기는 'checklist' — differs 에 이유\"]"
+   "ok": true,
+   "detail": "python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md"
   },
   {
    "gate": "G5",
    "level": "SHOULD",
    "item": "edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움)",
-   "ok": false,
+   "ok": true,
    "detail": "python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md"
   },
   {
    "gate": "G6",
    "level": "MUST",
    "item": "final.mp4",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G6",
    "level": "MUST",
    "item": "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)",
-   "ok": false,
+   "ok": true,
    "detail": "{}"
   },
   {
    "gate": "G6",
+   "level": "MUST",
+   "item": "화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G6",
    "level": "SHOULD",
-   "item": "글자 겹침 점검 기록 (05_edit/overlap_qa.json)",
-   "ok": false,
-   "detail": "python scripts/overlap_scan.py <프로젝트>"
+   "item": "글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa)",
+   "ok": true,
+   "detail": "[]"
   },
   {
    "gate": "G6",
@@ -624,15 +652,22 @@
    "gate": "G6",
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
-   "ok": false,
-   "detail": "{'within_0_5s': None, 'p95_abs_offset': None, 'median_abs_offset': None, 'video_minus_audio_s': None}"
+   "ok": true,
+   "detail": "{'within_0_5s': 0.99, 'p95_abs_offset': 0.09, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
   },
   {
    "gate": "G6",
    "level": "SHOULD",
    "item": "납품 점검(음량 등)",
+   "ok": true,
+   "detail": "completed"
+  },
+  {
+   "gate": "G6",
+   "level": "참고",
+   "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": false,
-   "detail": "None"
+   "detail": "변화 9.6/분 · 정지 0.6"
   },
   {
    "gate": "G6",
@@ -652,28 +687,28 @@
    "gate": "G7",
    "level": "MUST",
    "item": "썸네일 A/B/C + 점검 ok",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G7",
    "level": "참고",
    "item": "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)",
-   "ok": false,
-   "detail": "HBM 없는 칩이 나왔다 — 그래도 AI"
+   "ok": true,
+   "detail": "SRAM 칩 꺼낸 아마존 — 그런데 왜 "
   },
   {
    "gate": "G8",
    "level": "MUST",
    "item": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G8",
    "level": "MUST",
    "item": "episodes.md 기록",
-   "ok": false,
+   "ok": true,
    "detail": "ch-market-daily"
   }
  ]

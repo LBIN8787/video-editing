@@ -1597,12 +1597,20 @@ def _word_starts(wav: Path, parts: list[str], dur: float) -> list[float] | None:
 
     def onset(t: float) -> float:
         for s0, e0 in sil:
-            if s0 - 0.3 <= t < e0 - 0.05 and e0 - t <= 1.5:
+            if s0 - 0.3 <= t < e0 - 0.05 and e0 - t <= 2.5:   # 1.5 → 2.5: 장 끝 긴 쉼 뒤 첫 낱말을 쉼 앞으로 잡던 것 (2026-12-04 ASIC 2편 "AI 칩이" 1.6초 이름)
                 return e0
         return t
 
+    # 받아쓰기가 끝말을 통째로 놓친 경우(예: 쉼 뒤 짧은 "HBM 입니다.") — 대본 끝이 받아쓰기와 맞지 않으면
+    # 그 줄은 마지막 받아쓴 낱말 뒤의 쉼이 끝나는 순간(실제 말소리 시작)에 (2026-12-04 ASIC 2편: 1.8초 이르게 뜸)
+    tail_a = max((b.a + b.size for b in blocks), default=0)
+    last_end = float(words[-1].get("end", words[-1]["start"]))
+    late = next((e0 for s0, e0 in sil if s0 >= last_end - 0.2 and e0 < dur - 0.1), None)
     out = []
     for p in pos:
+        if late is not None and p >= tail_a and len(S) - tail_a >= 3:
+            out.append(min(max(late - 0.05, 0.0), dur))
+            continue
         wi = owner[min(max(s2r(p), 0), len(owner) - 1)]
         out.append(min(max(onset(float(words[wi]["start"])) - 0.05, 0.0), dur))
     out[0] = 0.0
