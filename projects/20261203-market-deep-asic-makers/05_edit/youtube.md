@@ -12,8 +12,7 @@ ASIC(맞춤 칩)은 고객이 메뉴(무엇을 계산할지)를 정하고, 설�
 📺 이어 보기
 - 광학 편 — 마벨 CEO 머피 "광학이 데이터센터 안으로" — 마벨·크리도 실적에서 볼 것: https://youtu.be/h_zvJ6I96Ms
 - ASIC vs GPU 편 — ASIC 은 GPU 를 대체할까 — 브로드컴의 1년, 엔비디아의 석 달: https://youtu.be/y_F69hD7T5A
-- 구리 벽 편 — 마벨 CEO 머피 "구리 벽" — AI 데이터센터는 언제 랙 안까지 빛으로 바꾸나: https://youtu.be/Wi9yZvCtivc
-- ASIC 2편 — SRAM 칩 꺼낸 아마존 — 그런데 왜 다음 칩은 메모리를 5배 늘릴까: https://youtu.be/6Ep61oNVEmo
+- ASIC 2편 — SRAM 칩 꺼낸 아마존 — 그런데 왜 다음 칩은 메모리를 5배 늘릴까: https://youtu.be/G5VfV8bDBLc
 
 📌 챕터
 00:00 오프닝
@@ -61,9 +60,9 @@ ASIC, 브로드컴, 마벨, 혹 탄, 맷 머피, 구글 TPU, TPU, 트레이니�
 - 같은 낱말의 잘 나온 태그 후보(영상과 맞는 것만): 삼성전자분석 ×3.32, 미국 연준 ×1.7, 삼성전자주가전망 ×1.58, 한미반도체 ×1.5, 미국 중간선거 ×1.47, 삼성전자 전망 ×1.47, 미국 공화당 ×1.44, 미국 민주당 ×1.44, 제주반도체 ×1.4, 빅테크실적 ×1.39, 미국주식분석 ×1.35, 주식단테 ×1.34, 하이닉스 실적 ×1.33, AI거품 ×1.32, AI 수혜주 ×1.31, 삼성전자주가 ×1.31, 미국주식추천 ×1.31, 반도체슈퍼사이클 ×1.3, AI 규제 ×1.28, 거시경제 ×1.28
 
 ## 검색 자동완성 (태그 후보 — 영상과 맞는 것만 package.tags 앞쪽으로, manual/09 §7-1 10)
-- ASIC → asic, asic 반도체, asics sky elite ff 4, asics novablast 5, asics novablast 6, asics sky elite ff 3, asics jetray, asics superblast 3
+- ASIC → asic, asic 반도체, asics sky elite ff 4, asics novablast 5, asics novablast 6, asics sky elite ff 3, asics gel kayano 14, asics jetray
 - 브로드컴 → 브로드컴 실적발표, 브로드컴 전망, 브로드컴 쇼크, 브로드컴 주가, 브로드컴 ceo, 브로드컴 어닝콜, 브로드컴 마벨, 브로드컴 주식
-- 마벨 → 마벨타로, 마벨 테크놀로지, 마벨즈, 마벨이네, 마벨즈 픽시, 마벨리에 평촌, 마벨러스, 마벨쥬얼리
+- 마벨 → 마벨타로, 마벨 테크놀로지, 마벨즈, 마벨이네, 마벨즈 픽시, 마벨 테크놀로지 전망, 마벨리에 평촌, 마벨러스
 - 혹 탄 → 브로드컴 혹 탄, 혹
 - 맷 머피 → 맷 데이먼 킬리언 머피, 맷 리브스, 맷라이프
 - 구글 TPU → 구글 tpu, 구글 tpu 삼성전자, 구글 tpu 엔비디아 gpu, 구글 tpu 삼성, 구글 tpu 관련주, 구글 tpu에 삼성 2nm, 구글 tpu란, 구글 tpu 수혜주
