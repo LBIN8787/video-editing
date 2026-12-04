@@ -2,7 +2,7 @@
 
 채널: market · ch-market-daily (이어 읽는 시장, 심층 원본형) · 일감: `inbox/deep-watch/done/20261204-0655-20261204-market-deep-huang-senate-oath.json`
 표시: ✅ 1차 출처(원본 영상·공시 원문) 확인 / ⚠️ 보도만 확인 / 💭 이름 있는 사람의 판단(원문) / 💬 우리 해석·계산
-시간대(§3-6): 청문회 **미국 12/3(수) 10:00 ET = 한국 12/4(목) 00:00 KST**, 약 3시간 10분. 엔비디아 3분기(8~10월) 10-Q 기한 **미국 12/4** (분기 말 10/25 + 40일).
+시간대(§3-6): 청문회 **미국 12/3(목) 10:00 ET = 한국 12/4(금) 00:00 KST**, 약 3시간 10분. 엔비디아 3분기(8~10월) 10-Q 기한 **미국 12/4** (분기 말 10/25 + 40일).
 
 ## 0. 원본 확인 (stop_if 판정)
 - ✅ 청문회 전체 영상: AP 공식 채널 "Jensen Huang hearing LIVE: Nvidia CEO testifies before Senate (FULL)" https://www.youtube.com/watch?v=d-jQsrSTNhY (자동 자막 받아쓰기로 문장·초 확인, 색인 `E:\ytflow-local\tmp\huang\qa_index.md` — git 밖)
