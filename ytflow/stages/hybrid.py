@@ -1221,11 +1221,104 @@ def s_shape(D: HDoc, sc: dict, bt: list, dur: float):
         D.sfx.append(("pencil", t + 0.4))
 
 
+def s_waitrace(D: HDoc, sc: dict, bt: list, dur: float):
+    """같은 1초 위의 두 속도 (2026-12-04 사용자: 표 대신 "그래픽 활용해서 시각적으로"). 칩(계산부) 옆 HBM 에서 글자마다 모델을
+    실어 와야 해서 — 계산만 보면 1초에 a 글자(빽빽한 줄), 메모리 길로 보면 b 글자(띄엄띄엄 눈금), 계산부가 일하는 시간은 한 조각.
+    sc: fast(18000), slow(70), hbm·road·chip 이름, lanes 이름, work 문구. 박자: 0 무대, 1 계산 줄, 2 메모리 줄 + 일하는 시간."""
+    D.label(sc.get("label", ""))
+    D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""))
+    D.h1(sc.get("title", ""), y=140)
+    (t0, d0), (t1, d1), (t2, d2) = bt[0], bt[1], bt[2]
+    acc = D.red
+    fast, slow = sc["fast"], sc["slow"]
+    X0, X1 = 520, 1540
+
+    def box(x0, y0, w, h, at, border, fill="rgba(255,255,255,.05)"):
+        i = D._id()
+        D.items.append(f'<div id="{i}" style="position:absolute;left:{x0}px;top:{y0}px;width:{w}px;height:{h}px;border:3px solid {border};'
+                       f'border-radius:14px;background:{fill};opacity:0"></div>')
+        D.js.append(f'tl.fromTo("#{i}",{{opacity:0,scale:.9}},{{opacity:1,scale:1,duration:.5,ease:"back.out(1.6)"}},{at:.2f});')
+        return i
+
+    # 무대: HBM — 메모리 길 — 계산부 (박자 0)
+    box(140, 250, 380, 150, t0 + 0.4, acc)
+    D.text(330, 300, sc["hbm"][0], FT("title"), 48, acc, at=t0 + 0.6)
+    D.text(330, 360, sc["hbm"][1], FT("label"), min(30, fit(FT("label"), sc["hbm"][1], 30, 340).size), D.ink, at=t0 + 0.7)
+    chip = box(1400, 250, 380, 150, t0 + 0.9, D.ink)
+    D.text(1590, 300, sc["chip"][0], FT("title"), 48, D.ink, at=t0 + 1.0)
+    D.text(1590, 360, sc["chip"][1], FT("label"), min(30, fit(FT("label"), sc["chip"][1], 30, 340).size), D.muted, at=t0 + 1.1)
+    road = D._id()
+    D.items.append(f'<div id="{road}" style="position:absolute;left:540px;top:318px;width:840px;height:14px;border-radius:7px;'
+                   f'background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 26px,transparent 26px 40px);transform-origin:left;opacity:0"></div>')
+    D.js.append(f'tl.fromTo("#{road}",{{opacity:0,scaleX:0}},{{opacity:1,scaleX:1,duration:.8,ease:"power2.out"}},{t0 + 1.4:.2f});')
+    D.text(960, 280, sc["road"], FT("label"), 34, D.muted, at=t0 + 1.6)
+    D.text(960, 375, sc["per_letter"], FT("label"), 32, D.ink, at=t0 + d0 * 0.55)
+
+    def lane(y, name, col, at):
+        D.text(X0 - 30, y, name, FT("box"), 40, col, at=at, anchor="rm")
+        i = D._id()
+        D.items.append(f'<div id="{i}" style="position:absolute;left:{X0}px;top:{y - 26}px;width:{X1 - X0}px;height:52px;'
+                       f'border:2px solid rgba(255,255,255,.22);border-radius:8px;opacity:0"></div>')
+        D.js.append(f'tl.fromTo("#{i}",{{opacity:0}},{{opacity:1,duration:.4}},{at:.2f});')
+
+    def count(x, y, n, unit, col, at, d):
+        i = D._id()
+        D.items.append(f'<div id="{i}w" class="t" style="left:{x}px;top:{y}px;font-family:sans-x;font-size:46px;color:{col};'
+                       f'transform:translate(0,-50%);opacity:0"><span id="{i}">0{unit}</span></div>')
+        D.js.append(f'tl.to("#{i}w",{{opacity:1,duration:.3}},{at:.2f});')
+        D.js.append(f'(function(){{const o={{v:0}},el=document.getElementById("{i}");tl.to(o,{{v:{n},duration:{d:.2f},ease:"none",'
+                    f'onUpdate:()=>{{el.textContent=Math.round(o.v).toLocaleString("en-US")+"{unit}";}}}},{at:.2f});tl.set(o,{{v:{n}}},{at + d:.2f});}})();')
+
+    # 1초 눈금 (두 줄이 같은 시간축)
+    ta = t1 + 0.2
+    D.text(X0, 470, "0초", FT("label"), 28, D.muted, at=ta)
+    D.text(X1, 470, "1초", FT("label"), 28, D.muted, at=ta)
+    # 계산 줄 (박자 1): 빽빽한 줄이 1초를 가득 채움
+    lane(540, sc["lanes"][0], D.ink, ta)
+    tf = t1 + d1 * 0.5
+    i = D._id()
+    D.items.append(f'<div id="{i}" style="position:absolute;left:{X0 + 4}px;top:520px;width:{X1 - X0 - 8}px;height:40px;'
+                   f'background:repeating-linear-gradient(90deg,{D.ink} 0 2px,transparent 2px 4px);transform-origin:left"></div>')
+    D.js.append(f'tl.fromTo("#{i}",{{scaleX:0}},{{scaleX:1,duration:1.6,ease:"none",immediateRender:true}},{tf:.2f});')
+    count(X1 + 30, 540, fast, " 글자", D.ink, tf, 1.6)
+    # 메모리 줄 (박자 2): 모델을 실어 오는 덩어리가 길을 지나갈 때마다 눈금 하나
+    lane(680, sc["lanes"][1], acc, t2 + 0.2)
+    tm = t2 + d2 * 0.3
+    for k in range(3):   # 덩어리가 길을 지나 계산부에 닿으면 계산부가 잠깐 번쩍
+        pk = D._id()
+        D.items.append(f'<div id="{pk}" style="position:absolute;left:540px;top:300px;width:90px;height:50px;border-radius:8px;background:{acc};'
+                       f'color:#111;font-family:sans-x;font-size:24px;display:flex;align-items:center;justify-content:center;opacity:0">{H.escape(sc["packet"])}</div>')
+        a = tm + k * 1.4
+        D.js.append(f'tl.set("#{pk}",{{opacity:1,x:0}},{a:.2f});tl.to("#{pk}",{{x:750,duration:1.2,ease:"none"}},{a:.2f});tl.to("#{pk}",{{opacity:0,duration:.15}},{a + 1.2:.2f});')
+        D.js.append(f'tl.fromTo("#{chip}",{{boxShadow:"0 0 0px {acc}"}},{{boxShadow:"0 0 40px {acc}",duration:.12,yoyo:true,repeat:1}},{a + 1.2:.2f});')
+    ticks = "".join(f'<div style="position:absolute;left:{(X1 - X0 - 8) * k / slow:.1f}px;top:0;width:4px;height:40px;background:{acc}"></div>' for k in range(slow))
+    i = D._id()
+    D.items.append(f'<div id="{i}" style="position:absolute;left:{X0 + 4}px;top:660px;width:{X1 - X0 - 8}px;height:40px;overflow:hidden;'
+                   f'clip-path:inset(0 100% 0 0)">{ticks}</div>')
+    tt = tm + 4.2
+    D.js.append(f'tl.to("#{i}",{{clipPath:"inset(0 0% 0 0)",duration:1.6,ease:"none"}},{tt:.2f});')
+    count(X1 + 30, 680, slow, " 글자", acc, tt, 1.6)
+    # 계산부가 일하는 시간: 거의 다 '기다림', 일하는 건 한 조각 (박자 2 끝)
+    tw = t2 + d2 * 0.72
+    D.text(X0 - 30, 820, sc["work"][0], FT("box"), 36, D.muted, at=tw, anchor="rm")
+    i = D._id()
+    D.items.append(f'<div id="{i}" style="position:absolute;left:{X0}px;top:796px;width:{X1 - X0}px;height:48px;border-radius:8px;'
+                   f'background:rgba(255,255,255,.10);color:rgba(255,255,255,.55);font-family:sans;font-size:30px;display:flex;align-items:center;'
+                   f'justify-content:center;transform-origin:left">{H.escape(sc["work"][1])}</div>')
+    D.js.append(f'tl.fromTo("#{i}",{{scaleX:0}},{{scaleX:1,duration:.9,ease:"power2.out",immediateRender:true}},{tw:.2f});')
+    j = D._id()
+    D.items.append(f'<div id="{j}" style="position:absolute;left:{X0}px;top:790px;width:6px;height:60px;background:{acc};opacity:0"></div>')
+    D.js.append(f'tl.to("#{j}",{{opacity:1,duration:.3}},{tw + 0.9:.2f});')
+    D.text(X0 + 20, 880, sc["work"][2], FT("label"), 32, acc, at=tw + 1.1, anchor="lm")
+    D.sfx.append(("pop", tf))
+    D.sfx.append(("pop", tt))
+
+
 RENDER = {"footage": s_footage, "chart": s_chart, "versus": s_versus, "chapter": s_chapter, "map_causal": s_map_causal,
           "usmap": s_usmap, "quote": s_quote, "checklist": s_checklist, "analogy": s_analogy, "funnel": s_funnel,
           "apartments": s_apartments, "timeline": s_timeline, "bars": s_bars, "bignum": s_bignum, "parking": s_parking,
           "compare": s_compare, "outro": s_outro,
-          "people": s_people, "newspapers": s_newspapers, "shape": s_shape}
+          "people": s_people, "newspapers": s_newspapers, "shape": s_shape, "waitrace": s_waitrace}
 
 
 # ---------------------------------------------------------------- 음성·시간
