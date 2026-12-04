@@ -1,8 +1,8 @@
-# 매뉴얼 정기 검토 — 2026-12-04T13:24 (매뉴얼 v183)
+# 매뉴얼 정기 검토 — 2026-12-04T13:50 (매뉴얼 v183)
 
 > 자동 생성 (`python -m ytflow manual-audit`, docs/34). **fix** = 판단 없이 고칠 수 있음 → 정기 검토가 고침 · **ask** = 사용자 판단 필요 → 질문으로 남김.
 
-**고칠 것 1 · 물어볼 것 169 · 새로 생김 0 · 지난번 뒤 해결됨 0**
+**고칠 것 1 · 물어볼 것 166 · 새로 생김 0 · 지난번 뒤 해결됨 1**
 
 ## 물어볼 것 (사용자 판단)
 
@@ -41,8 +41,8 @@
 | 과적합 후보 | manual/feedback-by-repo.md:17 | 2026-11-09 · v2 통과 — “스타일 단독 품질 합격 (단독 영상 금지 규칙은 archive 기각 사유로 반영)” | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
 | 과적합 후보 | manual/feedback-by-repo.md:52 | 2026-11-15 · 방향·기준 요청 — “스타일 MUST 들은 전부 굳이 필요하지 않다고 생각합니다. 고정규칙이 아니라 필요에 따라 유동적으로 할 수 있도록 해주세요” | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
 | 과적합 후보 | manual/feedback-by-repo.md:241 | 2026-11-11 · v11 기각 — “화면이 너무 정신없이 움직임(박자마다 카메라 이동·매 장면 휙 전환) + 배경음은 꼭 필요하지 않은데 안 어울리는 곡을 억지로 넣은 느낌” | 실험 기록 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
-| 과적합 후보 | manual/feedback-by-repo.md:458 | 2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장  | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
-| 과적합 후보 | manual/feedback-by-repo.md:631 | 2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안  | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
+| 과적합 후보 | manual/feedback-by-repo.md:459 | 2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장  | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
+| 과적합 후보 | manual/feedback-by-repo.md:632 | 2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안  | 스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지 | 2026-11-21 |
 | 과적합 후보 | manual/06-checklist.md:89 | MUST **화면 글자 겹침 없음** (`05_edit/overlap_qa.json`, 렌더 끝에 자동 — 렌더된 장면을 박자 끝마다 멈춰 실제 글자 상자로 잼): 글자끼리 · 카드·그림에 가려짐  | 실험 기록 층인데 MUST 검사 — 권고로 내릴지 | 2026-11-20 |
 | 과적합 후보 | ytflow/stages/checklist.py:440 | MUST 자료 확대(zoomshot): 영어 원문 focus 마다 ko(한글 뜻 판) (05 §2 표, 2026-12-02·03 사용자 — zoom_focus() 로 만들기) | 실험 기록 층인데 MUST 검사 — 권고로 내릴지 | 2026-12-03 |
 | 과적합 후보 | ytflow/stages/checklist.py:442 | MUST 자료 확대(zoomshot): 테두리는 원문에서 찾은 글자 상자(mark)에 딱 맞게 — 카메라 자리(box)를 두르면 빈 곳·옆 줄을 덮음 (2026-12-02·03 사용자, 시장 템플릿 | 실험 기록 층인데 MUST 검사 — 권고로 내릴지 | 2026-12-03 |
@@ -172,10 +172,7 @@
 | 모순 | manual/13:47 | c-20261127-14: manual/13:47 ↔ manual/README §3-1 — 사족 금지의 층 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-27 |
 | 모순 | manual/09-market-daily.md:334 §3-5 권리표 · 09:139 | c-20261129-02: manual/09-market-daily.md:334 §3-5 권리표 · 09:139 ↔ manual/09-market-daily.md 2부 = 인사이트 · §5-00-1 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-29 |
 | 모순 | manual/11-workflow.md:176 §3-2 | c-20261204-06: manual/11-workflow.md:176 §3-2 ↔ manual/19-market-base.md:27 (v160) — 시장 내레이션 어미 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
-| 모순 | AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday | c-20261204-07: AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·satur | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
 | 모순 | manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 | c-20261204-08: manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 ↔ manual/templates/mar | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
-| 모순 | ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml | c-20261204-12: ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-mark | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
-| 모순 | manual/09-market-daily.md:690 | c-20261204-13: manual/09-market-daily.md:690 ↔ AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4 — 유튜브 올린 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
 | 모순 | ytflow/stages/checklist.py:442 G5 MUST | c-20261204-14: ytflow/stages/checklist.py:442 G5 MUST ↔ AGENTS 규칙의 네 층 · manual/templates/market-analysis.md:2 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
 
 ## 고칠 것 (판단 불필요)
@@ -184,17 +181,14 @@
 |---|---|---|---|---|
 | 옛 그래프 | manual/graph.json | 매뉴얼 그래프가 옛것 | python -m ytflow manual-graph | 2026-12-04 |
 
-## 이번 검토에서 고친 것
+## 지난 검토 뒤 해결됨
 
-- Fable 검수 물음 수 '일곱'→'여덟' (v183 반영 누락, 02·04·08·09·18·뼈대 카드)
-- 전체 모순 점검: 시장 끝 화면 흰 카드(16)·채널 voice 주석 MCP→직접 API·시장 설명 바탕 dark·미스터리 레시피 배경음·upload 기본 Drive 문구·심층 판단 Opus·clip-fetch 권리별 길이 (해결 11 · 새로 열림 6)
+- 모순 점검 차례: 바뀐 지침 7개 모순 점검: AGENTS.md, channels/ch-issues/channel.yaml, channels/ch-knowledge/channel.yaml, chan
 
 ## 검토 기록
 
 | 날짜 | 고칠 것 | 물어볼 것 | 새로 | 해결 | 메모 |
 |---|---|---|---|---|---|
-| 2026-11-30T13:25 | 1 | 140 | 0 | 0 | 정기 검토 |
-| 2026-11-30T13:25 | 0 | 140 | 1 | 2 | 정기 검토 |
 | 2026-12-01T13:21 | 1 | 151 | 12 | 0 |  |
 | 2026-12-01T13:22 | 1 | 151 | 1 | 1 |  |
 | 2026-12-01T13:22 | 1 | 151 | 0 | 0 | 정기 검토 |
@@ -207,3 +201,5 @@
 | 2026-12-04T13:19 | 2 | 163 | 4 | 1 |  |
 | 2026-12-04T13:23 | 1 | 169 | 7 | 2 |  |
 | 2026-12-04T13:24 | 1 | 169 | 0 | 0 | 정기 검토 |
+| 2026-12-04T13:50 | 2 | 166 | 1 | 3 | 정기 검토 답 반영 |
+| 2026-12-04T13:50 | 1 | 166 | 0 | 1 |  |

@@ -7,7 +7,7 @@
 # 낡은 쪽이 분명하면(더 새 버전·날짜의 매뉴얼 규칙이 대체) 바로 고치고 resolved 로 적습니다. 사용자 원문(feedback·reviews·인용)은 고치지 않습니다.
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 last_sweep: '2026-12-04'
-last_commit: c2abeab31747b269b9fa538003994b5346862da5
+last_commit: 1841171bc0e08a7f2f30a07cbcfd6feb52986b02
 items:
 - id: c-20261120-01
   found: '2026-11-20'
@@ -1122,10 +1122,12 @@ items:
   b:
     file: manual/09-market-daily.md:13
     text: 쌓은 뒤 가장 강한 후보로 분석 영상 한 편 (2026-11-26 사용자 "오늘 아침 작업으로 분석영상 제작…")
-  current: unknown
+  current: b
   why: 정기 검토 2026-12-04 전체 점검 — 11-26 말이 그날 한 번인지 상시 운영인지 불분명
   fix: 상시면 a 쪽 세 곳을 고침, 한 번이면 09:13 을 실험 기록으로
-  status: open
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: 09 §0-00 머리·매일 아침 줄·AGENTS·channel.yaml weekday/saturday 를 '쌓고 가장 강한 후보로 분석 한 편'으로 (config/local_routines/market-daily.md 지시문은 예약 작업이라 사용자 확인 대기)
+  status: resolved
 - id: c-20261204-08
   found: '2026-12-04'
   topic: 시장 분석 영상 카메라 — docu 예외
@@ -1190,10 +1192,12 @@ items:
   b:
     file: ytflow/cli.py upload 기본 drive (c-20261120-24)
     text: upload 는 Drive 로
-  current: unknown
+  current: b
   why: 정기 검토 2026-12-04 전체 점검 — 안내대로 upload 하면 Drive 로 가서 publish 가 멈춤. 어느 길을 기본으로 할지 결정 필요
   fix: 안내를 upload --to github 로 적거나 yt-publish --via here 를 기본으로
-  status: open
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: '09 §유튜브 올리기·docs/24·ytpublish 오류 문구: 보존 upload --to github(Actions) 또는 Drive + --via here'
+  status: resolved
 - id: c-20261204-13
   found: '2026-12-04'
   topic: 유튜브 올린 뒤 완성본 Drive 보관
@@ -1204,10 +1208,12 @@ items:
     file: AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4
     text: processed 확인 뒤 Drive 에서 완성본 지움
     youtube_publish.json 이 대신: null
-  current: unknown
+  current: b
   why: 정기 검토 2026-12-04 전체 점검 — 09:690 의 upload 가 yt-publish 를 위한 단계인지(c-20261204-12 와 엮임) 보관인지 불분명
   fix: c-20261204-12 결정과 함께
-  status: open
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: '09 §10-9: 보존 먼저 → yt-publish → processed 뒤 mp4 는 링크로 대체'
+  status: resolved
 - id: c-20261204-14
   found: '2026-12-04'
   topic: (범위) 자료 확대 테두리 맞춤 mark 가 모든 채널 MUST

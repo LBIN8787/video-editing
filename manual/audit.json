@@ -1,11 +1,11 @@
 {
- "date": "2026-12-04T13:24",
+ "date": "2026-12-04T13:50",
  "manual_version": 183,
  "counts": {
   "fix": 1,
-  "ask": 169,
+  "ask": 166,
   "new": 0,
-  "resolved": 0
+  "resolved": 1
  },
  "items": [
   {
@@ -412,7 +412,7 @@
    "kind": "overfit",
    "level": "ask",
    "file": "manual/feedback-by-repo.md",
-   "line": 458,
+   "line": 459,
    "text": "2026-11-21 · 영상 검토 — “대본의 피드백입니다 — (의지력 편 v2 검토) 방향 통과, 2025 효과 배수 비교 금지·대조 조건과 주 지표 설명·생활 조언을 근거 범위 안으로·4~7장 연구 나열 대신 증거 추적·8장 전환 문장”",
    "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
    "id": "5f50c13cd0",
@@ -423,7 +423,7 @@
    "kind": "overfit",
    "level": "ask",
    "file": "manual/feedback-by-repo.md",
-   "line": 631,
+   "line": 632,
    "text": "2026-11-09 · v3 기각 — “강조 남용: 화면 위 키네틱 글자가 아래 자막과 같은 문장을 반복해 위아래로 같은 내용이 보임. 강조는 정말 중요한 곳에만, 웬만하면 쓰지 않기 (남용은 안 쓰는 것만 못함)”",
    "why": "스타일 기본값 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지",
    "id": "e9a26d8514",
@@ -1852,44 +1852,11 @@
   {
    "kind": "contra",
    "level": "ask",
-   "file": "AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday",
-   "line": 0,
-   "text": "c-20261204-07: AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday ↔ manual/09-market-daily.md:13 — 시장 평일·토요일 — 영상 없음 vs 분석 한 편",
-   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
-   "id": "66035cb9fd",
-   "new": false,
-   "since": "2026-12-04"
-  },
-  {
-   "kind": "contra",
-   "level": "ask",
    "file": "manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19",
    "line": 0,
    "text": "c-20261204-08: manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 ↔ manual/templates/market-analysis.md:45 (12-03 잠금) — 시장 분석 영상 카메라 — docu 예외",
    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
    "id": "34a9b72165",
-   "new": false,
-   "since": "2026-12-04"
-  },
-  {
-   "kind": "contra",
-   "level": "ask",
-   "file": "ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml",
-   "line": 0,
-   "text": "c-20261204-12: ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml ↔ ytflow/cli.py upload 기본 drive (c-20261120-24) — yt-publish 가 Release 를 요구 vs upload 기본 Drive",
-   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
-   "id": "b41497131e",
-   "new": false,
-   "since": "2026-12-04"
-  },
-  {
-   "kind": "contra",
-   "level": "ask",
-   "file": "manual/09-market-daily.md:690",
-   "line": 0,
-   "text": "c-20261204-13: manual/09-market-daily.md:690 ↔ AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4 — 유튜브 올린 뒤 완성본 Drive 보관",
-   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
-   "id": "4f33d91834",
    "new": false,
    "since": "2026-12-04"
   },
@@ -1916,24 +1883,21 @@
    "since": "2026-12-04"
   }
  ],
- "resolved": [],
+ "resolved": [
+  {
+   "kind": "sweep",
+   "level": "fix",
+   "file": "manual/contradictions.yaml",
+   "line": 0,
+   "text": "바뀐 지침 7개 모순 점검: AGENTS.md, channels/ch-issues/channel.yaml, channels/ch-knowledge/channel.yaml, channels/ch-market-daily/channel.yaml, manual/10-when-to-use.md, manual/16-plot-to-screen.md …",
+   "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
+   "id": "0b2fcb4711",
+   "new": true,
+   "since": "2026-12-04",
+   "resolved": "2026-12-04"
+  }
+ ],
  "log": [
-  {
-   "date": "2026-11-29T02:12",
-   "fix": 1,
-   "ask": 106,
-   "new": 0,
-   "resolved": 4,
-   "note": ""
-  },
-  {
-   "date": "2026-11-29T02:27",
-   "fix": 1,
-   "ask": 106,
-   "new": 1,
-   "resolved": 1,
-   "note": ""
-  },
   {
    "date": "2026-11-29T02:43",
    "fix": 1,
@@ -2165,10 +2129,23 @@
    "new": 0,
    "resolved": 0,
    "note": "정기 검토"
+  },
+  {
+   "date": "2026-12-04T13:50",
+   "fix": 2,
+   "ask": 166,
+   "new": 1,
+   "resolved": 3,
+   "note": "정기 검토 답 반영"
+  },
+  {
+   "date": "2026-12-04T13:50",
+   "fix": 1,
+   "ask": 166,
+   "new": 0,
+   "resolved": 1,
+   "note": ""
   }
  ],
- "fixed_by_agent": [
-  "Fable 검수 물음 수 '일곱'→'여덟' (v183 반영 누락, 02·04·08·09·18·뼈대 카드)",
-  "전체 모순 점검: 시장 끝 화면 흰 카드(16)·채널 voice 주석 MCP→직접 API·시장 설명 바탕 dark·미스터리 레시피 배경음·upload 기본 Drive 문구·심층 판단 Opus·clip-fetch 권리별 길이 (해결 11 · 새로 열림 6)"
- ]
+ "fixed_by_agent": []
 }
