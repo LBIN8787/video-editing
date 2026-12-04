@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-04T15:04:16",
- "source_hash": "9eb12975ff12",
+ "generated": "2026-12-04T15:06:12",
+ "source_hash": "ec0af4993f0d",
  "audit": {
   "date": "2026-12-03T13:22",
   "counts": {
@@ -810,7 +810,7 @@
   "sections": 317,
   "must": 30,
   "auto": 41,
-  "intents": 516,
+  "intents": 517,
   "misaligned": 1,
   "intents_reviewed": 8,
   "conflicts": 5,
@@ -9338,7 +9338,7 @@
    "key": "12",
    "file": "manual/12-visual-storytelling.md",
    "label": "12. 편집 매뉴얼 — 인포그래픽·삽화·인물 사진·자료 영상",
-   "lines": 112,
+   "lines": 116,
    "versions": [
     57,
     58,
@@ -12949,7 +12949,7 @@
    "label": "화면의 네 자리 — 이야기는 삽화, 설명은 모션그래픽, 증거는 실제 자료, 마디는 검은 화면",
    "title": "0-1. 화면의 네 자리 — 이야기는 삽화, 설명은 모션그래픽, 증거는 실제 자료, 마디는 검은 화면 (v73, 모든 채널, 2026-11-20 사용자)",
    "line": 17,
-   "end": 48,
+   "end": 52,
    "tag_version": 73,
    "versions": [
     73
@@ -12978,8 +12978,8 @@
    "level": 2,
    "label": "설명 다큐 문법 — 주장 장면은 그림 먼저 (분석 영상, 2026-11-25 사용자)",
    "title": "0-2. 설명 다큐 문법 — 주장 장면은 그림 먼저 (분석 영상, 2026-11-25 사용자)",
-   "line": 49,
-   "end": 82,
+   "line": 53,
+   "end": 86,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -12992,8 +12992,8 @@
    "level": 2,
    "label": "장면에 맞는 표현 방식",
    "title": "1. 장면에 맞는 표현 방식",
-   "line": 83,
-   "end": 95,
+   "line": 87,
+   "end": 99,
    "tag_version": null,
    "versions": [],
    "last_version": null,
@@ -13021,8 +13021,8 @@
    "level": 2,
    "label": "인포그래픽 애니메이션 레퍼런스",
    "title": "2. 인포그래픽 애니메이션 레퍼런스",
-   "line": 96,
-   "end": 105,
+   "line": 100,
+   "end": 109,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -13035,8 +13035,8 @@
    "level": 2,
    "label": "장면표와 검토",
    "title": "3. 장면표와 검토",
-   "line": 106,
-   "end": 112,
+   "line": 110,
+   "end": 116,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -47572,21 +47572,121 @@
    "annotated": false
   },
   {
+   "id": "intent:05adda1f",
+   "kind": "intent",
+   "quote": "숫자와 관계도 같이 두고두고 유심히 보거나 지도처럼 봐야하는 자료면 카드나 글로 설명 이해가 필요한 부분은 그래픽을 활용하세요",
+   "label": "숫자와 관계도 같이 두고두고 유심히 보거나 지도처럼 봐야하는 자료면 카드나 글로 설명 이해가 필요한 부분은 ",
+   "versions": [
+    73
+   ],
+   "date": "2026-12-04",
+   "sources": [
+    {
+     "ref": "sec:12§0-1",
+     "kind": "manual"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:05adda1f"
+   ],
+   "themes": [
+    "variety"
+   ],
+   "ann_key": "intent:05adda1f",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [
+    {
+     "ref": "ver:73",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:04§0-7",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:04§0-8",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:12§0-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:05",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:10",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:11",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:README",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/backdrop.py:139",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/identity.py:74",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:4773f7f0",
    "kind": "intent",
    "quote": "이부분 자꾸 이미지 겹쳐요 한두번이 아닙니다 skill로 생성하세요 뒤에 vs부분은 너무 정적인데 그래픽을 활용할 여지가 있다면 활용하세요 카드랑 글로 설명하는 것은 지도와 같은 두고보는 역할이고 설명은 그래픽을 활용하세요",
    "label": "이부분 자꾸 이미지 겹쳐요 한두번이 아닙니다 skill로 생성하세요 뒤에 vs부분은 너무 정적인데 그래픽을 ",
-   "versions": [],
+   "versions": [
+    73
+   ],
    "date": "2026-12-04",
    "sources": [
     {
      "ref": "fb:405",
      "kind": "feedback"
+    },
+    {
+     "ref": "sec:12§0-1",
+     "kind": "manual"
     }
    ],
-   "variants": [],
+   "variants": [
+    "카드랑 글로 설명하는 것은 지도와 같은 두고보는 역할이고 설명은 그래픽을 활용하세요"
+   ],
    "member_ids": [
-    "intent:4773f7f0"
+    "intent:4773f7f0",
+    "intent:138f98fc"
    ],
    "themes": [
     "motion",
@@ -47596,7 +47696,68 @@
    "meaning": "",
    "not_meant": [],
    "note": "",
-   "readings": [],
+   "readings": [
+    {
+     "ref": "ver:73",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:04§0-7",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:04§0-8",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "sec:12§0-1",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:05",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:10",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:11",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "doc:README",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/backdrop.py:139",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/identity.py:74",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -116552,7 +116713,17 @@
   },
   {
    "s": "intent:4773f7f0",
+   "t": "ver:73",
+   "kind": "interpreted_in"
+  },
+  {
+   "s": "intent:4773f7f0",
    "t": "fb:405",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:4773f7f0",
+   "t": "sec:12§0-1",
    "kind": "quoted_in"
   },
   {
@@ -118189,6 +118360,21 @@
    "s": "intent:4e3482f8",
    "t": "fb:222",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:05adda1f",
+   "t": "ver:73",
+   "kind": "interpreted_in"
+  },
+  {
+   "s": "intent:05adda1f",
+   "t": "sec:12§0-1",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:05adda1f",
+   "t": "theme:variety",
+   "kind": "about"
   },
   {
    "s": "intent:48be8e8d",

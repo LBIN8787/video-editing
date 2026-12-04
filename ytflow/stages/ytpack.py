@@ -87,6 +87,10 @@ def run(project: str):
             tags.append(x)
     hashtags = pk.get("hashtags") or (pk.get("tags") or tags)[:3]
     desc = [spec.get("core_message", ""), ""]
+    from . import series as _series   # 같은 묶음 편 링크 — 관련 영상 신호 (channels/*/series.yaml, 2026-12-04 사용자)
+    _sb = _series.block(pr.path.name)
+    if _sb:
+        desc += _sb + [""]
     if as_of:
         desc += [f"📌 기준: {as_of}", ""]
     # 원본 영상·사진 출처 (manual/09 §3-5 '설명란 [원본] 목록', CC BY 표시 의무 — 2026-11-21 빠져 있던 것 채움)

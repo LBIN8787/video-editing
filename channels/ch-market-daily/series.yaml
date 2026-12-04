@@ -1,0 +1,15 @@
+# 이어 보기 묶음 — 같은 묶음의 편끼리 관련 영상으로 잇는다 (2026-12-04 사용자: "1편이나 구리편 등등 나중에 업로드 할 때 연관동영상에 뜨도록 해주세요")
+# 유튜브 '관련 영상'을 우리가 직접 정할 수는 없다. 우리가 할 수 있는 것: ① 설명란 '📺 이어 보기' 링크 ② 같은 재생목록(공개·예약 때)
+# ③ 최종 화면·카드(유튜브 API 에 없음 — 스튜디오에서 사람 손, docs/24 §이어 보기). ①②는 yt-pack·yt-publish 가 이 파일로 자동.
+# 새 편: episodes 에 project 한 줄(올리면 video 는 yt-publish 가 채움). 이미 올린 편들 설명란 갱신: python -m ytflow series-sync <묶음 id>
+series:
+  - id: ai-chip-infra
+    name: "AI 칩·데이터센터 구조"
+    playlist: "AI 칩·데이터센터 구조 — 칩·메모리·빛"
+    episodes:
+      - {project: 20261128-market-deep-optics-earnings, short: "광학 편", video: h_zvJ6I96Ms}
+      - {project: 20261201-market-deep-asic, short: "ASIC vs GPU 편", video: y_F69hD7T5A}
+      - {project: 20261203-market-deep-copper-to-light, short: "구리 벽 편", video: Wi9yZvCtivc}
+      - {project: 20261203-market-deep-asic-makers, short: "ASIC 1편", video: yp5JJsMSiZU}
+      - {project: 20261204-market-deep-asic-links, short: "ASIC 2편", video: 6Ep61oNVEmo, title: "SRAM 칩 꺼낸 아마존 — 그런데 왜 다음 칩은 메모리를 5배 늘릴까"}
+
