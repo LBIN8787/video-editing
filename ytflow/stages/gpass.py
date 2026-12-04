@@ -145,6 +145,7 @@ def _motionboard(sc: dict) -> None:
     els = sc.get("els") or {}
     cards = {k: v for k, v in els.items() if v.get("kind") == "card" and v.get("label")}
     shown: set = set()
+    gone: set = set()   # 숨긴 카드는 다시 강조하지 않음 (2026-12-04: 숨긴 카드 자리에 빨간 테두리만 떠 있음)
     for k, b in enumerate(sc.get("beats") or []):
         say = b.get("say") or ""
         acts = b.get("do") or []
@@ -152,7 +153,7 @@ def _motionboard(sc: dict) -> None:
         if k > 0:
             n_add = 0
             for key, el in cards.items():
-                if key not in shown or key in named or n_add >= 2:
+                if key not in shown or key in gone or key in named or n_add >= 2:
                     continue
                 words = [w for w in re.split(r"[\s·(),:/]+", el["label"]) if len(w) >= 2]
                 w = next((w for w in words if w in say), None)
@@ -161,6 +162,8 @@ def _motionboard(sc: dict) -> None:
                     n_add += 1
             b["do"] = acts
         shown |= {a for a in named if a}
+        gone |= {a["hide"] for a in acts if isinstance(a, dict) and "hide" in a}
+        gone -= {a for a in acts if isinstance(a, str)}   # 다시 보이면 풀림
 
 
 def _bignum(sc: dict, n: int) -> None:

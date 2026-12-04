@@ -684,10 +684,15 @@ def s_board(D, sc: dict, bt: list, dur: float):
                                f'width:{bx["w"] + 2 * pad:.0f}px;height:{bx["h"] + 2 * pad:.0f}px;border:6px solid #C33A31;border-radius:14px;opacity:0"></div>')
                 _pop(D, j, t, "opacity:0,scale:1.15", "opacity:1,scale:1", 0.35, "back.out(2)")
                 D.js.append(f'tl.to("#{bx["id"]}",{{scale:1.06,duration:.18,yoyo:true,repeat:1}},{t:.2f});')
+                bx.setdefault("hi_ids", []).append(j)   # 숨기기·흐리기 때 테두리도 함께 걷음 (2026-12-04 사용자: 숨긴 카드의 빨간 테두리만 남음)
             elif bx and "dim" in act:
                 D.js.append(f'tl.to("#{bx["id"]}",{{opacity:.28,filter:"grayscale(1)",duration:.4}},{t:.2f});')
+                for j in bx.pop("hi_ids", []):
+                    D.js.append(f'tl.to("#{j}",{{opacity:0,duration:.25}},{t:.2f});')
             elif bx and "hide" in act:
                 D.js.append(f'tl.to("#{bx["id"]}",{{opacity:0,y:20,duration:.35}},{t:.2f});')
+                for j in bx.pop("hi_ids", []):
+                    D.js.append(f'tl.to("#{j}",{{opacity:0,duration:.25}},{t:.2f});')
             elif bx and "swap" in act:
                 D.js.append(f'tl.to("#{bx["id"]} div",{{opacity:0,duration:.15}},{t:.2f});'
                             f'tl.call(()=>{{(document.querySelector("#{bx["id"]} .lb")||document.querySelector("#{bx["id"]} div")).textContent={json_str(act["text"])}}},null,{t + 0.15:.2f});'
