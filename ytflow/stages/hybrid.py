@@ -1507,6 +1507,9 @@ def us_states() -> dict:
     return json.loads(cache.read_text(encoding="utf-8"))
 
 
+FAST = False   # 빠른 수정 모드 (make(fast=True) 또는 YTFLOW_FAST=1)
+
+
 def render_scene(work: Path, out: Path) -> str:
     r = subprocess.run([str(hyper.BIN), "render", "--quality", "looks", "-o", str(out.resolve())], cwd=work, env=hyper._env(),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)   # Windows 기본(cp949)으로 읽으면 렌더 로그의 특수문자에서 깨져 오류 문구가 사라짐
@@ -1698,7 +1701,9 @@ def sfx_files() -> dict:
     return {k: v for k, v in files.items() if v.exists()}
 
 
-def make(project: Project, workers: int = 3) -> Path:
+def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
+    global FAST
+    FAST = fast or os.environ.get("YTFLOW_FAST", "") not in ("", "0")
     from . import pinned_motion
     replay = pinned_motion.render(project)
     if replay is not None:
@@ -1734,6 +1739,8 @@ def make(project: Project, workers: int = 3) -> Path:
     except Exception as e:  # noqa: BLE001
         print(f"[hybrid] clip-pull 건너뜀: {e}")
     bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)
+    from . import rendercache   # 세션이 바뀌어도 그려 둔 장면·목소리를 다시 씀 (2026-12-04, docs/86)
+    rendercache.pull(project)
     print("[hybrid] 음성")
     durs = voice(project, spec)
     if any(sc.get("type") == "bite" for sc in spec["scenes"]):   # 원본 발언 컷편집: 대본과 맞는 구간만 잘라 이어 붙임
@@ -1780,12 +1787,14 @@ def make(project: Project, workers: int = 3) -> Path:
         with ThreadPoolExecutor(workers) as ex:
             for sid, sfx, issues, err in ex.map(job, [p for p in plan if p[0]["id"] in only]):
                 print(f"[hybrid] 미리 보기 #{sid}: {adir / f'hb_{sid:03d}.mp4'}" + (f" · 오류 {err}" if err else "") + (f" · 점검 {issues[:2]}" if issues else ""))
+        rendercache.push(project)
         return adir
     results = {}
     with ThreadPoolExecutor(workers) as ex:
         for sid, sfx, issues, err in ex.map(job, plan):
             results[sid] = (sfx, issues, err)
             print(f"[hybrid] #{sid} {'✗ ' + err if err else 'ok'}{' · 점검 ' + str(len(issues)) if issues else ''}")
+    rendercache.push(project)
     # 이어 붙이기 + 음성 + 자막 + 효과음
     edir = project.dir("edit")
     edir.mkdir(parents=True, exist_ok=True)
@@ -1862,7 +1871,7 @@ def make(project: Project, workers: int = 3) -> Path:
         pre = "[1:a]asplit=2[v1][vk];" + f"[{n}:a][vk]sidechaincompress=threshold=0.03:ratio=3:attack=120:release=1500,volume={0.22 if bgm == 'pad' else 1.0}[pd];"   # 부드럽게 (단어 사이마다 들썩이지 않게)
         amix = pre + (f"[v1][2:a][pd]amix=inputs=3:normalize=0:duration=first[a]" if ev else "[v1][pd]amix=inputs=2:normalize=0:duration=first[a]")
     subprocess.run(ff + ["-i", str(work / "video.mp4"), *a_in, "-filter_complex", f"[0:v]ass='{ass}':fontsdir='{fdir}'[v];{amix}",
-                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
+                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast" if FAST else "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
                          str(edir / "draft.mp4")], check=True)
     project.write_json("edit", "hybrid_timeline.json", [{"scene": sc["id"], "type": sc["type"], "dur": dur, "beats": bt} for sc, bt, dur in plan])
     issues = {sid: r[1] for sid, r in results.items() if r[1]}
@@ -1870,6 +1879,9 @@ def make(project: Project, workers: int = 3) -> Path:
     from .finish import master
     master(project)
     print(f"[hybrid] {edir}/final.mp4 ({t_acc:.1f}초)")
+    if FAST:   # 2026-12-04 사용자: "매번 렌더하느라 두시간 이후 수정 두시간" — 고치는 중에는 점검을 건너뛰고, 확정 직전에 한 번만 전체로
+        print("[hybrid] 빠른 수정 모드: 움직임·겹침·썸네일·싱크 점검 건너뜀 → 확정 전에 --fast 없이 한 번 돌리세요")
+        return edir / "final.mp4"
     try:  # 완성본 움직임 측정 (화면 변화/분·정지 비율·배경음) → 05_edit/motion.json (check G6, docs/19 A4)
         from . import style as _style
         m = _style.measure(edir / "final.mp4", work, "motion")["metrics"]

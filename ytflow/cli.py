@@ -429,6 +429,7 @@ def main(argv: list[str] | None = None) -> None:
     hb = sub.add_parser("hybrid", help="하이브리드 스타일 영상 만들기 (02_script/hybrid.json → final.mp4)")
     hb.add_argument("project")
     hb.add_argument("--workers", type=int, default=3)
+    hb.add_argument("--fast", action="store_true", help="빠른 수정: 바뀐 장면만 다시 그리고 점검(움직임·겹침·썸네일·싱크)은 건너뜀. 확정 전엔 빼고 한 번")
     vs = sub.add_parser("voice-sample", help="ElevenLabs 목소리 들어 보기 (채널 목소리 고를 때)")
     vs.add_argument("--voice-id", required=True)
     vs.add_argument("--text", default="메타는 석 달 동안 번 돈보다 3억 달러를 더 썼습니다. 그런데 주가는 왜 올랐을까요? 숫자로 따라가 보겠습니다.")
@@ -751,7 +752,7 @@ def main(argv: list[str] | None = None) -> None:
         reviewpacket.build(Project.open(a.project), a.mark)
     elif a.cmd == "hybrid":
         from .stages import hybrid
-        hybrid.make(Project.open(a.project), a.workers)
+        hybrid.make(Project.open(a.project), a.workers, a.fast)
     elif a.cmd == "channels":
         for d in sorted(config.CHANNELS_DIR.iterdir()):
             if (d / "channel.yaml").exists():
