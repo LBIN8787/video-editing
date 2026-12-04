@@ -275,6 +275,8 @@ def main(argv: list[str] | None = None) -> None:
     th.add_argument("project")
     ck = sub.add_parser("check", help="제작 체크리스트 자동 검사 (manual/06-checklist.md) → 05_edit/checklist.md, MUST 실패 시 종료 코드 1")
     ck.add_argument("project"); ck.add_argument("--upto", default="G8", help="이 게이트까지만 (예: G4 = 대본까지)")
+    gd = sub.add_parser("guards", help="피드백 성적표: 과거 피드백(원본 발언으로 장 열기·말할 때 화면 바뀜·체크리스트 그림…)이 이 편에서 지켜졌나 → 05_edit/guards.md, MUST 실패 시 종료 코드 1")
+    gd.add_argument("project")
     rv = sub.add_parser("review", help="사용자 검토 기록: --pass 면 매뉴얼 그대로, --reject \"이유\" 면 기준 변경 대기로")
     rv.add_argument("project"); rv.add_argument("--pass", dest="passed", action="store_true")
     rv.add_argument("--reject", default=""); rv.add_argument("--note", default="")
@@ -532,6 +534,13 @@ def main(argv: list[str] | None = None) -> None:
         out = checklist.write(p.path, R)
         print(out.read_text(encoding="utf-8"))
         if R.must_fail():
+            raise SystemExit(1)
+    elif a.cmd == "guards":
+        from .stages import guards
+        p = Project.open(a.project)
+        sc = guards.scorecard(p.path)
+        print(guards.write(p.path, sc).read_text(encoding="utf-8"))
+        if sc["must_fail"]:
             raise SystemExit(1)
     elif a.cmd == "review":
         from .stages import checklist
