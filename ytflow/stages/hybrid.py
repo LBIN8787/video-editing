@@ -352,27 +352,66 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     rcol = D.ink if sc.get("even") else accent_text(D)
     if sc.get("timed"):   # 2026-12-01 사용자: "마지막 vs부분이 너무 정적이에요" — 말하는 순간에 맞춰 하나씩
         return _versus_timed(D, sc, bt, L, R, rcol)
+    beats = sc["beats"]
+    VY, LY, vmax = 520, 680, (150 if getattr(D, "calm", False) else 210)
+    if sc.get("near"):   # 두 주장이 가리키는 같은 대상을 그래픽으로 먼저 (템플릿 §2-2: 카드·글 = 지도, 설명 = 그래픽, 2026-12-04 사용자)
+        _versus_near(D, sc["near"], bt[0])
+        bt, beats = bt[1:], beats[1:]
+        t0 = bt[0][0]
+        VY, LY, vmax = 600, 690, 56
     for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
-        D.icon(it["icon"], x, 300, 120, col, at=at)
-        D.text(x, 520, it["value"], FT("value"), min(150 if getattr(D, "calm", False) else 210, fit(FT("value"), it["value"], 210, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
-        D.text(x, 680, it["label"], FT("label"), min(40, fit(FT("label"), it["label"], 40, 800).size), "#5a5f6a", at=at + 0.4)   # 긴 출처 줄이 가운데서 서로 겹치던 문제 (2026-12-04)
+        if not sc.get("near"):
+            D.icon(it["icon"], x, 300, 120, col, at=at)
+        D.text(x, VY, it["value"], FT("value"), min(vmax, fit(FT("value"), it["value"], vmax, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
+        D.text(x, LY, it["label"], FT("label"), min(40, fit(FT("label"), it["label"], 40, 800).size), "#5a5f6a", at=at + 0.4)   # 긴 출처 줄이 가운데서 서로 겹치던 문제 (2026-12-04)
     # 가운데 말: 같은 종류끼리 맞붙일 때만 'vs'. 말과 시장(발언 ↔ 가격)처럼 종류가 다르면 '그런데',
     # 같은 사건을 두 사람이 다르게 읽은 것이면 비움 (2026-11-22 사용자: "vs가 들어갈 자리가 아니지 않나요?")
     mid = sc.get("mid", "vs")
     if mid:
         # 'vs' 는 두 값 사이, 긴 말('그런데')은 값에 닿지 않게 아이콘 줄(위쪽 빈자리)에
-        D.text(W / 2, 520 if mid == "vs" else 300, mid, FT("note"), 90 if mid == "vs" else 60, D.muted, at=t0 + 1.2)
+        D.text(W / 2 - (0 if vmax > 100 else 40), VY if mid == "vs" else 300, mid, FT("note"), (90 if vmax > 100 else 56) if mid == "vs" else 60, D.muted, at=t0 + 1.2)
     if len(bt) > 1:
         t1 = bt[1][0]
         if not sc.get("even"):   # 오른쪽 동그라미는 '주장 vs 근거'일 때만 — 같은 무게의 두 의견이면 생략
             # 동그라미는 글자 너비에 맞춤 — 고정 크기(210)면 긴 값이 동그라미 선에 잘려 보임 (2026-12-04 ASIC 2편 'SRAM 칩은 보완 — 하이브리드로')
-            _f = fit(FT("value"), R["value"], 150 if getattr(D, "calm", False) else 210, 620)
-            _f = F(FT("value"), min(_f.size, 150 if getattr(D, "calm", False) else 210))
-            D.circle(W * 0.72, 520, max(210, _f.getlength(R["value"]) / 2 + 60), max(90, _f.size * 0.75 + 30), at=t1 + 0.3)
-        q = sc["beats"][1].get("question", "")
+            _f = fit(FT("value"), R["value"], vmax, 620)
+            _f = F(FT("value"), min(_f.size, vmax))
+            D.circle(W * 0.72, VY, max(210, _f.getlength(R["value"]) / 2 + (60 if vmax > 100 else 95)), (max(60, _f.size * 0.75 + 30) if vmax > 100 else _f.size * 0.6 + 22), at=t1 + 0.3)   # 작은 값(그래픽 먼저)일 때 동그라미가 아래 출처 줄을 긋지 않게
+        q = beats[1].get("question", "")
         if q:
             D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=t1 + 1.0)
             D.sfx.append(("pop", t1 + 1.0))
+
+
+def _versus_near(D: HDoc, nr: dict, b0):
+    """versus 앞 그래픽: 칩 안 SRAM(가깝고 빠르지만 작다) · 칩 옆 HBM(크지만 조금 멀다) — 데이터 점이 SRAM 에서는 짧고 빠르게,
+    HBM 에서는 길고 느리게 계산 칸으로 간다. nr: {"sram": 이름표, "hbm": 이름표, "core": 계산 칸 이름}."""
+    t, d = b0
+    acc, white = D.red, "#E9ECF1"
+    def div(i, css, at, frm="{opacity:0,scale:.92}", to="{opacity:1,scale:1,duration:.5,ease:\"back.out(1.5)\"}"):
+        D.items.append(f'<div id="{i}" style="position:absolute;{css};opacity:0"></div>')
+        D.js.append(f'tl.fromTo("#{i}",{frm},{to},{at:.2f});')
+    chip = D._id(); div(chip, "left:780px;top:230px;width:400px;height:230px;border:3px solid #E9ECF1;border-radius:16px;background:rgba(255,255,255,.04)", t + 0.3)
+    core = D._id(); div(core, f"left:830px;top:260px;width:300px;height:90px;border-radius:10px;background:rgba(229,164,59,.25);border:2px solid {acc}", t + 0.5)
+    D.text(980, 305, nr.get("core", "계산"), FT("box"), 34, acc, at=t + 0.6)
+    sram = D._id(); div(sram, "left:830px;top:385px;width:300px;height:48px;border-radius:8px;background:repeating-linear-gradient(90deg,#E9ECF1 0 22px,rgba(233,236,241,.25) 22px 28px)", t + d * 0.15)
+    D.text(1210, 410, nr["sram"], FT("box"), 34, white, at=t + d * 0.15 + 0.2, anchor="lm")
+    for k in range(6):   # HBM 층
+        i = D._id(); div(i, f"left:540px;top:{250 + k * 30}px;width:170px;height:24px;border-radius:4px;background:{acc}", t + d * 0.45 + k * 0.08, "{opacity:0,y:-20}", "{opacity:1,y:0,duration:.3}")
+    D.text(625, 500, nr["hbm"], FT("box"), 34, acc, at=t + d * 0.45 + 0.6)
+    lane = D._id(); div(lane, "left:712px;top:338px;width:68px;height:6px;background:rgba(255,255,255,.35)", t + d * 0.45 + 0.5)
+    # 점: SRAM → 계산(짧고 빠름) / HBM → 계산(길고 느림)
+    ts, th = t + d * 0.15 + 0.6, t + d * 0.45 + 1.0
+    for k in range(int(max(1, (t + d - ts) / 0.35))):
+        i = D._id()
+        D.items.append(f'<div id="{i}" style="position:absolute;left:{860 + (k % 8) * 34}px;top:380px;width:12px;height:12px;border-radius:6px;background:{white};opacity:0"></div>')
+        a = ts + k * 0.35
+        D.js.append(f'tl.fromTo("#{i}",{{opacity:1,y:0}},{{opacity:0,y:-40,duration:.3,ease:"power1.in",immediateRender:false}},{a:.2f});')
+    for k in range(int(max(1, (t + d - th) / 1.6))):
+        i = D._id()
+        D.items.append(f'<div id="{i}" style="position:absolute;left:700px;top:333px;width:16px;height:16px;border-radius:8px;background:{acc};opacity:0"></div>')
+        a = th + k * 1.6
+        D.js.append(f'tl.fromTo("#{i}",{{opacity:1,x:0}},{{opacity:1,x:150,duration:1.4,ease:"none",immediateRender:false}},{a:.2f});tl.to("#{i}",{{opacity:0,duration:.1}},{a + 1.4:.2f});')
 
 
 SUMMARY_TYPES = {"versus", "compare", "bars", "checklist", "share"}
