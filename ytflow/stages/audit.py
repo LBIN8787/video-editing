@@ -121,6 +121,8 @@ def scan_refs(docs, secs) -> list[dict]:
         for i, ln in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             for m in pat.finditer(ln):
                 f = m.group(1)
+                if f != "README":   # v184: 01~19 문서는 지워짐 — 그 절 번호는 옛 근거(origin/manual/v183)라 깨진 참조로 묻지 않음
+                    continue
                 for n in re.findall(r"§\s*([\d-]+)", m.group(2)):
                     n = n.strip("-")
                     have = nums.get(f, set())
@@ -131,6 +133,8 @@ def scan_refs(docs, secs) -> list[dict]:
                 path = m.group(1)
                 if any(c in path for c in "<>{}*"):
                     continue
+                if re.match(r"manual/(?:\d\d-[\w-]+|feedback-by-repo|templates/(?!market-analysis)[\w-]+)\.md$", path):
+                    continue   # v184 에 지운 옛 매뉴얼 파일 — 옛 근거
                 if not (ROOT / path).exists():
                     out.append({"kind": "ref", "level": "fix", "file": d["file"], "line": i, "text": path, "why": "파일이 없음"})
     return out
@@ -251,6 +255,8 @@ def build() -> dict:
     for b in g["bans"]:
         if b.get("overfit"):
             sec = N.get(b["section"], {})
+            if (N.get(sec.get("doc"), {}) or {}).get("file", "") == "manual/README.md":
+                continue   # v184: README 는 2일 이상 되풀이·'앞으로'라고 한 피드백만 남긴 것 — 과적합 후보가 아님
             items.append({"kind": "overfit", "level": "ask", "file": (N.get(sec.get("doc"), {}) or {}).get("file", ""),
                           "line": sec.get("line", 0), "text": b["text"][:160],
                           "why": f"{b['tier_label']} 층인데 금지·MUST 로 적힘 — 기본값 문장으로 바꿀지, 원칙·기준으로 확정할지"})
@@ -262,7 +268,7 @@ def build() -> dict:
         items.append({"kind": "pending", "level": "ask", "file": "manual/CHANGELOG.md", "line": 0, "text": p[:160],
                       "why": "반영 대기 — 매뉴얼을 고치고 manual-bump (그동안 check G0 실패)"})
     for n in g["nodes"]:
-        if n["kind"] == "feedback" and not n.get("scope") and not n.get("tier_fixed"):
+        if False and n["kind"] == "feedback":   # v184: 피드백은 기록 — 층을 묻지 않고, 되풀이되면 README 에 올림 (README §0)
             items.append({"kind": "untiered", "level": "ask", "file": "manual/feedback.yaml", "line": 0, "text": n["quote"][:160],
                           "why": f"이 말의 층이 정해지지 않음 (자동 추정: {n.get('tier_label')}) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중"})
         if n["kind"] == "intent":
