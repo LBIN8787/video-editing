@@ -93,7 +93,17 @@ def _number(label: str) -> str:
 
 
 def _beat_of(sc: dict, word: str, r_i: int | None = None) -> int:
-    for k, b in enumerate(sc.get("beats") or []):
+    beats = sc.get("beats") or []
+    if r_i is not None and word:
+        # 그 줄이 화면에 나온 뒤(upto > r_i)의 박자부터 — 같은 낱말이 앞 박자에도 있으면 줄이 나오기 전에 아이콘이 먼저 떠
+        # 앞 아이콘과 겹침 (2026-12-04 ASIC 2편 'HBM' 줄: 사용자 "자꾸 이미지 겹쳐요 한두번이 아닙니다")
+        for k, b in enumerate(beats):
+            if b.get("upto", 0) > r_i and word in (b.get("say") or ""):
+                return k
+    has_upto = r_i is not None and any(b.get("upto") for b in beats)
+    for k, b in enumerate(beats):
+        if has_upto:
+            break   # 줄이 나오기 전 박자의 낱말은 쓰지 않음 → 아래 '줄이 나오는 박자'로
         if word and word in (b.get("say") or ""):
             return k
     # 낱말이 내레이션에 없으면 첫 박자로 보내지 않고 그 줄이 나오는 박자(upto)로 — 첫 박자로 가면 앞 줄 아이콘과 겹쳐 그려짐
@@ -123,10 +133,22 @@ def _checklist(sc: dict, n: int) -> None:
     used = [(m.get("x", 0), m.get("y", 0)) for b in sc.get("beats") or [] for m in (b.get("motion") or [])]
     y_icon = 330 if not any(x > free_l - 50 and 200 < y < 520 for x, y in used) else 640
     y_num = y_icon + 210
-    prev, prev_icon = None, ""
+    prev, prev_icon, prev_at, prev_word, prev_delay = None, "", (-1, -1), "", 0.0
     for r_i, r in enumerate(rows):
         word = r.get("t") or ""
         k = _beat_of(sc, word, r_i)
+        pos = (sc["beats"][k].get("say") or "").find(word) if word else 0
+        if (k, pos) <= prev_at:
+            # 아이콘은 줄 순서대로만 — 이 줄 낱말이 앞 줄 낱말보다 먼저 말해지면 앞 아이콘이 나중에 떠 둘이 겹침 → 앞 줄 낱말 뒤로
+            print(f"[gpass] ⚠️ 장면 {sc.get('id')} 줄 {r_i + 1}: t '{word}' 가 앞 줄보다 먼저 말해짐 — 앞 줄 박자 뒤로 (t 를 이 줄에서 처음 말하는 낱말로)")
+            k = max(k, prev_at[0])
+            if k == prev_at[0]:   # 같은 박자: 앞 줄 낱말 0.8초 뒤에 (앞 사물은 그 순간 치움)
+                word, pos, delay = prev_word, prev_at[1], prev_delay + 0.8
+            else:
+                delay = 0.0
+        else:
+            delay = 0.0
+        prev_at, prev_word, prev_delay = (k, pos), word, delay
         b = sc["beats"][k]
         hit = pick(r.get("label", ""), word, b.get("say") or "", avoid=prev_icon)
         if not hit:
@@ -137,13 +159,13 @@ def _checklist(sc: dict, n: int) -> None:
         mv = b.setdefault("motion", [])
         if prev:
             for pid in prev:
-                mv.append({"t": word, "do": "out", "on": pid, "g": 1})
-        mv.append({"t": word, "do": "glyph", "id": mid, "icon": icon, "anim": anim, "size": 140, "x": round(cx), "y": y_icon, "g": 1})
+                mv.append({"t": word, "do": "out", "on": pid, "g": 1, "delay": delay})
+        mv.append({"t": word, "do": "glyph", "id": mid, "icon": icon, "anim": anim, "size": 140, "x": round(cx), "y": y_icon, "g": 1, "delay": delay})
         ids = [mid]
         num = _number(r.get("label", ""))
         if num and not any(y_num - 120 < y < y_num + 120 and x > free_l - 50 for x, y in used):
             mv.append({"t": word, "do": "stat", "id": mid + "n", "value": num, "label": "", "x": round(cx), "y": y_num,
-                       "fs": 84, "delay": 0.15, "g": 1})
+                       "fs": 84, "delay": delay + 0.15, "g": 1})
             ids.append(mid + "n")
         prev = ids
 
