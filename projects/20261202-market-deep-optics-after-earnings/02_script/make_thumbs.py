@@ -125,16 +125,35 @@ M_BOX = ("mm_312f.jpg", (90, 60, 420, 490))
 B_BOX = ("bb_60f.jpg", (70, 20, 540, 490))
 
 
+def full(src, crop, label, l1, l2, hl, hl_fill, cred, maxw=720):
+    """이전 편들과 같은 구도 — 사진이 화면을 꽉 채우고 얼굴은 오른쪽에 크게, 왼쪽만 어둡게 (반반 나눔 아님)"""
+    im = left_dark(frame(src, crop), start=0.7, strength=0.95).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    d.rectangle([48, 214, 56, 252], fill=hl_fill)
+    txt(im, (70, 206), label, 34, fill=GREY, weight="Bold", track=-0.02, main=False)
+    size = 108
+    while max(width_of(s, size) for s in (l1, l2)) > maxw:
+        size -= 4
+    txt(im, (44, 270), l1, size, track=-0.05)
+    txt(im, (44, 270 + size * 1.18), l2, size, track=-0.05, hl=hl, hl_fill=hl_fill)
+    credit(im, cred)
+    return im.convert("RGB")
+
+
+# 2026-12-04 사용자: "썸네일이 너무 절반으로 나뉘어잇네요" · "이전에 올린 영상과 비슷하거나 별로 직관적이지 않아서" — 머피(11/28·12/03 썸네일 주인공)를 다시 쓰지 않고, 이 편에서만 새로 나온 것(쏠림·실적과 주가·xAI)으로
+B_CROP = (-260, 5, 520, 444)
+
+
 def thumb_a():
-    return person(*M_BOX, "마벨 CEO 맷 머피", "\"AI 칩 잇는 구리선,", "이제 빛으로\"", "빛으로", GOLD, MS)
+    return full("bb_60f.jpg", B_CROP, "크리도 CEO 빌 브레넌", "실적 두 배인데", "주가는 왜 빠졌나", "빠졌나", GOLD, BS)
 
 
 def thumb_b():
-    return person(*M_BOX, "마벨 CEO 맷 머피", "\"칩 사이 빛 연결 매출,", "아직 0\"", "0", CRIMSON, MS)
+    return full("bb_60f.jpg", B_CROP, "크리도 CEO 빌 브레넌", "매출 절반이", "고객 한 곳", "한 곳", CRIMSON, BS)
 
 
 def thumb_c():
-    return person(*B_BOX, "크리도 CEO 빌 브레넌", "\"빛 대신", "구리선으로 되돌렸다\"", "구리선으로", GOLD, BS, maxw=560)
+    return full("bb_60f.jpg", B_CROP, "크리도 CEO 빌 브레넌", "xAI는 빛 대신", "구리선으로 돌아갔다", "구리선", GOLD, BS, maxw=600)
 
 
 if __name__ == "__main__":

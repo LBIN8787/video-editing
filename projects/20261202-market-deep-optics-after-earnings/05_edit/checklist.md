@@ -1,6 +1,6 @@
 # 체크리스트 — 20261202-market-deep-optics-after-earnings
 
-매뉴얼 v182 · 2026-12-04T14:47:59 · **MUST 실패 1개**
+매뉴얼 v182 · 2026-12-04T15:35:26 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -102,8 +102,8 @@
 | G6 | SHOULD | 최종 목소리 ElevenLabs | ✅ |  |
 | G7 | MUST | 제목 후보 3개 + 이유 | ✅ |  |
 | G7 | MUST | 썸네일 A/B/C + 점검 ok | ✅ |  |
-| G7 | 참고 | 제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게) | ✅ | 마벨 CEO "랙 안까지 빛으로, 지금" |
-| G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ❌ |  |
+| G7 | 참고 | 제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게) | ✅ | 크리도 매출 두 배인데 주가는 왜 빠졌나 |
+| G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ✅ |  |
 | G8 | MUST | episodes.md 기록 | ✅ | ch-market-daily |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
