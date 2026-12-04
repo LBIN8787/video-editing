@@ -355,10 +355,18 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     beats = sc["beats"]
     VY, LY, vmax = 520, 680, (150 if getattr(D, "calm", False) else 210)
     if sc.get("near"):   # 두 주장이 가리키는 같은 대상을 그래픽으로 먼저 (템플릿 §2-2: 카드·글 = 지도, 설명 = 그래픽, 2026-12-04 사용자)
-        _versus_near(D, sc["near"], bt[0])
+        nr = sc["near"]
+        if nr.get("set"):   # 3D 세트의 샷을 위쪽 창으로 (2026-12-04 사용자: "그래픽의 퀄리티를 좀 더" → 3D) — 박자마다 같은 샷을 이어 돌림
+            from . import cutaway3d as c3
+            sub = {**sc, "inset3d": {"set": nr["set"], "chrome": "labels", "note": nr.get("note", "개념 재현 · 구조와 비례 단순화"),
+                                     "small": {"x": 240, "y": 110, "w": 1440, "h": 420, "crop": (0, 185, 1920, 560)}},
+                   "beats": [{**b, "shot3d": nr["shot"]} for b in beats]}
+            c3.inset(D, sub, bt, dur)
+        else:
+            _versus_near(D, nr, bt[0])
         bt, beats = bt[1:], beats[1:]
         t0 = bt[0][0]
-        VY, LY, vmax = 600, 690, 56
+        VY, LY, vmax = 625, 705, 56
     for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
         if not sc.get("near"):
             D.icon(it["icon"], x, 300, 120, col, at=at)
