@@ -1,11 +1,11 @@
 # 체크리스트 — 20261204-market-deep-huang-senate-oath
 
-매뉴얼 v182 · 2026-12-04T12:12:43 · **통과**
+매뉴얼 v183 · 2026-12-04T13:12:44 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
 | G0 | MUST | 기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음) | ✅ |  |
-| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ⚠️ | manual/graph.json |
+| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ✅ | manual/graph.json |
 | G1 | MUST | topic_brief.json 있음 | ✅ | 01_research/topic_brief.json (schemas/topic_brief.schema.json) |
 | G1 | MUST | 브랜드(ai/market/curiosity) | ✅ | market |
 | G1 | MUST | 욕망·시청자 질문 | ✅ | 젠슨 황이 선서하고 '빼돌린 고객엔 팔지 않았다'고 했다 — 그럼 엔비디아 조사 위험은 줄었나 |
@@ -67,6 +67,7 @@
 | G4 | SHOULD | market: 끝에 확인할 신호(checklist) | ✅ | ['checklist', 'checklist', 'outro'] |
 | G4 | MUST | 인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음 (README §2-1) | ✅ | [] |
 | G4 | SHOULD | 말투: 말 걸기·감탄 표현 없음 (README §2-3, 참고용) | ✅ | [] |
+| G6 | 참고 | 길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4) | ✅ | 13.5분 |
 | G5 | SHOULD | 배경: 한 가지 바탕으로 고정하지 않음 — 장면이 하는 일이 바뀌면 바탕도 바뀜 (05 §0-2) | ✅ | ['film', 'grid', 'photo', 'tint'] |
 | G5 | 참고 | 배경: 같은 바탕이 이어지는 구간 | ✅ | [] |
 | G5 | 참고 | 반복 피로: 글씨·도형뿐인 장면이 이어지는 구간 — 자료·지도·그림으로 보여 줄 수 있는지 다시 볼 곳 (05 §0-3) | ℹ️ | 최장 3연속 (장면 26) |
@@ -77,19 +78,33 @@
 | G5 | MUST | 자료 확대(zoomshot): 영어 원문 focus 마다 ko(한글 뜻 판) (05 §2 표, 2026-12-02·03 사용자 — zoom_focus() 로 만들기) | ✅ |  |
 | G5 | MUST | 자료 확대(zoomshot): 테두리는 원문에서 찾은 글자 상자(mark)에 딱 맞게 — 카메라 자리(box)를 두르면 빈 곳·옆 줄을 덮음 (2026-12-02·03 사용자, 시장 템플릿 §0) | ✅ |  |
 | G5 | SHOULD | v15: 카테고리 개성 — hybrid.json 에 brand (장 표지·인과 지도·듀오톤이 카테고리답게) | ✅ | market |
-| G5 | SHOULD | v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음 | ✅ | 표지 ['b_conf', 'b_warren', 'doc_k25', 'doc_q2fy27', 'b_ricketts'] · 가장 많은 출처 ('엔비 |
-| G5 | 참고 | 반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나 | ℹ️ | 71% |
+| G5 | SHOULD | v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음 | ✅ | 표지 ['b_conf', 'b_warren', 'b_also', 'b_nosys', 'b_ricketts'] · 가장 많은 출처 ('데이브 매코 |
+| G5 | 참고 | 반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나 | ✅ | 60% |
 | G5 | 참고 | 같은 장면 type 이 이어지는 구간 — 하는 일이 바뀌었는데 화면이 같지 않나 | ℹ️ | ['bite'] |
-| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 784초 |
-| G5 | 참고 | 장 전환 없이 이어지는 가장 긴 구간 | ℹ️ | 최장 202초 |
+| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 787초 |
+| G5 | 참고 | 장 전환 없이 이어지는 가장 긴 구간 | ℹ️ | 최장 206초 |
 | G5 | SHOULD | 스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1) | ✅ | 5종 ['data-report', 'explain-stage', 'paper-column', 'screen-zoom', 'source-cut'] |
-| G5 | 참고 | 스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속 | ℹ️ | explain-stage 0.37 · 겹침 0 · 최장 연속 3 |
+| G5 | 참고 | 스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속 | ℹ️ | explain-stage 0.39 · 겹침 0 · 최장 연속 3 |
 | G5 | 참고 | 강조 횟수·강조가 겹친 장면 — 기억할 숫자·반전·결론에만 썼는지 (05 §0-1) | ✅ | 0번 [] · 겹친 장면 [] |
 | G5 | SHOULD | 핵심 단어 띄우기에 문장을 쓰지 않음 — 자막과 같은 내용을 위에 반복하지 않음 (v3) | ✅ | [] |
 | G5 | SHOULD | 그래픽 팩이 브랜드에 맞는 스타일 등록부 안 (styles/recipes) | ✅ | paper-sketch / 등록부 ['blueprint', 'clean-flat', 'clean-white', 'corkboard', 'crum |
 | G5 | SHOULD | style-pick 기록 (상황에 맞춘 스타일 선택) | ⚠️ | python -m ytflow style-pick <프로젝트> |
 | G5 | MUST | 연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9) | ✅ | python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md |
 | G5 | SHOULD | edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움) | ✅ | python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md |
+| G6 | MUST | final.mp4 | ✅ |  |
+| G6 | MUST | 레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why) | ✅ | {} |
+| G6 | MUST | 화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa) | ✅ | [] |
+| G6 | SHOULD | 글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa) | ✅ | [] |
+| G6 | 참고 | 무대 화면: 한꺼번에 보이는 것·글자·멈춘 박자 (한 화면 한 생각인지 눈으로, 04 §0-5) | ✅ | {} |
+| G6 | MUST | 싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초) | ✅ | {'within_0_5s': 1.0, 'p95_abs_offset': 0.07, 'median_abs_offset': 0.05, 'video_m |
+| G6 | SHOULD | 납품 점검(음량 등) | ✅ | completed |
+| G6 | 참고 | 움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5) | ℹ️ | 변화 11.2/분 · 정지 0.53 |
+| G6 | SHOULD | 최종 목소리 ElevenLabs | ✅ |  |
+| G7 | MUST | 제목 후보 3개 + 이유 | ✅ |  |
+| G7 | MUST | 썸네일 A/B/C + 점검 ok | ✅ |  |
+| G7 | 참고 | 제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게) | ℹ️ | 젠슨 황 "빼돌린다고 믿은 고객엔 팔지  |
+| G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ✅ |  |
+| G8 | MUST | episodes.md 기록 | ✅ | ch-market-daily |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사(EYE)는 manual/06-checklist.md 끝의 5가지를 확인하세요.
