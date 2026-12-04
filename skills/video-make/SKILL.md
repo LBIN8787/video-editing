@@ -11,7 +11,7 @@ description: 주제 선정부터 자료조사, 대본, 소스 탐색, 편집, �
 3. 시장이면 `manual/templates/market-analysis.md` 도 처음부터 읽고 `skills/market-analysis-video` 를 따릅니다.
 4. 렌더 전에 `skills/video-pitfalls` 장부를 훑습니다.
 
-## 1. 단계와 결정 (README §2)
+## 1. 단계와 결정 (README)
 | 단계 | 할 일 | 명령 | 지킬 README |
 |---|---|---|---|
 | S1 주제 | 트렌드·소스로 후보 → **D1 사용자 통과** | `make --channel <id> --plan` 또는 `make --style-ref <id> --plan` | §6-7, §7-1 |
@@ -43,4 +43,4 @@ python -m ytflow review <프로젝트> --pass | --reject "이유"
 ## 4. 끝난 뒤
 - `REPORT.md` 의 남은 일(임시 화면, 재확인 필요)을 사용자에게 알립니다.
 - 기획 문서만 커밋합니다. main 에는 통과되어 올릴 영상만 합칩니다(§9-8).
-- 새 지적이 오면 `python -m ytflow feedback "원문"` → 두 번째면 README·`video-pitfalls` 에 한 줄(README §0).
+- 새 지적이 오면 `python -m ytflow feedback "원문"` → 두 번째면 README·`video-pitfalls` 에 한 줄(README).

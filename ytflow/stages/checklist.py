@@ -579,6 +579,16 @@ def run(path: Path, upto: str = "G8") -> Report:
         title = pk.get("title", "")
         R.add("G7", "참고", "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)", bool(re.search(r"[?？]|왜|까", title[:22])), title[:22])
 
+    # 피드백 성적표 (시장 포맷 §9, 2026-12-04 사용자: "매 영상 결과물이 들쭉날쭉 이전 피드백들도 들어갔다 안 들어갔다 하는 게 제일 문제")
+    # 시장 분석 편(매일 브리핑·주간 제외)의 대본 단계에서 — 첫 장면 결론 발언, 장마다 발언, 문장마다 화면, 체크리스트 그림 하나, 끝은 답 한 줄
+    if brand == "market" and last >= 3 and spec.get("scenes") and "-market-daily" not in path.name and "-weekly" not in path.name:
+        try:
+            from . import guards as _gd
+            for r_ in _gd.scorecard(path)["rows"]:
+                R.add("G4", r_["level"], f"성적표: {r_['rule']}", r_["ok"], r_["detail"])
+        except Exception as e_:  # noqa: BLE001 — 성적표가 깨져도 다른 검사는 돈다, 대신 실패로 남김
+            R.add("G4", "MUST", "성적표(guards) 실행", False, str(e_)[:120])
+
     if last >= 7:  # G8 보관
         R.add("G8", "MUST", "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
               any((edt / f).exists() for f in ("release.json", "drive.json", "drive_archive.json")), "")

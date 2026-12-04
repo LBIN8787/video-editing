@@ -9,10 +9,10 @@ description: 대본과 소스로 음성(TTS/녹음), 장면 화면(카드·애�
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
 2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 화면은 §3, 운영은 §9.
 3. 시장이면 `manual/templates/market-analysis.md` 를 읽습니다(잠금 표 §1).
-4. **렌더 전에 `skills/video-pitfalls` 를 훑습니다.** 대본이 D2 를 통과하지 않았으면 렌더하지 않습니다(README §4-1).
+4. **렌더 전에 `skills/video-pitfalls` 를 훑습니다.** 대본이 D2 를 통과하지 않았으면 렌더하지 않습니다(README).
 
 ## 1. 렌더
-- 연출 결정 먼저: `python -m ytflow edit-plan <프로젝트>` → `python -m ytflow decide <프로젝트>` (장면마다 의도·근거·문제·보완·체크, README §3-4).
+- 연출 결정 먼저: `python -m ytflow edit-plan <프로젝트>` → `python -m ytflow decide <프로젝트>` (장면마다 의도·근거·문제·보완·체크, README).
 - 롱폼(대부분): `YTFLOW_TTS=edge python -m ytflow hybrid <프로젝트>` — 렌더 전에 `check --upto G5` 를 스스로 돌리고 MUST 실패면 멈춥니다. 건너뛰기는 사용자가 허락했을 때만 `--skip-check "이유"`.
 - 옛 단계식(카드 스타일):
 ```bash
@@ -36,4 +36,4 @@ python -m ytflow stage <프로젝트> assemble    # draft.mp4 → 마스터링 f
 3. `python -m ytflow sync-qa <프로젝트>` → `python -m ytflow preflight <프로젝트> --looked` (겹침·자막 밀림·싱크·대본 검사, 실패면 업로드 불가) → **D3 사용자 통과**.
 
 ## 3. 길이
-목표 분량은 없습니다 (README §4-7). 늘리려고 반복하거나 줄이려고 근거를 빼지 않습니다.
+목표 분량은 없습니다 (README). 늘리려고 반복하거나 줄이려고 근거를 빼지 않습니다.

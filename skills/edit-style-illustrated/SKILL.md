@@ -20,5 +20,5 @@ description: 손그림 삽화 스타일(삽화 한 장 위를 카메라가 이�
 - **규칙:**
   - 그림 안에 글자를 넣지 않는다.
   - 실존 인물을 닮게 그리지 않는다.
-  - 그림체는 한 편 안에서 하나 — `python -m ytflow look <프로젝트> --illust <id>` 로 영상마다 고른다 (styles/looks.yaml). 구석 꼬리표 같은 사족은 달지 않습니다 (README §3-11).
+  - 그림체는 한 편 안에서 하나 — `python -m ytflow look <프로젝트> --illust <id>` 로 영상마다 고른다 (styles/looks.yaml). 구석 꼬리표 같은 사족은 달지 않습니다 (README).
   - 영상당 2~5장면만 쓴다.

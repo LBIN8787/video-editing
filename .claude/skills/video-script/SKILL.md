@@ -11,7 +11,7 @@ description: 팩트시트와 편집 스타일 규칙으로 장면(scene) 단위 
 3. 시장이면 `manual/templates/market-analysis.md` 도 읽습니다(구성·원리 먼저 §2-1).
 4. 렌더 전에 `skills/video-pitfalls` 의 '대본' 줄을 훑습니다.
 
-## 1. 쓰기 전에 (README §4-4)
+## 1. 쓰기 전에 (README)
 - 시청자가 어디를 모르고, 궁금해하고, 오해하는지 먼저 적습니다(댓글의 오해도 여는 질문이 됩니다).
 - 입력: `01_research/factsheet.md`, `articles.json`, 있으면 `article.md`(원고 — 문단 순서를 지킴), `styles/<id>/STYLE.md`·`script.md`.
 

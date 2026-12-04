@@ -17,7 +17,7 @@ description: 매뉴얼 정기 검토(매일 밤 자동 실행·사람이 "매뉴
    - 막는 곳이 문장뿐인가 → `skills/video-pitfalls` 의 같은 줄에 **없음**으로 표시됐는지 확인.
 4. **모순 점검:** 장부 `manual/contradictions.yaml`.
    - 매일: 지난 검토 뒤 바뀐 지침(`git diff <장부 last_commit>..HEAD`)을 README 와 맞댑니다. 대상: README, `manual/templates/market-analysis.md`, AGENTS.md, `skills/*/SKILL.md`, `prompts/`, `styles/*/STYLE.md`·recipes, `channels/*/channel.yaml`, 검사 코드(`ytflow/stages/checklist.py`).
-   - **README §10 표(다시 틀리기 쉬운 해석)의 '옛 해석'이 어디에든 다시 나타나면** 그것은 판단할 것 없이 낡은 쪽입니다 → 바로 고침. 예: MC 인사 오프닝, 카메라 계속 움직임, 롱폼 10분 MUST, 스타일 40% 이하, 해요체, 인사이트 4명 이상, 자동 예약 공개, 매일 시장 브리핑 영상, 큰 숫자 카운트, 두 사람 분할 썸네일.
+   - **README 표(다시 틀리기 쉬운 해석)의 '옛 해석'이 어디에든 다시 나타나면** 그것은 판단할 것 없이 낡은 쪽입니다 → 바로 고침. 예: MC 인사 오프닝, 카메라 계속 움직임, 롱폼 10분 MUST, 스타일 40% 이하, 해요체, 인사이트 4명 이상, 자동 예약 공개, 매일 시장 브리핑 영상, 큰 숫자 카운트, 두 사람 분할 썸네일.
    - 7일마다(audit 에 `전체 모순 점검 차례`): 스킬·프롬프트·스타일 문서 전체를 README 와 맞댑니다. 옛 매뉴얼 절 번호(`09 §…`, `manual/0x-…`)를 가리키는 문장은 README 절로 바꾸거나, README 에 같은 내용이 없으면 그 규칙은 일부러 지운 것이므로 지웁니다. `list_triggers` 로 정기 작업 지시문도 읽어 README 와 맞대고(장부에 `file: "schedule:<작업 이름>"`), 낡은 쪽이 분명할 때만 `update_trigger` 로 고쳐 알림에 적습니다.
    - 권위 순서: 날짜 있는 사용자 원문 > README > 시장 템플릿 > AGENTS > skills·prompts·styles·channels > docs(효력 없음). 낡은 쪽이 분명하면 고치고 `status: resolved`, 둘 다 그럴듯하면 `status: open`(물어볼 것).
    - 끝나면 `python -m ytflow manual-audit --checked` (전체면 `--checked --full`).
