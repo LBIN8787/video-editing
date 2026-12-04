@@ -412,6 +412,9 @@ def main(argv: list[str] | None = None) -> None:
     oa.add_argument("--force", action="store_true")
     yp = sub.add_parser("yt-pack", help="유튜브 업로드 묶음: 설명란(챕터 타임코드·출처·면책)·제목 후보·태그 → 05_edit/youtube.md")
     yp.add_argument("project")
+    ss = sub.add_parser("series-sync", help="이어 보기 묶음(channels/*/series.yaml)의 올린 편 모두 설명란 '📺 이어 보기'를 지금 목록으로 맞춤")
+    ss.add_argument("target", help="묶음 id 또는 그 묶음의 프로젝트")
+    ss.add_argument("--dry-run", action="store_true")
     ec = sub.add_parser("earnings-call", help="어닝콜 녹취록 정리: 준비 발언 핵심 문장·애널리스트 질문표·질문 주제 → 01_research/earnings/<TICKER>_call.md")
     ec.add_argument("project")
     ec.add_argument("source", help="공식 녹취록 PDF·텍스트 경로 또는 주소 (IR 우선)")
@@ -719,6 +722,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "yt-pack":
         from .stages import ytpack
         ytpack.run(a.project)
+    elif a.cmd == "series-sync":
+        from .stages import series
+        series.sync(a.target, a.dry_run)
     elif a.cmd == "earnings-call":
         from .stages import earnings
         earnings.run(a.project, a.source, a.ticker, a.period)

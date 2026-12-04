@@ -70,6 +70,16 @@ def pack(pr: Project) -> dict:
     return {"title": title[:100], "description": desc[:5000], "tags": tags}
 
 
+def _series_playlist(pr: Project) -> str | None:
+    """이어 보기 묶음(channels/*/series.yaml)의 재생목록 이름."""
+    try:
+        from . import series as _series
+        s, _ = _series.find(pr.path.name)
+        return (s or {}).get("playlist")
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def kind_of(pr: Project) -> str:
     n = pr.path.name
     return "weekly" if n.endswith(("-weekly", "-review")) else "analysis" if n.endswith("-analysis") else \
@@ -294,7 +304,7 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     video = edir / "final.mp4"
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
             "category": meta["snippet"]["categoryId"], "tags": len(meta["snippet"]["tags"]),
-            "thumbnail": f"thumbnail_{thumb}.png", "playlist": (s.get("playlists") or {}).get(kind_of(pr)), "captions": bool(s["captions"])}
+            "thumbnail": f"thumbnail_{thumb}.png", "playlist": _series_playlist(pr) or (s.get("playlists") or {}).get(kind_of(pr)), "captions": bool(s["captions"])}
     # 일부공개·(예약 없는) 비공개는 검토용 — 공개 재생목록에 넣으면 목록을 통해 남에게 보이므로 넣지 않음 (2026-11-22)
     if plan["privacy"] == "unlisted" or (plan["privacy"] == "private" and not plan["publishAt"]):
         plan["playlist"] = None
@@ -316,6 +326,11 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
             raise SystemExit("[yt-publish] " + rec["blocked"])
     vid = upload(tok, video, meta)
     rec.update(video_id=vid, url=f"https://youtu.be/{vid}", studio=f"https://studio.youtube.com/video/{vid}/edit")
+    try:   # 이어 보기 묶음에 이 편의 주소를 적어 둠 → 다음 series-sync 때 다른 편 설명란에 들어감
+        from . import series as _series
+        _series.record_video(pr.path.name, vid)
+    except Exception as e:  # noqa: BLE001
+        print(f"[yt-publish] ⚠ series.yaml 기록 못 함: {e}")
     rec["steps"].append("upload")
     rec_p.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")   # 업로드 직후 기록 (뒤 단계가 실패해도 중복 업로드 방지)
     for name, fn in (("thumbnail", lambda: thumbnail(tok, vid, edir / f"thumbnail_{thumb}.png") if (edir / f"thumbnail_{thumb}.png").exists() else None),
@@ -370,6 +385,15 @@ def _update_meta(pr: Project, rec: dict, rec_p: Path, dry_run: bool = False, pri
         _req(tok, "PUT", f"{API}/videos?part=status", {"id": vid, "status": st})
         rec.setdefault("privacy_history", []).append(rec.get("privacy"))
         rec["privacy"] = privacy
+    # 공개·예약으로 바뀌면 이어 보기 묶음 재생목록에 (비공개 검토 중에는 넣지 않음 — 공개 목록으로 남에게 보임)
+    pl = _series_playlist(pr)
+    if pl and (when or privacy == "public") and "playlist" not in (rec.get("steps") or []):
+        try:
+            playlist(tok, vid, pl)
+            rec.setdefault("steps", []).append("playlist")
+            rec["playlist"] = pl
+        except SystemExit as e:
+            rec.setdefault("warnings", []).append(f"playlist: {e}")
     cur, _ = _req(tok, "GET", f"{API}/videos?part=snippet&id={vid}")
     if not cur.get("items"):
         raise SystemExit(f"[yt-publish] 영상을 찾지 못함: {vid}")
