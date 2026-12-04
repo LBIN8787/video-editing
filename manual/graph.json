@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-05T00:18:06",
- "source_hash": "d7b52f06733c",
+ "generated": "2026-12-05T03:07:54",
+ "source_hash": "844d96fc3411",
  "audit": {
-  "date": "2026-12-05T00:16",
+  "date": "2026-12-05T00:18",
   "counts": {
-   "fix": 1,
+   "fix": 0,
    "ask": 5,
    "new": 0,
-   "resolved": 0
+   "resolved": 1
   },
   "items": [
    {
@@ -65,7 +65,9 @@
     "id": "455ce73083",
     "new": false,
     "since": "2026-12-05"
-   },
+   }
+  ],
+  "resolved": [
    {
     "kind": "retired",
     "level": "fix",
@@ -75,19 +77,11 @@
     "why": "README §2-1 v24: 순서 예고 없음",
     "id": "20e5752d6b",
     "new": false,
-    "since": "2026-12-05"
+    "since": "2026-12-05",
+    "resolved": "2026-12-05"
    }
   ],
-  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-03T13:22",
-    "fix": 1,
-    "ask": 161,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
    {
     "date": "2026-12-04T13:19",
     "fix": 2,
@@ -159,20 +153,28 @@
     "new": 0,
     "resolved": 0,
     "note": ""
+   },
+   {
+    "date": "2026-12-05T00:18",
+    "fix": 0,
+    "ask": 5,
+    "new": 0,
+    "resolved": 1,
+    "note": ""
    }
   ],
   "fixed": []
  },
  "stats": {
-  "manual_version": 184,
-  "versions": 184,
+  "manual_version": 185,
+  "versions": 185,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
   "pending": 0,
   "rules": 0,
-  "checks": 92,
-  "sections": 11,
+  "checks": 93,
+  "sections": 10,
   "must": 0,
   "auto": 0,
   "intents": 443,
@@ -181,19 +183,19 @@
   "conflicts": 0,
   "code": 85,
   "terms": 128,
-  "bans": 25,
+  "bans": 12,
   "feedback": 406,
   "topics": 4,
   "episodes": 72,
   "main_situations": 18,
   "tiers": {
-   "principle": 14,
-   "standard": 10,
+   "principle": 7,
+   "standard": 4,
    "style": 1,
    "trial": 0
   },
-  "overfit": 1,
-  "principle_bans": 14
+  "overfit": 0,
+  "principle_bans": 7
  },
  "pending": [],
  "status_labels": {
@@ -207,220 +209,123 @@
  "conflicts": [],
  "bans": [
   {
-   "section": "sec:README§3",
-   "text": "1. 업로드 전에 글자 겹침, 자막·목소리 싱크, 화면과 말의 일치를 검수합니다. 겹침과 밀림은 보자마자 '대충 만든 영상'으로 읽힙니다. — 5일 · 막는 곳: preflight, overlap_qa G6 MUST, sync-qa",
+   "section": "sec:README§2",
+   "text": "대본이 언제나 1순위이고, D2 전에는 그림·음성·렌더를 하지 않습니다. 최종 승인은 사용자만 합니다.",
    "themes": [
-    "sound",
-    "emphasis"
+    "script"
    ],
-   "absolute": true,
-   "must": true,
-   "tier_key": "ban:2d4140e1",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "2. 말하는 내용이 그 순간 화면에 생기고 바뀝니다. 다 적어 둔 판을 오래 띄우거나, 슬라이드쇼처럼 넘기거나, 한꺼번에 놓지 않습니다. 멈춘 화면에서는 시청자가 떠납니다. 정적이라는 지적의 답은 카메라가 아니라 내용이 생기는 것입니다. — 7일 · 막는 곳: G4 MUST(숫자를 말하는데 그림이 없는 박자), 3초 간격 프레임 검수",
-   "themes": [
-    "motion",
-    "intent"
-   ],
-   "absolute": true,
-   "must": true,
-   "tier_key": "ban:2da6cfd7",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "3. 어려운 곳은 글 카드 대신 보이는 그래픽(모션그래픽·3D·도식)으로 풉니다. 목적은 화려함이 아니라 직관적 이해입니다. 쓰는 이유가 분명한 곳에만 쓰고, 남용하지 않습니다. — 7일 · 막는 곳: 장면표 '왜 이 화면' 칸, Fable 물음 7",
-   "themes": [],
-   "absolute": true,
+   "absolute": false,
    "must": false,
-   "tier_key": "ban:2decdf89",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
+   "tier_key": "ban:cbfb1ec2",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
    "overfit": false,
    "single": false,
-   "tier": "principle",
+   "tier": "standard",
    "tier_by": "자동 추정",
    "tier_note": "",
    "tier_fixed": false,
-   "tier_label": "영구 원칙"
+   "tier_label": "작업 기준"
   },
   {
    "section": "sec:README§3",
-   "text": "4. 장면마다 고른 이유(의도·근거·문제·보완·체크)를 먼저 적고, 그 근거로 화면을 고릅니다. 이전 편 장면을 끼워 맞추지 않습니다. 근거가 없으면 추적할 수 없는 슬롭이 됩니다. — 4일 · 막는 곳: G5 MUST(연출 결정 기록 decide) → 렌더 전 자동 검사",
-   "themes": [
-    "intent"
-   ],
-   "absolute": true,
-   "must": true,
-   "tier_key": "ban:ca1cdff5",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "5. 강조(큰 글씨·키네틱·숫자 카드)는 정말 중요한 곳에만 씁니다. 아래 자막과 같은 문장을 화면에 다시 쓰지 않습니다. 남용하면 안 쓰는 것만 못합니다. — 3일 · 막는 곳: G5(화면 글자에 자막 문장 금지)",
-   "themes": [
-    "emphasis"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:7cbbb9cd",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "6. 배경음은 넣지 않은 채로 넘기고, 넣을지는 사용자가 완성본을 보고 정합니다. 효과음은 아끼고, 반짝 소리·저음 타격음은 쓰지 않습니다. — 6일 · 막는 곳: 엔진 기본값",
-   "themes": [
-    "sound"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:478466e4",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "7. 바탕은 장면이 하는 일(설명·증거·정리)에 맞추고, 같은 역할은 같은 톤으로 둡니다. 자동 그라데이션은 쓰지 않습니다. 한 색으로 내내 단조로워도, 편마다 들쑥날쑥해도 안 됩니다. — 6일 · 막는 곳: 엔진(edit10.SITUATION)",
-   "themes": [
-    "background",
-    "variety"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:13a126b2",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "8. 같은 편집 패턴(글씨·도형 인포그래픽, 같은 그리기 속도)을 장면마다 되풀이하지 않습니다. 반복은 금방 지루해집니다. 비율로 재지는 않고, 한 화풍으로 일관되게 가는 것은 괜찮습니다. — 3일 · 막는 곳: check 참고(ℹ️)",
-   "themes": [
-    "variety"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:602790bd",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "9. 화면 재료는 박자가 하는 일로 고릅니다. 이야기는 삽화, 설명은 모션그래픽, 증거는 실제 자료(발언 영상 > 문서·사진), 마디는 검은 화면 한 줄입니다. — 3일",
-   "themes": [],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:865982c8",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "10. 채널 템플릿·글꼴·스타일은 편마다 바꾸지 않습니다. 고칠 때는 지적받은 것만 고칩니다. 다른 개선은 제안만 합니다. 퀄리티가 들쑥날쑥하고, 고친 지적이 다시 나오는 것이 가장 큰 불만이었습니다. — 4일 · 막는 곳: 시장 템플릿 §0·§1, 엔진 기본값, 공용 함수",
-   "themes": [
-    "variety"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:eb5ae692",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "11. 사족을 뺍니다. 화면 구석 꼬리표, 오른쪽 위 출처 상자, '원문은 유료' 같은 메타 설명, 앞 편·댓글·받은 질문 언급이 여기에 해당합니다. 그 편만 봐도 이해되어야 합니다. — 4일 · 막는 곳: 출처 상자 기본 끔",
-   "themes": [],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:49b43301",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "12. 카메라는 이야기를 따라갈 이유가 있을 때만 움직입니다. '정적이지 않게' 하려고 흔들거나 박자마다 옮기지 않습니다. 고정하라는 뜻도 아닙니다. — 3일 · 막는 곳: 엔진(억지 카메라·대기 동작 끔)",
+   "text": "1. 말하는 내용이 그 순간 화면에 생기고 바뀝니다. 슬라이드쇼처럼 넘기거나 한꺼번에 놓지 않습니다. 정적이라는 지적의 답은 카메라가 아니라 내용이 생기는 것입니다.",
    "themes": [
     "motion"
    ],
    "absolute": true,
    "must": false,
-   "tier_key": "ban:da6102bb",
+   "tier_key": "ban:727a8aa7",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "2. 화면은 박자가 하는 일로 고릅니다. 근거는 실제 자료(발언 영상 > 문서·사진), 이해는 대사의 동사를 연기하는 그래픽, 여러 항목을 한눈에 볼 때는 카드, 이야기는 삽화. 장면 종류를 고정하지 않습니다.",
+   "themes": [],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:ed97cf43",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "3. 장면마다 고른 이유를 먼저 적고 그 근거로 화면을 고릅니다. 이전 편 장면을 끼워 맞추지 않습니다.",
+   "themes": [],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:bcf84715",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "4. 강조와 장식은 아낍니다. 큰 글씨·효과는 정말 중요한 곳에만, 자막과 같은 문장을 화면에 다시 쓰지 않고, 사족(구석 꼬리표·출처 상자·메타 설명)을 붙이지 않습니다. 배경음은 사용자가 완성본을 보고 정합니다.",
+   "themes": [
+    "sound",
+    "emphasis"
+   ],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:299ce44b",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "5. 스타일은 편마다 바꾸지 않고, 고칠 때는 지적받은 것만 고칩니다. 다른 개선은 제안만 합니다.",
+   "themes": [
+    "variety"
+   ],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:683f7199",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "6. 업로드 전에 겹침·싱크·화면과 말의 일치를 검수합니다.",
+   "themes": [],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:1d8e8e5a",
    "tier_auto": "principle",
    "why": "README §3 절대 하지 않는 것",
    "overfit": false,
@@ -433,50 +338,11 @@
   },
   {
    "section": "sec:README§4",
-   "text": "1. 대본이 먼저입니다. D2에서 통과받기 전에는 그림·음성·렌더를 하지 않습니다. 대본은 영화의 각본입니다. — 3일",
-   "themes": [
-    "script"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:cd02f30b",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§4",
-   "text": "2. 나열하지 않고 원리와 인과로 '왜'를 이해시킵니다. \"무엇이 병목이라서 이것을 쓰는지\"처럼 근본 이유를 말합니다. 공식을 외우는 게 아니라 증명을 따라간 느낌이어야 합니다. — 6일 · 막는 곳: Fable 물음 7",
+   "text": "1. 나열하지 않고 원리와 인과로 '왜'를 이해시킵니다. 공식을 외우는 게 아니라 증명을 따라간 느낌이어야 합니다.",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:42a4e853",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§4",
-   "text": "7. 결론을 분명히 말합니다. 빙빙 돌리거나 길이를 늘리려고 반복하지 않습니다. 길이 기준은 없고, 영상 종류와 대본의 구성요소가 길이를 정합니다. — 3일",
-   "themes": [
-    "variety",
-    "script"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:c0e9e9a6",
+   "tier_key": "ban:97615185",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -489,13 +355,13 @@
   },
   {
    "section": "sec:README§5",
-   "text": "1. 모든 주장을 근거·비약·괴리·착각 기준으로 두 번(대본 뒤, 완성 뒤) 검수합니다. 시간대(ET/KST, 정규장/시간외)를 착각하지 않고, 일반화에는 반례를 찾고, 기사 숫자는 원본 공시와 대조합니다. 팩트체크는 대본을 쓰지 않은 새 세션이 결론을 받치는 숫자부터 합니다.",
+   "text": "1. 모든 주장을 근거·비약·괴리·착각으로 검수하고, 팩트체크는 대본을 쓰지 않은 새 세션이 결론 숫자부터.",
    "themes": [
     "script"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:dad5d36e",
+   "tier_key": "ban:959b9e46",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -508,11 +374,11 @@
   },
   {
    "section": "sec:README§5",
-   "text": "4. 투자 권유(사라·팔라·확정 수익)를 하지 않습니다.",
+   "text": "3. 투자 권유를 하지 않습니다.",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:f7e8f338",
+   "tier_key": "ban:e4cb6856",
    "tier_auto": "principle",
    "why": "사실·법·권리·안전에 관한 말",
    "overfit": false,
@@ -525,118 +391,13 @@
   },
   {
    "section": "sec:README§5",
-   "text": "5. 레퍼런스의 대사·캐릭터·로고·썸네일은 복제하지 않고 구조와 기법만 가져옵니다. 남이 해설을 얹은 편집물은 소스로 쓰지 않습니다. 사진은 PD·CC0·CC BY·CC BY-SA·보도자료만 씁니다. 원본 인용은 출처별 범위를 지키고 반드시 해설을 붙입니다(config/rights_blocklist.yaml).",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:2b62f99d",
-   "tier_auto": "principle",
-   "why": "사실·법·권리·안전에 관한 말",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§5",
-   "text": "6. 아픈 사건을 조회수 입구로 쓰지 않습니다. 얼굴이 보이는 스톡 인물을 부정적 맥락의 당사자처럼 쓰지 않습니다.",
+   "text": "5. 아픈 사건을 조회수 입구로 쓰지 않습니다.",
    "themes": [
-    "motion",
     "depth"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:d469b418",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§6",
-   "text": "2. 인사이트는 이름 있고 공신력 있는 사람·매체·기관의 말만, 원문을 확인한 뒤 씁니다. 개인 유튜버·비전공자의 의견은 근거로 쓰지 않습니다. 손대지 않은 원본 재업로드는 대조한 뒤 쓸 수 있습니다. — 6일 · 막는 곳: G3 MUST",
-   "themes": [],
-   "absolute": false,
-   "must": true,
-   "tier_key": "ban:150d6de0",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§7",
-   "text": "3. 한 사람 사진(최근 모습) + 그 사람의 주장 한 줄이 기본이고, 두 사람 분할 판은 쓰지 않습니다. 같은 인물이면 다른 사진을 씁니다. — 3일 · 막는 곳: thumbnail.py 기본 레이아웃",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:1789b82d",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§7",
-   "text": "4. 싼티를 피합니다. 원색 딱지, 유아틱한 그림, 굵은 외곽선은 쓰지 않습니다. 글씨는 Noto Sans KR Black, 외곽선 없이, 2층 왼쪽 정렬입니다. — 3일, 영구 · 막는 곳: 썸네일 생성 기본값",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:0c82254a",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§7",
-   "text": "5. 편마다 다르게 합니다. 앞 편과 같은 사진·틀은 쓰지 않고, A/B/C는 서로 다른 스타일로 냅니다. — 3일 · 막는 곳: repeat_penalty, preflight",
-   "themes": [
-    "variety"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:a7677699",
-   "tier_auto": "style",
-   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
-   "overfit": true,
-   "single": false,
-   "tier": "style",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "스타일 기본값"
-  },
-  {
-   "section": "sec:README§8",
-   "text": "1. 학습 자료가 아니라 이야기입니다. 공감 가는 인물을 따라가고, 표·그래프·지식 나열은 쓰지 않습니다.",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:52b14c0d",
+   "tier_key": "ban:a9688155",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -649,22 +410,22 @@
   },
   {
    "section": "sec:README§9",
-   "text": "3. 목소리는 무료(edge·Gemini)로 먼저 렌더합니다(YTFLOW_TTS=edge). ElevenLabs는 영상 통과 뒤에만, 직접 API로만 씁니다(MCP 금지). 더빙 여부는 파일(44.1kHz)로 확인합니다.",
+   "text": "배경음 | 기본 깔림 | 넣지 않고 사용자가 판단",
    "themes": [
     "sound"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:8f792e8b",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
+   "tier_key": "ban:386d4f45",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
    "overfit": false,
    "single": false,
-   "tier": "standard",
+   "tier": "style",
    "tier_by": "자동 추정",
    "tier_note": "",
    "tier_fixed": false,
-   "tier_label": "작업 기준"
+   "tier_label": "스타일 기본값"
   }
  ],
  "tier_labels": {
@@ -714,8 +475,8 @@
    "kind": "doc",
    "key": "README",
    "file": "manual/README.md",
-   "label": "제작 매뉴얼 (v184 — 압축판)",
-   "lines": 123,
+   "label": "제작 매뉴얼 (v185)",
+   "lines": 100,
    "versions": [
     1,
     2,
@@ -757,9 +518,10 @@
     174,
     175,
     182,
-    183
+    183,
+    184
    ],
-   "last_version": 183
+   "last_version": 184
   },
   {
    "id": "sec:README§0",
@@ -767,9 +529,9 @@
    "doc": "doc:README",
    "num": "0",
    "level": 2,
-   "label": "이 매뉴얼을 지키게 하는 장치 (글이 아니라 막는 곳)",
-   "title": "0. 이 매뉴얼을 지키게 하는 장치 (글이 아니라 막는 곳)",
-   "line": 7,
+   "label": "지키게 하는 장치",
+   "title": "0. 지키게 하는 장치",
+   "line": 6,
    "end": 20,
    "tag_version": null,
    "versions": [],
@@ -781,8 +543,8 @@
    "doc": "doc:README",
    "num": "1",
    "level": 2,
-   "label": "채널과 성공 기준",
-   "title": "1. 채널과 성공 기준",
+   "label": "채널",
+   "title": "1. 채널",
    "line": 21,
    "end": 28,
    "tag_version": null,
@@ -795,10 +557,10 @@
    "doc": "doc:README",
    "num": "2",
    "level": 2,
-   "label": "한 편의 흐름 (단계 S·결정 D)",
-   "title": "2. 한 편의 흐름 (단계 S·결정 D)",
+   "label": "한 편의 흐름",
+   "title": "2. 한 편의 흐름",
    "line": 29,
-   "end": 32,
+   "end": 33,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -809,16 +571,13 @@
    "doc": "doc:README",
    "num": "3",
    "level": 2,
-   "label": "공통 — 화면·연출",
-   "title": "3. 공통 — 화면·연출",
-   "line": 33,
-   "end": 46,
+   "label": "화면 (모든 채널)",
+   "title": "3. 화면 (모든 채널)",
+   "line": 34,
+   "end": 42,
    "tag_version": null,
    "versions": [],
-   "last_version": null,
-   "terms": [
-    "term:idle"
-   ]
+   "last_version": null
   },
   {
    "id": "sec:README§4",
@@ -826,10 +585,10 @@
    "doc": "doc:README",
    "num": "4",
    "level": 2,
-   "label": "공통 — 대본 (대본이 언제나 1순위)",
-   "title": "4. 공통 — 대본 (대본이 언제나 1순위)",
-   "line": 47,
-   "end": 55,
+   "label": "대본 (모든 채널)",
+   "title": "4. 대본 (모든 채널)",
+   "line": 43,
+   "end": 51,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -840,10 +599,10 @@
    "doc": "doc:README",
    "num": "5",
    "level": 2,
-   "label": "공통 — 원칙 (사실·권리·승인, 한 번만 말했어도 영구)",
-   "title": "5. 공통 — 원칙 (사실·권리·승인, 한 번만 말했어도 영구)",
-   "line": 56,
-   "end": 64,
+   "label": "원칙 (한 번만 말했어도 영구)",
+   "title": "5. 원칙 (한 번만 말했어도 영구)",
+   "line": 52,
+   "end": 60,
    "tag_version": null,
    "versions": [
     38
@@ -859,16 +618,13 @@
    "doc": "doc:README",
    "num": "6",
    "level": 2,
-   "label": "시장 (market)",
-   "title": "6. 시장 (market)",
-   "line": 65,
-   "end": 78,
+   "label": "시장",
+   "title": "6. 시장",
+   "line": 61,
+   "end": 70,
    "tag_version": null,
    "versions": [],
-   "last_version": null,
-   "terms": [
-    "term:versus"
-   ]
+   "last_version": null
   },
   {
    "id": "sec:README§7",
@@ -876,10 +632,10 @@
    "doc": "doc:README",
    "num": "7",
    "level": 2,
-   "label": "포장 — 제목·썸네일 (모든 채널)",
-   "title": "7. 포장 — 제목·썸네일 (모든 채널)",
-   "line": 79,
-   "end": 86,
+   "label": "제목·썸네일 (모든 채널)",
+   "title": "7. 제목·썸네일 (모든 채널)",
+   "line": 71,
+   "end": 76,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -890,10 +646,10 @@
    "doc": "doc:README",
    "num": "8",
    "level": 2,
-   "label": "호기심 (중지 중 — 재개하면 적용)",
-   "title": "8. 호기심 (중지 중 — 재개하면 적용)",
-   "line": 87,
-   "end": 91,
+   "label": "운영 (사용자가 정한 것)",
+   "title": "8. 운영 (사용자가 정한 것)",
+   "line": 77,
+   "end": 86,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -904,24 +660,10 @@
    "doc": "doc:README",
    "num": "9",
    "level": 2,
-   "label": "운영 절차 (사용자가 직접 정한 것)",
-   "title": "9. 운영 절차 (사용자가 직접 정한 것)",
-   "line": 92,
-   "end": 104,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:README§10",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "10",
-   "level": 2,
-   "label": "다시 틀리기 쉬운 해석 (모순을 정리한 결론)",
-   "title": "10. 다시 틀리기 쉬운 해석 (모순을 정리한 결론)",
-   "line": 105,
-   "end": 123,
+   "label": "정리한 모순 (최신 피드백을 따름)",
+   "title": "9. 정리한 모순 (최신 피드백을 따름)",
+   "line": 87,
+   "end": 100,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -2664,13 +2406,32 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:583",
+   "id": "check:590",
+   "kind": "check",
+   "gate": "gate:G4",
+   "level": "MUST",
+   "label": "성적표(guards) 실행",
+   "file": "ytflow/stages/checklist.py",
+   "line": 590,
+   "tier_key": "check:40697b30",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:593",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
    "label": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
    "file": "ytflow/stages/checklist.py",
-   "line": 583,
+   "line": 593,
    "tier_key": "check:3d8271a6",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2683,13 +2444,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:586",
+   "id": "check:596",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
    "label": "episodes.md 기록",
    "file": "ytflow/stages/checklist.py",
-   "line": 586,
+   "line": 596,
    "tier_key": "check:45482bc9",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -7519,7 +7280,64 @@
    "applied": [],
    "themes": [
     "length"
-   ]
+   ],
+   "commit": {
+    "sha": "356c0416246eec184f1a148a72080fb11b770dc1",
+    "subject": "매뉴얼 v184 압축: README 한 장(자주 한 피드백 50개·운영 절차)만 남기고 01~19 문서 삭제, 모순은 §10 표로 결론, 과적합·층 미정 감사 정리, 스킬·AGENTS.md 압축, video-pitfalls 신설, 옛 근거 참조는 manual/v183",
+    "date": "2026-12-05",
+    "other_files": [
+     ".agents/skills/channel-run/SKILL.md",
+     ".agents/skills/edit-style-archive/SKILL.md",
+     ".agents/skills/edit-style-hook-shorts/SKILL.md",
+     ".agents/skills/edit-style-hybrid/SKILL.md",
+     ".agents/skills/edit-style-illustrated/SKILL.md",
+     ".agents/skills/edit-style-journey/SKILL.md",
+     ".agents/skills/edit-style-kinetic/SKILL.md",
+     ".agents/skills/edit-style-new/SKILL.md",
+     ".agents/skills/edit-style-news-desk/SKILL.md",
+     ".agents/skills/edit-style-pool/SKILL.md",
+     ".agents/skills/edit-style-story-board/SKILL.md",
+     ".agents/skills/manual-review/SKILL.md",
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-edit/SKILL.md",
+     ".agents/skills/video-make/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/agents/fable.md",
+     ".claude/agents/senior.md",
+     ".claude/agents/worker.md",
+     ".claude/skills/channel-run/SKILL.md",
+     ".claude/skills/edit-style-archive/SKILL.md",
+     ".claude/skills/edit-style-hook-shorts/SKILL.md",
+     ".claude/skills/edit-style-hybrid/SKILL.md",
+     ".claude/skills/edit-style-illustrated/SKILL.md",
+     ".claude/skills/edit-style-journey/SKILL.md",
+     ".claude/skills/edit-style-kinetic/SKILL.md",
+     ".claude/skills/edit-style-new/SKILL.md",
+     ".claude/skills/edit-style-news-desk/SKILL.md",
+     ".claude/skills/edit-style-pool/SKILL.md",
+     ".claude/skills/edit-style-story-board/SKILL.md",
+     ".claude/skills/manual-review/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-edit/SKILL.md",
+     ".claude/skills/video-make/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "AGENTS.md",
+     "prompts/script_hybrid.md",
+     "prompts/script_knowledge.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:185",
+   "kind": "version",
+   "v": 185,
+   "date": "2026-12-05",
+   "label": "v185",
+   "summary": "v185: 매뉴얼을 짜임새 위주 두 장(README·시장 포맷)으로, 설명 장면 카드 고정 해제, 실무 노하우는 skills/market-analysis-video, 피드백 성적표 check 연결",
+   "applied": [],
+   "themes": []
   },
   {
    "id": "rev:1",
@@ -9564,10 +9382,10 @@
    "src": "if sc.get(\"orig\"):   # v18 원문(영어) 한 줄 — 번역 아래, 카드 맨 아래 (어닝콜·발언 원본: 원문·번역 2단)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1249",
+   "id": "code:ytflow/stages/hybrid.py:1290",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1249,
+   "line": 1290,
    "versions": [
     24
    ],
@@ -9575,10 +9393,10 @@
    "src": "if spec.get(\"tts_rate\"):   # v24: 영상마다 말 빠르기 (다큐 내레이션은 차분하게, README §2-3·§2-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1345",
+   "id": "code:ytflow/stages/hybrid.py:1386",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1345,
+   "line": 1386,
    "versions": [
     24
    ],
@@ -9586,10 +9404,10 @@
    "src": "gap = sc.get(\"gap\", GAP)   # v24: 장면마다 문장 사이 쉼 (다큐 내레이션은 길게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1365",
+   "id": "code:ytflow/stages/hybrid.py:1406",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1365,
+   "line": 1406,
    "versions": [
     15
    ],
@@ -9597,10 +9415,10 @@
    "src": "from . import identity   # v15 카테고리 개성: 장 표지 모양·증거판·칠판 (brand 가 있을 때만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1376",
+   "id": "code:ytflow/stages/hybrid.py:1417",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1376,
+   "line": 1417,
    "versions": [
     27
    ],
@@ -9611,10 +9429,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1377",
+   "id": "code:ytflow/stages/hybrid.py:1418",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1377,
+   "line": 1418,
    "versions": [
     30
    ],
@@ -9625,10 +9443,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1378",
+   "id": "code:ytflow/stages/hybrid.py:1419",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1378,
+   "line": 1419,
    "versions": [
     31
    ],
@@ -9641,10 +9459,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1395",
+   "id": "code:ytflow/stages/hybrid.py:1436",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1395,
+   "line": 1436,
    "versions": [
     10
    ],
@@ -9652,10 +9470,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # v10: 장 표지는 그 장의 자료 사진을 깐 표지가 기본"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1439",
+   "id": "code:ytflow/stages/hybrid.py:1480",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1439,
+   "line": 1480,
    "versions": [
     34
    ],
@@ -9666,10 +9484,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1465",
+   "id": "code:ytflow/stages/hybrid.py:1506",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1465,
+   "line": 1506,
    "versions": [
     36
    ],
@@ -9677,10 +9495,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1483",
+   "id": "code:ytflow/stages/hybrid.py:1524",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1483,
+   "line": 1524,
    "versions": [
     10
    ],
@@ -9688,10 +9506,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1712",
+   "id": "code:ytflow/stages/hybrid.py:1753",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1712,
+   "line": 1753,
    "versions": [
     16
    ],
@@ -9699,10 +9517,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1722",
+   "id": "code:ytflow/stages/hybrid.py:1763",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1722,
+   "line": 1763,
    "versions": [
     15
    ],
@@ -9710,10 +9528,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1741",
+   "id": "code:ytflow/stages/hybrid.py:1783",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1741,
+   "line": 1783,
    "versions": [
     36
    ],
@@ -9721,10 +9539,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1863",
+   "id": "code:ytflow/stages/hybrid.py:1905",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1863,
+   "line": 1905,
    "versions": [
     12
    ],
@@ -9732,10 +9550,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1923",
+   "id": "code:ytflow/stages/hybrid.py:1965",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1923,
+   "line": 1965,
    "versions": [
     2
    ],
@@ -9747,10 +9565,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1941",
+   "id": "code:ytflow/stages/hybrid.py:1983",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1941,
+   "line": 1983,
    "versions": [
     22
    ],
@@ -10468,7 +10286,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1712",
+     "ref": "code:ytflow/stages/hybrid.py:1753",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10577,7 +10395,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1863",
+     "ref": "code:ytflow/stages/hybrid.py:1905",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10680,7 +10498,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1923",
+     "ref": "code:ytflow/stages/hybrid.py:1965",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10761,7 +10579,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1941",
+     "ref": "code:ytflow/stages/hybrid.py:1983",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11119,7 +10937,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1376",
+     "ref": "code:ytflow/stages/hybrid.py:1417",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11300,7 +11118,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1439",
+     "ref": "code:ytflow/stages/hybrid.py:1480",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11361,7 +11179,7 @@
    "date": "2026-11-15",
    "sources": [
     {
-     "ref": "code:ytflow/stages/hybrid.py:1378",
+     "ref": "code:ytflow/stages/hybrid.py:1419",
      "kind": "code"
     },
     {
@@ -11417,7 +11235,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1378",
+     "ref": "code:ytflow/stages/hybrid.py:1419",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11498,7 +11316,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1376",
+     "ref": "code:ytflow/stages/hybrid.py:1417",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11841,13 +11659,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1465",
+     "ref": "code:ytflow/stages/hybrid.py:1506",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1741",
+     "ref": "code:ytflow/stages/hybrid.py:1783",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11944,13 +11762,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1465",
+     "ref": "code:ytflow/stages/hybrid.py:1506",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1741",
+     "ref": "code:ytflow/stages/hybrid.py:1783",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -12021,13 +11839,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1465",
+     "ref": "code:ytflow/stages/hybrid.py:1506",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1741",
+     "ref": "code:ytflow/stages/hybrid.py:1783",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24134,7 +23952,6 @@
     "term:compare"
    ],
    "mentioned_in": [
-    "sec:README§6",
     "ver:168"
    ],
    "techniques": [
@@ -24343,7 +24160,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 709,
+     "line": 749,
      "src": "def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24390,7 +24207,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 805,
+     "line": 846,
      "src": "def s_analogy(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24434,7 +24251,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 841,
+     "line": 882,
      "src": "def s_funnel(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24472,7 +24289,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 867,
+     "line": 908,
      "src": "def s_apartments(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24512,7 +24329,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 900,
+     "line": 941,
      "src": "def s_timeline(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24562,7 +24379,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 941,
+     "line": 982,
      "src": "def s_bars(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24614,7 +24431,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1029,
+     "line": 1070,
      "src": "def s_bignum(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24661,7 +24478,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1046,
+     "line": 1087,
      "src": "def s_parking(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24701,7 +24518,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1070,
+     "line": 1111,
      "src": "def s_compare(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24746,7 +24563,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1123,
+     "line": 1164,
      "src": "def s_people(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24792,7 +24609,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1153,
+     "line": 1194,
      "src": "def s_newspapers(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -24833,7 +24650,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1191,
+     "line": 1232,
      "src": "def s_shape(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25119,8 +24936,8 @@
    ],
    "mentioned_in": [
     "ver:21",
-    "code:ytflow/stages/hybrid.py:1439",
-    "code:ytflow/stages/hybrid.py:1941",
+    "code:ytflow/stages/hybrid.py:1480",
+    "code:ytflow/stages/hybrid.py:1983",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -25211,7 +25028,7 @@
     "term:stage"
    ],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1923",
+    "code:ytflow/stages/hybrid.py:1965",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -25257,7 +25074,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:681",
     "code:ytflow/stages/directions.py:682",
-    "code:ytflow/stages/hybrid.py:1378"
+    "code:ytflow/stages/hybrid.py:1419"
    ]
   },
   {
@@ -25302,7 +25119,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:681",
     "code:ytflow/stages/directions.py:682",
-    "code:ytflow/stages/hybrid.py:1378"
+    "code:ytflow/stages/hybrid.py:1419"
    ]
   },
   {
@@ -25506,7 +25323,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1377"
+    "code:ytflow/stages/hybrid.py:1418"
    ]
   },
   {
@@ -25598,7 +25415,7 @@
    "mentioned_in": [
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1941",
+    "code:ytflow/stages/hybrid.py:1983",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -26507,7 +26324,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1923",
+    "code:ytflow/stages/hybrid.py:1965",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -28269,7 +28086,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1377,
+     "line": 1418,
      "src": "D.cam = spec.get(\"camera\", \"calm\") == \"beat\" and sc.get(\"type\") not in CAM_SKIP   # v30: 기본 끔 (2026-11-15 사용자: 억지 미세 움직임 필요 없음)"
     },
     {
@@ -28319,7 +28136,7 @@
     "rev:14",
     "code:ytflow/stages/edit10.py:83",
     "code:ytflow/stages/hybrid.py:147",
-    "code:ytflow/stages/hybrid.py:1376",
+    "code:ytflow/stages/hybrid.py:1417",
     "intent:ea14e9be"
    ]
   },
@@ -28343,7 +28160,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1378,
+     "line": 1419,
      "src": "# v31 확대·축소 없음 (2026-11-15 사용자: \"자꾸 화면을 확대하고 축소하고 웅웅거리는 거 쓰지 말아 주세요\"): 시장 브랜드 기본 — 장면 안 느린 확대·tilt·dolly·차트 확대·사진 밀기 끔"
     }
    ],
@@ -28374,7 +28191,7 @@
     "code:ytflow/stages/edit10.py:97",
     "code:ytflow/stages/edit10.py:98",
     "code:ytflow/stages/edit10.py:171",
-    "code:ytflow/stages/hybrid.py:1378"
+    "code:ytflow/stages/hybrid.py:1419"
    ],
    "techniques": [
     "term:tech-zoom-into"
@@ -28423,7 +28240,6 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "sec:README§3",
     "ver:25",
     "ver:34"
    ]
@@ -28528,7 +28344,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1472,
+     "line": 1513,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -28592,7 +28408,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1893,
+     "line": 1935,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -81854,11 +81670,6 @@
    "kind": "contains"
   },
   {
-   "s": "doc:README",
-   "t": "sec:README§10",
-   "kind": "contains"
-  },
-  {
    "s": "check:109",
    "t": "gate:G0",
    "kind": "enforces"
@@ -82309,12 +82120,17 @@
    "kind": "enforces"
   },
   {
-   "s": "check:583",
+   "s": "check:590",
+   "t": "gate:G4",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:593",
    "t": "gate:G8",
    "kind": "enforces"
   },
   {
-   "s": "check:586",
+   "s": "check:596",
    "t": "gate:G8",
    "kind": "enforces"
   },
@@ -82668,6 +82484,14 @@
   },
   {
    "s": "ver:183",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:184",
    "t": "doc:README",
    "kind": "touched",
    "via": [
@@ -84512,82 +84336,82 @@
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1249",
+   "t": "code:ytflow/stages/hybrid.py:1290",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1345",
+   "t": "code:ytflow/stages/hybrid.py:1386",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1365",
+   "t": "code:ytflow/stages/hybrid.py:1406",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/hybrid.py:1376",
+   "t": "code:ytflow/stages/hybrid.py:1417",
    "kind": "implemented_by"
   },
   {
    "s": "ver:30",
-   "t": "code:ytflow/stages/hybrid.py:1377",
+   "t": "code:ytflow/stages/hybrid.py:1418",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/hybrid.py:1378",
+   "t": "code:ytflow/stages/hybrid.py:1419",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1395",
+   "t": "code:ytflow/stages/hybrid.py:1436",
    "kind": "implemented_by"
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/stages/hybrid.py:1439",
+   "t": "code:ytflow/stages/hybrid.py:1480",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1465",
+   "t": "code:ytflow/stages/hybrid.py:1506",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1483",
+   "t": "code:ytflow/stages/hybrid.py:1524",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1712",
+   "t": "code:ytflow/stages/hybrid.py:1753",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1722",
+   "t": "code:ytflow/stages/hybrid.py:1763",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1741",
+   "t": "code:ytflow/stages/hybrid.py:1783",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1863",
+   "t": "code:ytflow/stages/hybrid.py:1905",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1923",
+   "t": "code:ytflow/stages/hybrid.py:1965",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1941",
+   "t": "code:ytflow/stages/hybrid.py:1983",
    "kind": "implemented_by"
   },
   {
@@ -88267,7 +88091,7 @@
   },
   {
    "s": "intent:a21b07e5",
-   "t": "code:ytflow/stages/hybrid.py:1378",
+   "t": "code:ytflow/stages/hybrid.py:1419",
    "kind": "quoted_in"
   },
   {
