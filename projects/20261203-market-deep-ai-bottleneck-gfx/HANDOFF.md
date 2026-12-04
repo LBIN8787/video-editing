@@ -28,3 +28,11 @@
 - 대본·음성은 그대로(D2 통과본). 사실: '개념 재현' 라벨, 확인 안 된 비례 없음, 전망은 점선.
 - 미디어 커밋 금지. 매뉴얼 수정 없음(필요하면 제안함). main 은 업로드 예정 판만.
 - 남은 결정(사용자): A/B/섞기, 제목(추천 1번), 썸네일 A/B/C, 목소리(무료 vs ElevenLabs).
+
+## 진행 (2026-12-04 새 세션, 브랜치 lab/ai-factory)
+- `vislab new ai-factory` (styles/lab/ai-factory: brief·refs·breakdown·qa). sources.yaml 의 따옴표 없는 콜론 때문에 vislab 이 죽던 것 고침.
+- 레퍼런스: Bloomberg Primer 전력망 편(탁상 미니어처·금색 터빈 하나) · Branch Education GPU 편(개수로 규모·계수기). Wendover 는 실사 위주라 제외. 사용자 Chrome 에서 정지·찍기(로컬 저장은 Chrome 이 막아 화면 찍기로), 캡처는 Drive `refs/lab/ai-factory/`.
+- 세트 `styles/lab/ai-factory/set/factory.html`(three.js 0.170, tools/hyperframes 고정본) + 렌더 `scripts/deep_20261203_ai_bottleneck/factory3d.py`(Chrome GPU, #16 약 100초). 샷 queue(#16)·detour(#23).
+- 시안 검수 페이지(사용자 판정 대기): https://claude.ai/artifact/F9xwqNRunMVHEEpGGpHaYN · 렌더 Drive `refs/lab/ai-factory/ours/`.
+- 렌더 재료(목소리·hb_*.mp4)는 worktree `focused-cohen-ec9ffa` 의 프로젝트 폴더에 있음 — 최종 렌더는 거기서(또는 연결해서).
+- 남은 일: 판정 → 통과면 #4(공장 짓기·칸 소개)·#10·#13·#17 을 같은 세트에 → 섞은 최종판 → 제목·썸네일 결정.
