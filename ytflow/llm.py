@@ -34,7 +34,7 @@ def _cfg() -> dict:
     return config.load("pipeline").get("llm", {})
 
 
-# 모델 역할 (config/models.yaml — 지휘 Fable · 실무 Sonnet · 중요한 일 Opus, 2026-11-22 사용자)
+# 모델 역할 (config/models.yaml — 단순 Sonnet · 판단 Opus · 종합 검수 Fable, 2026-11-27 사용자)
 import contextvars as _cv
 _TASK: _cv.ContextVar[str] = _cv.ContextVar("ytflow_llm_task", default="")
 

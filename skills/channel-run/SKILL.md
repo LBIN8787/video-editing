@@ -36,7 +36,7 @@ python -m ytflow make --channel <id> --from-text <조사글.md>   # 대화형 LL
 
 ## 4. 끝난 뒤
 - `python -m ytflow check <프로젝트>` 가 MUST 실패 없이 통과해야 사용자에게 보냅니다. `05_edit/checklist.md` 를 결과 보고에 붙입니다.
-- 영상 보관: `python -m ytflow upload <프로젝트>` → GitHub Release(공개해도 되는 것만). 큰 파일·비공개 자료는 `--to drive` 또는 PC 의 `YTFLOW_DRIVE` 폴더 (docs/09 §0).
+- 영상 보관: `python -m ytflow upload <프로젝트>` → Google Drive(기본). 공개해도 되는 것만 `--to github`(Release), PC 는 PC 의 `YTFLOW_DRIVE` 폴더 (docs/09 §0).
 - `python -m ytflow validate <프로젝트>`, 프레임 시트 `05_edit/final_sheet.png` 확인 (`skills/video-edit`).
 - 유튜브 올리기: `yt-pack <프로젝트>` → 사용자 최종 승인(D4, 매일 시장 채널만 자동 예약 공개) → `yt-publish <프로젝트>` (docs/24).
 - `channels/<id>/episodes.md` 에 회차가 자동으로 기록됩니다. 올린 뒤 상태 칸을 '업로드 YYYY-MM-DD'로 고칩니다.

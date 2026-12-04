@@ -23,7 +23,7 @@ explain_motion:   # 2026-11-20 사용자: "쉽게 설명해야 하는 부분이�
   style: explain-stage            # styles/explain-stage/STYLE.md — afterline·spread·share·motionboard 장면
   use_when: "상황 설명·원리·구조를 쉽게 풀어야 하는 박자 (보호예수·공매도·정제마진·매출 비중·공급망·제재 이후 등)"
   flow: "자료(차트·기사·발언)로 질문 → 설명 무대로 원리 → 다시 자료로 확인"
-  theme: paper                    # paper | dark | light
+  theme: dark                     # paper | dark | light — 2026-11-20 사용자: 설명 바탕 공통 어둡게 (styles/explain-stage §기본값)
 tone: "아침 시황 진행자. 숫자에는 비교 기준, 원인에는 출처, 끝에는 '오늘 볼 것'."
 daily:
   scan: "python -m ytflow daily --project <YYYYMMDD>-market-daily"   # 전날 시장 → 01_research/daily_brief.md
@@ -41,7 +41,7 @@ sourcing:
 tts:   # 2026-11-13 사용자 선택 (docs/08-voice.md §2차 후보 8명): Teo — 오래 듣기 편한 차분한 중저음. 예비 Sung-ho (AgA5UKT9OrVg7jxVBZd4)
   backend: elevenlabs
   elevenlabs: {voice_id: 0mlAtfsvMzFpppUuNWkV, model_id: eleven_v4_turbo, language_code: ko, stability: 0.55, speed: 1.0}
-  # 키 없이: ElevenLabs 커넥터로 장(章)별 2~3덩어리 생성 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
+  # 목소리는 ytflow 직접 API(hybrid·voice-sample) — MCP 생성 금지(AGENTS, 2026-11-22). 웹에서 받은 장별 파일만 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
   # 크레딧: 원고 1자 ≈ 0.85 크레딧/테이크 (2,500~3,300자에서 2,100~2,800 측정). 롱폼을 매일 만들면 월 1만 무료 한도로는 부족
 youtube:   # 유튜브 올리기·관리 (python -m ytflow yt-publish, docs/24-youtube-publish.md)
   category_id: "25"          # 뉴스/정치 (시장 브리핑)

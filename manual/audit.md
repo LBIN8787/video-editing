@@ -1,8 +1,8 @@
-# 매뉴얼 정기 검토 — 2026-12-04T13:19 (매뉴얼 v183)
+# 매뉴얼 정기 검토 — 2026-12-04T13:24 (매뉴얼 v183)
 
 > 자동 생성 (`python -m ytflow manual-audit`, docs/34). **fix** = 판단 없이 고칠 수 있음 → 정기 검토가 고침 · **ask** = 사용자 판단 필요 → 질문으로 남김.
 
-**고칠 것 2 · 물어볼 것 163 · 새로 생김 4 · 지난번 뒤 해결됨 1**
+**고칠 것 1 · 물어볼 것 169 · 새로 생김 0 · 지난번 뒤 해결됨 0**
 
 ## 물어볼 것 (사용자 판단)
 
@@ -152,7 +152,7 @@
 | 층 미정 피드백 | manual/feedback.yaml | 그리고 지금 영상이 구리를 왜 써야하는지 왜 구리를 빛으로 써야하는지 명확한 이유에 대해서 설명하지 않고 구리를 써야한대요 빛을 써야한대요 언제부터 언제까지 이런식으로 설명되어있어요 근본적으로 어떤 | 이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중 | 2026-12-03 |
 | 층 미정 피드백 | manual/feedback.yaml | 흰색버전이 더 나은거같으니 앞으로 흰색버전으로 고정해주세요 | 이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중 | 2026-12-03 |
 | 층 미정 피드백 | manual/feedback.yaml | 3D그래픽을 활용해서 인지부하를 줄일 수 있거나 설명에 도움이 된다면 3D그래픽을 적극 활용하세요 핵심은 잘 이해가 안가는 부분은 글이 아니라 가시성을 바탕으로 그래픽을 활용하라는 의미입니다 메뉴얼 | 이 말의 층이 정해지지 않음 (자동 추정: 스타일 기본값) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중 | 2026-12-03 |
-| 층 미정 피드백 🆕 | manual/feedback.yaml | 그리고 이부분 너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어 나타내주세요 (실적 전 확인할 것 넷 체크리스트 — 발언 사이로 이어지는 같은 판이 장면마다 처음부터 다시 그려지고 오른쪽 칸 넷이  | 이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중 | 2026-12-04 |
+| 층 미정 피드백 | manual/feedback.yaml | 그리고 이부분 너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어 나타내주세요 (실적 전 확인할 것 넷 체크리스트 — 발언 사이로 이어지는 같은 판이 장면마다 처음부터 다시 그려지고 오른쪽 칸 넷이  | 이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중 | 2026-12-04 |
 | 용도 미정 기능 | manual/usage.yaml | 그래픽 팩: 차분한 먹색 (calm) | 언제 쓰나·쓰지 않나·대신이 정해지지 않음 — usage.yaml (스타일은 레시피 when·fits, 기법은 techniques.yaml) 에 초안을 써서 확인받기 | 2026-11-21 |
 | 용도 미정 기능 | manual/usage.yaml | 그래픽 팩: 구겨진 종이 (설명 무대) (crumpled-paper) | 언제 쓰나·쓰지 않나·대신이 정해지지 않음 — usage.yaml (스타일은 레시피 when·fits, 기법은 techniques.yaml) 에 초안을 써서 확인받기 | 2026-11-20 |
 | 용도 미정 기능 | manual/usage.yaml | 그래픽 팩: 어두운 무대 (설명 무대) (dark-stage) | 언제 쓰나·쓰지 않나·대신이 정해지지 않음 — usage.yaml (스타일은 레시피 when·fits, 기법은 techniques.yaml) 에 초안을 써서 확인받기 | 2026-11-20 |
@@ -160,7 +160,7 @@
 | 제안함 | proposals/manual/20261130-171414-main.md | [feedback] 최근 잘된 설명·다큐·시장·호기심 영상의 화면 쓰는 법, 장면 전환, 숫자·지도 연출 이라고 하는데 이런식으로 하는게 아니라 내가 다양하게 축을 나누었잖아 이 기준으로 다양하게  | main 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-01 |
 | 제안함 | proposals/manual/20261201-141238-e_elegant-hellman-7e9b97.md | [rule] [규칙 제안 — 월가 분석 체계에서 가져온 것, 근거 docs/84-wallstreet-analysis.md (2026-12-01 사용자: "월스트리트 등은 사업분석 기업분석 산업분석  | claude/elegant-hellman-7e9b97 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-01 |
 | 제안함 | proposals/manual/20261203-185144-eep_optics-earnings-1202.md | [request] manual/09 §3-5·docs/07·docs/50·skills/video-sources: '해설 유튜버 영상 금지' 삭제 → '개인 유튜버·비전공자 의견은 인사이트 근거로 쓰 | deep/optics-earnings-1202 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-03 |
-| 제안함 🆕 | proposals/manual/20261203-234400-claude_manual-factcheck.md | [rule] 2026-12-03 사용자 원문: '앞으로 팩트체크를 더 철저히하세요 메뉴얼과 스킬 템플릿에 추가하세요' — 계기: AI 병목 편에서 쓴 세션이 '광통신 분기~1년'을 통과시켰고 새 세 | claude/manual-factcheck 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-04 |
+| 제안함 | proposals/manual/20261203-234400-claude_manual-factcheck.md | [rule] 2026-12-03 사용자 원문: '앞으로 팩트체크를 더 철저히하세요 메뉴얼과 스킬 템플릿에 추가하세요' — 계기: AI 병목 편에서 쓴 세션이 '광통신 분기~1년'을 통과시켰고 새 세 | claude/manual-factcheck 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-04 |
 | 모순 | 정기 작업 "뉴스레터 소재 수집" 05:40 | c-20261120-32: 정기 작업 "뉴스레터 소재 수집" 05:40 ↔ docs/36 §5-1 — 뉴스레터 정기 작업 역할 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-20 |
 | 모순 | manual/09:79 | c-20261127-07: manual/09:79 ↔ manual/09:144 — 공개 전 승인 방식 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-27 |
 | 모순 | manual/11:6 | c-20261127-08: manual/11:6 ↔ manual/09:144 — '최종 승인은 사용자만'의 시장 예외 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-27 |
@@ -171,24 +171,28 @@
 | 모순 | prompts/thumbnail.md:41 | c-20261127-13: prompts/thumbnail.md:41 ↔ manual/14 §9 · 09 §7-1 ⑬ — 시장 썸네일 기본 톤 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-27 |
 | 모순 | manual/13:47 | c-20261127-14: manual/13:47 ↔ manual/README §3-1 — 사족 금지의 층 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-27 |
 | 모순 | manual/09-market-daily.md:334 §3-5 권리표 · 09:139 | c-20261129-02: manual/09-market-daily.md:334 §3-5 권리표 · 09:139 ↔ manual/09-market-daily.md 2부 = 인사이트 · §5-00-1 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-11-29 |
+| 모순 | manual/11-workflow.md:176 §3-2 | c-20261204-06: manual/11-workflow.md:176 §3-2 ↔ manual/19-market-base.md:27 (v160) — 시장 내레이션 어미 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
+| 모순 | AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday | c-20261204-07: AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·satur | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
+| 모순 | manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 | c-20261204-08: manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 ↔ manual/templates/mar | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
+| 모순 | ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml | c-20261204-12: ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-mark | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
+| 모순 | manual/09-market-daily.md:690 | c-20261204-13: manual/09-market-daily.md:690 ↔ AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4 — 유튜브 올린 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
+| 모순 | ytflow/stages/checklist.py:442 G5 MUST | c-20261204-14: ytflow/stages/checklist.py:442 G5 MUST ↔ AGENTS 규칙의 네 층 · manual/templates/market-analysis.md:2 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-04 |
 
 ## 고칠 것 (판단 불필요)
 
 | 종류 | 위치 | 내용 | 왜 | 처음 본 날 |
 |---|---|---|---|---|
-| 모순 점검 차례 🆕 | manual/contradictions.yaml | 전체 모순 점검 차례 (지난 점검 2026-11-27) | skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full | 2026-12-04 |
-| 모순 점검 차례 🆕 | manual/contradictions.yaml | 바뀐 지침 9개 모순 점검: manual/08-issues.md, manual/11-workflow.md, manual/13-script.md, manual/README.md, manual/feed | 바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked | 2026-12-04 |
+| 옛 그래프 | manual/graph.json | 매뉴얼 그래프가 옛것 | python -m ytflow manual-graph | 2026-12-04 |
 
-## 지난 검토 뒤 해결됨
+## 이번 검토에서 고친 것
 
-- 옛 그래프: 매뉴얼 그래프가 옛것
+- Fable 검수 물음 수 '일곱'→'여덟' (v183 반영 누락, 02·04·08·09·18·뼈대 카드)
+- 전체 모순 점검: 시장 끝 화면 흰 카드(16)·채널 voice 주석 MCP→직접 API·시장 설명 바탕 dark·미스터리 레시피 배경음·upload 기본 Drive 문구·심층 판단 Opus·clip-fetch 권리별 길이 (해결 11 · 새로 열림 6)
 
 ## 검토 기록
 
 | 날짜 | 고칠 것 | 물어볼 것 | 새로 | 해결 | 메모 |
 |---|---|---|---|---|---|
-| 2026-11-30T13:23 | 1 | 139 | 27 | 5 |  |
-| 2026-11-30T13:24 | 1 | 140 | 2 | 1 |  |
 | 2026-11-30T13:25 | 1 | 140 | 0 | 0 | 정기 검토 |
 | 2026-11-30T13:25 | 0 | 140 | 1 | 2 | 정기 검토 |
 | 2026-12-01T13:21 | 1 | 151 | 12 | 0 |  |
@@ -201,3 +205,5 @@
 | 2026-12-03T13:21 | 1 | 161 | 1 | 2 |  |
 | 2026-12-03T13:22 | 1 | 161 | 0 | 0 | 정기 검토 |
 | 2026-12-04T13:19 | 2 | 163 | 4 | 1 |  |
+| 2026-12-04T13:23 | 1 | 169 | 7 | 2 |  |
+| 2026-12-04T13:24 | 1 | 169 | 0 | 0 | 정기 검토 |

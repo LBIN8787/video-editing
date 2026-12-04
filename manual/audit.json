@@ -1,11 +1,11 @@
 {
- "date": "2026-12-04T13:19",
+ "date": "2026-12-04T13:24",
  "manual_version": 183,
  "counts": {
-  "fix": 2,
-  "ask": 163,
-  "new": 4,
-  "resolved": 1
+  "fix": 1,
+  "ask": 169,
+  "new": 0,
+  "resolved": 0
  },
  "items": [
   {
@@ -1637,7 +1637,7 @@
    "text": "그리고 이부분 너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어 나타내주세요 (실적 전 확인할 것 넷 체크리스트 — 발언 사이로 이어지는 같은 판이 장면마다 처음부터 다시 그려지고 오른쪽 칸 넷이 한꺼번에 놓임) · 직관적으로 비전공자도 이해 할 수 있도록 설명해주세요",
    "why": "이 말의 층이 정해지지 않음 (자동 추정: 작업 기준) — 영구 원칙·작업 기준·스타일 기본값·실험 기록 중",
    "id": "72f53ab06f",
-   "new": true,
+   "new": false,
    "since": "2026-12-04"
   },
   {
@@ -1725,7 +1725,7 @@
    "text": "[rule] 2026-12-03 사용자 원문: '앞으로 팩트체크를 더 철저히하세요 메뉴얼과 스킬 템플릿에 추가하세요' — 계기: AI 병목 편에서 쓴 세션이 '광통신 분기~1년'을 통과시켰고 새 세션 검수에서 ❌(1~2년)+⚠️10. 반영할 것(패치 완성본 pro",
    "why": "claude/manual-factcheck 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
    "id": "8ba6f29423",
-   "new": true,
+   "new": false,
    "since": "2026-12-04"
   },
   {
@@ -1839,29 +1839,71 @@
    "since": "2026-11-29"
   },
   {
-   "kind": "sweep",
-   "level": "fix",
-   "file": "manual/contradictions.yaml",
+   "kind": "contra",
+   "level": "ask",
+   "file": "manual/11-workflow.md:176 §3-2",
    "line": 0,
-   "text": "전체 모순 점검 차례 (지난 점검 2026-11-27)",
-   "why": "skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full",
-   "id": "47f3b25ff6",
-   "new": true,
+   "text": "c-20261204-06: manual/11-workflow.md:176 §3-2 ↔ manual/19-market-base.md:27 (v160) — 시장 내레이션 어미",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "4ff3871314",
+   "new": false,
    "since": "2026-12-04"
   },
   {
-   "kind": "sweep",
-   "level": "fix",
-   "file": "manual/contradictions.yaml",
+   "kind": "contra",
+   "level": "ask",
+   "file": "AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday",
    "line": 0,
-   "text": "바뀐 지침 9개 모순 점검: manual/08-issues.md, manual/11-workflow.md, manual/13-script.md, manual/README.md, manual/feedback-by-repo.md, manual/templates/market-analysis.md …",
-   "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
-   "id": "3a68374d01",
-   "new": true,
+   "text": "c-20261204-07: AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday ↔ manual/09-market-daily.md:13 — 시장 평일·토요일 — 영상 없음 vs 분석 한 편",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "66035cb9fd",
+   "new": false,
    "since": "2026-12-04"
-  }
- ],
- "resolved": [
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19",
+   "line": 0,
+   "text": "c-20261204-08: manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19 ↔ manual/templates/market-analysis.md:45 (12-03 잠금) — 시장 분석 영상 카메라 — docu 예외",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "34a9b72165",
+   "new": false,
+   "since": "2026-12-04"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml",
+   "line": 0,
+   "text": "c-20261204-12: ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml ↔ ytflow/cli.py upload 기본 drive (c-20261120-24) — yt-publish 가 Release 를 요구 vs upload 기본 Drive",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "b41497131e",
+   "new": false,
+   "since": "2026-12-04"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "manual/09-market-daily.md:690",
+   "line": 0,
+   "text": "c-20261204-13: manual/09-market-daily.md:690 ↔ AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4 — 유튜브 올린 뒤 완성본 Drive 보관",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "4f33d91834",
+   "new": false,
+   "since": "2026-12-04"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "ytflow/stages/checklist.py:442 G5 MUST",
+   "line": 0,
+   "text": "c-20261204-14: ytflow/stages/checklist.py:442 G5 MUST ↔ AGENTS 규칙의 네 층 · manual/templates/market-analysis.md:27 — (범위) 자료 확대 테두리 맞춤 mark 가 모든 채널 MUST",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "8e4dd891f0",
+   "new": false,
+   "since": "2026-12-04"
+  },
   {
    "kind": "stale",
    "level": "fix",
@@ -1871,27 +1913,11 @@
    "why": "python -m ytflow manual-graph",
    "id": "9e7e585dd5",
    "new": false,
-   "since": "2026-12-03",
-   "resolved": "2026-12-04"
+   "since": "2026-12-04"
   }
  ],
+ "resolved": [],
  "log": [
-  {
-   "date": "2026-11-29T02:09",
-   "fix": 5,
-   "ask": 106,
-   "new": 0,
-   "resolved": 5,
-   "note": ""
-  },
-  {
-   "date": "2026-11-29T02:10",
-   "fix": 5,
-   "ask": 106,
-   "new": 0,
-   "resolved": 0,
-   "note": ""
-  },
   {
    "date": "2026-11-29T02:12",
    "fix": 1,
@@ -2123,7 +2149,26 @@
    "new": 4,
    "resolved": 1,
    "note": ""
+  },
+  {
+   "date": "2026-12-04T13:23",
+   "fix": 1,
+   "ask": 169,
+   "new": 7,
+   "resolved": 2,
+   "note": ""
+  },
+  {
+   "date": "2026-12-04T13:24",
+   "fix": 1,
+   "ask": 169,
+   "new": 0,
+   "resolved": 0,
+   "note": "정기 검토"
   }
  ],
- "fixed_by_agent": []
+ "fixed_by_agent": [
+  "Fable 검수 물음 수 '일곱'→'여덟' (v183 반영 누락, 02·04·08·09·18·뼈대 카드)",
+  "전체 모순 점검: 시장 끝 화면 흰 카드(16)·채널 voice 주석 MCP→직접 API·시장 설명 바탕 dark·미스터리 레시피 배경음·upload 기본 Drive 문구·심층 판단 Opus·clip-fetch 권리별 길이 (해결 11 · 새로 열림 6)"
+ ]
 }
