@@ -1,7 +1,7 @@
 {
  "project": "20261204-market-deep-asic-links",
- "manual_version": "182",
- "checked": "2026-12-04T13:02:28",
+ "manual_version": "184",
+ "checked": "2026-12-04T20:04:21",
  "pass": true,
  "rows": [
   {
@@ -15,7 +15,7 @@
    "gate": "G0",
    "level": "SHOULD",
    "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
-   "ok": false,
+   "ok": true,
    "detail": "manual/graph.json"
   },
   {
@@ -387,14 +387,14 @@
    "level": "MUST",
    "item": "v36: 대본에 인사이트 장면 (\"insight\": true — 화면에 '의견' 표시, 사실과 구분) (09 §3-4)",
    "ok": true,
-   "detail": "12개"
+   "detail": "13개"
   },
   {
    "gate": "G4",
    "level": "참고",
    "item": "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)",
    "ok": true,
-   "detail": "장면 12 · 팩트시트 5줄 · 국내 ✓ 해외 ✓"
+   "detail": "장면 13 · 팩트시트 5줄 · 국내 ✓ 해외 ✓"
   },
   {
    "gate": "G4",
@@ -450,7 +450,7 @@
    "level": "참고",
    "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
    "ok": true,
-   "detail": "16.3분"
+   "detail": "16.6분"
   },
   {
    "gate": "G5",
@@ -485,7 +485,7 @@
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
    "ok": false,
-   "detail": "11/22"
+   "detail": "12/22"
   },
   {
    "gate": "G5",
@@ -533,8 +533,8 @@
    "gate": "G5",
    "level": "참고",
    "item": "반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나",
-   "ok": true,
-   "detail": "67%"
+   "ok": false,
+   "detail": "75%"
   },
   {
    "gate": "G5",
@@ -548,14 +548,14 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 956초"
+   "detail": "최장 973초"
   },
   {
    "gate": "G5",
    "level": "참고",
    "item": "장 전환 없이 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 474초"
+   "detail": "최장 489초"
   },
   {
    "gate": "G5",
@@ -569,7 +569,7 @@
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "explain-stage 0.27 · 겹침 0 · 최장 연속 2"
+   "detail": "explain-stage 0.26 · 겹침 0 · 최장 연속 2"
   },
   {
    "gate": "G5",
@@ -653,7 +653,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 0.99, 'p95_abs_offset': 0.09, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
+   "detail": "{'within_0_5s': 0.987, 'p95_abs_offset': 0.09, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.033}"
   },
   {
    "gate": "G6",
@@ -667,7 +667,7 @@
    "level": "참고",
    "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": false,
-   "detail": "변화 9.6/분 · 정지 0.6"
+   "detail": "변화 11.0/분 · 정지 0.58"
   },
   {
    "gate": "G6",
