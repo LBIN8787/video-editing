@@ -1,3 +1,6 @@
 #!/bin/sh
 # 매뉴얼·규칙 파일은 한 번에 한 명만 (docs/35, manual/OWNERS.yaml). 켜기: git config core.hooksPath .githooks
-python3 "$(git rev-parse --show-toplevel)/scripts/manual_guard.py" pre-commit
+# 잠금 브랜치(locks)처럼 검사 스크립트가 없는 트리에서는 건너뜀 — 그 커밋은 manual-lock.json 하나만 바꿈.
+g="$(git rev-parse --show-toplevel)/scripts/manual_guard.py"
+[ -f "$g" ] || exit 0
+python3 "$g" pre-commit

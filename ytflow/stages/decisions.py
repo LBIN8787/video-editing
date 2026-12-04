@@ -53,7 +53,10 @@ def _ref_ok(ref: str, known: dict) -> bool:
         return r.split(":", 1)[1] in known["types"]
     if r.startswith("http://") or r.startswith("https://"):
         return True
-    return (config.ROOT / r.split("#", 1)[0]).exists()
+    f = r.split("#", 1)[0]
+    if __import__("re").match(r"manual/(\d\d-[\w-]+|feedback-by-repo|templates/[\w-]+)\.md$", f):
+        return True   # v184: 지운 옛 매뉴얼 파일 — 근거는 브랜치 origin/manual/v183 에 그대로 있어 추적 가능
+    return (config.ROOT / f).exists()
 
 
 def _filled(s) -> bool:

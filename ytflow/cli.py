@@ -273,7 +273,7 @@ def main(argv: list[str] | None = None) -> None:
     sp.add_argument("--skins", default="paper-sketch,clean-flat,dark-doc")
     th = sub.add_parser("thumbnail", help="제목·썸네일(A/B/C) 만들기 → 05_edit/thumbnail_*.png, package.md")
     th.add_argument("project")
-    ck = sub.add_parser("check", help="제작 체크리스트 자동 검사 (manual/06-checklist.md) → 05_edit/checklist.md, MUST 실패 시 종료 코드 1")
+    ck = sub.add_parser("check", help="제작 체크리스트 자동 검사 (manual/README.md) → 05_edit/checklist.md, MUST 실패 시 종료 코드 1")
     ck.add_argument("project"); ck.add_argument("--upto", default="G8", help="이 게이트까지만 (예: G4 = 대본까지)")
     gd = sub.add_parser("guards", help="피드백 성적표: 과거 피드백(원본 발언으로 장 열기·말할 때 화면 바뀜·체크리스트 그림…)이 이 편에서 지켜졌나 → 05_edit/guards.md, MUST 실패 시 종료 코드 1")
     gd.add_argument("project")
@@ -312,7 +312,7 @@ def main(argv: list[str] | None = None) -> None:
     au.add_argument("--fixed", action="append", default=[], help="이번 검토에서 고친 것 한 줄 (여러 번)")
     au.add_argument("--checked", action="store_true", help="모순 점검을 마침 → contradictions.yaml 의 기준 커밋을 지금으로 (변경분 점검 끝)")
     au.add_argument("--full", action="store_true", help="--checked 와 함께: 전체 모순 점검도 마침 (다음은 7일 뒤)")
-    vl = sub.add_parser("vislab", help="시각 연구소: 필요한 3D·모션그래픽을 레퍼런스 조사 → 프레임 분해 → 제작 → 1차 검수 → 사용자 통과 → 목록 (manual/15) — list|new|frames|review|pass|reject")
+    vl = sub.add_parser("vislab", help="시각 연구소: 필요한 3D·모션그래픽을 레퍼런스 조사 → 프레임 분해 → 제작 → 1차 검수 → 사용자 통과 → 목록 (manual/README.md §9-6) — list|new|frames|review|pass|reject")
     vl.add_argument("args", nargs=argparse.REMAINDER)
     c3 = sub.add_parser("cutaway3d", help="3D 구조 세트(cutaway3d 장면): list = 세트·샷 목록, sheet = 샷마다 한 장 미리보기 (styles/3d-docu-motion/sets.yaml)")
     c3.add_argument("args", nargs=argparse.REMAINDER)
@@ -334,10 +334,10 @@ def main(argv: list[str] | None = None) -> None:
                     help="어느 레포의 말인가: main 메인(모든 채널 공통) · market · curiosity · issues · ai (생략하면 --project 이름으로 추정, 없으면 main)")
     mu = sub.add_parser("manual-ui", help="매뉴얼 그래프 보기·고치기 도구 (로컬 서버): 검토 기록·반영 대기·버전 올리기·md 편집")
     mu.add_argument("--port", type=int, default=8770); mu.add_argument("--host", default="127.0.0.1")
-    pf = sub.add_parser("preflight", help="업로드 전 종합 검수: 글씨·그래픽 겹침, 자막 밀림, 자막↔내레이션·화면↔소리 싱크, 대본 검사, 프레임 모음 (manual/09 §9-1)")
+    pf = sub.add_parser("preflight", help="업로드 전 종합 검수: 글씨·그래픽 겹침, 자막 밀림, 자막↔내레이션·화면↔소리 싱크, 대본 검사, 프레임 모음 (manual/README.md §3-1)")
     pf.add_argument("project")
     pf.add_argument("--looked", action="store_true", help="프레임 모음(05_edit/preflight_frames.jpg)을 직접 본 뒤")
-    it = sub.add_parser("intl", help="해외 시청자: 영어 제목·설명·자막 만들기(05_edit/youtube_en.json·subs_en.srt), --apply 면 올린 영상에 붙이기 (manual/19 §7)")
+    it = sub.add_parser("intl", help="해외 시청자: 영어 제목·설명·자막 만들기(05_edit/youtube_en.json·subs_en.srt), --apply 면 올린 영상에 붙이기 ")
     it.add_argument("project")
     it.add_argument("--apply", action="store_true", help="이미 올린 영상(youtube_publish.json)에 영어 제목·설명·자막을 붙임")
     sq = sub.add_parser("sync-qa", help="완성 영상의 자막·목소리·화면 싱크를 받아쓰기로 재기 → 05_edit/sync_qa.json")
@@ -397,7 +397,7 @@ def main(argv: list[str] | None = None) -> None:
     op.add_argument("channels", nargs="*", help="config/channel_ops.yaml 의 이름 (없으면 전부: market curiosity)")
     op.add_argument("--no-report", action="store_true", help="수집만")
     op.add_argument("--report-only", action="store_true", help="수집 없이 지난 수치로 보고서만")
-    vq = sub.add_parser("viewer-q", help="시청자 질문 장부: 우리·같은 주제 큰 채널 댓글 모으기 → inbox/viewer-questions/<날짜>.md (manual/09 §3-0-4)")
+    vq = sub.add_parser("viewer-q", help="시청자 질문 장부: 우리·같은 주제 큰 채널 댓글 모으기 → inbox/viewer-questions/<날짜>.md (manual/README.md §4-4)")
     vq.add_argument("channel", nargs="?", default="market", help="config/channel_ops.yaml 의 이름 (기본 market)")
     vq.add_argument("--search", action="append", default=[], metavar="검색어", help="같은 주제 큰 채널 영상(최근 14일 조회순 5편)의 댓글도 (여러 번 가능)")
     vq.add_argument("--videos", nargs="*", default=[], help="댓글을 볼 영상 ID")
@@ -405,7 +405,7 @@ def main(argv: list[str] | None = None) -> None:
     cq.add_argument("--plan", action="store_true", help="브라우저로 읽을 곳과 읽는 스크립트만 JSON 으로 출력")
     cq.add_argument("--no-suggest", action="store_true", help="검색 자동완성 건너뛰기")
     cq.add_argument("--yt", action="append", default=[], metavar="검색어", help="같은 주제 큰 유튜브 영상 댓글도 (viewer-q, 여러 번 가능)")
-    oa = sub.add_parser("ops-act", help="채널 운영 행동 (허용된 것만, manual/11 §8): tidy 사본 정리 · playlists · retitle · rethumb · revert · resave(챕터 재처리)")
+    oa = sub.add_parser("ops-act", help="채널 운영 행동 (허용된 것만, manual/README.md §9-10): tidy 사본 정리 · playlists · retitle · rethumb · revert · resave(챕터 재처리)")
     oa.add_argument("channel", help="config/channel_ops.yaml 의 이름 (market | curiosity)")
     oa.add_argument("what", choices=["tidy", "playlists", "retitle", "rethumb", "revert", "resave"])
     oa.add_argument("--video", default=None)
@@ -419,7 +419,7 @@ def main(argv: list[str] | None = None) -> None:
     ec.add_argument("source", help="공식 녹취록 PDF·텍스트 경로 또는 주소 (IR 우선)")
     ec.add_argument("--ticker", default="")
     ec.add_argument("--period", default="", help="예: 3Q26")
-    cp_ = sub.add_parser("company-photo", help="브리핑 썸네일용 기업 사진 (list | pick <프로젝트> <회사> | find \"검색어\" | add <회사> \"File:…\"), manual/09 §7-1 ⑬")
+    cp_ = sub.add_parser("company-photo", help="브리핑 썸네일용 기업 사진 (list | pick <프로젝트> <회사> | find \"검색어\" | add <회사> \"File:…\")")
     cp_.add_argument("args", nargs=argparse.REMAINDER)
     nl = sub.add_parser("newsletters", help="뉴스레터 → 채널별 소재 목록 (ingest 메일JSON… | rss | show [--brand b --days n] | sources), docs/36")
     nl.add_argument("args", nargs=argparse.REMAINDER)
@@ -432,6 +432,7 @@ def main(argv: list[str] | None = None) -> None:
     hb.add_argument("project")
     hb.add_argument("--workers", type=int, default=3)
     hb.add_argument("--fast", action="store_true", help="빠른 수정: 바뀐 장면만 다시 그리고 점검(움직임·겹침·썸네일·싱크)은 건너뜀. 확정 전엔 빼고 한 번")
+    hb.add_argument("--skip-check", default="", metavar="이유", help="렌더 전 check(G5 MUST) 실패를 무시 — 사용자가 허락한 경우만, 이유는 05_edit/check_skipped.md 에")
     vs = sub.add_parser("voice-sample", help="ElevenLabs 목소리 들어 보기 (채널 목소리 고를 때)")
     vs.add_argument("--voice-id", required=True)
     vs.add_argument("--text", default="메타는 석 달 동안 번 돈보다 3억 달러를 더 썼습니다. 그런데 주가는 왜 올랐을까요? 숫자로 따라가 보겠습니다.")
@@ -528,7 +529,8 @@ def main(argv: list[str] | None = None) -> None:
         from .stages import thumbnail
         thumbnail.run(Project.open(a.project))
     elif a.cmd == "check":
-        from .stages import checklist
+        from .stages import checklist, gate
+        gate.ensure_fresh("검사")
         p = Project.open(a.project)
         R = checklist.run(p.path, a.upto)
         out = checklist.write(p.path, R)
@@ -651,6 +653,8 @@ def main(argv: list[str] | None = None) -> None:
         from .stages import manualgraph
         manualgraph.serve(a.port, a.host)
     elif a.cmd == "preflight":
+        from .stages import gate
+        gate.ensure_fresh("업로드 전 검수")
         from .stages import preflight
         r = preflight.run(Project.open(a.project), looked=a.looked)
         sys.exit(0 if r["pass"] else 1)
@@ -696,7 +700,7 @@ def main(argv: list[str] | None = None) -> None:
         if os.environ.get("YTFLOW_HOLD_PUBLISH") and not (a.update_meta or a.dry_run or a.delete):
             # 2026-11-24 사용자: "시장채널 일단은 업로드 자동업로드하지말고 냅둬주세요" — 정기 작업이 이 값을 켜고 돌림
             raise SystemExit("[yt-publish] 보류 — 자동 업로드를 멈춰 둠(YTFLOW_HOLD_PUBLISH). 영상은 만들어 두고 올리지 않습니다")
-        if not (a.resume or a.update_meta or a.dry_run or a.delete):   # 새로 올릴 때만: 업로드 전 종합 검수 (2026-11-21 사용자, manual/09 §9-1)
+        if not (a.resume or a.update_meta or a.dry_run or a.delete):   # 새로 올릴 때만: 업로드 전 종합 검수 (2026-11-21 사용자, manual/README.md §3-1)
             from .stages import preflight
             why = preflight.gate(Project.open(a.project))
             if why and not a.skip_preflight:
@@ -760,7 +764,9 @@ def main(argv: list[str] | None = None) -> None:
         from .stages import reviewpacket
         reviewpacket.build(Project.open(a.project), a.mark)
     elif a.cmd == "hybrid":
-        from .stages import hybrid
+        from .stages import hybrid, gate
+        gate.ensure_fresh("렌더")
+        gate.check_before_render(Project.open(a.project).path, a.skip_check)
         hybrid.make(Project.open(a.project), a.workers, a.fast)
     elif a.cmd == "channels":
         for d in sorted(config.CHANNELS_DIR.iterdir()):

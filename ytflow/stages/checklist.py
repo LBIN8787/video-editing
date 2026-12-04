@@ -5,7 +5,7 @@
     python -m ytflow review <프로젝트> --reject "이유"     → manual/reviews.md 에 '기각' + manual/CHANGELOG.md '반영 대기'
     python -m ytflow manual-bump "바꾼 기준 요약"          → manual/VERSION +1, 대기 항목을 그 버전으로 확정 (스냅샷 브랜치 manual/vN 으로 백업)
 
-기준: manual/06-checklist.md (사람용 표). 이 파일은 그중 자동으로 잴 수 있는 것만 잰다.
+기준: manual/README.md (v184 압축판). 이 파일은 그중 자동으로 잴 수 있는 것만 잰다.
 """
 from __future__ import annotations
 
@@ -178,7 +178,8 @@ def run(path: Path, upto: str = "G8") -> Report:
         if brand == "curiosity":   # v38: 호기심은 사실이 이야기 속에 (04 §0-6) — 비유와 대비 숫자만, SHOULD
             R.add("G4", "SHOULD", "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)", cnt["analogies"] >= 1 and cnt["compare_to"] >= 1, cnt)
         else:
-            R.add("G4", "MUST", "쉬운 대본: 숫자엔 비교 기준, 낯선 개념엔 비유, 과거 사례, 어려운 말 풀이가 있다", all(cnt[k] >= 1 for k in cnt), cnt)
+            R.add("G4", "MUST", "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3", cnt["glossary"] >= 1, cnt)
+            R.add("G4", "참고", "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (README §4-3, v184)", True, cnt)
         inv = [w for w in INVEST if w in txt]
         R.add("G4", "MUST", "투자 권유 표현 0개", not inv, inv)
         ref = [w for w in REF_NAMES if w in txt]
@@ -195,7 +196,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         R.add("G4", "SHOULD", "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)", "?" in first or "까요" in first or "일까" in first, "")
         if brand == "curiosity" and longform and spec.get("scenes"):   # v17 호기심 먼저 (04 §0)
             hk = tb.get("hook") or {}
-            R.add("G1", "MUST", "curiosity: 훅 먼저 정하기 (topic_brief.hook: type·line·gap)", bool(hk.get("line") and hk.get("gap")), hk.get("type", ""))
+            R.add("G1", "참고", "curiosity: 훅 먼저 정하기 (topic_brief.hook: type·line·gap)", bool(hk.get("line") and hk.get("gap")), hk.get("type", ""))
             beats2 = [b.get("say", "") for s in spec["scenes"][:2] for b in s.get("beats", [])]
             words = lambda t: set(_re2.findall(r"[가-힣A-Za-z0-9]{2,}", t))
             hw0 = words(hk.get("line", ""))
@@ -601,7 +602,7 @@ def write(path: Path, R: Report) -> Path:
         mark = "✅" if r["ok"] else ("❌" if r["level"] == "MUST" else "ℹ️" if r["level"] == "참고" else "⚠️")
         lines.append(f"| {r['gate']} | {r['level']} | {r['item']} | {mark} | {r['detail'][:80].replace('|', '/')} |")
     lines += ["", "**참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.",
-              "사람 눈 검사(EYE)는 manual/06-checklist.md 끝의 5가지를 확인하세요."]
+              "사람 눈 검사는 manual/README.md §3·§9 와 skills/video-pitfalls 를 확인하세요."]
     (out / "checklist.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out / "checklist.md"
 

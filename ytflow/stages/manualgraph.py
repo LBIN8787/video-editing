@@ -500,6 +500,8 @@ def polarity_lines(secs: list[dict]) -> list[dict]:
         body = s.get("body", "")
         if "규칙의 네 층" in s.get("title", "") or "기록용 — 지금 기본값이 아닙니다" in body or s["doc"] in ("doc:10", "doc:feedback"):   # 설명·기록용·용도표·피드백 기록(사용자 원문 모음)은 규칙 줄이 아님
             continue
+        if s["id"] in ("sec:README§0", "sec:README§10"):   # v184: 막는 장치 표·옛 해석 대조표는 규칙 줄이 아님
+            continue
         for ln in body.splitlines():
             if ln.lstrip().startswith(">"):   # 인용(사용자 원문·옛 기준)은 규칙 줄이 아님
                 continue
@@ -736,6 +738,8 @@ def prohibitions(secs: list[dict]) -> list[dict]:
     for s in secs:
         lines = s.get("body", "").splitlines()
         if "규칙의 네 층" in s.get("title", "") or s["doc"] == "doc:10":   # 층 설명 절·용도표(생성)는 규칙 줄이 아님
+            continue
+        if s["id"] in ("sec:README§0", "sec:README§10"):   # v184: 막는 장치 표·옛 해석 대조표는 규칙 줄이 아님
             continue
         whole = s["id"] == "sec:README§3"
         for ln in lines:
@@ -1233,15 +1237,8 @@ def feedback_by_repo_md() -> str:
 def write(html_out: str | None = None, artifact_out: str | None = None) -> Path:
     from . import governance as _gv
     own = _gv.can_write()   # 매뉴얼 파일(graph.json·10-when-to-use.md)은 잠금을 가진 쪽만 다시 씀 (docs/35)
-    if own:
-        try:
-            (MANUAL / "10-when-to-use.md").write_text(usage_md(), encoding="utf-8")
-        except Exception as e:  # noqa: BLE001
-            print(f"[manual-graph] 용도표 만들기 실패: {e}")
-        try:
-            (MANUAL / "feedback-by-repo.md").write_text(feedback_by_repo_md(), encoding="utf-8")
-        except Exception as e:  # noqa: BLE001
-            print(f"[manual-graph] 레포별 피드백 만들기 실패: {e}")
+    # v184 (2026-12-04 사용자 "매뉴얼 확 압축"): 용도표(10-when-to-use.md)·레포별 피드백(feedback-by-repo.md)은 더 만들지 않음.
+    # 매뉴얼은 manual/README.md 한 장 — 생성물이 다시 쌓이면 읽을 양이 늘어 세션마다 다르게 읽힘.
     g = build()
     out = MANUAL / "graph.json"
     if not own:
