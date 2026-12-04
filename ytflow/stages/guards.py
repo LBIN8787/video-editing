@@ -243,14 +243,28 @@ def scorecard(path: Path) -> dict:
         "11-15 PPT 다음 PPT 말고 / 12-04 슬라이드쇼")
     # 3) 체크리스트 항목마다 동작하는 그림 (12-04 '어떤 영상은 넣고 어떤 영상은 안 넣고')
     add("checklist-pics", "MUST", not m["checklists_no_pic"],
-        "체크리스트마다 항목을 연기하는 그림(pics) — 그림이 안 맞는 표는 no_pics: \"이유\"",
+        "체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: \"이유\"",
         f"그림 없는 체크리스트 {m['checklists_no_pic']} · 항목 {m['checklist_rows']} 그림 {m['checklist_pics']} · 종류 {m['pic_kinds']}",
         "12-04 애니메이션 효과 들쭉날쭉")
-    if base.get("checklist_pic_share") and m["checklist_pic_share"] is not None:
-        add("checklist-pic-regress", "참고", m["checklist_pic_share"] >= base["checklist_pic_share"] * 0.6,
-            "체크리스트 항목 대비 그림 비율이 통과 편보다 크게 떨어지지 않았나",
-            f"이 편 {m['checklist_pic_share']:.0%} · 통과 편 {base['checklist_pic_share']:.0%}")
-    # 4) 글자 카드뿐인 판 — 아이콘 카드 = PPT (12-04 측정)
+    # (줄마다 그림 비율은 재지 않는다 — 11-30 기준은 '체크리스트 전체가 말하는 것을 그림 하나로, 줄을 읽을 때마다 한 칸씩'.
+    #  최태원 편처럼 줄마다 그림을 다는 것은 개념 여럿을 차례로 설명하는 장면에만 — 09 §5-00-1 8)
+    # 4) 기-1: 첫 장면은 이름 있는 사람의 결론 발언 (09 §5-00 기승전결, 11-23·11-26·11-29)
+    sc_ = (json.loads((path / "02_script" / "hybrid.json").read_text(encoding="utf-8")).get("scenes") or [])
+    first = next((x for x in sc_ if x.get("type") not in ("chapter",)), {})
+    add("opens-with-bite", "MUST", first.get("type") == "bite" or bool(first.get("open_reason")),
+        "첫 장면은 이름 있는 사람의 결론 발언(bite) — 원본이 없으면 첫 장면에 open_reason: \"이유\"",
+        f"첫 장면: {first.get('type')}", "11-23 숫자로 열지 않기 / 11-29 기-1 결론 발언")
+    # 5) 결: 끝은 처음 질문의 답 한 줄 — 체크리스트 여러 장으로 끝내지 않음 (09 §5-00 결, 11-29)
+    body = [x.get("type") for x in sc_ if x.get("type") not in ("outro",)]
+    tail_ck = 0
+    for t_ in reversed(body):
+        if t_ != "checklist":
+            break
+        tail_ck += 1
+    add("ends-with-answer", "MUST", tail_ck <= 1,
+        "끝(끝 화면 앞)이 체크리스트 여러 장이 아니다 — 처음 질문에 답 한 줄, 볼 것은 판가름에 쓰는 것만 한 장",
+        f"끝 화면 앞 연속 체크리스트 {tail_ck}장", "11-29 결에 두지 않는 것: 체크리스트 여러 장")
+    # 6) 글자 카드뿐인 판 — 아이콘 카드 = PPT (12-04 측정)
     if base.get("card_only_share") is not None and m["card_only_share"] is not None:
         add("card-only-regress", "참고", m["card_only_share"] <= max(base["card_only_share"] * 1.5, 0.34),
             "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
