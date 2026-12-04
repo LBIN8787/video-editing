@@ -21,21 +21,23 @@
 |---|---|---|
 | 시장 | Axios (AM·Markets) · The Daily Upside · 어피티 머니레터 | `subscribed` — 웰컴 메일 확인 |
 | 시장 | FinancialJuice 실시간 시장·거시 속보 (RSS) | `subscribed` — 공개 RSS, 2026-11-20 추가 |
-| 시장 | KDI 경제정보센터 | `planned` — 본인인증 링크 완료. 본편 첫 발송 대기 |
+| 시장 | KDI 경제정보센터 | `subscribed` — 2026-12-03 정규 호 확인 (Economic Bulletin 12월호·나라경제 12월호) |
 | 시장 | Bloomberg 아침 판 · WSJ The 10-Point | `blocked` — Bloomberg 는 신청 버튼이 동작하지 않음, WSJ 는 봇 차단+로그인. **우회하지 않음** |
 | AI | TLDR AI | `subscribed` — 웰컴 메일 확인 |
 | AI | TLDR Tech | `subscribed` — 신청 완료. 본편 첫 발송 확인 대기 |
-| AI | The Batch (DeepLearning.AI) | `planned` — 접수 완료. 주간 첫 호로 확인 |
+| AI | The Batch (DeepLearning.AI) | `subscribed` — 2026-12-03 정규 호 확인 (11-20·11-27) |
 | AI | Simon Willison | `subscribed` — 메일이 아니라 블로그 RSS |
 | 일상·심리·뇌과학 | Quanta · Aeon (역사도 같이) · 심리 RSS 3곳 (Psyche·APS·Greater Good) | `subscribed` — 웰컴 메일 확인 |
 | 역사 | Smithsonian History · HistoryExtra · Medievalists.net (RSS) | `subscribed` — 2026-11-20 추가 |
-| 역사 | The Public Domain Review · Aeon · JSTOR Daily | `subscribed`/`planned` — 역사·일상 소재를 함께 냄 |
+| 역사 | The Public Domain Review · Aeon · JSTOR Daily | `subscribed` — JSTOR Daily 는 11-20·11-27 정규 호로 확인 |
 | 시사 | Our World in Data Brief · Pew Research (KDI 도 같이) | `subscribed` — 웰컴 메일 확인 |
 | 시사 | 뉴닉 | `blocked` — 비밀번호+본인인증 |
 
+**2026-12-03 반영 (사용자: "반영은 전부 해주고 많이 겹치고 새로운 내용이 없거나 별로 도움이 안된다면 해지하세여 겹치더라도 유용한 기존에는 없는 내용이라면 해지하지마세요"):** ① 설정 — `semianalysis` 에 `match: [semianalysis@substack.com]`(RSS 는 공개 미리보기라 메일 본문도 같이), Fierce 두 항목 `match` 에 `fiercelifesciences.com`(발신 `Fierce Life Sciences <marketing@go.fiercelifesciences.com>`), KDI·JSTOR·The Batch `planned → subscribed`. ② 해지 — Semafor Technology(본문 링크가 전부 `?email=` 수신자 추적 주소라 소재 0건 → 메일의 `List-Unsubscribe` 원클릭 POST, HTTP 200) · 서울시 소식지는 해지 링크가 "이미 수신거부 처리 완료"였고 12-01 이후 수신 없음. ③ 유지 — TrendForce 3개 판은 서로 다른 데이터(주간 부품 수급·월간 데이터센터 파이프라인·심층 분석)라 유지, a16z 는 채용·B2A 경제·양자내성 암호 등 자체 리서치라 유지, Fierce 는 첫 본편 대기.
+
 **JSTOR Daily 주의:** 확인 링크는 ITHAKA 로 왔습니다. 본편 발송 도메인이 `ithaka.org` 라면 `config/newsletters.yaml` 의 JSTOR `match` 에 `ithaka.org` 를 더해야 `ingest` 가 알아봅니다 (매일 수집 검색어에는 이미 들어 있음).
 
-**2026-11-30 해지 (6곳, 사용자: "필요가 없는곳들 좀 도움이 안된다거나 중복되는 내용들은 구독 등을 해지"):** 어피티 머니레터(초보 재테크·광고 비중 큼, 2주 274건 중 영상에 거의 안 쓰임, Axios·KDI 와 겹침 → `status: unsubscribed`) · Universe of AI(목록 밖, 낚시형 AI 소식, TLDR AI 와 겹침) · Emergent Mind(목록 밖, 분야 가리지 않는 arXiv 묶음, Import AI 와 겹침) · Investing.com 관심 종목 메일 · Brilliant 판촉 · 서울시 소식지. 메일의 공식 해지(원클릭 해지 헤더·해지 메일·해지 페이지)로만 처리. 남긴 것: Axios·Daily Upside·KDI·TLDR 두 판(TLDR Tech 와 AI 는 겹치는 부분이 있지만 시장 쪽 기사가 Tech 판에만 있음)·Semafor·미라클레터·아웃스탠딩 등.
+**2026-11-30 해지 (6곳, 사용자: "필요가 없는곳들 좀 도움이 안된다거나 중복되는 내용들은 구독 등을 해지"):** 어피티 머니레터(초보 재테크·광고 비중 큼, 2주 274건 중 영상에 거의 안 쓰임, Axios·KDI 와 겹침 → `status: unsubscribed`) · Universe of AI(목록 밖, 낚시형 AI 소식, TLDR AI 와 겹침) · Emergent Mind(목록 밖, 분야 가리지 않는 arXiv 묶음, Import AI 와 겹침) · Investing.com 관심 종목 메일 · Brilliant 판촉 · 서울시 소식지. 메일의 공식 해지(원클릭 해지 헤더·해지 메일·해지 페이지)로만 처리. 남긴 것: Axios·Daily Upside·KDI·TLDR 두 판(TLDR Tech 와 AI 는 겹치는 부분이 있지만 시장 쪽 기사가 Tech 판에만 있음)·Semafor(2026-12-03 해지)·미라클레터·아웃스탠딩 등.
 
 빼거나 미룬 것: Finimize(Axios·Daily Upside 와 겹침), The Rundown AI(TLDR AI 와 겹침, 쇼츠 소재가 모자라면 다시), Nature Briefing(매일·연구 위주·Quanta 와 겹침, 받는다면 주간), NASA Earth Observatory(NASA 자료는 이미 `media.py`, 발행 여부 확인 필요), Smithsonian Magazine·World Bank·IEEE Spectrum(겹침).
 
@@ -134,7 +136,7 @@ python -m ytflow archive si "steam locomotive"     # CC0 이미지만, 소장처
 ### 5-3. 남은 일
 - **`inbox/save/` 마감:** 30분 감시를 다시 켜지 않습니다(§8). 손으로 적을 것이 있으면 그 폴더에 그대로 올려도 `daily` 가 읽습니다.
 - Gmail 필터 (사람, 한 번): `from:(tldrnewsletter.com OR simonsfoundation.org OR aeon.co OR axios.com OR thedailyupside.com OR uppity.co.kr OR kdi.re.kr OR deeplearning.ai OR jstor.org OR publicdomainreview.org OR ourworldindata OR pewresearch.org)` → 받은편지함 건너뛰기 + `뉴스레터` 라벨. 첫 메일이 오면 실제 보낸 주소로 맞추기.
-- 첫 본편 확인되면 `config/newsletters.yaml` 상태 올리기: KDI·JSTOR Daily·The Batch(`planned` → `subscribed`) · TLDR Tech(첫 발송 확인) · 그때 실제 도착 시각으로 `arrives` 채우기.
+- 첫 본편 확인되면 `config/newsletters.yaml` 상태 올리기: TLDR Tech(첫 발송 확인) · 그때 실제 도착 시각으로 `arrives` 채우기. (KDI·JSTOR Daily·The Batch 는 2026-12-03 `subscribed` 로 올림)
 - 매뉴얼 반영: v35 에서 manual/09 §3-0-1 '뉴스레터 화제'로 반영됨.
 
 ## 6. 호기심·심리 RSS 공통 소스 (2026-11-18)

@@ -29,7 +29,8 @@ HYPE = ["충격", "소름", "경악", "역대급", "미쳤다", "이거면 끝"]
 UNFINISHED = ["재확인 필요", "TODO", "TBD", "확인 필요]", "XXX"]
 REF_NAMES = ["미주일기", "식스시그마", "머니크루", "AI비즈PT", "로제타"]
 ISSUE_BANNED = ["범인은", "충들", "틀딱", "한남", "김치녀", "짱깨", "쪽바리", "빨갱이", "토착왜구", "매국노"]   # 단정·집단 비하 (manual/08 §6)
-BAD_LICENSE = ["CC BY-SA", "CC-BY-SA", "BY-NC", "BY-ND", "CC BY-NC", "CC BY-ND", "All rights reserved"]
+# CC BY-SA 는 허용 (2026-12-03 사용자: "사진 출처는 CC BY-SA·보도자료 사진까지 넓혀주세요") — 출처·라이선스 이름 표기 필수
+BAD_LICENSE = ["BY-NC", "BY-ND", "CC BY-NC", "CC BY-ND", "All rights reserved"]
 FOOTAGE_TYPES = {"footage", "kb", "journey", "outro"}
 
 
@@ -150,7 +151,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         drawn = not foot and any(x.get("type") in ("story", "stage") for x in spec.get("scenes", []))   # 그림판(story)만으로 그린 영상: 자료 화면 없음 (manual/04 §0-4)
         R.add("G2", "MUST", "자료 화면마다 credit·url", bool(foot and not miss) or drawn, f"{len(foot)}개, 빠짐 {miss}" + (" · 직접 그린 그림판" if drawn else ""))
         bad = [k for k, v in foot.items() if any(b.lower() in (v.get("credit", "")).lower() for b in BAD_LICENSE)]
-        R.add("G2", "MUST", "금지 라이선스(SA·NC·ND) 없음", not bad, bad)
+        R.add("G2", "MUST", "금지 라이선스(NC·ND) 없음", not bad, bad)
         srcs = {v.get("url") for v in foot.values()}
         R.add("G2", "참고", "자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐)", not longform or len(srcs) >= 3, f"{len(srcs)}종")
 
@@ -429,12 +430,17 @@ def run(path: Path, upto: str = "G8") -> Report:
             pass
         if spec.get("scenes"):   # v15 카테고리 개성 (05 §0-7)
             # 2026-12-02 사용자: "자료 확대장면 영어는 한글로 무슨 뜻인지 적어주세요" — 확대한 문장마다 ko(한글 뜻) 판
-            zf = [f for s in spec["scenes"] if s.get("type") == "zoomshot" for f in (s.get("focus") or [])
-                  if re.search(r"[A-Za-z]{3,}", " ".join(str(f.get(k, "")) for k in ("label", "text", "quote"))) or not f.get("ko")]
-            nok = [f for f in zf if not f.get("ko")]
-            if any(s.get("type") == "zoomshot" for s in spec["scenes"]):
-                R.add("G5", "SHOULD", "자료 확대(zoomshot): 영어 원문을 확대하면 focus 마다 ko(한글 뜻) — 화면 아래 '원문 뜻' 판 (05 §2 표, 2026-12-02 사용자)",
-                      not nok, f"ko 없는 확대 {len(nok)}곳")
+            # 2026-12-03 재발("왜 매번 영상이 이랬다 저랬다") → MUST 로: 한글 뜻(ko)과 글자에 맞는 테두리(mark) — 시장 템플릿 §0
+            # 한국어 원문이면 장면에 "lang": "ko" 를 적어 뺀다. 전체로 돌아오는 focus(out)는 대상 아님.
+            zf = [(s["id"], f) for s in spec["scenes"] if s.get("type") == "zoomshot" and s.get("lang", "en") != "ko"
+                  for f in (s.get("focus") or []) if not f.get("out")]
+            nok = [i for i, f in zf if not (f.get("ko") or "").strip()]
+            nomark = [i for i, f in zf if not f.get("mark")]
+            if zf:
+                R.add("G5", "MUST", "자료 확대(zoomshot): 영어 원문 focus 마다 ko(한글 뜻 판) (05 §2 표, 2026-12-02·03 사용자 — zoom_focus() 로 만들기)",
+                      not nok, f"ko 없는 확대: 장면 {sorted(set(nok))}" if nok else "")
+                R.add("G5", "MUST", "자료 확대(zoomshot): 테두리는 원문에서 찾은 글자 상자(mark)에 딱 맞게 — 카메라 자리(box)를 두르면 빈 곳·옆 줄을 덮음 (2026-12-02·03 사용자, 시장 템플릿 §0)",
+                      not nomark, f"mark 없는 확대: 장면 {sorted(set(nomark))}" if nomark else "")
             R.add("G5", "SHOULD", "v15: 카테고리 개성 — hybrid.json 에 brand (장 표지·인과 지도·듀오톤이 카테고리답게)",
                   bool(spec.get("brand") or any(s.get("brand") for s in spec["scenes"])), spec.get("brand", ""))
             fo = spec.get("footage") or {}

@@ -7,7 +7,7 @@
 # 낡은 쪽이 분명하면(더 새 버전·날짜의 매뉴얼 규칙이 대체) 바로 고치고 resolved 로 적습니다. 사용자 원문(feedback·reviews·인용)은 고치지 않습니다.
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 last_sweep: '2026-11-27'
-last_commit: 2a9ebfd646199552de9c9fd1953d561468f40d37
+last_commit: 6816cd48cdb666cd9a753721e148b70eda04eba1
 items:
 - id: c-20261120-01
   found: '2026-11-20'
@@ -1005,4 +1005,30 @@ items:
   current: b
   why: 정기 검토 2026-12-01 모순 점검(변경분) — c-20261130-01 과 같은 결정이 09 의 두 곳에 남음
   fix: 09 §6 줄과 이야기 장면표를 사진 표지로 (c-20261130-01 과 같은 표현)
+  status: resolved
+- id: c-20261203-01
+  found: '2026-12-03'
+  topic: 인물 사진 라이선스 — 08 시사 절에 남은 'CC BY 만'
+  a:
+    file: manual/08-issues.md §인물 사진
+    text: 공식·퍼블릭 도메인·CC BY 만 쓴다
+  b:
+    file: manual/06·09·14·03·05·README (v181)
+    text: PD·CC0·CC BY·CC BY-SA·회사·기관 보도자료 사진 (2026-12-03 사용자 "사진 출처는 CC BY-SA·보도자료 사진까지 넓혀주세요")
+  current: b
+  why: 정기 검토 2026-12-03 모순 점검(변경분) — v181 의 허용 범위 확대가 08 에 반영되지 않음
+  fix: 08 인물 사진 줄을 v181 범위로
+  status: resolved
+- id: c-20261203-02
+  found: '2026-12-03'
+  topic: Fable 최종 검수 물음 수 — 뼈대 카드에 남은 '여섯 물음'
+  a:
+    file: manual/templates/skeleton-card.md:46
+    text: README §2-3-1 여섯 물음
+  b:
+    file: manual/README.md §2-3-1 (v182)
+    text: 묻는 것은 일곱이다(7번은 설명·분석 편)
+  current: b
+  why: 정기 검토 2026-12-03 모순 점검(변경분) — v182 의 7번 물음 추가가 뼈대 카드에 반영되지 않음
+  fix: 일곱 물음(7번은 설명·분석 편)으로
   status: resolved
