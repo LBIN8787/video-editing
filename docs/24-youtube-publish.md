@@ -46,7 +46,7 @@ python -m ytflow yt-publish <프로젝트> --via here    # 이 PC 에서 바로 
 
 ## 2. 매일 쓰는 법
 ```bash
-python -m ytflow upload <프로젝트>                 # 영상 → GitHub Release (기존)
+python -m ytflow upload <프로젝트> --to github     # 먼저 보존 → Release (Actions 가 여기서 받음). Drive 기본 보존이면 yt-publish --via here
 python -m ytflow yt-publish <프로젝트> --dry-run    # 무엇을 올릴지 미리 보기 (제목·공개 상태·예약 시각·재생목록)
 python -m ytflow yt-publish <프로젝트>              # GitHub Actions 가 올림 → 몇 분 뒤 05_edit/youtube_publish.json
 python -m ytflow yt-publish <프로젝트> --at 2026-11-17T10:00 --thumb B   # 시각·썸네일 지정

@@ -69,7 +69,7 @@ python -m ytflow hybrid <프로젝트>      # 음성 → 장면 렌더(병렬 3)
 
 ## 6. 보관 (키 필요 없음)
 ```bash
-python -m ytflow upload <프로젝트>             # GitHub Release 'video-<프로젝트>' 에 영상·자막·업로드 문구
+python -m ytflow upload <프로젝트>             # Google Drive(기본) · --to github 는 Release 'video-<프로젝트>' (공개해도 되는 것만)
 python -m ytflow upload <프로젝트> --archive   # + 자료 화면 묶음(footage.zip)
 ```
 - 원리: 임시 브랜치 `media/<프로젝트>` 로 push → `.github/workflows/media-release.yml` 이 릴리스에 붙이고 브랜치를 지움. git 자격 증명만 사용.

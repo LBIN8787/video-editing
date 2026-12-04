@@ -6,8 +6,8 @@
 #       status: open(사용자 판단 필요 → manual-audit 의 '물어볼 것') | decided(답을 decision 에 적음 → '고칠 것') | resolved(고침) | kept(범위가 달라 둘 다 유지, 사용자 확인)
 # 낡은 쪽이 분명하면(더 새 버전·날짜의 매뉴얼 규칙이 대체) 바로 고치고 resolved 로 적습니다. 사용자 원문(feedback·reviews·인용)은 고치지 않습니다.
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
-last_sweep: '2026-11-27'
-last_commit: 6816cd48cdb666cd9a753721e148b70eda04eba1
+last_sweep: '2026-12-04'
+last_commit: 1841171bc0e08a7f2f30a07cbcfd6feb52986b02
 items:
 - id: c-20261120-01
   found: '2026-11-20'
@@ -1032,3 +1032,198 @@ items:
   why: 정기 검토 2026-12-03 모순 점검(변경분) — v182 의 7번 물음 추가가 뼈대 카드에 반영되지 않음
   fix: 일곱 물음(7번은 설명·분석 편)으로
   status: resolved
+- id: c-20261204-01
+  found: '2026-12-04'
+  topic: Fable 최종 검수 물음 수 — 채널 문서·뼈대 카드에 남은 '일곱 물음'
+  a:
+    file: manual/02·04·08·09·18, manual/templates/skeleton-card.md:46
+    text: README §2-3-1 일곱 물음
+  b:
+    file: manual/README.md §2-3-1 (v183)
+    text: 묻는 것은 여덟이다(7·8번은 설명·분석 편)
+  current: b
+  why: 정기 검토 2026-12-04 모순 점검(변경분) — v183 의 8번 물음 추가가 채널 문서·뼈대 카드에 반영되지 않음
+  fix: 여덟 물음(7·8번은 설명·분석 편)으로
+  status: resolved
+- id: c-20261204-02
+  found: '2026-12-04'
+  topic: 시장 끝 화면 색
+  a:
+    file: manual/16-plot-to-screen.md:61
+    text: 검은 카드에 답 한 줄 → outro | 검정
+  b:
+    file: manual/templates/market-analysis.md:43 (v182)
+    text: 흰 종이 카드 고정 (2026-12-03 사용자)
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — v182 흰색 고정이 16 §1 에 반영되지 않음
+  fix: 16 결-5 를 흰 종이 카드로
+  status: resolved
+- id: c-20261204-03
+  found: '2026-12-04'
+  topic: ElevenLabs 음성을 커넥터(MCP)로 생성
+  a:
+    file: channels/ch-market-daily·ch-knowledge·ch-issues/channel.yaml (voice 주석)
+    text: 키 없이 ElevenLabs 커넥터로 긴 음성 생성 → voice-import
+  b:
+    file: AGENTS.md (2026-11-22 사용자)
+    text: ElevenLabs 는 API 로만
+    MCP 로 생성하지 않음: null
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — 채널 주석에 옛 절차 남음 (docs/08-voice.md:57 도 같은 절차, docs 는 이번에 손대지 않음)
+  fix: 직접 API(hybrid·voice-sample), 웹에서 받은 파일만 voice-import
+  status: resolved
+- id: c-20261204-04
+  found: '2026-12-04'
+  topic: 시장 설명 무대 바탕
+  a:
+    file: channels/ch-market-daily/channel.yaml:26
+    text: 'explain_motion.theme: paper'
+  b:
+    file: styles/explain-stage/STYLE.md:82
+    text: 시장 채널은 dark (2026-11-20 사용자 "어두운걸로요")
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — writing.py 가 이 값을 대본 프롬프트에 넣어 렌더 기본과 어긋남
+  fix: 'theme: dark'
+  status: resolved
+- id: c-20261204-05
+  found: '2026-12-04'
+  topic: 미스터리 레시피 이름의 배경음
+  a:
+    file: styles/recipes/mystery-archive.yaml:2
+    text: + 잔잔한 배경음악
+  b:
+    file: styles/mystery-archive/STYLE.md:8 (v157)
+    text: 배경음 기본 없음
+    사용자가 보고 켬: null
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — c-20261128-02·c-20261129-01 에서 빠진 자리
+  fix: 배경음은 기본 없음
+  status: resolved
+- id: c-20261204-06
+  found: '2026-12-04'
+  topic: 시장 내레이션 어미
+  a:
+    file: manual/11-workflow.md:176 §3-2
+    text: '''~인데요·~거든요·~죠''를 섞고 특정 어미를 강제하지 않음 (2026-11-17)'
+  b:
+    file: manual/19-market-base.md:27 (v160)
+    text: '차분한 ''~습니다''(해요체·''~데요'' 금지) — 근거 원문은 feedback scope: trial'
+  current: unknown
+  why: 정기 검토 2026-12-04 전체 점검 — b 의 근거가 실험 기록 층인데 시장 기본으로 올라감. 시장 기본으로 확정하면 11 §3-2 에 시장 예외 한 줄, 아니면 19 를 기본값 문장으로
+  fix: 사용자 결정 뒤
+  status: open
+- id: c-20261204-07
+  found: '2026-12-04'
+  topic: 시장 평일·토요일 — 영상 없음 vs 분석 한 편
+  a:
+    file: AGENTS.md:42, manual/09-market-daily.md:12, channels/ch-market-daily/channel.yaml weekday·saturday
+    text: 평일·토요일은 주제 쌓기(영상 없음
+    2026-11-25): null
+  b:
+    file: manual/09-market-daily.md:13
+    text: 쌓은 뒤 가장 강한 후보로 분석 영상 한 편 (2026-11-26 사용자 "오늘 아침 작업으로 분석영상 제작…")
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — 11-26 말이 그날 한 번인지 상시 운영인지 불분명
+  fix: 상시면 a 쪽 세 곳을 고침, 한 번이면 09:13 을 실험 기록으로
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: 09 §0-00 머리·매일 아침 줄·AGENTS·channel.yaml weekday/saturday 를 '쌓고 가장 강한 후보로 분석 한 편'으로 (config/local_routines/market-daily.md 지시문은 예약 작업이라 사용자 확인 대기)
+  status: resolved
+- id: c-20261204-08
+  found: '2026-12-04'
+  topic: 시장 분석 영상 카메라 — docu 예외
+  a:
+    file: manual/09-market-daily.md:603, manual/16-plot-to-screen.md:51, manual/19
+    text: 카메라 고정 — 개념 설명 docu 만 예외
+  b:
+    file: manual/templates/market-analysis.md:45 (12-03 잠금)
+    text: 고정. 움직이는 것은 3D 장면 안 카메라뿐
+  current: unknown
+  why: 정기 검토 2026-12-04 전체 점검 — 템플릿이 docu 예외를 일부러 뺐는지 근거 없음
+  fix: 템플릿에 docu 를 더하거나 09·16 에서 예외를 지움
+  status: open
+- id: c-20261204-09
+  found: '2026-12-04'
+  topic: upload 기본값 설명에 남은 GitHub Release
+  a:
+    file: skills/channel-run/SKILL.md:39, docs/06-operations.md:19, docs/11-playbook.md:72
+    text: upload → GitHub Release
+    큰 파일은 --to drive: null
+  b:
+    file: ytflow/cli.py upload --to 기본 drive, AGENTS 저장 위치, c-20261120-24
+    text: Google Drive (기본)
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — c-24 로 기본값이 drive 로 바뀐 뒤 문장이 남음 (docs/12-drive-sync 는 Release 를 받는 도구 설명이라 그대로)
+  fix: Drive(기본) · --to github 는 공개해도 되는 것만
+  status: resolved
+- id: c-20261204-10
+  found: '2026-12-04'
+  topic: 심층 감시 판단 모델
+  a:
+    file: docs/56-local-routines.md:11, inbox/deep-watch/README.md:7, ytflow/llm.py:37 주석
+    text: 판단(Fable)
+  b:
+    file: config/models.yaml·AGENTS 모델 규칙·config/cloud_routines/deep-watch-scan-judge.md (2026-11-27 사용자)
+    text: 판단 = Opus
+    Fable 은 종합 검수: null
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검
+  fix: 판단(Opus)
+  status: resolved
+- id: c-20261204-11
+  found: '2026-12-04'
+  topic: 원본 구간 받기 길이
+  a:
+    file: AGENTS.md:61
+    text: clip-fetch 20초 이내 구간만
+  b:
+    file: AGENTS 인사이트 행(v80), docs/50-clip-lane.md:37, ytflow/stages/cliplane.py
+    text: 공공·공식은 길이 제한 없음
+    방송사만 20초: null
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 (c-20261129-02 와는 다른 문제)
+  fix: 권리별 길이(방송사 20초 이내)
+  status: resolved
+- id: c-20261204-12
+  found: '2026-12-04'
+  topic: yt-publish 가 Release 를 요구 vs upload 기본 Drive
+  a:
+    file: ytflow/stages/ytpublish.py:421 (--via github 기본), docs/24-youtube-publish.md:49, manual/09-market-daily.md:724, .github/workflows/youtube-publish.yml
+    text: upload → Release → yt-publish
+  b:
+    file: ytflow/cli.py upload 기본 drive (c-20261120-24)
+    text: upload 는 Drive 로
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — 안내대로 upload 하면 Drive 로 가서 publish 가 멈춤. 어느 길을 기본으로 할지 결정 필요
+  fix: 안내를 upload --to github 로 적거나 yt-publish --via here 를 기본으로
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: '09 §유튜브 올리기·docs/24·ytpublish 오류 문구: 보존 upload --to github(Actions) 또는 Drive + --via here'
+  status: resolved
+- id: c-20261204-13
+  found: '2026-12-04'
+  topic: 유튜브 올린 뒤 완성본 Drive 보관
+  a:
+    file: manual/09-market-daily.md:690
+    text: 업로드 뒤 upload <프로젝트> (완성본만)
+  b:
+    file: AGENTS.md 올린 영상은 링크로 대체 (2026-11-21 사용자), docs/09 §0-4
+    text: processed 확인 뒤 Drive 에서 완성본 지움
+    youtube_publish.json 이 대신: null
+  current: b
+  why: 정기 검토 2026-12-04 전체 점검 — 09:690 의 upload 가 yt-publish 를 위한 단계인지(c-20261204-12 와 엮임) 보관인지 불분명
+  fix: c-20261204-12 결정과 함께
+  decision: '"핵심은 영상 보존 이후 업로드 하라는겁니다. 이후에는 유튜브에 영상이 보존되는거구요 가장 강한 후보로 입니다. 최신 이슈에 트렌드를 바탕으로 이게 시장에 어떤 영향을 미치는지 설명 분석하는 것 입니다. 앞으로 쭉 적용입니다." (2026-12-04 사용자)'
+  fixed: '09 §10-9: 보존 먼저 → yt-publish → processed 뒤 mp4 는 링크로 대체'
+  status: resolved
+- id: c-20261204-14
+  found: '2026-12-04'
+  topic: (범위) 자료 확대 테두리 맞춤 mark 가 모든 채널 MUST
+  a:
+    file: ytflow/stages/checklist.py:442 G5 MUST
+    text: 테두리는 원문 글자 상자(mark)에 딱 맞게
+  b:
+    file: AGENTS 규칙의 네 층 · manual/templates/market-analysis.md:27
+    text: 스타일 층은 MUST 검사로 만들지 않음 — 출처는 시장 편 반응(12-02·12-03)
+  current: unknown
+  why: 정기 검토 2026-12-04 전체 점검 — 재발 방지로 일부러 MUST 로 올렸을 수 있음 (audit 과적합 후보와 같은 줄)
+  fix: (가) 엔진 기본값 + SHOULD (나) 시장 채널 범위 (다) 그대로, rule_tiers 에 작업 기준 근거
+  status: open
