@@ -1,0 +1,1431 @@
+{
+ "project": "20261204-market-deep-huang-senate-oath",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "미국 현지 시간 수요일 아침, 상원 은행위원회. 처음으로 공개 청문회에 선서하고 단독 증인으로 앉은 젠슨 황은, 모두 진술에서 이렇게 말했습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "아침"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 2,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "청문회가 세 시간 가까이 지났을 때, 데이브 매코믹 의원이 블룸버그가 상하이 데이터센터에서 찾아낸 블랙웰 칩을 들며, 6개월 전엔 왜 그렇게 확신했느냐고 물었습니다. 답은 이랬습니다.",
+     "situations": [
+      "structure",
+      "question"
+     ],
+     "hits": [
+      "랙",
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 3,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "explain-market",
+   "inset3d": false,
+   "situation_name": "시장 구조를 쉽게 풀어 준다",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그런데 몇 분 뒤, 싱가포르와 말레이시아의 클라우드를 빌려 쓰는 중국 고객이 제재 명단 기업이 아닌지 확인하는 체계가 있느냐는 물음에는, 이렇게 답했습니다.",
+     "situations": [
+      "explain-market",
+      "said"
+     ],
+     "hits": [
+      "제재"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "용어 풀이를 글 카드로만",
+   "why": "2026-11-20 사용자 — 주식 채널도 상황 설명이 필요하면 모션그래픽(설명 무대). 흐름은 자료로 질문 → 설명 무대로 원리 → 자료로 확인 (docs/31)"
+  },
+  {
+   "scene": 4,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "earnings",
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "지난 11월 24일, 저희는 젠슨 황의 복귀를 다루며, 복귀로 되돌린 건 사임 할인뿐이고 조사는 그대로 남았다고 정리했습니다. 이번 청문회는 바로 그 조사에 대해, 황 본인이 처음으로 선서하고 공개적으로 답한 기록입니다.",
+     "situations": [
+      "hub-event",
+      "timeline"
+     ],
+     "hits": [
+      "사임"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 하나입니다. 선서한 그 말로, 엔비디아의 조사 위험은 줄었는가. 엔비디아를 가진 투자자에게는 하루 주가보다 이 물음이 더 오래 남습니다.",
+     "situations": [
+      "metric",
+      "cause"
+     ],
+     "hits": [
+      "주가"
+     ]
+    },
+    {
+     "say": "결론부터 말씀드리면, 선서가 답한 것은 빼돌린다고 믿은 고객에게 팔았느냐였습니다. 칩이 결국 어디로 갔느냐는 아직 기록으로 답이 나오지 않았고, 그 답은 엔비디아의 다음 분기 보고서가 먼저 내놓게 됩니다. 왜 그런지, 칩이 새는 길부터 보겠습니다.",
+     "situations": [
+      "earnings",
+      "question"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 5,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "먼저, 칩이 중국으로 넘어가는 길이 어떻게 생겼는지부터 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "route",
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "미국은 가장 앞선 AI 칩을 중국으로 허가 없이 보내지 못하게 막고 있습니다. 수출 통제입니다. 그런데 엔비디아가 중국에 직접 팔지 않아도, 칩은 여러 번 손을 바꿉니다.",
+     "situations": [
+      "route"
+     ],
+     "hits": [
+      "수출"
+     ]
+    },
+    {
+     "say": "엔비디아는 먼저 직접 고객에게 팝니다. 청구서를 받는 회사입니다. 그 칩은 서버 조립 회사에서 컴퓨터 안에 들어가고, 데이터센터와 클라우드로 가서, 마지막에 누군가가 씁니다. 클라우드라면 칩을 옮기지 않고 인터넷으로 빌려 쓸 수도 있습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "서버",
+      "데이터센터"
+     ]
+    },
+    {
+     "say": "엔비디아가 직접 거래하고 장부에 적는 건 첫 번째, 청구서를 받는 고객입니다. 칩이 중국으로 새는 일은 그 뒤 어느 단계에서든 생길 수 있습니다. 황이 선서한 '믿은 고객'은 이 첫 번째 고리에 대한 말입니다.",
+     "situations": [
+      "timeline"
+     ],
+     "hits": [
+      "그 뒤"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "inset3d(실험)"
+    ],
+    "three_d": [
+     {
+      "set": "dc-rack",
+      "shot": "room",
+      "hits": [
+       "데이터센터"
+      ]
+     }
+    ],
+    "inset": true
+   }
+  },
+  {
+   "scene": 7,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "explain-market",
+   "inset3d": false,
+   "situation_name": "시장 구조를 쉽게 풀어 준다",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "황도 같은 그림을 그렸습니다. 마이크 크레이포 의원이 문제는 공급망이냐고 묻자, 이렇게 답했습니다.",
+     "situations": [
+      "explain-market",
+      "said"
+     ],
+     "hits": [
+      "공급망"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "용어 풀이를 글 카드로만",
+   "why": "2026-11-20 사용자 — 주식 채널도 상황 설명이 필요하면 모션그래픽(설명 무대). 흐름은 자료로 질문 → 설명 무대로 원리 → 자료로 확인 (docs/31)"
+  },
+  {
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "explain"
+   ],
+   "beats": [
+    {
+     "say": "그리고 황은 새는 일 자체는 인정했습니다. 팀 스콧 위원장이 밀수가 일어나고 있다고 믿느냐고 묻자, 안타깝게도 칩이 든 컴퓨터가 밀수되고 있다고 믿는다고 답했습니다. 코르테스 마스토 의원은 올해 3월 법무부가 엔비디아 기술을 중국으로 빼돌린 혐의로 세 명을 기소한 일을 들었습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "답했"
+     ]
+    },
+    {
+     "say": "황이 내놓은 해법은 플릿 인텔리전스라는 새 기술입니다. 고객의 고객 손에 있는 칩까지 그 칩이 무엇이고 어디 있는지 확인하는 기술이라고 했습니다. 다만 그는, 모든 고객이 받아들이지는 않을 거라고 덧붙였습니다. 뒤쪽 고리를 보는 눈은, 이제 막 만들어지는 중이라는 뜻입니다.",
+     "situations": [
+      "said",
+      "explain"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 9,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그렇다면 황이 믿은 근거는 무엇이었을까요. 청문회의 질문이 가장 많이 몰린 고객, 싱가포르 회사 메가스피드입니다.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 10,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "워런 의원은 황이 두 달 전 블룸버그 인터뷰에서 밀수의 증거는 없다, 칩이 깔린 곳을 하나하나 셌다고 한 말을 들며, 그 말이 거짓이었는지, 아니면 지금 숫자로 말하라고 했습니다.",
+     "situations": [
+      "said",
+      "media"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 11,
+   "type": "checklist",
+   "chapter": 2,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said",
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "날짜 순으로 놓아 보겠습니다. 의원들에 따르면 미국 상무부는 2024년에 이미 메가스피드를 조사하기 시작했습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2024년"
+     ]
+    },
+    {
+     "say": "2025년 5월, 상무부는 엔비디아에 메가스피드와의 거래 기록을 요청했습니다. 같은 달 황은 빼돌림의 증거는 없다고 공개적으로 말했습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2025년"
+     ]
+    },
+    {
+     "say": "그리고 한 달 뒤, 엔비디아는 메가스피드를 판매 금지 목록에 올렸습니다. 황은 청문회에서, 데이터센터에 사람을 보냈는데 한 곳에서 상자를 열어 보지 못하게 했다고 이유를 댔습니다. 다만 그 이유를 안 건 최근이라고 했습니다.",
+     "situations": [
+      "said",
+      "structure"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    },
+    {
+     "say": "청문회 이틀 전, 로이터는 메가스피드의 내부 기록에 엔비디아 하드웨어 관련 계약이 133억 달러어치 있다고 보도했습니다. 다만 이 금액은 계약과 보증금, 대출이 겹친 숫자이고, 칩이 실제로 중국에 갔는지는 그 기록에도 없습니다. 황은 메가스피드의 계열사들을 언론 보도로 알아 가는 중이라",
+     "situations": [
+      "media",
+      "metric"
+     ],
+     "hits": [
+      "보도",
+      "로이터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "mechanism",
+     "motionboard"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 12,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "말 다음은 장부입니다. 엔비디아가 투자자에게 낸 보고서에는 싱가포르가 어떻게 적혀 있을까요.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 13,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "작년 2월에 낸 연차 보고서입니다. 지역별 매출 표에서 싱가포르는 237억 달러, 전체 매출의 18% 였습니다.",
+     "situations": [
+      "metric",
+      "earnings"
+     ],
+     "hits": [
+      "18%",
+      "억 달러"
+     ]
+    },
+    {
+     "say": "회사는 바로 아래 각주에 이렇게 적었습니다. 고객들이 싱가포르로 청구서를 모을 뿐, 제품은 거의 언제나 다른 곳으로 배송된다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그리고 싱가포르로 실제 배송된 건 전체 매출의 2% 가 안 된다고 덧붙였습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 14,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "숫자로 다시 보면, 싱가포르로 청구된 매출은 23억, 68억, 237억 달러로 2년 사이 열 배가 됐습니다. 매코믹 의원은 회사 전체보다 두 배 빠른 속도였다고 짚었습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 15,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "여기서부터는 저희의 계산입니다. 싱가포르로 청구된 돈은 237억 달러. 2025 회계연도 전체 매출 1,305억 달러의 2% 는 26억 달러입니다.",
+     "situations": [
+      "metric",
+      "earnings"
+     ],
+     "hits": [
+      "2%",
+      "억 달러"
+     ]
+    },
+    {
+     "say": "그러니 싱가포르로 청구된 237억 달러 가운데 적어도 210억 달러어치는 다른 곳으로 갔습니다. 그곳이 어디인지는, 이 보고서에 적혀 있지 않습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 16,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "작년 8월 분기 보고서에서는 싱가포르가 분기 매출의 22% 까지 올라갔습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    },
+    {
+     "say": "회사는 여기에 한 줄을 더했습니다. 싱가포르로 청구된 수출 통제 대상 칩 매출의 99% 넘게는 미국 고객의 주문이었다. 황 쪽 설명을 받치는 가장 구체적인 문장입니다. 다만 이것도 주문한 회사의 국적이지, 칩이 마지막에 어디 있는지는 아닙니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 17,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "said",
+    "change"
+   ],
+   "beats": [
+    {
+     "say": "그런데 바로 다음 분기, 작년 11월 보고서부터 표가 바뀝니다. 지역 매출을 청구지가 아니라 고객 본사 위치로 나눴고, 싱가포르 줄이 사라졌습니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    },
+    {
+     "say": "각주에는 이전엔 청구지 기준이었다고 적고, 본사 기준이 매출의 지역 모습을 더 잘 보여 준다고 설명했습니다.",
+     "situations": [
+      "earnings",
+      "said"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "그리고 위에 이 문장이 남았습니다. 최종 고객과 배송지는 본사 위치와 다를 수 있다. 기준은 바뀌었지만, 칩의 마지막 행선지가 장부에 없다는 점은 그대로입니다.",
+     "situations": [
+      "change",
+      "point"
+     ],
+     "hits": [
+      "바뀌"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 18,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "앤절라 올소브룩스 의원은 매출의 22% 를 차지하던 시장을 다음 보고서부터 알리지 않은 건 이상하다며, 투자자에게 중요한 정보가 아니냐고 물었습니다. 황의 답입니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 19,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [
+    "metric",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "여기까지를 정리하겠습니다. 황 쪽을 받치는 건, 싱가포르 청구 칩의 99% 넘게가 미국 고객 주문이라는 회사 문장, 그리고 상무부가 명단에 올리지 않은 사이 메가스피드를 먼저 판매 금지했다는 사실입니다. 황은 같은 질의에서, 그 22% 가운데 상당수는 행선지가 미국의 데이터센터라고도 했",
+     "situations": [
+      "metric",
+      "point"
+     ],
+     "hits": [
+      "99%"
+     ]
+    },
+    {
+     "say": "의원 쪽을 받치는 건, 2년 새 열 배가 된 싱가포르 청구, 계열사를 보도로 알아 간다는 답, 그리고 최종 사용자를 아는 체계는 없다는 황 자신의 말입니다.",
+     "situations": [
+      "media"
+     ],
+     "hits": [
+      "보도"
+     ]
+    },
+    {
+     "say": "두 쪽은 동시에 맞을 수 있습니다. 황은 첫 번째 고리, 직접 고객을 말하고, 의원들은 그 뒤의 고리를 말하고 있기 때문입니다. 그렇다면, 선서가 줄인 위험은 정확히 무엇일까요.",
+     "situations": [
+      "question",
+      "cause"
+     ],
+     "hits": [
+      "무엇일까",
+      "일까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 20,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 엔비디아가 작년 연차 보고서에도, 올해 분기 보고서에도 적어 온 문장 가운데, 이 선서와 나란히 놓아야 할 문장이 하나 있습니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 21,
+   "type": "zoomshot",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "route"
+   ],
+   "beats": [
+    {
+     "say": "올해 8월 분기 보고서의 위험 요인입니다. 만약 저희가 수출 통제법을 위반한 것으로 드러나면,",
+     "situations": [
+      "earnings",
+      "route"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "그 위반이 저희가 모르는 사이에 일어났더라도, 여러 처벌을 받을 수 있다. 엔비디아가 스스로 쓴 문장입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 22,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "cause",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "두 문장을 나란히 놓겠습니다. 황의 선서는 믿은 고객, 곧 첫 번째 고리에 대한 말입니다. 회사의 위험 요인은, 몰랐더라도 처벌받을 수 있다고 적었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "여기서부터는 저희의 해석입니다. 몰랐어도 처벌받을 수 있다면, 위험은 믿음이 아니라 칩이 실제로 어디로 갔느냐에 걸립니다. 선서가 줄인 것은 알면서 팔았다는 의심 쪽입니다. 거짓이면 위증 책임을 지는 자리에서 한 말이고, 이번 청문회에서도 엔비디아가 직접 빼돌렸다는 증거는 나오지 않았기",
+     "situations": [
+      "cause",
+      "point"
+     ],
+     "hits": [
+      "때문"
+     ]
+    },
+    {
+     "say": "하지만 칩이 실제로 어디로 갔느냐는 그대로입니다. 그리고 선서한 말은 뒤에 나올 기록, 하원 녹취와 상무부 기록, 다음 분기 보고서와 어긋나면, 그 자체가 새로운 위험이 됩니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 23,
+   "type": "chapter",
+   "chapter": 5,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 선서한 그 말로, 엔비디아의 조사 위험은 줄었을까요.",
+     "situations": [
+      "question",
+      "timeline"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 24,
+   "type": "bite",
+   "chapter": 5,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "의원들은 말 대신 기록을 요구했습니다. 피트 리케츠 의원은 위원장에게 이렇게 제안했습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 25,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "route",
+   "inset3d": false,
+   "situation_name": "어디서 어디로 움직였다",
+   "origin": "main",
+   "also": [
+    "conclusion"
+   ],
+   "beats": [
+    {
+     "say": "저희의 답은 이렇습니다. 조사 위험은 반만 줄었습니다. 알고 팔았느냐에 대해서는 황이 선서로 자기 이름을 걸었고, 그만큼은 줄었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "앞으로 나올 기록이 그 말과 맞으면 의심은 더 줄어드는 쪽으로 갑니다. 기록이 어긋나면, 조사는 수출 통제에 더해 선서한 말의 문제까지 커집니다. 의회는 이사회 소환장에 반대하지 않는다고 했고, 시기만 검토하겠다고 했습니다.",
+     "situations": [
+      "route"
+     ],
+     "hits": [
+      "수출"
+     ]
+    },
+    {
+     "say": "그리고 칩이 결국 어디로 갔느냐는, 오늘의 말이 아니라 다음 장부가 먼저 답합니다.",
+     "situations": [
+      "conclusion"
+     ],
+     "hits": [
+      "결국"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "journey",
+    "usmap"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motion-path",
+     "status": "partial"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "표로 보여 주기",
+   "why": "이동은 지도 위 경로로"
+  },
+  {
+   "scene": 26,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "next-week",
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "가장 먼저 답을 줄 기록은 엔비디아의 3분기 분기 보고서, 10-Q 입니다. 기한은 미국 시간 12월 4일이고, 한국 시간 4일 오전까지는 아직 제출되지 않았습니다. 늦어진 이유가 황에 대한 내부 조사와 관련된 위험 요인을 더할지 검토하느라는 보도가 있었지만, 회사가 확인한 설명은 아닙",
+     "situations": [
+      "earnings",
+      "next-week"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    },
+    {
+     "say": "둘째, 스콧 위원장이 요구한 싱가포르와 말레이시아, 동남아 매출과 출하의 전체 회계입니다. 황은 제공하겠다고 답했습니다. 칩이 어디로 갔느냐에 가장 가까운 자료입니다.",
+     "situations": [
+      "earnings",
+      "said"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "셋째, 12월 17일 러트닉 상무장관 청문회. 위원회는 그가 나오지 않으면 소환장을 내기로 의결했습니다. 넷째, 황이 30일 안에 내야 하는 서면 답입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 27,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 새 분기 보고서가 지역과 고객을 더 자세히 밝히고, 미국 고객 주문이 99% 라는 설명이 다시 확인되면, 의원 쪽 의심은 생각보다 빨리 약해질 수 있습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "반대로, 공개될 하원 녹취나 상무부 기록이 선서와 어긋나면, 위험은 이 영상의 정리보다 커집니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "엔비디아를 가진 분이라면, 청문회 날 0.76% 내린 주가보다 볼 것은 따로 있습니다. 다음 분기 보고서의 위험 요인 문구에 조사 이야기가 어떻게 들어가는지, 그리고 지역 매출 표가 칩의 행선지를 얼마나 더 보여 주는지입니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "conclusion",
+   "inset3d": false,
+   "situation_name": "꼭 기억할 한 문장 (결론·훅)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 그 말은 첫 번째 고리, 직접 고객에 대한 답입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "조사 위험은, 알고 팔았느냐 쪽만 줄었습니다. 칩이 결국 어디로 갔느냐는, 아직 기록으로 답이 나오지 않았습니다. 그 답은 오늘의 말이 아니라, 다음 장부가 먼저 내놓을 겁니다.",
+     "situations": [
+      "conclusion"
+     ],
+     "hits": [
+      "결국"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kinetic",
+    "card_type",
+    "recap"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "영상 내내 키네틱, 자막과 같은 문장 다시 쓰기",
+   "why": "강조는 아껴서 — 결론 한 번 (05 §0-1)"
+  }
+ ],
+ "coverage": 0.93,
+ "fit": 0.27,
+ "counts": {
+  "earnings": 9,
+  "question": 4,
+  "open-scene": 2,
+  "structure": 2,
+  "explain-market": 2,
+  "said": 2,
+  "metric": 2,
+  "hub-event": 1,
+  "route": 1,
+  "conclusion": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 2
+}
