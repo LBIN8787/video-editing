@@ -1870,14 +1870,19 @@ def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
         n = 3 if ev else 2
         pre = "[1:a]asplit=2[v1][vk];" + f"[{n}:a][vk]sidechaincompress=threshold=0.03:ratio=3:attack=120:release=1500,volume={0.22 if bgm == 'pad' else 1.0}[pd];"   # 부드럽게 (단어 사이마다 들썩이지 않게)
         amix = pre + (f"[v1][2:a][pd]amix=inputs=3:normalize=0:duration=first[a]" if ev else "[v1][pd]amix=inputs=2:normalize=0:duration=first[a]")
-    subprocess.run(ff + ["-i", str(work / "video.mp4"), *a_in, "-filter_complex", f"[0:v]ass='{ass}':fontsdir='{fdir}'[v];{amix}",
-                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast" if FAST else "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
+    # 빠른 수정 모드: 음량 맞추기(한 번 거르기)를 같은 인코딩에 넣어 마스터링(두 번 재기 75초)·유튜브 점검·프레임 시트를 건너뜀
+    a_out = (";[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[an]", "[an]") if FAST else ("", "[a]")
+    subprocess.run(ff + ["-i", str(work / "video.mp4"), *a_in, "-filter_complex", f"[0:v]ass='{ass}':fontsdir='{fdir}'[v];{amix}{a_out[0]}",
+                         "-map", "[v]", "-map", a_out[1], "-c:v", "libx264", "-preset", "veryfast" if FAST else "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
                          str(edir / "draft.mp4")], check=True)
     project.write_json("edit", "hybrid_timeline.json", [{"scene": sc["id"], "type": sc["type"], "dur": dur, "beats": bt} for sc, bt, dur in plan])
     issues = {sid: r[1] for sid, r in results.items() if r[1]}
     project.write_json("assets", "layout_qa.json", {str(k): v for k, v in issues.items()})
     from .finish import master
-    master(project)
+    if FAST:
+        shutil.copy(edir / "draft.mp4", edir / "final.mp4")
+    else:
+        master(project)
     print(f"[hybrid] {edir}/final.mp4 ({t_acc:.1f}초)")
     if FAST:   # 2026-12-04 사용자: "매번 렌더하느라 두시간 이후 수정 두시간" — 고치는 중에는 점검을 건너뛰고, 확정 직전에 한 번만 전체로
         print("[hybrid] 빠른 수정 모드: 움직임·겹침·썸네일·싱크 점검 건너뜀 → 확정 전에 --fast 없이 한 번 돌리세요")
