@@ -12,14 +12,14 @@
    "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
    "origin": "main",
    "also": [
-    "call-bite"
+    "said"
    ],
    "beats": [
     {
-     "say": "12월 1일 라스베이거스. 아마존 클라우드 AWS 의 맷 가먼 CEO 가 키노트 무대에서, AI 가 답을 쓰는 순간 칩 안에서 무슨 일이 벌어지는지를 직접 풀어 설명했습니다.",
+     "say": "12월 1일 라스베이거스, 아마존 클라우드의 연례 행사. 아마존에서 AI 모델과 자체 칩을 함께 맡은 피터 드산티스 수석부사장이, AI 가 답을 쓰는 순간 칩 안에서 무슨 일이 벌어지는지 직접 설명했습니다.",
      "situations": [
       "structure",
-      "call-bite"
+      "said"
      ],
      "hits": [
       "안에서",
@@ -49,142 +49,6 @@
   },
   {
    "scene": 2,
-   "type": "motionboard",
-   "chapter": 0,
-   "situation": "cause",
-   "inset3d": false,
-   "situation_name": "원인 → 결과를 잇는다",
-   "origin": "main",
-   "also": [
-    "structure"
-   ],
-   "beats": [
-    {
-     "say": "그의 말을 한 줄로 줄이면 이렇습니다. AI 가 글자 하나를 쓸 때마다, 모델 전체를 메모리에서 한 번씩 읽어 와야 합니다.",
-     "situations": [],
-     "hits": []
-    },
-    {
-     "say": "그래서 답을 쓰는 속도는 계산이 아니라, 메모리에서 데이터를 얼마나 빨리 꺼내 오느냐가 정합니다. 칩 바로 옆에 붙인 가장 빠른 메모리, HBM 으로도 모자라다는 뜻입니다. 이 길의 넓이, 곧 1초에 꺼내 올 수 있는 양을 메모리 대역폭이라고 부릅니다.",
-     "situations": [
-      "cause",
-      "structure"
-     ],
-     "hits": [
-      "그래서"
-     ]
-    },
-    {
-     "say": "그래서 아마존이 이날 내놓은 답이 트레이니엄3SR 입니다. 이름 끝의 SR 은 SRAM, 칩 안에 넣는 메모리입니다. 글자를 쓰는 일을 HBM 대신 칩 안의 메모리에 맡긴 칩입니다.",
-     "situations": [
-      "cause",
-      "structure"
-     ],
-     "hits": [
-      "그래서"
-     ]
-    }
-   ],
-   "recommended_scenes": [
-    "map_causal",
-    "analogy"
-   ],
-   "type_fits": false,
-   "techniques": [
-    {
-     "id": "draw-on",
-     "status": "have"
-    },
-    {
-     "id": "spotlight",
-     "status": "have"
-    },
-    {
-     "id": "match-move",
-     "status": "candidate"
-    }
-   ],
-   "blocked": [],
-   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
-   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임",
-   "card_gap": {
-    "because": [
-     "structure"
-    ],
-    "scenes": [
-     "cutaway3d",
-     "inset3d(실험)"
-    ],
-    "three_d": [
-     {
-      "set": "asic-pkg",
-      "shot": "hbm",
-      "hits": [
-       "HBM",
-       "메모리"
-      ]
-     },
-     {
-      "set": "hbm-wall",
-      "shot": "sram",
-      "hits": [
-       "SRAM",
-       "칩 안"
-      ]
-     },
-     {
-      "set": "asic-pkg",
-      "shot": "attach",
-      "hits": [
-       "옆에 붙"
-      ]
-     }
-    ],
-    "inset": true
-   }
-  },
-  {
-   "scene": 3,
-   "type": "zoomshot",
-   "chapter": 0,
-   "situation": "structure",
-   "inset3d": false,
-   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
-   "origin": "main",
-   "also": [],
-   "beats": [
-    {
-     "say": "아마존 발표문에도 그대로 적혀 있습니다. 가장 빠른 HBM 도 글자 생성을 제한하고, 칩 안 메모리인 SRAM 이 그 병목을 대부분 없앤다.",
-     "situations": [
-      "structure"
-     ],
-     "hits": [
-      "칩 "
-     ]
-    }
-   ],
-   "recommended_scenes": [
-    "cutaway3d",
-    "mechanism",
-    "motionboard"
-   ],
-   "type_fits": false,
-   "techniques": [
-    {
-     "id": "spotlight",
-     "status": "have"
-    },
-    {
-     "id": "draw-on",
-     "status": "have"
-    }
-   ],
-   "blocked": [],
-   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
-   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
-  },
-  {
-   "scene": 4,
    "type": "zoomshot",
    "chapter": 0,
    "situation": "media",
@@ -233,7 +97,7 @@
    "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
   },
   {
-   "scene": 5,
+   "scene": 3,
    "type": "motionboard",
    "chapter": 0,
    "situation": "structure",
@@ -324,9 +188,10 @@
      },
      {
       "set": "hbm-wall",
-      "shot": "sram",
+      "shot": "near",
       "hits": [
-       "SRAM"
+       "SRAM",
+       "HBM"
       ]
      }
     ],
@@ -334,7 +199,7 @@
    }
   },
   {
-   "scene": 6,
+   "scene": 4,
    "type": "chapter",
    "chapter": 1,
    "situation": "question",
@@ -369,81 +234,77 @@
    "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
   },
   {
-   "scene": 7,
-   "type": "compare",
+   "scene": 5,
+   "type": "cutaway3d",
    "chapter": 1,
-   "situation": "point",
+   "situation": "cause",
    "inset3d": false,
-   "situation_name": "화면의 한 곳을 가리킨다",
+   "situation_name": "원인 → 결과를 잇는다",
    "origin": "main",
-   "also": [],
+   "also": [
+    "say-vs-do",
+    "structure"
+   ],
    "beats": [
     {
-     "say": "숫자로 보면 이렇습니다. 아마존의 지금 칩, 트레이니엄3 하나가 한 사람에게 답을 쓴다고 해 보겠습니다. 모델이 외우고 있는 숫자, 곧 매개변수가 700억 개인 AI 이고, 크기는 약 70기가바이트입니다. 여기서 글자는 AI 가 쓰는 말 조각, 토큰을 뜻합니다. 설명을 위한 단순 계산입",
+     "say": "드산티스의 말을 그림으로 보겠습니다. 왼쪽은 AI 모델이 들어 있는 메모리, HBM 이고, 오른쪽은 계산을 하는 곳입니다. AI 는 글자 하나를 쓸 때마다, 모델 전체를 이 길로 계산하는 곳까지 실어 와야 합니다. 그가 말한 메모리 대역폭은 이 길의 넓이입니다.",
      "situations": [
-      "point"
+      "structure"
      ],
      "hits": [
-      "여기"
+      "들어 있"
      ]
     },
     {
-     "say": "글자 하나를 쓰는 데 필요한 계산은 약 1,400억 번. 이 칩은 1초에 2,520조 번 계산하니, 계산만 보면 1초에 1만 8천 글자를 쓸 수 있습니다.",
+     "say": "계산하는 곳은 아주 빠릅니다. 실어 온 것만 있으면 순식간에 끝냅니다.",
      "situations": [],
      "hits": []
     },
     {
-     "say": "그런데 글자마다 70기가바이트를 메모리에서 읽어야 합니다. 이 칩의 메모리 길은 1초에 4.9테라바이트. 1초에 약 70 글자입니다. 계산 회로는 할 수 있는 일의 250분의 1 정도만 하고, 나머지 시간은 메모리를 기다립니다.",
-     "situations": [],
-     "hits": []
+     "say": "문제는 길이 좁다는 것입니다. 모델을 한 번 실어 오는 동안, 계산하는 곳은 할 일이 없어 기다립니다. 실어 오면 잠깐 일하고, 다시 기다립니다. 그래서 답을 쓰는 속도는 계산이 아니라 이 길이 정합니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    },
+    {
+     "say": "숫자로는 한 번만 보겠습니다. 아마존의 지금 칩 하나로 설명용 모델을 돌린다고 단순하게 계산하면, 계산만 보면 1초에 1만 8천 글자를 쓸 수 있지만, 길 때문에 실제로는 1초에 약 70 글자입니다. 계산하는 곳은 대부분의 시간을 기다립니다.",
+     "situations": [
+      "say-vs-do",
+      "cause"
+     ],
+     "hits": [
+      "실제로는"
+     ]
     }
    ],
    "recommended_scenes": [
-    "zoomshot"
+    "map_causal",
+    "analogy"
    ],
    "type_fits": false,
    "techniques": [
     {
-     "id": "rough-highlight",
-     "status": "partial"
+     "id": "draw-on",
+     "status": "have"
     },
     {
      "id": "spotlight",
      "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
     }
    ],
    "blocked": [],
-   "avoid": "줌 3번 이상",
-   "why": "가리키는 곳만 표시",
-   "card_gap": {
-    "because": [
-     "structure"
-    ],
-    "scenes": [
-     "cutaway3d",
-     "inset3d(실험)"
-    ],
-    "three_d": [
-     {
-      "set": "hbm-wall",
-      "shot": "wait",
-      "hits": [
-       "기다"
-      ]
-     },
-     {
-      "set": "hbm-wall",
-      "shot": "split",
-      "hits": [
-       "조각"
-      ]
-     }
-    ],
-    "inset": true
-   }
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
   },
   {
-   "scene": 8,
+   "scene": 6,
    "type": "cutaway3d",
    "chapter": 1,
    "situation": "say-vs-do",
@@ -456,7 +317,7 @@
    ],
    "beats": [
     {
-     "say": "칩 안을 보면 이런 모습입니다. 양옆의 HBM 에서 데이터가 들어오는 순간에만 가운데 계산 회로가 잠깐 일하고, 나머지 시간은 기다립니다. 이걸 메모리 벽이라고 부릅니다.",
+     "say": "칩 전체로 보면, 이렇게 계산이 메모리를 기다리는 현상을 메모리 벽이라고 부릅니다.",
      "situations": [
       "structure"
      ],
@@ -465,7 +326,7 @@
      ]
     },
     {
-     "say": "물론 실제로는 여러 사람의 질문을 묶어서, 한 번 읽어 온 모델을 여럿이 함께 씁니다. 그러면 기다림은 줄지만, 이번엔 사람마다의 대화 기억이 메모리를 채웁니다. 가먼이 말한 대화 기억이 이것입니다. 길이 좁은 문제가, 창고가 좁은 문제로 이어집니다.",
+     "say": "물론 실제로는 여러 사람의 질문을 묶어서, 한 번 읽어 온 모델을 여럿이 함께 씁니다. 그러면 기다림은 줄지만, 이번엔 사람마다의 대화 기억이 메모리를 채웁니다. 드산티스가 말한 대화 기억이 이것입니다. 길이 좁은 문제가, 창고가 좁은 문제로 이어집니다.",
      "situations": [
       "say-vs-do",
       "cause"
@@ -496,7 +357,7 @@
    "why": "v26 자료를 엮어 — 말(발언)과 행동(공시·거래)을 나란히"
   },
   {
-   "scene": 9,
+   "scene": 7,
    "type": "zoomshot",
    "chapter": 1,
    "situation": "structure",
@@ -559,24 +420,46 @@
    "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
   },
   {
-   "scene": 10,
+   "scene": 8,
    "type": "bite",
    "chapter": 1,
-   "situation": null,
+   "situation": "call-bite",
    "inset3d": false,
-   "situation_name": null,
-   "origin": null,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
    "also": [],
    "beats": [
     {
-     "say": "다음 칩의 목표에서도 같은 순서가 보입니다. 가먼은 같은 키노트에서 다음 칩을 이렇게 소개했습니다.",
-     "situations": [],
-     "hits": []
+     "say": "다음 칩의 목표에서도 같은 순서가 보입니다. 같은 키노트에서 AWS 의 맷 가먼 CEO 는 다음 칩을 이렇게 소개했습니다.",
+     "situations": [
+      "call-bite"
+     ],
+     "hits": [
+      "CEO"
+     ]
     }
-   ]
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
   },
   {
-   "scene": 11,
+   "scene": 9,
    "type": "bars",
    "chapter": 1,
    "situation": "cause",
@@ -593,7 +476,7 @@
      "hits": []
     },
     {
-     "say": "계산 목표가 메모리 길 목표의 두 배입니다. 다만 계산을 더 거친 숫자 형식으로 센 값이라, 벽이 더 벌어진다고 단정할 수는 없습니다. 분명한 것은 계산을 늘리려면 메모리 길과 창고도 함께 크게 늘려야 한다는 점입니다. 그래서 칩 회사들은 메모리를 칩에 최대한 가까이 붙입니다. HBM ",
+     "say": "계산 목표가 메모리 길 목표의 두 배입니다. 다만 계산은 더 가벼운 방식으로 센 숫자라, 그대로 견줄 수는 없습니다. 분명한 것은 계산을 늘리려면 메모리도 함께 크게 늘려야 한다는 점입니다. 그래서 칩 회사들은 메모리를 칩에 최대한 가까이 붙입니다. HBM 입니다.",
      "situations": [
       "cause",
       "structure"
@@ -627,7 +510,7 @@
    "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
   },
   {
-   "scene": 12,
+   "scene": 10,
    "type": "chapter",
    "chapter": 2,
    "situation": "question",
@@ -665,7 +548,7 @@
    "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
   },
   {
-   "scene": 13,
+   "scene": 11,
    "type": "cutaway3d",
    "chapter": 2,
    "situation": "structure",
@@ -677,12 +560,12 @@
    ],
    "beats": [
     {
-     "say": "HBM 은 D램 칩을 아파트처럼 층층이 쌓은 메모리입니다. 지금 주력은 12층. 층마다 구멍을 뚫어 위아래를 수직 통로로 잇는데, 이 통로를 TSV 라고 부릅니다. 맨 아래에는 신호를 정리하는 바닥 칩, 베이스 다이가 있습니다.",
+     "say": "HBM 은 D램 칩을 아파트처럼 층층이 쌓은 메모리입니다. 지금 주력은 12층. 층마다 구멍을 뚫어 위아래를 수직 통로로 잇고, 맨 아래에는 신호를 정리하는 바닥 칩이 있습니다.",
      "situations": [],
      "hits": []
     },
     {
-     "say": "이렇게 쌓는 건 길을 넓히기 위해서입니다. HBM 한 묶음과 칩 사이에는 데이터 선이 1,024 가닥, 새 HBM4 는 2,048 가닥 깔립니다. 이만큼 촘촘한 선은 일반 회로 기판에는 못 깝니다. 칩과 메모리를 인터포저라는 얇은 실리콘 판 위에 몇 밀리미터 거리로 나란히 올려야 깔 수",
+     "say": "이렇게 쌓는 건 길을 넓히기 위해서입니다. HBM 한 묶음과 칩 사이에는 데이터 선이 1천 가닥, 새 HBM4 는 2천 가닥 넘게 깔립니다. 이렇게 촘촘한 선은 보통 기판에는 못 깔아서, 칩과 메모리를 얇은 실리콘 판 위에 바로 붙여 올립니다. HBM 이 칩 바로 옆에 붙는 이유입니다.",
      "situations": [
       "structure"
      ],
@@ -691,18 +574,17 @@
      ]
     },
     {
-     "say": "그런데 여기서 한계가 생깁니다. 위에서 보면 HBM 은 칩의 가장자리에 붙습니다. 그리고 칩 밖으로 결과를 내보내는 연결 회로도 같은 가장자리를 씁니다. 칩 둘레는 정해져 있으니, 메모리를 더 붙이려면 연결과 자리를 나눠 써야 합니다. 층을 더 쌓으면 열이 빠지기 어렵고 만들기도 어려워",
+     "say": "그런데 한계가 있습니다. 위에서 보면 HBM 은 칩의 가장자리에 붙는데, 칩 밖으로 결과를 내보내는 회로도 같은 가장자리를 씁니다. 둘레는 정해져 있으니 메모리를 끝없이 붙일 수는 없습니다. 층을 더 쌓으면 열이 빠지기 어렵습니다.",
      "situations": [
-      "structure",
-      "cause"
+      "cause",
+      "structure"
      ],
      "hits": [
-      "연결",
-      "칩 "
+      "결과"
      ]
     },
     {
-     "say": "그래서 메모리 쪽은 다른 길도 엽니다. 맨 아래 바닥 칩을 고객의 칩에 맞춰 설계하는 맞춤 HBM 입니다. HBM4E 부터 본격화되는데, 바닥 칩에는 고객이 원하는 회로를 담고, 위의 D램 층은 메모리 회사가 쌓습니다. 1편에서 본 마벨 자료의 '맞춤 HBM'이 바로 이 자리입니다.",
+     "say": "그래서 메모리 회사는 다른 길도 엽니다. 맨 아래 바닥 칩을 고객의 칩에 맞춰 만드는 맞춤 HBM 입니다. 바닥 칩에는 고객이 원하는 회로를 담고, 위의 D램 층은 메모리 회사가 쌓습니다.",
      "situations": [
       "cause"
      ],
@@ -732,7 +614,7 @@
    "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
   },
   {
-   "scene": 14,
+   "scene": 12,
    "type": "motionboard",
    "chapter": 2,
    "situation": "media",
@@ -809,13 +691,20 @@
        "맞춤",
        "HBM4E"
       ]
+     },
+     {
+      "set": "hbm-wall",
+      "shot": "road",
+      "hits": [
+       "길"
+      ]
      }
     ],
     "inset": true
    }
   },
   {
-   "scene": 15,
+   "scene": 13,
    "type": "chapter",
    "chapter": 3,
    "situation": "cause",
@@ -861,7 +750,7 @@
    "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
   },
   {
-   "scene": 16,
+   "scene": 14,
    "type": "bite",
    "chapter": 3,
    "situation": null,
@@ -871,33 +760,34 @@
    "also": [],
    "beats": [
     {
-     "say": "가먼은 HBM 의 한계를 말한 바로 다음, 이렇게 이어 갔습니다.",
+     "say": "드산티스는 HBM 의 한계를 말한 바로 다음, 아마존의 답을 이렇게 내놓았습니다.",
      "situations": [],
      "hits": []
     }
    ]
   },
   {
-   "scene": 17,
+   "scene": 15,
    "type": "cutaway3d",
    "chapter": 3,
-   "situation": "compare",
+   "situation": "cause",
    "inset3d": false,
-   "situation_name": "둘을 비교한다",
+   "situation_name": "원인 → 결과를 잇는다",
    "origin": "main",
    "also": [
-    "explain",
-    "cause"
+    "structure",
+    "route"
    ],
    "beats": [
     {
-     "say": "SRAM 은 계산 회로 바로 곁, 칩 안에 있는 메모리입니다. 칩 밖으로 나갈 필요가 없으니 훨씬 빠릅니다. 대신 칩 면적을 계산 회로와 나눠 써야 하고, 한 칸을 만드는 데 트랜지스터가 여섯 개나 들어 같은 면적에 담는 양이 D램보다 훨씬 적습니다. D램 한 칸은 트랜지스터 하나와 전",
+     "say": "SRAM 은 계산 회로 바로 곁, 칩 안에 있는 메모리입니다. 칩 밖으로 나갈 필요가 없으니 훨씬 빠릅니다. 대신 칩 면적을 계산 회로와 나눠 써야 합니다. 게다가 SRAM 은 한 칸을 만드는 데 부품이 여섯 개 들고, D램은 둘이면 됩니다. 그래서 같은 자리에 담는 양이 훨씬 적습니다",
      "situations": [
-      "compare",
-      "explain"
+      "structure",
+      "cause"
      ],
      "hits": [
-      "보다 "
+      "부품",
+      "칩 "
      ]
     },
     {
@@ -911,78 +801,40 @@
      ]
     },
     {
-     "say": "아마존도 이 칩을 혼자 두지 않았습니다. 질문 읽기처럼 계산이 많은 일은 HBM 을 단 트레이니엄3 가, 빠른 글자 쓰기는 SRAM 칩이 맡고, 둘을 빠른 네트워크로 묶었습니다.",
-     "situations": [],
-     "hits": []
-    }
-   ],
-   "recommended_scenes": [
-    "versus",
-    "bars",
-    "compare"
-   ],
-   "type_fits": false,
-   "techniques": [
-    {
-     "id": "split-screen",
-     "status": "partial"
-    },
-    {
-     "id": "chart-morph",
-     "status": "candidate"
-    }
-   ],
-   "blocked": [],
-   "avoid": "숫자 나열",
-   "why": "같은 틀에 나란히"
-  },
-  {
-   "scene": 18,
-   "type": "zoomshot",
-   "chapter": 3,
-   "situation": "structure",
-   "inset3d": false,
-   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
-   "origin": "main",
-   "also": [],
-   "beats": [
-    {
-     "say": "발표문 그대로입니다. 트레이니엄3 가 질문 읽기를 맡고, 새 칩이 글자 쓰기를 넘겨받는다.",
-     "situations": [],
-     "hits": []
-    },
-    {
-     "say": "그리고 칩 두 개를 고속 네트워크 하나로 묶었다. SRAM 칩은 HBM 칩을 대신하는 게 아니라, 짝으로 일합니다.",
+     "say": "그래서 아마존도 드산티스의 말대로 이 칩을 혼자 두지 않았습니다. 질문 읽기는 HBM 을 단 트레이니엄3 가, 글자 쓰기는 SRAM 칩이 맡고, 둘을 네트워크 하나로 묶었습니다. SRAM 칩은 HBM 칩을 대신하는 게 아니라, 짝으로 일합니다.",
      "situations": [
-      "structure"
+      "cause"
      ],
      "hits": [
-      "칩 "
+      "그래서"
      ]
     }
    ],
    "recommended_scenes": [
-    "cutaway3d",
-    "mechanism",
-    "motionboard"
+    "map_causal",
+    "analogy"
    ],
    "type_fits": false,
    "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
     {
      "id": "spotlight",
      "status": "have"
     },
     {
-     "id": "draw-on",
-     "status": "have"
+     "id": "match-move",
+     "status": "candidate"
     }
    ],
    "blocked": [],
-   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
-   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
   },
   {
-   "scene": 19,
+   "scene": 16,
    "type": "motionboard",
    "chapter": 3,
    "situation": "media",
@@ -1052,16 +904,17 @@
      },
      {
       "set": "hbm-wall",
-      "shot": "shore",
+      "shot": "near",
       "hits": [
-       "한계"
+       "SRAM",
+       "HBM"
       ]
      },
      {
       "set": "hbm-wall",
-      "shot": "sram",
+      "shot": "shore",
       "hits": [
-       "SRAM"
+       "한계"
       ]
      }
     ],
@@ -1069,7 +922,7 @@
    }
   },
   {
-   "scene": 20,
+   "scene": 17,
    "type": "versus",
    "chapter": 3,
    "situation": "media",
@@ -1077,9 +930,19 @@
    "situation_name": "보도·매체가 어떻게 다뤘나",
    "origin": "main",
    "also": [
-    "earnings"
+    "earnings",
+    "structure"
    ],
    "beats": [
+    {
+     "say": "두 시각이 가리키는 곳은 같습니다. 칩 안의 SRAM 은 계산 바로 옆이라 빠르지만, 담을 수 있는 양이 작습니다. 칩 옆의 HBM 은 조금 멀지만, 훨씬 많이 담습니다. 이 둘을 두고 해석이 갈립니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "칩 "
+     ]
+    },
     {
      "say": "국내 매체 한국경제는 기사 부제에서, SRAM 이 추론에서 뜨면서 HBM 의 앞날은 한국 회사들의 성능과 값 경쟁에 달렸다고 적었습니다. 반면 SK하이닉스는 아마존의 새 칩이 나오기 일곱 달 전인 4월 실적 발표에서, 다른 회사의 SRAM 칩을 두고 이렇게 말한 것으로 보도됐습니다. S",
      "situations": [
@@ -1132,16 +995,28 @@
     "three_d": [
      {
       "set": "hbm-wall",
-      "shot": "sram",
+      "shot": "near",
       "hits": [
-       "SRAM"
+       "SRAM",
+       "HBM",
+       "칩 안",
+       "칩 옆"
       ]
      },
      {
       "set": "hbm-wall",
-      "shot": "batch",
+      "shot": "sram",
       "hits": [
-       "창고"
+       "SRAM",
+       "칩 안"
+      ]
+     },
+     {
+      "set": "hbm-wall",
+      "shot": "fast",
+      "hits": [
+       "빠르",
+       "계산"
       ]
      }
     ],
@@ -1149,32 +1024,30 @@
    }
   },
   {
-   "scene": 21,
+   "scene": 18,
    "type": "bite",
    "chapter": 4,
-   "situation": "said",
+   "situation": "call-bite",
    "inset3d": false,
-   "situation_name": "누가 말했다",
-   "origin": "main",
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
    "also": [
-    "structure"
+    "said"
    ],
    "beats": [
     {
-     "say": "그리고 어느 쪽이든 더 바빠지는 곳이 하나 있습니다. 1편 끝에서 '다음은 연결'이라고 했던 마벨의 맷 머피는 이렇게 말합니다.",
+     "say": "그리고 어느 쪽이든 더 바빠지는 곳이 하나 있습니다. 칩과 칩을 잇는 회사, 마벨의 맷 머피 CEO 는 지난 9월 인터뷰에서 이렇게 말했습니다.",
      "situations": [
-      "said",
-      "structure"
+      "call-bite",
+      "said"
      ],
      "hits": [
-      "라고 했",
-      "말합니다"
+      "CEO"
      ]
     }
    ],
    "recommended_scenes": [
     "bite",
-    "footage",
     "quote"
    ],
    "type_fits": true,
@@ -1189,11 +1062,11 @@
     }
    ],
    "blocked": [],
-   "avoid": "내레이션으로만 전하기",
-   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
   },
   {
-   "scene": 22,
+   "scene": 19,
    "type": "motionboard",
    "chapter": 4,
    "situation": "structure",
@@ -1201,8 +1074,7 @@
    "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
    "origin": "main",
    "also": [
-    "question",
-    "route"
+    "cause"
    ],
    "beats": [
     {
@@ -1226,13 +1098,12 @@
      ]
     },
     {
-     "say": "그 길이 왜 구리에서 빛으로 바뀌는지는, 앞서 올린 구리 벽 편에서 자세히 다뤘습니다. 설명란에 이어 보기로 달아 두겠습니다.",
+     "say": "그래서 메모리 다음으로 지켜볼 곳은, 칩과 칩을 잇는 길입니다.",
      "situations": [
-      "question",
-      "route"
+      "cause"
      ],
      "hits": [
-      "왜 "
+      "그래서"
      ]
     }
    ],
@@ -1275,17 +1146,18 @@
       ]
      },
      {
-      "set": "dc-rack",
-      "shot": "room",
+      "set": "hbm-wall",
+      "shot": "near",
       "hits": [
-       "랙"
+       "칩 안",
+       "칩 옆"
       ]
      },
      {
-      "set": "dc-rack",
-      "shot": "optic",
+      "set": "hbm-wall",
+      "shot": "wait",
       "hits": [
-       "빛으로"
+       "메모리 벽"
       ]
      }
     ],
@@ -1293,7 +1165,7 @@
    }
   },
   {
-   "scene": 23,
+   "scene": 20,
    "type": "motionboard",
    "chapter": 5,
    "situation": "cause",
@@ -1368,6 +1240,15 @@
     "three_d": [
      {
       "set": "hbm-wall",
+      "shot": "road",
+      "hits": [
+       "길",
+       "모델 전체",
+       "글자 하나"
+      ]
+     },
+     {
+      "set": "hbm-wall",
       "shot": "split",
       "hits": [
        "연결",
@@ -1376,16 +1257,10 @@
      },
      {
       "set": "hbm-wall",
-      "shot": "shore",
+      "shot": "near",
       "hits": [
-       "자리"
-      ]
-     },
-     {
-      "set": "hbm-wall",
-      "shot": "sram",
-      "hits": [
-       "SRAM"
+       "SRAM",
+       "HBM"
       ]
      }
     ],
@@ -1393,7 +1268,7 @@
    }
   },
   {
-   "scene": 24,
+   "scene": 21,
    "type": "checklist",
    "chapter": 5,
    "situation": "earnings",
@@ -1458,7 +1333,7 @@
    "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
   },
   {
-   "scene": 25,
+   "scene": 22,
    "type": "checklist",
    "chapter": 5,
    "situation": "said",
@@ -1534,6 +1409,14 @@
      },
      {
       "set": "hbm-wall",
+      "shot": "near",
+      "hits": [
+       "SRAM",
+       "HBM"
+      ]
+     },
+     {
+      "set": "hbm-wall",
       "shot": "sram",
       "hits": [
        "SRAM"
@@ -1543,7 +1426,7 @@
    }
   },
   {
-   "scene": 26,
+   "scene": 23,
    "type": "outro",
    "chapter": 6,
    "situation": "route",
@@ -1595,18 +1478,17 @@
    "why": "이동은 지도 위 경로로"
   }
  ],
- "coverage": 0.92,
- "fit": 0.29,
+ "coverage": 0.96,
+ "fit": 0.36,
  "counts": {
-  "structure": 7,
-  "cause": 4,
+  "structure": 5,
+  "cause": 5,
   "media": 4,
   "question": 2,
-  "said": 2,
-  "point": 1,
+  "call-bite": 2,
   "say-vs-do": 1,
-  "compare": 1,
   "earnings": 1,
+  "said": 1,
   "route": 1
  },
  "defaults": {
@@ -1615,5 +1497,5 @@
   "bgm": "none",
   "motion_beats": true
  },
- "card_gaps": 9
+ "card_gaps": 7
 }

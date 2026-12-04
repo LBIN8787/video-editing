@@ -1,5 +1,5 @@
 """ASIC 2부작 2편 썸네일 — 1편 make_thumbs.py 확정 스타일 그대로(Noto Sans KR Black·외곽선 없음·작은 이름 + 주어 붙은 주장 두 줄·왼쪽 정렬, 한 사람 판).
-원본 화면: AWS 공식 채널 리인벤트 2026 CEO 키노트(2026.12.01) 맷 가먼 — 04_assets/thumb/ 정지 화면(영상에 쓴 구간과 같은 연설).
+원본 화면: AWS 공식 채널 리인벤트 2026 CEO 키노트(2026.12.01) 안 피터 드산티스 발표 구간 — 04_assets/thumb/ 정지 화면(영상에 쓴 구간과 같은 연설).
 실행: python projects/20261204-market-deep-asic-links/02_script/make_thumbs.py
 """
 import json
@@ -125,7 +125,7 @@ G2 = ("gar_97.jpg", (420, 0, 1120, 720))
 
 
 def thumb_a():
-    return person(*G1, "AWS CEO 맷 가먼", "가장 빠른 HBM 도", "속도를 막는다", "막는다", CRIMSON, AW)
+    return person(*G1, "아마존 칩·AI 책임자 피터 드산티스", "가장 빠른 HBM 도", "속도를 막는다", "막는다", CRIMSON, AW)
 
 
 def thumb_b():

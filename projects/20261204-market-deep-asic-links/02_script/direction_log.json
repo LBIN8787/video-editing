@@ -16,8 +16,8 @@
     "motionboard",
     "cutaway3d"
    ],
-   "why": "기-1 = 이름 있는 사람의 결론 발언 — 칩을 직접 만드는 회사의 CEO 가 '가장 빠른 HBM 도 한계'라고 스스로 말한 장면이 흥미(뜻밖)와 신뢰(당사자)를 함께 줌",
-   "intent": "'왜 메모리가 병목인가'라는 영상 전체의 원리를 본인 목소리로 먼저 듣는다",
+   "why": "기-1 = 이름 있는 사람의 결론 발언을 길게 — 칩과 AI 모델을 함께 맡은 아마존 책임자가 '가장 빠른 HBM 도 한계'까지 스스로 설명하는 원본 (12-04 사용자: 인터뷰를 늘려 주장을 명확히)",
+   "intent": "'왜 메모리가 병목인가'라는 영상 전체의 원리를 본인 목소리로 끝까지 듣는다",
    "refs": [
     "manual/09-market-daily.md#5-00"
    ],
@@ -26,49 +26,6 @@
   },
   {
    "scene": 2,
-   "type": "motionboard",
-   "situation": "explain",
-   "pick": "motionboard",
-   "rec": [
-    "map_causal",
-    "analogy"
-   ],
-   "over": [
-    "map_causal"
-   ],
-   "why": "발언 바로 뒤 낯선 말(디코드·메모리 대역폭)을 원인 → 결과 두 칸으로 — 쉬운 말 먼저(13 §5-1)",
-   "intent": "가먼 말의 뜻과 아마존의 답(SRAM 칩)을 잡는다",
-   "refs": [
-    "manual/13-script.md#5-1"
-   ],
-   "differs": "",
-   "new_vocab": ""
-  },
-  {
-   "scene": 3,
-   "type": "zoomshot",
-   "situation": "point",
-   "pick": "zoomshot",
-   "rec": [
-    "cutaway3d",
-    "mechanism",
-    "motionboard"
-   ],
-   "over": [
-    "quote",
-    "checklist",
-    "cutaway3d"
-   ],
-   "why": "기-1 의 근거 — 발언을 회사가 글로 다시 쓴 1차 원문",
-   "intent": "말이 아니라 회사의 공식 문장임을 본다",
-   "refs": [
-    "manual/09-market-daily.md#5-00"
-   ],
-   "differs": "",
-   "new_vocab": ""
-  },
-  {
-   "scene": 4,
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
@@ -90,7 +47,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 5,
+   "scene": 3,
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
@@ -111,17 +68,18 @@
    "new_vocab": ""
   },
   {
-   "scene": 7,
+   "scene": 5,
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
    "rec": [
-    "zoomshot"
+    "map_causal",
+    "analogy"
    ],
    "over": [
     "compare",
     "bars",
-    "zoomshot"
+    "map_causal"
    ],
    "why": "승-1 원리 사슬 1(무엇이 병목인가 — 템플릿 §2-1) — 숫자 없이 그림 먼저(13 §5-1): 메모리 → 좁은 길 → 계산하는 곳, 모델 덩어리가 천천히 지나는 동안 '기다리는 중', 닿을 때만 잠깐 '일하는 중', 시간 막대는 거의 회색 — 숫자(18,000 vs 70)는 끝에 한 번, 가설 표시",
    "intent": "'기다린다'가 비유가 아니라 숫자로 250배임을 본다",
@@ -133,7 +91,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 8,
+   "scene": 6,
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
@@ -156,7 +114,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 9,
+   "scene": 7,
    "type": "zoomshot",
    "situation": "point",
    "pick": "zoomshot",
@@ -179,11 +137,14 @@
    "new_vocab": ""
   },
   {
-   "scene": 10,
+   "scene": 8,
    "type": "bite",
    "situation": "said",
    "pick": "bite",
-   "rec": [],
+   "rec": [
+    "bite",
+    "quote"
+   ],
    "over": [
     "quote",
     "motionboard"
@@ -197,7 +158,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 11,
+   "scene": 9,
    "type": "bars",
    "situation": "ratio",
    "pick": "bars",
@@ -218,7 +179,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 13,
+   "scene": 11,
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
@@ -241,7 +202,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 14,
+   "scene": 12,
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
@@ -262,7 +223,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 16,
+   "scene": 14,
    "type": "bite",
    "situation": "said",
    "pick": "bite",
@@ -280,18 +241,17 @@
    "new_vocab": ""
   },
   {
-   "scene": 17,
+   "scene": 15,
    "type": "cutaway3d",
    "situation": "explain",
    "pick": "cutaway3d",
    "rec": [
-    "versus",
-    "bars",
-    "compare"
+    "map_causal",
+    "analogy"
    ],
    "over": [
     "motionboard",
-    "versus"
+    "map_causal"
    ],
    "why": "전 원리 사슬 3(SRAM 의 장점과 대가는 어디서 오나) — 칩 안 메모리 → 작다 → 나눠 담기 → 칩 사이 연결, '자리와 연결'이라 3D (템플릿 §2 '쓴다' 1)",
    "intent": "SRAM 이 메모리 벽을 없애는 게 아니라 연결로 옮긴다는 것을 눈으로",
@@ -303,30 +263,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 18,
-   "type": "zoomshot",
-   "situation": "point",
-   "pick": "zoomshot",
-   "rec": [
-    "cutaway3d",
-    "mechanism",
-    "motionboard"
-   ],
-   "over": [
-    "quote",
-    "checklist",
-    "cutaway3d"
-   ],
-   "why": "전-2 ③ 원리를 거꾸로 — SRAM 칩도 HBM 칩과 네트워크가 있어야 일한다는 1차 원문",
-   "intent": "'SRAM 으로 글자를 쓰는 칩'이 실제로는 'HBM 칩과 짝'이라는 것",
-   "refs": [
-    "manual/09-market-daily.md#5-00"
-   ],
-   "differs": "#3 은 SRAM 이 병목을 없앤다는 문장, 여기는 SRAM 칩이 HBM 칩과 짝으로 일한다는 문장 — 같은 발표의 다른 곳",
-   "new_vocab": ""
-  },
-  {
-   "scene": 19,
+   "scene": 16,
    "type": "motionboard",
    "situation": "say-vs-do",
    "pick": "motionboard",
@@ -347,7 +284,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 20,
+   "scene": 17,
    "type": "versus",
    "situation": "compare",
    "pick": "versus",
@@ -367,13 +304,12 @@
    "new_vocab": ""
   },
   {
-   "scene": 21,
+   "scene": 18,
    "type": "bite",
    "situation": "said",
    "pick": "bite",
    "rec": [
     "bite",
-    "footage",
     "quote"
    ],
    "over": [
@@ -389,7 +325,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 22,
+   "scene": 19,
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
@@ -401,7 +337,7 @@
    "over": [
     "cutaway3d"
    ],
-   "why": "승-4 다리 — 병목 셋의 순서를 화살표 하나로, 연결의 물리는 구리 벽 편으로 넘김(같은 이야기 되풀이 안 함)",
+   "why": "승-4 다리 — 병목 셋의 순서를 화살표 하나로, 연결의 물리는 이 편에서 다루지 않음(구리 벽 편은 미공개 — 언급 안 함, 12-04 사용자)",
    "intent": "계산 → 메모리 → 연결 사슬 전체를 한 장에",
    "refs": [
     "manual/templates/market-analysis.md#2-1",
@@ -411,7 +347,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 23,
+   "scene": 20,
    "type": "motionboard",
    "situation": "explain",
    "pick": "motionboard",
@@ -431,7 +367,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 24,
+   "scene": 21,
    "type": "checklist",
    "situation": "say-vs-do",
    "pick": "checklist",
@@ -452,7 +388,7 @@
    "new_vocab": ""
   },
   {
-   "scene": 25,
+   "scene": 22,
    "type": "checklist",
    "situation": "say-vs-do",
    "pick": "checklist",

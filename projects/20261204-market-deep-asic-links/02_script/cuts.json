@@ -1,69 +1,114 @@
 {
  "1": [
   {
-   "key": "For every token that's generated, the model has to read the weights plus the conversational memory to generate the next token.",
+   "key": "To understand that, I need to explain a bit about how inference works.",
    "start": 0.5,
-   "end": 39.0,
+   "end": 79.01,
    "score": 1,
    "subs": [
     {
      "t": 0.0,
+     "en": "To understand that, I need to explain a bit about how inference works.",
+     "ko": "그걸 이해하려면, AI 가 답을 내는 과정을 먼저 설명해야 합니다."
+    },
+    {
+     "t": 6.28,
+     "en": "Inference is actually a couple of distinct workloads working in 10.",
+     "ko": "답을 내는 일은 사실, 서로 다른 두 가지 일이 함께 돌아가는 것입니다."
+    },
+    {
+     "t": 10.22,
+     "en": "The first workload is called pre-filled, and this is where the model reads the entire prompt and builds a working representation of the conversation.",
+     "ko": "첫째는 프리필, 모델이 질문 전체를 읽고 대화를 머릿속에 정리하는 단계입니다."
+    },
+    {
+     "t": 21.34,
+     "en": "Pre-fill is compute intensive, so it benefits from Tranium 3's high compute capacity.",
+     "ko": "이 단계는 계산이 많이 들어서, 계산력이 큰 트레이니엄3 에 잘 맞습니다."
+    },
+    {
+     "t": 27.56,
+     "en": "Now, once the pre-fill is done, the working memory gets handed off to a second workload.",
+     "ko": "질문 읽기가 끝나면, 정리한 대화 기억을 두 번째 일로 넘깁니다."
+    },
+    {
+     "t": 32.28,
+     "en": "This is called decode or token generation.",
+     "ko": "이것을 디코드, 곧 글자(토큰)를 만들어 내는 단계라고 부릅니다."
+    },
+    {
+     "t": 35.7,
+     "en": "And decode puts entirely different demands on the AI hardware.",
+     "ko": "글자를 쓰는 이 단계는 칩에 전혀 다른 것을 요구합니다."
+    },
+    {
+     "t": 40.04,
      "en": "For every token that's generated, the model has to read the weights plus the conversational memory to generate the next token.",
-     "ko": "글자(토큰)를 하나 만들 때마다, 모델은 가중치 전체와 대화 기억을 읽어야 다음 글자를 만들 수 있습니다."
+     "ko": "글자를 하나 만들 때마다, 모델은 자기가 외운 숫자 전체와 대화 기억을 다시 읽어야 다음 글자를 만들 수 있습니다."
     },
     {
-     "t": 9.22,
+     "t": 49.04,
      "en": "So decode speeds depend on how fast you can move data around in memory, not how much compute you have.",
-     "ko": "그래서 글자 생성 속도는 계산 능력이 아니라, 메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다."
+     "ko": "그래서 글자 쓰는 속도는 계산 능력이 아니라, 메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다."
     },
     {
-     "t": 16.74,
+     "t": 56.8,
      "en": "You essentially go from being compute bound to memory bandwidth bound.",
-     "ko": "계산에 묶이던 일이, 메모리 대역폭에 묶이는 일로 바뀝니다."
+     "ko": "계산이 아니라, 메모리에서 꺼내 오는 길의 넓이에 묶이게 됩니다."
     },
     {
-     "t": 23.2,
-     "en": "That's why high-end chips like Trainium use HBM or high bandwidth memory.",
-     "ko": "그래서 트레이니엄 같은 고급 칩은 HBM, 고대역폭 메모리를 씁니다."
+     "t": 63.11,
+     "en": "That's why high-end chips like Tranium use HBM or high bandwidth memory.",
+     "ko": "그래서 트레이니엄 같은 고급 칩은 HBM, 길이 아주 넓은 메모리를 씁니다."
     },
     {
-     "t": 30.22,
+     "t": 70.25,
      "en": "HBM is much faster than traditional memory.",
      "ko": "HBM 은 일반 메모리보다 훨씬 빠릅니다."
     },
     {
-     "t": 33.62,
+     "t": 73.53,
      "en": "But even the fastest HBM still limits how quickly you can generate tokens.",
-     "ko": "하지만 가장 빠른 HBM 도 글자를 만드는 속도를 여전히 제한합니다."
+     "ko": "하지만 가장 빠른 HBM 도, 글자를 만드는 속도를 여전히 막습니다."
     }
    ]
   }
  ],
- "10": [
+ "8": [
   {
-   "key": "Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
+   "key": "Last year, we announced Trainium 4, and the chip-level performance that we're seeing is actually higher than we projected last year.",
    "start": 0.5,
-   "end": 13.16,
+   "end": 26.36,
    "score": 1,
    "subs": [
     {
      "t": 0.0,
-     "en": "Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
-     "ko": "트레이니엄3 와 비교해 트레이니엄4 는 FP4 계산이 10배, 메모리 대역폭이 5배, 메모리 용량이 2배가 됩니다."
+     "en": "Last year, we announced Trainium 4, and the chip-level performance that we're seeing is actually higher than we projected last year.",
+     "ko": "작년에 트레이니엄4 를 예고했는데, 지금 칩에서 보이는 성능은 작년 예상보다 오히려 높습니다."
     },
     {
-     "t": 9.4,
+     "t": 7.2,
+     "en": "Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
+     "ko": "트레이니엄3 와 비교해 트레이니엄4 는 계산이 10배, 메모리 길이 5배, 메모리 용량이 2배가 됩니다."
+    },
+    {
+     "t": 16.52,
      "en": "all while being twice as power-efficient as Trainium 3.",
-     "ko": "전력 효율도 트레이니엄3 의 두 배입니다."
+     "ko": "그러면서 전기 효율도 트레이니엄3 의 두 배입니다."
+    },
+    {
+     "t": 20.8,
+     "en": "We expect Trainium 4 Ultra Servers to start landing in production in the second half of 2027.",
+     "ko": "트레이니엄4 서버는 2027년 하반기부터 실제로 깔리기 시작할 것으로 봅니다."
     }
    ]
   }
  ],
- "16": [
+ "14": [
   {
    "key": "That's where SRAM or on-chip memory comes into play.",
    "start": 0.5,
-   "end": 50.89,
+   "end": 83.9,
    "score": 1,
    "subs": [
     {
@@ -72,54 +117,104 @@
      "ko": "그래서 SRAM, 곧 칩 안의 메모리가 등장합니다."
     },
     {
-     "t": 4.44,
+     "t": 4.86,
      "en": "SRAM largely removes the memory access bottleneck, but SRAM costs more and takes up space on your chip.",
-     "ko": "SRAM 은 메모리 병목을 대부분 없애 주지만, 더 비싸고 칩의 자리를 차지합니다."
+     "ko": "SRAM 은 메모리에서 꺼내 오는 병목을 대부분 없애 주지만, 더 비싸고 칩의 자리를 차지합니다."
     },
     {
-     "t": 14.1,
-     "en": "So if you put too much SRAM on your chip, you end up compromising those other workloads like prefill or model training.",
+     "t": 14.42,
+     "en": "So if you put too much SRAM on your chip, you end up compromising those other workloads like pre-fill or model training.",
      "ko": "그래서 칩에 SRAM 을 너무 많이 넣으면, 질문 읽기나 모델 학습 같은 다른 일을 희생하게 됩니다."
     },
     {
-     "t": 35.52,
+     "t": 23.24,
+     "en": "Now, Tranium 3 already has an immense amount of SRAM for an AI accelerator chip, and we used that SRAM to achieve those speeds that I mentioned to you a moment ago.",
+     "ko": "트레이니엄3 에는 이미 AI 칩치고 아주 많은 SRAM 이 들어 있고, 앞서 말한 속도도 그 SRAM 으로 냈습니다."
+    },
+    {
+     "t": 35.94,
      "en": "But we asked ourselves, what if we had more SRAM? A lot more.",
      "ko": "그런데 우리는 물었습니다. SRAM 이 더 있다면? 훨씬 더."
     },
     {
-     "t": 42.75,
-     "en": "And that's why we built Trainium 3 SR, a brand new Trainium instance with specialized SRAM-based AI chips.",
-     "ko": "그래서 만든 게 트레이니엄3SR, SRAM 기반 AI 전용 칩을 쓴 새 트레이니엄입니다."
+     "t": 43.08,
+     "en": "And that's why we built Tranium 3 SR, a brand new Tranium instance with specialized SRAM-based AI chips.",
+     "ko": "그래서 만든 것이 트레이니엄3SR, SRAM 을 중심으로 만든 AI 전용 칩을 쓴 새 트레이니엄입니다."
+    },
+    {
+     "t": 51.58,
+     "en": "And this allows us to further optimize the token generation workload.",
+     "ko": "이것으로 글자 쓰는 일을 더 빠르게 다듬을 수 있습니다."
+    },
+    {
+     "t": 56.0,
+     "en": "Tranium 3 SR is built from specialized Annapurna hardware, including a new SRAM-based chip that works in conjunction with Tranium 3 to offload the decode phase of the inference workload.",
+     "ko": "트레이니엄3SR 은 아마존 칩 팀(안나푸르나)이 만든 장비로, 새 SRAM 칩이 트레이니엄3 와 함께 일하며 글자 쓰는 단계를 넘겨받습니다."
+    },
+    {
+     "t": 69.86,
+     "en": "And this allows us to speed up token generation significantly.",
+     "ko": "그래서 글자를 훨씬 빨리 만들어 냅니다."
+    },
+    {
+     "t": 74.12,
+     "en": "All of it runs on one fully integrated inference stack, two chips, one scale-out network, EFA, and one software development kit.",
+     "ko": "이 모두가 하나로 묶인 구조 위에서 돕니다. 칩 둘, 칩을 잇는 네트워크 하나, 개발 도구 하나."
     }
    ]
   }
  ],
- "21": [
+ "18": [
   {
-   "key": "I mean, the real big one is this is where the connectivity comes in, guys, just to kind of wrap this.",
+   "key": "But when I look going forward, the, the, the, the TAM opportunity is massive and the technological advancement right now is still early.",
    "start": 0.5,
-   "end": 32.0,
+   "end": 75.26,
    "score": 1,
    "subs": [
     {
      "t": 0.0,
-     "en": "I mean, the real big one is this is where the connectivity comes in, guys, just to kind of wrap this.",
+     "en": "But when I look going forward, the, the, the, the TAM opportunity is massive and the technological advancement right now is still early.",
+     "ko": "앞을 보면, 시장 기회는 엄청나게 크고, 기술 발전은 아직 초기입니다."
+    },
+    {
+     "t": 10.82,
+     "en": "I mean, the real big one is this is where the connectivity comes in guys, just to, just to kind of wrap this.",
      "ko": "정말 큰 건, 바로 여기서 연결이 들어옵니다."
     },
     {
-     "t": 5.12,
-     "en": "You still haven't seen mass deployments of GPUs and AI accelerators scaled up.",
-     "ko": "GPU 와 AI 가속기를 크게 묶어 대량으로 까는 건 아직 보지 못했습니다."
+     "t": 15.96,
+     "en": "You still haven't seen mass deployments of, of GPUs and AI accelerators scaled up.",
+     "ko": "GPU 와 AI 칩을 크게 묶어 대량으로 까는 건 아직 보지 못했습니다."
     },
     {
-     "t": 17.96,
-     "en": "I mean, think about the compute and memory power that's going to get unlocked when you can gang up and daisy chain now,",
+     "t": 24.62,
+     "en": "You haven't seen it. It's, it's, you know, this is all in front of us.",
+     "ko": "아직 안 왔습니다. 이건 전부 앞으로의 일입니다."
+    },
+    {
+     "t": 28.88,
+     "en": "I mean, think about the compute and memory power that's going to get unlocked when you can gang up in daisy chain.",
      "ko": "칩들을 줄줄이 엮을 수 있게 되면 풀려날 계산과 메모리의 힘을 생각해 보십시오."
     },
     {
-     "t": 26.34,
-     "en": "you know, multiples of GPUs inside a rack, multiple racks and pods together.",
-     "ko": "랙 안의 여러 GPU, 여러 랙과 묶음까지입니다."
+     "t": 36.58,
+     "en": "Now, you know, multiples of DPUs inside a rack, multiple racks and pods together scale across is one that we didn't really talk about, but that DCI application I talked about, which was just sending data traffic between data centers.",
+     "ko": "랙 안의 여러 칩, 여러 랙과 묶음, 그리고 데이터센터와 데이터센터 사이까지 데이터를 주고받는 연결입니다."
+    },
+    {
+     "t": 50.26,
+     "en": "You're going to be able to fairly soon, coherently connect up clusters in different data centers and have them operate as one.",
+     "ko": "머지않아 서로 다른 데이터센터의 칩 묶음을 이어, 하나처럼 움직이게 할 수 있을 것입니다."
+    },
+    {
+     "t": 60.12,
+     "en": "So this era of connectivity, I'm telling you, is going to unleash a whole new wave of innovation.",
+     "ko": "그래서 이 연결의 시대가, 새로운 혁신의 물결을 풀어놓을 것입니다."
+    },
+    {
+     "t": 67.34,
+     "en": "It's going to enable new use cases. It's going to enable costs to come down, performance to go up. None of this has happened yet.",
+     "ko": "새로운 쓰임이 생기고, 값은 내려가고, 성능은 올라갑니다. 이 중 어느 것도 아직 일어나지 않았습니다."
     }
    ]
   }

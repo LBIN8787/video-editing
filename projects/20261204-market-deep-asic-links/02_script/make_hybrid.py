@@ -26,6 +26,7 @@ OPN = "의견이며 사실이 아닙니다 · "
 
 MG, MG_ROLE = "맷 가먼", "AWS(아마존 클라우드) CEO · 12월 1일 리인벤트 키노트"
 MM, MM_ROLE = "맷 머피", "마벨 CEO"
+DS, DS_ROLE = "피터 드산티스", "아마존 수석부사장 (AI 모델·자체 칩 담당) · 12월 1일 리인벤트 키노트"   # 12-04 바로잡음: 디코드·SRAM 구간은 가먼이 아니라 드산티스
 
 AWS_KEY = {"vid": "Q4zmoZfJdEs", "who": MG, "rights": "company", "max": 60,
            "credit": "Amazon Web Services 공식 채널 (YouTube, re:Invent 2026 CEO 키노트) · 2026.12.02 공개(현지)",
@@ -33,6 +34,11 @@ AWS_KEY = {"vid": "Q4zmoZfJdEs", "who": MG, "rights": "company", "max": 60,
 SOURCES = {
     "gar_dec": dict(AWS_KEY, off=4710.0),
     "gar_trn4": dict(AWS_KEY, off=1845.0),
+    "gar_wide1": dict(AWS_KEY, off=4500.0, who=DS, max=90),   # 75:00~85:00 드산티스 발표 구간 (인터뷰 길게, 12-04 사용자)
+    "gar_wide2": dict(AWS_KEY, off=1700.0),                   # 28:20~33:20 가먼
+    "mm_wide": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 1260.0, "who": MM, "rights": "company", "max": 90,
+                "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)",
+                "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
     "mm_gang": {"vf": "crop=1067:600:107:0,scale=1920:1080", "vid": "KIz7svOhq4s", "off": 1420.0, "who": MM, "rights": "company", "max": 60,
                 "credit": "Marvell Technology 공식 채널 (YouTube, Six Five Summit 출연분) · 2026.09.14 공개(현지)",
                 "title": "Marvell CEO Matt Murphy on the Next Wave of AI Infrastructure", "date": "2026-09-14 (현지)"},
@@ -118,7 +124,14 @@ def zf(key, i, beat, ko, delay=0.4):
 scenes, CUTS = [], {}
 
 
+_OLD = [0]
+
+
 def add(sc, ch, cut=None):
+    _OLD[0] += 1   # 처음 대본의 장면 번호 (REC_OVER·DIFFERS 는 이 번호로) — 12-04 장면 셋을 빼면서
+    if sc.pop("skip", False):
+        return
+    sc["_old"] = _OLD[0]
     sc["chapter"] = ch
     sc["id"] = len(scenes) + 1
     scenes.append(sc)
@@ -138,23 +151,31 @@ ZOOM_OVER = [("quote", "인용 카드가 아니라 원문 화면이 있음 (시�
 T3D = ["manual/templates/market-analysis.md#2", "manual/13-script.md#5-1"]
 
 # ───────────── 기 — 붙잡기 ─────────────
-clip, cut = jclip("g_dec", "gar_dec", [
+clip, cut = jclip("ds_dec", "gar_wide1", [
+    ("To understand that, I need to explain a bit about how inference works.", "그걸 이해하려면, AI 가 답을 내는 과정을 먼저 설명해야 합니다."),
+    ("Inference is actually a couple of distinct workloads working in 10.", "답을 내는 일은 사실, 서로 다른 두 가지 일이 함께 돌아가는 것입니다."),
+    ("The first workload is called pre-filled, and this is where the model reads the entire prompt and builds a working representation of the conversation.",
+     "첫째는 프리필, 모델이 질문 전체를 읽고 대화를 머릿속에 정리하는 단계입니다."),
+    ("Pre-fill is compute intensive, so it benefits from Tranium 3's high compute capacity.", "이 단계는 계산이 많이 들어서, 계산력이 큰 트레이니엄3 에 잘 맞습니다."),
+    ("Now, once the pre-fill is done, the working memory gets handed off to a second workload.", "질문 읽기가 끝나면, 정리한 대화 기억을 두 번째 일로 넘깁니다."),
+    ("This is called decode or token generation.", "이것을 디코드, 곧 글자(토큰)를 만들어 내는 단계라고 부릅니다."),
+    ("And decode puts entirely different demands on the AI hardware.", "글자를 쓰는 이 단계는 칩에 전혀 다른 것을 요구합니다."),
     ("For every token that's generated, the model has to read the weights plus the conversational memory to generate the next token.",
-     "글자(토큰)를 하나 만들 때마다, 모델은 가중치 전체와 대화 기억을 읽어야 다음 글자를 만들 수 있습니다."),
+     "글자를 하나 만들 때마다, 모델은 자기가 외운 숫자 전체와 대화 기억을 다시 읽어야 다음 글자를 만들 수 있습니다."),
     ("So decode speeds depend on how fast you can move data around in memory, not how much compute you have.",
-     "그래서 글자 생성 속도는 계산 능력이 아니라, 메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다."),
-    ("You essentially go from being compute bound to memory bandwidth bound.", "계산에 묶이던 일이, 메모리 대역폭에 묶이는 일로 바뀝니다."),
-    ("That's why high-end chips like Trainium use HBM or high bandwidth memory.", "그래서 트레이니엄 같은 고급 칩은 HBM, 고대역폭 메모리를 씁니다."),
+     "그래서 글자 쓰는 속도는 계산 능력이 아니라, 메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다."),
+    ("You essentially go from being compute bound to memory bandwidth bound.", "계산이 아니라, 메모리에서 꺼내 오는 길의 넓이에 묶이게 됩니다."),
+    ("That's why high-end chips like Tranium use HBM or high bandwidth memory.", "그래서 트레이니엄 같은 고급 칩은 HBM, 길이 아주 넓은 메모리를 씁니다."),
     ("HBM is much faster than traditional memory.", "HBM 은 일반 메모리보다 훨씬 빠릅니다."),
-    ("But even the fastest HBM still limits how quickly you can generate tokens.", "하지만 가장 빠른 HBM 도 글자를 만드는 속도를 여전히 제한합니다.")])
-add({"type": "bite", "insight": True, "who": MG, "role": MG_ROLE,
-     "label": OPN + "AWS 리인벤트 2026 CEO 키노트 (아마존 공식 채널, 2026.12.01 현지) · 입장: AI 의 답 속도는 계산이 아니라 메모리가 정한다",
+    ("But even the fastest HBM still limits how quickly you can generate tokens.", "하지만 가장 빠른 HBM 도, 글자를 만드는 속도를 여전히 막습니다.")])
+add({"type": "bite", "insight": True, "who": DS, "role": DS_ROLE,
+     "label": OPN + "AWS 리인벤트 2026 CEO 키노트 안 드산티스 발표 구간 (아마존 공식 채널, 2026.12.01 현지) · 입장: AI 의 답 속도는 계산이 아니라 메모리가 정한다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "12월 1일 라스베이거스. 아마존 클라우드 AWS 의 맷 가먼 CEO 가 키노트 무대에서, AI 가 답을 쓰는 순간 칩 안에서 무슨 일이 벌어지는지를 직접 풀어 설명했습니다."}],
-     "decide": D("said", "bite", "기-1 = 이름 있는 사람의 결론 발언 — 칩을 직접 만드는 회사의 CEO 가 '가장 빠른 HBM 도 한계'라고 스스로 말한 장면이 흥미(뜻밖)와 신뢰(당사자)를 함께 줌",
-                 "'왜 메모리가 병목인가'라는 영상 전체의 원리를 본인 목소리로 먼저 듣는다", ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 0, cut)
+     "beats": [{"say": "12월 1일 라스베이거스, 아마존 클라우드의 연례 행사. 아마존에서 AI 모델과 자체 칩을 함께 맡은 피터 드산티스 수석부사장이, AI 가 답을 쓰는 순간 칩 안에서 무슨 일이 벌어지는지 직접 설명했습니다."}],
+     "decide": D("said", "bite", "기-1 = 이름 있는 사람의 결론 발언을 길게 — 칩과 AI 모델을 함께 맡은 아마존 책임자가 '가장 빠른 HBM 도 한계'까지 스스로 설명하는 원본 (12-04 사용자: 인터뷰를 늘려 주장을 명확히)",
+                 "'왜 메모리가 병목인가'라는 영상 전체의 원리를 본인 목소리로 끝까지 듣는다", ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 0, cut)
 
-add({"type": "motionboard", "title": "가먼의 말을 한 줄로",
+add({"skip": True, "type": "motionboard", "title": "가먼의 말을 한 줄로",
      "label": "해설 · 가먼 키노트(2026.12.01) · 아마존 발표 'Trainium3SR'(2026.12.01) — 디코드(글자 생성)는 글자마다 모델 가중치를 메모리에서 모두 읽음",
      "els": {
          "a": {"kind": "card", "x": 500, "y": 300, "icon": "type", "label": "글자 하나를 쓸 때마다", "value": "모델 전체를 메모리에서 읽는다", "w": 620},
@@ -168,7 +189,7 @@ add({"type": "motionboard", "title": "가먼의 말을 한 줄로",
      "decide": D("explain", "motionboard", "발언 바로 뒤 낯선 말(디코드·메모리 대역폭)을 원인 → 결과 두 칸으로 — 쉬운 말 먼저(13 §5-1)", "가먼 말의 뜻과 아마존의 답(SRAM 칩)을 잡는다",
                  ["manual/13-script.md#5-1"])}, 0)
 
-add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_decode", "start": 0},
+add({"skip": True, "type": "zoomshot", "insight": True, "clip": {"src": "src_aws_decode", "start": 0},
      "label": "원문: 아마존 발표 'Trainium3SR' (2026.12.01) — 디코드는 글자마다 모델 가중치를 모두 읽음, 가장 빠른 HBM 도 글자 생성을 제한, 칩 안 메모리(SRAM)가 그 병목을 대부분 없앰",
      "focus": [zf("src_aws_decode", 0, 0, "가장 빠른 HBM 도 글자 생성을 제한한다 — 칩 안 메모리(SRAM)가 그 병목을 대부분 없앤다", 2.5)],
      "beats": [{"say": "아마존 발표문에도 그대로 적혀 있습니다. 가장 빠른 HBM 도 글자 생성을 제한하고, 칩 안 메모리인 SRAM 이 그 병목을 대부분 없앤다."}],
@@ -200,13 +221,13 @@ add({"type": "motionboard", "title": "이 영상의 질문",
                  ["manual/09-market-daily.md#5-00"], [("kinetic", "큰 글자 연출은 쓰지 않음 (11-27 사용자)")])}, 0)
 
 # ───────────── 승 1 — 왜 칩은 메모리를 기다리나 ─────────────
-add({"type": "chapter", "num": "1", "title": "왜 칩은 메모리를 기다리나", "icon": "hourglass", "look": "photo", "bg": "photo", "bg_src": "g_dec",
+add({"type": "chapter", "num": "1", "title": "왜 칩은 메모리를 기다리나", "icon": "hourglass", "look": "photo", "bg": "photo", "bg_src": "ds_dec",
      "beats": [{"say": "먼저, 왜 그렇게 되는지부터 보겠습니다."}]}, 1)
 
 add({"type": "cutaway3d", "set": "hbm-wall", "insight": True, "title": "AI 가 글자 하나를 쓸 때 칩 안에서 생기는 일",
      "label": "가설·단순 계산(이 채널) — 트레이니엄3: FP8 2.52 PFLOPS·HBM 4.9TB/s (AWS 2025.12) · 모델은 설명용 가정: 매개변수 700억 개·8비트 ≈ 70GB, 한 사람·대화 기억 제외 · 실제는 모델·배치·압축·칩 수에 따라 다름",
      "beats": [
-         {"shot": "road", "say": "그림으로 보겠습니다. 왼쪽은 AI 모델이 들어 있는 메모리, HBM 이고, 오른쪽은 계산을 하는 곳입니다. AI 는 글자 하나를 쓸 때마다, 메모리에 있는 모델 전체를 이 길로 계산하는 곳까지 실어 와야 합니다. 여기서 글자는 AI 가 쓰는 말 조각, 토큰을 뜻합니다."},
+         {"shot": "road", "say": "드산티스의 말을 그림으로 보겠습니다. 왼쪽은 AI 모델이 들어 있는 메모리, HBM 이고, 오른쪽은 계산을 하는 곳입니다. AI 는 글자 하나를 쓸 때마다, 모델 전체를 이 길로 계산하는 곳까지 실어 와야 합니다. 그가 말한 메모리 대역폭은 이 길의 넓이입니다."},
          {"shot": "fast", "say": "계산하는 곳은 아주 빠릅니다. 실어 온 것만 있으면 순식간에 끝냅니다."},
          {"shot": "starve", "say": "문제는 길이 좁다는 것입니다. 모델을 한 번 실어 오는 동안, 계산하는 곳은 할 일이 없어 기다립니다. 실어 오면 잠깐 일하고, 다시 기다립니다. 그래서 답을 쓰는 속도는 계산이 아니라 이 길이 정합니다."},
          {"shot": "count", "say": "숫자로는 한 번만 보겠습니다. 아마존의 지금 칩 하나로 설명용 모델을 돌린다고 단순하게 계산하면, 계산만 보면 1초에 1만 8천 글자를 쓸 수 있지만, 길 때문에 실제로는 1초에 약 70 글자입니다. 계산하는 곳은 대부분의 시간을 기다립니다."}],
@@ -217,7 +238,7 @@ add({"type": "cutaway3d", "set": "hbm-wall", "insight": True,
      "label": "개념 재현 · 구조와 비례 단순화 — 특정 제품의 실제 배치가 아님 · 디코드에서 계산이 메모리를 기다리는 원리: 아마존 발표(2026.12.01)·Gholami 외(2024)",
      "beats": [
          {"say": "칩 전체로 보면, 이렇게 계산이 메모리를 기다리는 현상을 메모리 벽이라고 부릅니다.", "shot": "wait"},
-         {"say": "물론 실제로는 여러 사람의 질문을 묶어서, 한 번 읽어 온 모델을 여럿이 함께 씁니다. 그러면 기다림은 줄지만, 이번엔 사람마다의 대화 기억이 메모리를 채웁니다. 가먼이 말한 대화 기억이 이것입니다. 길이 좁은 문제가, 창고가 좁은 문제로 이어집니다.", "shot": "batch"}],
+         {"say": "물론 실제로는 여러 사람의 질문을 묶어서, 한 번 읽어 온 모델을 여럿이 함께 씁니다. 그러면 기다림은 줄지만, 이번엔 사람마다의 대화 기억이 메모리를 채웁니다. 드산티스가 말한 대화 기억이 이것입니다. 길이 좁은 문제가, 창고가 좁은 문제로 이어집니다.", "shot": "batch"}],
      "decide": D("explain", "cutaway3d", "승-1 풀이 — '계산이 메모리를 기다린다'를 칩 안의 자리로: HBM → 칩 길에 데이터가 올 때만 계산 블록이 번쩍 (템플릿 §2 '쓴다' 1 — 어디에 있고 어떻게 이어지나)",
                  "메모리 벽을 글자가 아니라 눈으로", T3D, [("motionboard", "카드로는 '기다림'이 시간으로 안 보임")])}, 1)
 
@@ -233,14 +254,17 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_arxiv", "start": 
      "decide": D("point", "zoomshot", "승-1 확인 — 한 칩의 계산을 20년 추세로 넓히는 1차 원문(논문 초록), 연결까지 셋의 순서를 한 번에", "병목의 순서(계산 > 메모리 > 연결)가 우연이 아니라 20년 추세임을",
                  ["manual/09-market-daily.md#5-00"], ZOOM_OVER)}, 1)
 
-clip, cut = jclip("g_trn4", "gar_trn4", [
+clip, cut = jclip("g_trn4b", "gar_wide2", [
+    ("Last year, we announced Trainium 4, and the chip-level performance that we're seeing is actually higher than we projected last year.",
+     "작년에 트레이니엄4 를 예고했는데, 지금 칩에서 보이는 성능은 작년 예상보다 오히려 높습니다."),
     ("Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute, 5 times more memory bandwidth, and twice as much memory capacity,",
-     "트레이니엄3 와 비교해 트레이니엄4 는 FP4 계산이 10배, 메모리 대역폭이 5배, 메모리 용량이 2배가 됩니다."),
-    ("all while being twice as power-efficient as Trainium 3.", "전력 효율도 트레이니엄3 의 두 배입니다.")])
+     "트레이니엄3 와 비교해 트레이니엄4 는 계산이 10배, 메모리 길이 5배, 메모리 용량이 2배가 됩니다."),
+    ("all while being twice as power-efficient as Trainium 3.", "그러면서 전기 효율도 트레이니엄3 의 두 배입니다."),
+    ("We expect Trainium 4 Ultra Servers to start landing in production in the second half of 2027.", "트레이니엄4 서버는 2027년 하반기부터 실제로 깔리기 시작할 것으로 봅니다.")])
 add({"type": "bite", "insight": True, "who": MG, "role": MG_ROLE,
      "label": OPN + "AWS 리인벤트 2026 CEO 키노트 (아마존 공식 채널, 2026.12.01 현지) · 회사 목표 — 트레이니엄4 는 2027 하반기",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "다음 칩의 목표에서도 같은 순서가 보입니다. 가먼은 같은 키노트에서 다음 칩을 이렇게 소개했습니다."}],
+     "beats": [{"say": "다음 칩의 목표에서도 같은 순서가 보입니다. 같은 키노트에서 AWS 의 맷 가먼 CEO 는 다음 칩을 이렇게 소개했습니다."}],
      "decide": D("said", "bite", "승-1 의 현재형 근거 — 같은 CEO 가 다음 칩의 계산·메모리 길·용량 배수를 한 문장에", "20년 추세가 2027년 칩에서도 이어진다는 것을 당사자 목소리로",
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 1, cut)
 
@@ -252,22 +276,23 @@ add({"type": "bars", "title": "트레이니엄4 목표 — 트레이니엄3 대�
                {"label": "메모리 용량", "value": 2, "text": "2배", "t": "용량은"}],
      "beats": [
          {"say": "계산은 10배, 메모리 길은 5배, 메모리 용량은 2배."},
-         {"say": "계산 목표가 메모리 길 목표의 두 배입니다. 다만 계산을 더 거친 숫자 형식으로 센 값이라, 벽이 더 벌어진다고 단정할 수는 없습니다. 분명한 것은 계산을 늘리려면 메모리 길과 창고도 함께 크게 늘려야 한다는 점입니다. 그래서 칩 회사들은 메모리를 칩에 최대한 가까이 붙입니다. HBM 입니다."}],
+         {"say": "계산 목표가 메모리 길 목표의 두 배입니다. 다만 계산은 더 가벼운 방식으로 센 숫자라, 그대로 견줄 수는 없습니다. 분명한 것은 계산을 늘리려면 메모리도 함께 크게 늘려야 한다는 점입니다. 그래서 칩 회사들은 메모리를 칩에 최대한 가까이 붙입니다. HBM 입니다."}],
      "decide": D("ratio", "bars", "승-1 확인 — 같은 단위(배수) 셋을 막대로, 목표·잣대 차이는 라벨과 말로", "다음 칩에서도 계산 > 메모리 길 > 용량 순서",
                  ["manual/09-market-daily.md#5-00"], [("compare", "한 칩의 같은 단위(배수) 셋이라 표보다 막대")])}, 1)
 
 # ───────────── 승 2 — HBM: 왜 칩 옆에 쌓나, 어디까지 되나 ─────────────
-add({"type": "chapter", "num": "2", "title": "HBM — 왜 칩 바로 옆에 쌓나", "icon": "layers", "look": "photo", "bg": "photo", "bg_src": "g_trn4",
+add({"type": "chapter", "num": "2", "title": "HBM — 왜 칩 바로 옆에 쌓나", "icon": "layers", "look": "photo", "bg": "photo", "bg_src": "g_trn4b",
      "beats": [{"say": "그럼 HBM 은 어떻게 생겼고, 왜 칩 바로 옆에 붙는지 보겠습니다."}]}, 2)
 
 add({"type": "cutaway3d", "set": "hbm-wall", "insight": True,
      "label": "개념 재현 · 구조와 비례 단순화 — HBM3E 1,024비트·HBM4 2,048비트(JEDEC HBM4 표준, 2025.04) · 맞춤 HBM: 마벨 실적 자료 'Custom HBM'(2026.12.01), 삼성 메타용 맞춤 HBM4E 보도(트렌드포스 2026.11.17)",
-     "titles": {"lanes": [None, "선 1,024 → 2,048 가닥 (HBM3E → HBM4)"], "stack": [None, "D램 12층을 쌓고 수직으로 뚫다"]},
+     "titles": {"lanes": [None, "칩 바로 옆, 1천~2천 가닥의 선"], "stack": [None, "D램 12층을 쌓고 수직으로 뚫다"]},
+     "labels": {"TSV — 층을 뚫은 수직 통로": "층을 뚫은 수직 통로", "바닥 칩(베이스 다이)": "바닥 칩", "인터포저 위 선 — 스택 하나에 1,024~2,048 가닥": "칩과 메모리를 잇는 선 — 1천~2천 가닥", "앞뒤 둘레 — 칩 밖 연결(SerDes) 자리": "앞뒤 둘레 — 칩 밖으로 내보내는 회로 자리"},
      "beats": [
-         {"say": "HBM 은 D램 칩을 아파트처럼 층층이 쌓은 메모리입니다. 지금 주력은 12층. 층마다 구멍을 뚫어 위아래를 수직 통로로 잇는데, 이 통로를 TSV 라고 부릅니다. 맨 아래에는 신호를 정리하는 바닥 칩, 베이스 다이가 있습니다.", "shot": "stack"},
-         {"say": "이렇게 쌓는 건 길을 넓히기 위해서입니다. HBM 한 묶음과 칩 사이에는 데이터 선이 1,024 가닥, 새 HBM4 는 2,048 가닥 깔립니다. 이만큼 촘촘한 선은 일반 회로 기판에는 못 깝니다. 칩과 메모리를 인터포저라는 얇은 실리콘 판 위에 몇 밀리미터 거리로 나란히 올려야 깔 수 있습니다. HBM 이 칩 바로 옆에 붙는 이유입니다.", "shot": "lanes"},
-         {"say": "그런데 여기서 한계가 생깁니다. 위에서 보면 HBM 은 칩의 가장자리에 붙습니다. 그리고 칩 밖으로 결과를 내보내는 연결 회로도 같은 가장자리를 씁니다. 칩 둘레는 정해져 있으니, 메모리를 더 붙이려면 연결과 자리를 나눠 써야 합니다. 층을 더 쌓으면 열이 빠지기 어렵고 만들기도 어려워집니다.", "shot": "shore"},
-         {"say": "그래서 메모리 쪽은 다른 길도 엽니다. 맨 아래 바닥 칩을 고객의 칩에 맞춰 설계하는 맞춤 HBM 입니다. HBM4E 부터 본격화되는데, 바닥 칩에는 고객이 원하는 회로를 담고, 위의 D램 층은 메모리 회사가 쌓습니다. 1편에서 본 마벨 자료의 '맞춤 HBM'이 바로 이 자리입니다.", "shot": "base"}],
+         {"say": "HBM 은 D램 칩을 아파트처럼 층층이 쌓은 메모리입니다. 지금 주력은 12층. 층마다 구멍을 뚫어 위아래를 수직 통로로 잇고, 맨 아래에는 신호를 정리하는 바닥 칩이 있습니다.", "shot": "stack"},
+         {"say": "이렇게 쌓는 건 길을 넓히기 위해서입니다. HBM 한 묶음과 칩 사이에는 데이터 선이 1천 가닥, 새 HBM4 는 2천 가닥 넘게 깔립니다. 이렇게 촘촘한 선은 보통 기판에는 못 깔아서, 칩과 메모리를 얇은 실리콘 판 위에 바로 붙여 올립니다. HBM 이 칩 바로 옆에 붙는 이유입니다.", "shot": "lanes"},
+         {"say": "그런데 한계가 있습니다. 위에서 보면 HBM 은 칩의 가장자리에 붙는데, 칩 밖으로 결과를 내보내는 회로도 같은 가장자리를 씁니다. 둘레는 정해져 있으니 메모리를 끝없이 붙일 수는 없습니다. 층을 더 쌓으면 열이 빠지기 어렵습니다.", "shot": "shore"},
+         {"say": "그래서 메모리 회사는 다른 길도 엽니다. 맨 아래 바닥 칩을 고객의 칩에 맞춰 만드는 맞춤 HBM 입니다. 바닥 칩에는 고객이 원하는 회로를 담고, 위의 D램 층은 메모리 회사가 쌓습니다.", "shot": "base"}],
      "decide": D("explain", "cutaway3d", "승-2 원리 사슬 2(HBM 의 장점과 한계는 어디서 오나) — 처음 듣는 말 넷(TSV·바닥 다이·인터포저·맞춤 HBM)이 한 장에 몰리고, 칩 둘레라는 '자리'가 한계의 이유라 3D (템플릿 §2 '쓴다' 1·2·3: 고객 몫 바닥 다이 = 금색)",
                  "HBM 이 왜 칩 옆인지(선이 많아서), 왜 무한히 못 늘리나(둘레·높이), 맞춤이 어디서 생기나(바닥 다이)를 눈으로", T3D,
                  [("zoomshot", "표준 문서는 숫자만 — 자리(둘레)가 안 보임"), ("motionboard", "카드로는 층·선·둘레의 관계가 안 보임")])}, 2)
@@ -288,36 +313,44 @@ add({"type": "motionboard", "title": "HBM 은 누가 만드나 — 그리고 ASI
                  ["manual/09-market-daily.md#5-00"], [("checklist", "목록이면 '고객 ↔ 메모리 회사' 짝이 안 보임")])}, 2)
 
 # ───────────── 전 — 뒤집기 ─────────────
-add({"type": "chapter", "num": "3", "title": "그런데 — 칩 안의 메모리", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "g_dec",
+add({"type": "chapter", "num": "3", "title": "그런데 — 칩 안의 메모리", "icon": "split", "look": "photo", "bg": "photo", "bg_src": "ds_dec",
      "beats": [{"say": "지금까지는 메모리를 칩 옆으로 당기는 이야기였습니다. 계산은 빨라지고, 메모리 길은 못 따라오고, 그래서 HBM 을 옆에 쌓지만 둘레와 높이에는 한계가 있습니다. 그런데 아마존은 한 걸음 더 갑니다. 글자 쓰기를 칩 안의 메모리로."}]}, 3)
 
-clip, cut = jclip("g_sram", "gar_dec", [
+clip, cut = jclip("ds_sram", "gar_wide1", [
     ("That's where SRAM or on-chip memory comes into play.", "그래서 SRAM, 곧 칩 안의 메모리가 등장합니다."),
     ("SRAM largely removes the memory access bottleneck, but SRAM costs more and takes up space on your chip.",
-     "SRAM 은 메모리 병목을 대부분 없애 주지만, 더 비싸고 칩의 자리를 차지합니다."),
-    ("So if you put too much SRAM on your chip, you end up compromising those other workloads like prefill or model training.",
+     "SRAM 은 메모리에서 꺼내 오는 병목을 대부분 없애 주지만, 더 비싸고 칩의 자리를 차지합니다."),
+    ("So if you put too much SRAM on your chip, you end up compromising those other workloads like pre-fill or model training.",
      "그래서 칩에 SRAM 을 너무 많이 넣으면, 질문 읽기나 모델 학습 같은 다른 일을 희생하게 됩니다."),
+    ("Now, Tranium 3 already has an immense amount of SRAM for an AI accelerator chip, and we used that SRAM to achieve those speeds that I mentioned to you a moment ago.",
+     "트레이니엄3 에는 이미 AI 칩치고 아주 많은 SRAM 이 들어 있고, 앞서 말한 속도도 그 SRAM 으로 냈습니다."),
     ("But we asked ourselves, what if we had more SRAM? A lot more.", "그런데 우리는 물었습니다. SRAM 이 더 있다면? 훨씬 더."),
-    ("And that's why we built Trainium 3 SR, a brand new Trainium instance with specialized SRAM-based AI chips.",
-     "그래서 만든 게 트레이니엄3SR, SRAM 기반 AI 전용 칩을 쓴 새 트레이니엄입니다.")])
-add({"type": "bite", "insight": True, "who": MG, "role": MG_ROLE,
-     "label": OPN + "AWS 리인벤트 2026 CEO 키노트 (아마존 공식 채널, 2026.12.01 현지) · 입장: SRAM 은 병목을 없애지만 비싸고 자리를 차지한다",
+    ("And that's why we built Tranium 3 SR, a brand new Tranium instance with specialized SRAM-based AI chips.",
+     "그래서 만든 것이 트레이니엄3SR, SRAM 을 중심으로 만든 AI 전용 칩을 쓴 새 트레이니엄입니다."),
+    ("And this allows us to further optimize the token generation workload.", "이것으로 글자 쓰는 일을 더 빠르게 다듬을 수 있습니다."),
+    ("Tranium 3 SR is built from specialized Annapurna hardware, including a new SRAM-based chip that works in conjunction with Tranium 3 to offload the decode phase of the inference workload.",
+     "트레이니엄3SR 은 아마존 칩 팀(안나푸르나)이 만든 장비로, 새 SRAM 칩이 트레이니엄3 와 함께 일하며 글자 쓰는 단계를 넘겨받습니다."),
+    ("And this allows us to speed up token generation significantly.", "그래서 글자를 훨씬 빨리 만들어 냅니다."),
+    ("All of it runs on one fully integrated inference stack, two chips, one scale-out network, EFA, and one software development kit.",
+     "이 모두가 하나로 묶인 구조 위에서 돕니다. 칩 둘, 칩을 잇는 네트워크 하나, 개발 도구 하나.")])
+add({"type": "bite", "insight": True, "who": DS, "role": DS_ROLE,
+     "label": OPN + "AWS 리인벤트 2026 CEO 키노트 안 드산티스 발표 구간 (아마존 공식 채널, 2026.12.01 현지) · 입장: SRAM 은 병목을 없애지만 비싸고 자리를 차지한다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "가먼은 HBM 의 한계를 말한 바로 다음, 이렇게 이어 갔습니다."}],
+     "beats": [{"say": "드산티스는 HBM 의 한계를 말한 바로 다음, 아마존의 답을 이렇게 내놓았습니다."}],
      "decide": D("said", "bite", "전-1 — 결론 발언의 바로 뒷부분: SRAM 의 장점과 대가를 같은 사람이 한 호흡에", "SRAM 이 공짜 해법이 아니라는 것을 당사자 목소리로",
                  ["manual/09-market-daily.md#5-00"], BITE_OVER)}, 3, cut)
 
 add({"type": "cutaway3d", "set": "hbm-wall", "insight": True,
      "label": "개념 재현 · 구조와 비례 단순화 — SRAM 칩 수·배치는 그림일 뿐(아마존은 숫자를 밝히지 않음) · 트레이니엄3 가 프리필, SRAM 칩이 디코드: 아마존 발표(2026.12.01)",
      "beats": [
-         {"say": "SRAM 은 계산 회로 바로 곁, 칩 안에 있는 메모리입니다. 칩 밖으로 나갈 필요가 없으니 훨씬 빠릅니다. 대신 칩 면적을 계산 회로와 나눠 써야 합니다. 게다가 SRAM 은 한 칸을 만드는 데 부품이 여섯 개 들고, D램은 둘이면 됩니다. 그래서 같은 자리에 담는 양이 훨씬 적습니다. 가먼이 말한 '비싸고 자리를 차지한다'가 이것입니다.", "shot": "sram"},
+         {"say": "SRAM 은 계산 회로 바로 곁, 칩 안에 있는 메모리입니다. 칩 밖으로 나갈 필요가 없으니 훨씬 빠릅니다. 대신 칩 면적을 계산 회로와 나눠 써야 합니다. 게다가 SRAM 은 한 칸을 만드는 데 부품이 여섯 개 들고, D램은 둘이면 됩니다. 그래서 같은 자리에 담는 양이 훨씬 적습니다. 드산티스가 말한 '비싸고 자리를 차지한다'가 이것입니다.", "shot": "sram"},
          {"say": "원리대로라면 큰 모델은 SRAM 칩 하나에 다 담기 어렵고, 여러 칩에 조각내 나눠 담게 됩니다. 아마존은 칩 구성을 밝히지 않았습니다. 나눠 담으면 글자 하나를 쓸 때마다 조각들이 서로 결과를 주고받아야 합니다. 메모리를 기다리던 문제가, 칩과 칩 사이의 길을 기다리는 문제로 옮겨 갑니다.", "shot": "split"},
-         {"say": "아마존도 이 칩을 혼자 두지 않았습니다. 질문 읽기처럼 계산이 많은 일은 HBM 을 단 트레이니엄3 가, 빠른 글자 쓰기는 SRAM 칩이 맡고, 둘을 빠른 네트워크로 묶었습니다."}],
+         {"say": "그래서 아마존도 드산티스의 말대로 이 칩을 혼자 두지 않았습니다. 질문 읽기는 HBM 을 단 트레이니엄3 가, 글자 쓰기는 SRAM 칩이 맡고, 둘을 네트워크 하나로 묶었습니다. SRAM 칩은 HBM 칩을 대신하는 게 아니라, 짝으로 일합니다."}],
      "decide": D("explain", "cutaway3d", "전 원리 사슬 3(SRAM 의 장점과 대가는 어디서 오나) — 칩 안 메모리 → 작다 → 나눠 담기 → 칩 사이 연결, '자리와 연결'이라 3D (템플릿 §2 '쓴다' 1)",
                  "SRAM 이 메모리 벽을 없애는 게 아니라 연결로 옮긴다는 것을 눈으로", T3D,
                  [("motionboard", "카드로는 '조각이 여러 칩에 퍼지고 그 사이가 바빠짐'이 안 보임")])}, 3)
 
-add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_pair", "start": 0},
+add({"skip": True, "type": "zoomshot", "insight": True, "clip": {"src": "src_aws_pair", "start": 0},
      "label": "원문: 아마존 발표 'Trainium3SR' (2026.12.01) — SRAM 칩은 트레이니엄3 와 함께 일함, 트레이니엄3 가 프리필, 새 칩이 디코드, 칩 둘·고속 네트워크 하나·개발 도구 하나",
      "focus": [zf("src_aws_pair", 0, 0, "트레이니엄3 가 질문 읽기(프리필)를 맡고, 새 칩이 글자 쓰기(디코드)를 넘겨받는다", 2.0),
                zf("src_aws_pair", 1, 1, "칩 두 개, 고속 네트워크 하나, 개발 도구 하나로 묶은 통합 구조")],
@@ -328,7 +361,7 @@ add({"type": "zoomshot", "insight": True, "clip": {"src": "src_aws_pair", "start
                  ["manual/09-market-daily.md#5-00"], ZOOM_OVER)}, 3)
 
 add({"type": "motionboard", "title": "아마존의 말과 행동",
-     "label": "해석 · 가먼 키노트·아마존 발표(2026.12.01) — 트레이니엄3SR·트레이니엄4 목표 · 한국경제(2026.12.03) 보도 — 다음 세대 AI 칩(이름은 본문에 없음)",
+     "label": "해석 · 리인벤트 키노트(드산티스·드산티스)·아마존 발표(2026.12.01) — 트레이니엄3SR·트레이니엄4 목표 · 한국경제(2026.12.03) 보도 — 다음 세대 AI 칩(이름은 본문에 없음)",
      "els": {
          "s": {"kind": "card", "x": 480, "y": 300, "icon": "message-circle", "label": "말 (12.01)", "value": "HBM 도 한계 → SRAM 으로 글자 쓰는 칩", "w": 660},
          "d": {"kind": "card", "x": 1440, "y": 300, "icon": "file-text", "label": "행동 (12.01~03)", "value": "메모리 길 5배·용량 2배 + HBM4·4E (보도)", "w": 700},
@@ -353,16 +386,25 @@ add({"type": "versus", "insight": True, "title": "갈리는 고리 — SRAM 칩�
      "decide": D("compare", "versus", "전-3·두 시각 — 같은 질문(SRAM 이 HBM 을 대신하나)에 결론이 반대인 매체 vs 메모리 회사를 같은 무게로, 이해관계·시점을 말로", "'어디서 갈리나'(빠른 답의 몫)를 가져간다",
                  ["manual/09-market-daily.md#5-00"])}, 3)
 
-clip, cut = jclip("m_gang", "mm_gang", [
-    ("I mean, the real big one is this is where the connectivity comes in, guys, just to kind of wrap this.", "정말 큰 건, 바로 여기서 연결이 들어옵니다."),
-    ("You still haven't seen mass deployments of GPUs and AI accelerators scaled up.", "GPU 와 AI 가속기를 크게 묶어 대량으로 까는 건 아직 보지 못했습니다."),
-    ("I mean, think about the compute and memory power that's going to get unlocked when you can gang up and daisy chain now,",
+clip, cut = jclip("m_gang2", "mm_wide", [
+    ("But when I look going forward, the, the, the, the TAM opportunity is massive and the technological advancement right now is still early.",
+     "앞을 보면, 시장 기회는 엄청나게 크고, 기술 발전은 아직 초기입니다."),
+    ("I mean, the real big one is this is where the connectivity comes in guys, just to, just to kind of wrap this.", "정말 큰 건, 바로 여기서 연결이 들어옵니다."),
+    ("You still haven't seen mass deployments of, of GPUs and AI accelerators scaled up.", "GPU 와 AI 칩을 크게 묶어 대량으로 까는 건 아직 보지 못했습니다."),
+    ("You haven't seen it. It's, it's, you know, this is all in front of us.", "아직 안 왔습니다. 이건 전부 앞으로의 일입니다."),
+    ("I mean, think about the compute and memory power that's going to get unlocked when you can gang up in daisy chain.",
      "칩들을 줄줄이 엮을 수 있게 되면 풀려날 계산과 메모리의 힘을 생각해 보십시오."),
-    ("you know, multiples of GPUs inside a rack, multiple racks and pods together.", "랙 안의 여러 GPU, 여러 랙과 묶음까지입니다.")])
+    ("Now, you know, multiples of DPUs inside a rack, multiple racks and pods together scale across is one that we didn't really talk about, but that DCI application I talked about, which was just sending data traffic between data centers.",
+     "랙 안의 여러 칩, 여러 랙과 묶음, 그리고 데이터센터와 데이터센터 사이까지 데이터를 주고받는 연결입니다."),
+    ("You're going to be able to fairly soon, coherently connect up clusters in different data centers and have them operate as one.",
+     "머지않아 서로 다른 데이터센터의 칩 묶음을 이어, 하나처럼 움직이게 할 수 있을 것입니다."),
+    ("So this era of connectivity, I'm telling you, is going to unleash a whole new wave of innovation.", "그래서 이 연결의 시대가, 새로운 혁신의 물결을 풀어놓을 것입니다."),
+    ("It's going to enable new use cases. It's going to enable costs to come down, performance to go up. None of this has happened yet.",
+     "새로운 쓰임이 생기고, 값은 내려가고, 성능은 올라갑니다. 이 중 어느 것도 아직 일어나지 않았습니다.")])
 add({"type": "bite", "insight": True, "who": MM, "role": MM_ROLE,
      "label": OPN + "식스 파이브 서밋 인터뷰 (마벨 공식 채널, 2026.09.14 공개) · 입장: 칩을 엮는 연결이 풀려야 계산·메모리가 풀린다",
      "clip": clip, "show_en": True,
-     "beats": [{"say": "그리고 어느 쪽이든 더 바빠지는 곳이 하나 있습니다. 1편 끝에서 '다음은 연결'이라고 했던 마벨의 맷 머피는 이렇게 말합니다."}],
+     "beats": [{"say": "그리고 어느 쪽이든 더 바빠지는 곳이 하나 있습니다. 칩과 칩을 잇는 회사, 마벨의 맷 머피 CEO 는 지난 9월 인터뷰에서 이렇게 말했습니다."}],
      "decide": D("said", "bite", "승-4 끝 고리(연결) — 메모리 벽의 다음 장을 연결 회사 CEO 본인이, 1편 끝 발언(m_next)과 다른 구간", "병목이 메모리에서 연결로 옮겨 간다는 것을 당사자 목소리로",
                  ["manual/09-market-daily.md#3-0-5"], BITE_OVER)}, 4, cut)
 
@@ -384,7 +426,7 @@ add({"type": "motionboard", "title": "병목이 옮겨 가는 순서",
 
 # ───────────── 결 — 닫기 ─────────────
 add({"type": "motionboard", "title": "처음 질문으로 — 답은 조건으로",
-     "label": "해석 · 원리: 아마존 발표·가먼 키노트(2026.12.01), Gholami 외(2024) · 두 시각: 한국경제(12.03)·SK하이닉스(04.23 보도)",
+     "label": "해석 · 원리: 아마존 발표·리인벤트 키노트(드산티스, 2026.12.01), Gholami 외(2024) · 두 시각: 한국경제(12.03)·SK하이닉스(04.23 보도)",
      "els": {
          "q": {"kind": "text", "x": 960, "y": 210, "text": "AI 칩이 빨라질수록, 왜 메모리가 먼저 모자랄까?", "size": 56},
          "h": {"kind": "card", "x": 560, "y": 480, "icon": "database", "label": "대화가 길어지고 모델이 커지면", "value": "큰 창고 HBM 의 자리가 커진다", "w": 620},
@@ -436,12 +478,12 @@ REC_OVER = {
     2: ("map_causal", "원인 → 결과 두 칸이면 충분 — 인과 지도는 고리가 셋 이상일 때"),
     3: ("cutaway3d", "여기는 근거(회사 원문)를 보여 주는 자리 — 원리 3D 는 #8 에서"),
     4: ("newspapers", "보도 한 건의 제목·부제를 확대해 읽는 자리 — 신문 여러 장을 겹칠 일이 아님"),
-    7: ("zoomshot", "가설 계산은 원문이 아니라 이 채널의 계산 — 두 칸 표로 숫자를 맞댐"),
+    7: ("map_causal", "인과 지도는 글·화살표라 '기다림'이 시간으로 안 보임 — 3D 로 덩어리가 좁은 길을 지나는 모습"),
     8: ("versus", "두 의견 맞대기가 아니라 칩 안의 '기다림'을 보여 주는 원리 장면"),
     9: ("cutaway3d", "20년 추세의 근거는 논문 원문 — 3D 는 바로 앞 #8 에서 했음"),
     11: ("map_causal", "같은 단위(배수) 셋의 크기 비교라 막대 — 인과가 아님"),
     14: ("newspapers", "보도 기사들이 아니라 회사와 고객의 짝(누가 누구와)을 보여 주는 관계도"),
-    17: ("versus", "두 의견이 아니라 SRAM 의 자리·나눠 담기 원리 — 3D, versus 는 #20 에서 한 번"),
+    17: ("map_causal", "칩 안 SRAM 의 자리와 여러 칩에 나눠 담기는 공간 관계라 3D — 인과 지도 화살표로는 '어디에'가 안 보임"),
     18: ("cutaway3d", "'짝'은 아마존 원문 문장이 근거 — 3D 는 앞 #17 에서 했음"),
     19: ("newspapers", "한 회사의 말과 행동 두 덩어리를 맞대는 자리 — 신문 겹치기가 아님"),
     20: ("newspapers", "매체와 회사의 두 시각을 같은 무게로 — versus 가 맞음, 매체 원문은 #4 에서 확대"),
@@ -474,10 +516,10 @@ OVER_FILL = {
 }
 for sc in scenes:
     dc = sc.get("decide")
-    if dc and sc["id"] in DIFFERS:
-        dc["differs"] = DIFFERS[sc["id"]]
-    if dc and sc["id"] in REC_OVER:
-        dc.setdefault("over", []).append({"id": REC_OVER[sc["id"]][0], "why_not": REC_OVER[sc["id"]][1]})
+    if dc and sc["_old"] in DIFFERS:
+        dc["differs"] = DIFFERS[sc["_old"]]
+    if dc and sc["_old"] in REC_OVER:
+        dc.setdefault("over", []).append({"id": REC_OVER[sc["_old"]][0], "why_not": REC_OVER[sc["_old"]][1]})
     if dc and not dc.get("over"):
         dc["over"] = [{"id": a, "why_not": w} for a, w in OVER_FILL.get(dc["pick"], [("motionboard", "이 장면의 말에는 다른 종류가 맞지 않음")])]
 
@@ -488,13 +530,13 @@ spec = {
     "title": TITLE,
     "brand": "market",
     "zoom": "off",
-    "core_message": "AI 는 글자 하나를 쓸 때마다 모델 전체를 메모리에서 읽는다 — 그래서 답 쓰는 속도는 계산이 아니라 메모리 길이 정한다(가먼). 20년 동안 계산은 6만 배, 메모리 길은 100배, 칩 사이 연결은 30배 커졌다. 그래서 HBM 을 칩 바로 옆에 쌓지만(수천 가닥 선) 칩 둘레·높이의 한계가 있고, 바닥 다이를 고객 칩에 맞추는 맞춤 HBM 으로 메모리 회사가 ASIC 과 같이 설계하게 된다. 아마존의 SRAM 칩(트레이니엄3SR)은 HBM 칩과 짝으로 일하며, 같은 날 밝힌 트레이니엄4 목표는 메모리 길 5배·용량 2배이고, 이틀 뒤 다음 칩의 HBM4·4E 를 삼성·SK하이닉스와 함께한다는 보도가 나왔다. 병목은 계산 → 메모리 → 연결로 옮겨 가고, 첫 숫자는 12월 18일 마이크론이다.",
+    "core_message": "AI 는 글자 하나를 쓸 때마다 모델 전체를 메모리에서 읽는다 — 그래서 답 쓰는 속도는 계산이 아니라 메모리 길이 정한다(드산티스). 20년 동안 계산은 6만 배, 메모리 길은 100배, 칩 사이 연결은 30배 커졌다. 그래서 HBM 을 칩 바로 옆에 쌓지만(수천 가닥 선) 칩 둘레·높이의 한계가 있고, 바닥 다이를 고객 칩에 맞추는 맞춤 HBM 으로 메모리 회사가 ASIC 과 같이 설계하게 된다. 아마존의 SRAM 칩(트레이니엄3SR)은 HBM 칩과 짝으로 일하며, 같은 날 밝힌 트레이니엄4 목표는 메모리 길 5배·용량 2배이고, 이틀 뒤 다음 칩의 HBM4·4E 를 삼성·SK하이닉스와 함께한다는 보도가 나왔다. 병목은 계산 → 메모리 → 연결로 옮겨 가고, 첫 숫자는 12월 18일 마이크론이다.",
     "question": "AI 칩이 빨라질수록, 왜 메모리가 먼저 모자랄까?",
     "logic": [
-        "기: 가먼 '가장 빠른 HBM 도 한계'(원본) → 한 줄 풀이 + SRAM 칩 → 아마존 발표 원문 → 이틀 뒤 삼성·SK하이닉스 HBM4·4E 보도 원문 → 질문 + 결론(병목은 옮겨 간다) + 12/18",
+        "기: 드산티스 추론 두 단계 → '가장 빠른 HBM 도 한계'(원본, 79초) → 이틀 뒤 삼성·SK하이닉스 HBM4·4E 보도 원문 → 질문 + 결론(병목은 옮겨 간다) + 12/18",
         "1) 왜 기다리나: 트레이니엄3 계산 1만 8천 글자 vs 메모리 길 70 글자(가설 계산) → 3D 메모리 벽 → 논문 20년 6만·100·30배 → 가먼 '트레이니엄4 계산 10·길 5·용량 2배'(원본) → 막대",
         "2) HBM: 3D 층·TSV → 선 1,024~2,048 가닥(인터포저) → 칩 둘레를 연결과 나눠 씀 → 맞춤 바닥 다이 → 메모리 회사 셋과 고객(메타·엔비디아·아마존)",
-        "전: 가먼 'SRAM 은 병목을 없애지만 비싸고 자리를 차지'(원본) → 3D SRAM → 나눠 담기 → 연결 → 아마존 원문 '트레이니엄3 가 프리필, 새 칩이 디코드, 네트워크 하나' → 말과 행동 → versus 한국경제(위협) vs SK하이닉스(보완)",
+        "전: 드산티스 'SRAM 은 병목을 없애지만 비싸고 자리를 차지 → 트레이니엄3SR'(원본, 83초) → 3D SRAM → 나눠 담기 → 연결 → 아마존 원문 '트레이니엄3 가 프리필, 새 칩이 디코드, 네트워크 하나' → 말과 행동 → versus 한국경제(위협) vs SK하이닉스(보완)",
         "연결: 머피 '연결이 풀려야 계산·메모리가 풀린다'(원본) → 병목 순서 계산 → 메모리 → 연결",
         "결: 처음 질문 + 조건 두 갈래 → 12/18 마이크론 볼 것 → 틀릴 경우 셋 → 끝 화면"],
     "compare_to": [
@@ -525,11 +567,11 @@ spec = {
         "title": TITLE,
         "title_options": [
             TITLE,
-            "AWS CEO \"가장 빠른 HBM 도 한계\" — AI 칩이 빨라질수록 왜 메모리가 먼저 모자랄까",
+            "아마존 칩 책임자 \"가장 빠른 HBM 도 한계\" — AI 칩이 빨라질수록 왜 메모리가 먼저 모자랄까",
             "AI 칩이 빨라질수록 HBM 이 먼저 모자란 이유 — 계산 → 메모리 → 연결"],
         "title_why": ["말과 행동의 엇갈림(SRAM 칩 vs 트레이니엄4 메모리 5·2배) + 질문 — 12-04 사용자 선택", "인물 + 따옴표 결론(원문 ✅) + 질문(기-3)과 같은 말 — 핵심 용어 그대로(HBM)", "질문 + 병목 순서"],
         "thumb_test": ["A", "B", "C"],
-        "tags": ["HBM", "SRAM", "메모리 벽", "트레이니엄", "트레이니엄3SR", "트레이니엄4", "아마존", "AWS", "맷 가먼", "SK하이닉스", "삼성전자", "마이크론",
+        "tags": ["HBM", "SRAM", "메모리 벽", "트레이니엄", "트레이니엄3SR", "트레이니엄4", "아마존", "AWS", "피터 드산티스", "맷 가먼", "SK하이닉스", "삼성전자", "마이크론",
                  "HBM4", "HBM4E", "맞춤 HBM", "ASIC", "AI 반도체", "마벨", "맷 머피", "AI 추론"],
         "hashtags": ["HBM", "SK하이닉스", "ASIC"]},
     "footage": footage,
