@@ -1,4 +1,4 @@
-## 주제 고르기 — 욕망 → 트리거 → 질문 → 주제 (manual/01-desire-map.md)
+## 주제 고르기 — 욕망 → 트리거 → 질문 → 주제 (manual/README.md §1·§6-7)
 
 입력: 브랜드(ai/market/curiosity/issues), 트렌드·수요·시세에서 모은 트리거 목록.
 출력: `01_research/topic_brief.json` (스키마 `schemas/topic_brief.schema.json`).
@@ -11,4 +11,4 @@
 6. `our_angle`: 같은 주제의 상위 영상 3개가 말하지 않은 원인·연결·숫자 하나.
 7. market 소문 주제면 `rumor: true` — 제목에서 단정 금지, 대본에 확인한 것/안 된 것/볼 것.
 8. 형식: 서술할 것이 많으면 longform, 하나만 알려 주면 shorts (그 브랜드의 쇼츠 라인 queue.md 로).
-9. `style`: manual/05-style-matching.md 의 브랜드 기본 팩과 훅 연출, 고른 이유.
+9. `style`: channels/brands.yaml 의 브랜드 기본 팩과 여는 장면(README §4-5), 고른 이유.

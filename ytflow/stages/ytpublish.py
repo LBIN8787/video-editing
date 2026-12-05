@@ -39,7 +39,7 @@ DEFAULTS = {
     "public_stats": True,
     "notify_subscribers": True,
     "publish_time": "10:00",        # 한국 시간. 이미 지났으면 바로 공개
-    "privacy": "public",            # 예약 시간이 지났을 때의 공개 상태 (public | unlisted | private)
+    "privacy": "private",           # 예약 시간이 지났을 때의 공개 상태 (public | unlisted | private)
     "playlists": {},                 # 종류 → 재생목록 이름 (없으면 만든다)
     "captions": True,
     "synthetic_media": False,       # '변경되거나 합성된 콘텐츠' — 실제처럼 보이는 합성이 있으면 true
@@ -419,7 +419,7 @@ def request_github(project: str, at: str | None = None, privacy: str | None = No
         raise SystemExit("[yt-publish] 05_edit/youtube.md 가 없습니다 — 먼저 python -m ytflow yt-pack " + name)
     resume = resume or update_meta or bool(delete)   # 이미 올린 영상: 영상 파일은 다시 받지 않음
     if not resume and not (pr.dir("edit") / "release.json").exists():
-        raise SystemExit("[yt-publish] 영상이 GitHub Release 에 없습니다 — 먼저 python -m ytflow upload " + name)
+        raise SystemExit("[yt-publish] 영상이 GitHub Release 에 없습니다 — 먼저 보존: python -m ytflow upload " + name + " --to github (Drive 에 보존했으면 yt-publish --via here)")
     req = json.dumps({"project": name, "at": at, "privacy": privacy, "thumb": thumb, "resume": resume, "update_meta": update_meta, "delete": delete}, ensure_ascii=False)
     work = Path(tempfile.mkdtemp(prefix="ytflow-pub-"))
     (work / "req.json").write_text(req, encoding="utf-8")

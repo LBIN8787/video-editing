@@ -13,4 +13,4 @@ description: 아카이브 다큐 편집 스타일(자료 사진·영상 전체 �
 - **자료:** `python -m ytflow archive search "<영문>"` → `archive.still_to_clip()` 로 16:9 영상. credit·url 필수 (CC BY·CC BY-SA·CC0·퍼블릭 도메인).
 - **만들기:** `edit.yaml` 의 `skin: dark-doc` → `python -m ytflow hybrid <프로젝트>` → `python -m ytflow check <프로젝트>`.
 - **시험작:** `projects/20261107-style-archive` (`styles/demos/archive.json`).
-- **혼자 쓰지 않기:** 다른 스타일 장면과 섞어 씁니다 (`manual/05-style-matching.md` §0-1).
+- **혼자 쓰지 않기:** 박자가 하는 일에 맞는 재료와 섞어 씁니다 (README). 사진은 PD·CC0·CC BY·CC BY-SA·보도자료만 (README).

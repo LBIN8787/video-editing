@@ -5,7 +5,7 @@
     python -m ytflow review <프로젝트> --reject "이유"     → manual/reviews.md 에 '기각' + manual/CHANGELOG.md '반영 대기'
     python -m ytflow manual-bump "바꾼 기준 요약"          → manual/VERSION +1, 대기 항목을 그 버전으로 확정 (스냅샷 브랜치 manual/vN 으로 백업)
 
-기준: manual/06-checklist.md (사람용 표). 이 파일은 그중 자동으로 잴 수 있는 것만 잰다.
+기준: manual/README.md (v184 압축판). 이 파일은 그중 자동으로 잴 수 있는 것만 잰다.
 """
 from __future__ import annotations
 
@@ -178,7 +178,8 @@ def run(path: Path, upto: str = "G8") -> Report:
         if brand == "curiosity":   # v38: 호기심은 사실이 이야기 속에 (04 §0-6) — 비유와 대비 숫자만, SHOULD
             R.add("G4", "SHOULD", "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)", cnt["analogies"] >= 1 and cnt["compare_to"] >= 1, cnt)
         else:
-            R.add("G4", "MUST", "쉬운 대본: 숫자엔 비교 기준, 낯선 개념엔 비유, 과거 사례, 어려운 말 풀이가 있다", all(cnt[k] >= 1 for k in cnt), cnt)
+            R.add("G4", "MUST", "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3", cnt["glossary"] >= 1, cnt)
+            R.add("G4", "참고", "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (README §4-3, v184)", True, cnt)
         inv = [w for w in INVEST if w in txt]
         R.add("G4", "MUST", "투자 권유 표현 0개", not inv, inv)
         ref = [w for w in REF_NAMES if w in txt]
@@ -195,7 +196,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         R.add("G4", "SHOULD", "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)", "?" in first or "까요" in first or "일까" in first, "")
         if brand == "curiosity" and longform and spec.get("scenes"):   # v17 호기심 먼저 (04 §0)
             hk = tb.get("hook") or {}
-            R.add("G1", "MUST", "curiosity: 훅 먼저 정하기 (topic_brief.hook: type·line·gap)", bool(hk.get("line") and hk.get("gap")), hk.get("type", ""))
+            R.add("G1", "참고", "curiosity: 훅 먼저 정하기 (topic_brief.hook: type·line·gap)", bool(hk.get("line") and hk.get("gap")), hk.get("type", ""))
             beats2 = [b.get("say", "") for s in spec["scenes"][:2] for b in s.get("beats", [])]
             words = lambda t: set(_re2.findall(r"[가-힣A-Za-z0-9]{2,}", t))
             hw0 = words(hk.get("line", ""))
@@ -311,7 +312,7 @@ def run(path: Path, upto: str = "G8") -> Report:
                     R.add("G3", "SHOULD", "v42: 팩트시트 '## CEO 소식' — 오늘 이야기와 이어지는 경영진의 말·행동 1줄+, 원문·공시 출처 (09 §3-4-2)", len(ceo) >= 1, f"{len(ceo)}줄")
                     if spec.get("scenes"):
                         n_ins = sum(1 for s_ in spec["scenes"] if s_.get("insight"))
-                        R.add("G4", "MUST", "v36: 대본에 인사이트 장면 (\"insight\": true — 화면에 '의견' 표시, 사실과 구분) (09 §3-4)", n_ins >= 1, f"{n_ins}개")
+                        R.add("G4", "MUST", "v36: 대본에 인사이트 장면 (\"insight\": true — 사람의 판단과 사실을 나눔, 화면에 '의견' 배지는 붙이지 않음)", n_ins >= 1, f"{n_ins}개")
                         R.add("G4", "참고", "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)", n_ins >= 2 and abroad, f"장면 {n_ins} · 팩트시트 {len(ins)}줄 · 국내 {'✓' if dom else '✗'} 해외 {'✓' if abroad else '✗'}")
                         R.add("G4", "SHOULD", "v36: 매체·인물의 원본 발언 장면(bite) 1개+ — 원본이 없으면 인용 카드로 그려짐 (09 §3-5)",
                               any(s_.get("type") == "bite" for s_ in spec["scenes"]), "")
@@ -578,6 +579,16 @@ def run(path: Path, upto: str = "G8") -> Report:
         title = pk.get("title", "")
         R.add("G7", "참고", "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)", bool(re.search(r"[?？]|왜|까", title[:22])), title[:22])
 
+    # 피드백 성적표 (시장 포맷 §9, 2026-12-04 사용자: "매 영상 결과물이 들쭉날쭉 이전 피드백들도 들어갔다 안 들어갔다 하는 게 제일 문제")
+    # 시장 분석 편(매일 브리핑·주간 제외)의 대본 단계에서 — 첫 장면 결론 발언, 장마다 발언, 문장마다 화면, 체크리스트 그림 하나, 끝은 답 한 줄
+    if brand == "market" and last >= 3 and spec.get("scenes") and "-market-daily" not in path.name and "-weekly" not in path.name:
+        try:
+            from . import guards as _gd
+            for r_ in _gd.scorecard(path)["rows"]:
+                R.add("G4", r_["level"], f"성적표: {r_['rule']}", r_["ok"], r_["detail"])
+        except Exception as e_:  # noqa: BLE001 — 성적표가 깨져도 다른 검사는 돈다, 대신 실패로 남김
+            R.add("G4", "MUST", "성적표(guards) 실행", False, str(e_)[:120])
+
     if last >= 7:  # G8 보관
         R.add("G8", "MUST", "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
               any((edt / f).exists() for f in ("release.json", "drive.json", "drive_archive.json")), "")
@@ -601,7 +612,7 @@ def write(path: Path, R: Report) -> Path:
         mark = "✅" if r["ok"] else ("❌" if r["level"] == "MUST" else "ℹ️" if r["level"] == "참고" else "⚠️")
         lines.append(f"| {r['gate']} | {r['level']} | {r['item']} | {mark} | {r['detail'][:80].replace('|', '/')} |")
     lines += ["", "**참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.",
-              "사람 눈 검사(EYE)는 manual/06-checklist.md 끝의 5가지를 확인하세요."]
+              "사람 눈 검사는 manual/README.md §3·§9 와 skills/video-pitfalls 를 확인하세요."]
     (out / "checklist.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out / "checklist.md"
 

@@ -706,6 +706,46 @@ def s_quote(D: HDoc, sc: dict, bt: list, dur: float):
     D.lower(sc.get("who", ""), sc.get("role", ""), t0 + 0.6)
 
 
+def _auto_keep(spec: dict) -> None:
+    """같은 제목의 체크리스트가 다른 장면(원본 발언 등)을 사이에 두고 이어지면, 뒤 장면에 keep(앞에서 이미 나온 줄 수)을 채운다.
+    2026-12-04 사용자: "너무 슬라이드쇼같아요" — 같은 판이 장면마다 처음부터 다시 그려졌다. keep 을 대본에 손으로 적는 방식은
+    다음 편에서 빠지므로 렌더러가 채운다. 대본에 keep 을 적었으면 그대로 둔다."""
+    last: dict[str, int] = {}
+    for sc in spec.get("scenes", []):
+        if sc.get("type") != "checklist":
+            continue
+        key = (sc.get("title") or "").strip()
+        n = len(sc.get("rows") or [])
+        if key and key in last and "keep" not in sc:
+            sc["keep"] = min(last[key], n)
+        ups = [b["upto"] for b in sc.get("beats", []) if "upto" in b]
+        last[key] = max(ups) if ups else n
+
+
+def _checklist_auto_upto(rows: list, beats: list) -> list[int]:
+    """박자에 upto 가 없을 때 줄을 대본에 맞춰 하나씩 (2026-12-04 사용자: "너무 슬라이드쇼같아요 천천히 하나씩 대본에 맞추어").
+    예전 기본값은 첫 박자에 줄 전부 — 대본 쓰는 쪽이 upto 를 빠뜨리면 한꺼번에 놓였다.
+    줄의 핵심 낱말(t)을 말하는 박자에서, 낱말이 없는 줄은 박자에 고르게 나눠. 어느 박자든 upto 를 적으면 그대로 따른다."""
+    n, nb = len(rows), max(1, len(beats))
+    if any("upto" in b for b in beats):
+        out, last = [], 0
+        for b in beats:
+            last = b.get("upto", last if last else n)
+            out.append(last)
+        return out
+    says = [b.get("say", "") for b in beats]
+    due = []
+    for i, r in enumerate(rows):
+        k = next((j for j, sy in enumerate(says) if r.get("t") and r["t"] in sy), None)
+        due.append(k if k is not None else min(nb - 1, (i * nb) // max(1, n)))
+    out, need = [], 0
+    for k in range(nb):
+        while need < n and due[need] <= k:   # 순서대로: 앞 줄이 나오기 전에 뒷줄이 나오지 않음
+            need += 1
+        out.append(need if k < nb - 1 else n)
+    return out
+
+
 def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):
     D.label(sc.get("label", ""))
     D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""))
@@ -718,8 +758,9 @@ def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):
     rows_at = []
     from . import motion2
     n0 = len(D.items)
+    auto = _checklist_auto_upto(rows, sc["beats"])
     for k_b, (b, (t0, d)) in enumerate(zip(sc["beats"], bt)):
-        upto = b.get("upto", len(rows))
+        upto = b.get("upto", auto[k_b])
         for r_i in range(shown, upto):
             r = rows[r_i]
             y = y0 + r_i * rh
@@ -1507,6 +1548,9 @@ def us_states() -> dict:
     return json.loads(cache.read_text(encoding="utf-8"))
 
 
+FAST = False   # 빠른 수정 모드 (make(fast=True) 또는 YTFLOW_FAST=1)
+
+
 def render_scene(work: Path, out: Path) -> str:
     r = subprocess.run([str(hyper.BIN), "render", "--quality", "looks", "-o", str(out.resolve())], cwd=work, env=hyper._env(),
                        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)   # Windows 기본(cp949)으로 읽으면 렌더 로그의 특수문자에서 깨져 오류 문구가 사라짐
@@ -1698,7 +1742,9 @@ def sfx_files() -> dict:
     return {k: v for k, v in files.items() if v.exists()}
 
 
-def make(project: Project, workers: int = 3) -> Path:
+def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
+    global FAST
+    FAST = fast or os.environ.get("YTFLOW_FAST", "") not in ("", "0")
     from . import pinned_motion
     replay = pinned_motion.render(project)
     if replay is not None:
@@ -1728,12 +1774,15 @@ def make(project: Project, workers: int = 3) -> Path:
         ch = chapters.get(sc.get("chapter"))
         if ch and sc["type"] != "chapter":
             sc["_chnum"], sc["_chtitle"] = ch["num"], ch["title"]
+    _auto_keep(spec)   # 같은 체크리스트 판이 발언 사이로 이어지면 앞에서 나온 줄은 다시 그리지 않음 (2026-12-04)
     try:   # docs/50: PC 에서 받은 원본 구간이 Drive 에 있으면 먼저 가져옴 (없으면 조용히 넘어가고 인용 카드)
         from . import cliplane
         cliplane.pull(project)
     except Exception as e:  # noqa: BLE001
         print(f"[hybrid] clip-pull 건너뜀: {e}")
     bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)
+    from . import rendercache   # 세션이 바뀌어도 그려 둔 장면·목소리를 다시 씀 (2026-12-04, docs/86)
+    rendercache.pull(project)
     print("[hybrid] 음성")
     durs = voice(project, spec)
     if any(sc.get("type") == "bite" for sc in spec["scenes"]):   # 원본 발언 컷편집: 대본과 맞는 구간만 잘라 이어 붙임
@@ -1780,12 +1829,14 @@ def make(project: Project, workers: int = 3) -> Path:
         with ThreadPoolExecutor(workers) as ex:
             for sid, sfx, issues, err in ex.map(job, [p for p in plan if p[0]["id"] in only]):
                 print(f"[hybrid] 미리 보기 #{sid}: {adir / f'hb_{sid:03d}.mp4'}" + (f" · 오류 {err}" if err else "") + (f" · 점검 {issues[:2]}" if issues else ""))
+        rendercache.push(project)
         return adir
     results = {}
     with ThreadPoolExecutor(workers) as ex:
         for sid, sfx, issues, err in ex.map(job, plan):
             results[sid] = (sfx, issues, err)
             print(f"[hybrid] #{sid} {'✗ ' + err if err else 'ok'}{' · 점검 ' + str(len(issues)) if issues else ''}")
+    rendercache.push(project)
     # 이어 붙이기 + 음성 + 자막 + 효과음
     edir = project.dir("edit")
     edir.mkdir(parents=True, exist_ok=True)
@@ -1861,15 +1912,23 @@ def make(project: Project, workers: int = 3) -> Path:
         n = 3 if ev else 2
         pre = "[1:a]asplit=2[v1][vk];" + f"[{n}:a][vk]sidechaincompress=threshold=0.03:ratio=3:attack=120:release=1500,volume={0.22 if bgm == 'pad' else 1.0}[pd];"   # 부드럽게 (단어 사이마다 들썩이지 않게)
         amix = pre + (f"[v1][2:a][pd]amix=inputs=3:normalize=0:duration=first[a]" if ev else "[v1][pd]amix=inputs=2:normalize=0:duration=first[a]")
-    subprocess.run(ff + ["-i", str(work / "video.mp4"), *a_in, "-filter_complex", f"[0:v]ass='{ass}':fontsdir='{fdir}'[v];{amix}",
-                         "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
+    # 빠른 수정 모드: 음량 맞추기(한 번 거르기)를 같은 인코딩에 넣어 마스터링(두 번 재기 75초)·유튜브 점검·프레임 시트를 건너뜀
+    a_out = (";[a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[an]", "[an]") if FAST else ("", "[a]")
+    subprocess.run(ff + ["-i", str(work / "video.mp4"), *a_in, "-filter_complex", f"[0:v]ass='{ass}':fontsdir='{fdir}'[v];{amix}{a_out[0]}",
+                         "-map", "[v]", "-map", a_out[1], "-c:v", "libx264", "-preset", "veryfast" if FAST else "medium", "-crf", "19", "-c:a", "aac", "-b:a", "192k",
                          str(edir / "draft.mp4")], check=True)
     project.write_json("edit", "hybrid_timeline.json", [{"scene": sc["id"], "type": sc["type"], "dur": dur, "beats": bt} for sc, bt, dur in plan])
     issues = {sid: r[1] for sid, r in results.items() if r[1]}
     project.write_json("assets", "layout_qa.json", {str(k): v for k, v in issues.items()})
     from .finish import master
-    master(project)
+    if FAST:
+        shutil.copy(edir / "draft.mp4", edir / "final.mp4")
+    else:
+        master(project)
     print(f"[hybrid] {edir}/final.mp4 ({t_acc:.1f}초)")
+    if FAST:   # 2026-12-04 사용자: "매번 렌더하느라 두시간 이후 수정 두시간" — 고치는 중에는 점검을 건너뛰고, 확정 직전에 한 번만 전체로
+        print("[hybrid] 빠른 수정 모드: 움직임·겹침·썸네일·싱크 점검 건너뜀 → 확정 전에 --fast 없이 한 번 돌리세요")
+        return edir / "final.mp4"
     try:  # 완성본 움직임 측정 (화면 변화/분·정지 비율·배경음) → 05_edit/motion.json (check G6, docs/19 A4)
         from . import style as _style
         m = _style.measure(edir / "final.mp4", work, "motion")["metrics"]

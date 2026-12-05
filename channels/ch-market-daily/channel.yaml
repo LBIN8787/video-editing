@@ -14,16 +14,16 @@ niche: "미국·한국 시장 전날 마감 해설. 실제 시세와 1차 출처
 seed_keywords: ["AI 반도체 기술 전망", "HBM", "CEO 발언", "뉴욕증시 마감", "코스피 마감", "특징주", "증권사 리포트", "목표가", "가이던스", "연준", "실적 발표"]
 cadence: "2026-11-25~ 주력은 분석 — 매일 아침은 주제 쌓기(영상 없음), 분석은 쌓이면·큰 날·거물 원본이 나오면(manual/09 §0-00), 일요일 주간 종합은 계속. (이전: 하루 1편 이상 (상한 없음, 2026-11-17 사용자: 소스·인터뷰·주제가 많으면 하루 세 편까지도 — manual/09 §2-1) — 장이 열린 다음 날: 아침 브리핑 + 소재가 생기면 따로 심층(2시간마다 감시·Fable 판단·검수·완성 즉시 공개, 2026-11-24 사용자 — manual/09 §2-00) (화~토 아침 = 전날 장, 토요일은 금요일 미국 장) / 일요일: 한 주 종합(weekly — 이슈 종합 + 인사이트 점검 + 다음 주 일정·실적). 요일과 상관없이 매 편 투자자·CEO 등의 인사이트·분석을 다룸 (2026-11-20 사용자, manual/09 §2)"
 schedule:
-  weekday: {kind: research_only, note: "2026-11-25 사용자: 일일 브리핑 영상 중단 — 주제·사실·인사이트를 inbox/research/deep-topics.md 에 쌓기만 (manual/09 §0-00)"}   # 이전: briefing 7~10분   # v76 (2026-11-20 사용자): 아침은 가벼운 보도 분석 브리핑
+  weekday: {kind: research_only, note: "2026-11-25 사용자: 일일 브리핑 영상 중단 — 주제·사실·인사이트를 inbox/research/deep-topics.md 에 쌓고, 가장 강한 후보로 분석 한 편(최신 이슈·트렌드가 시장에 미치는 영향, 2026-12-04 사용자 상시) (manual/09 §0-00)"}   # 이전: briefing 7~10분   # v76 (2026-11-20 사용자): 아침은 가벼운 보도 분석 브리핑
   deep_dive: {kind: deep_dive, when: "주제가 쌓였을 때(쌓임형, 2026-11-25) 또는 소재가 생길 때 — 4시간마다 클라우드 감시(Sonnet 훑기 → Opus 판단, 2026-11-27) → 일감이면 PC market-deep-watch 가 제작 → Fable 검수 → 예약 업로드 (2026-11-24·26 사용자, manual/09 §2-00)", publish: scheduled_0700}   # 2026-11-26 사용자: "업로드는 바로하지 말고 예약으로" · "저녁이 아니라 아침으로" (09 §2-00 '공개')
-  saturday: {kind: research_only, note: "평일과 같음 — 쌓기만 (2026-11-25)"}
+  saturday: {kind: research_only, note: "평일과 같음 — 쌓고 가장 강한 후보로 분석 한 편 (2026-12-04)"}
   sunday: {kind: weekly_review}   # 한 주 종합 -market-weekly (이슈 종합 + 인사이트 점검 + 다음 주 볼 것, 2026-11-20 사용자: "일요일에 주간 종합")
   holidays: "미국·한국 휴장일은 쉬거나 주간 분석으로"
 explain_motion:   # 2026-11-20 사용자: "쉽게 설명해야 하는 부분이다, 상황 설명이 필요하다 = 모션그래픽을 주로 사용합니다"
   style: explain-stage            # styles/explain-stage/STYLE.md — afterline·spread·share·motionboard 장면
   use_when: "상황 설명·원리·구조를 쉽게 풀어야 하는 박자 (보호예수·공매도·정제마진·매출 비중·공급망·제재 이후 등)"
   flow: "자료(차트·기사·발언)로 질문 → 설명 무대로 원리 → 다시 자료로 확인"
-  theme: paper                    # paper | dark | light
+  theme: dark                     # paper | dark | light — 2026-11-20 사용자: 설명 바탕 공통 어둡게 (styles/explain-stage §기본값)
 tone: "아침 시황 진행자. 숫자에는 비교 기준, 원인에는 출처, 끝에는 '오늘 볼 것'."
 daily:
   scan: "python -m ytflow daily --project <YYYYMMDD>-market-daily"   # 전날 시장 → 01_research/daily_brief.md
@@ -41,16 +41,17 @@ sourcing:
 tts:   # 2026-11-13 사용자 선택 (docs/08-voice.md §2차 후보 8명): Teo — 오래 듣기 편한 차분한 중저음. 예비 Sung-ho (AgA5UKT9OrVg7jxVBZd4)
   backend: elevenlabs
   elevenlabs: {voice_id: 0mlAtfsvMzFpppUuNWkV, model_id: eleven_v4_turbo, language_code: ko, stability: 0.55, speed: 1.0}
-  # 키 없이: ElevenLabs 커넥터로 장(章)별 2~3덩어리 생성 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
+  # 목소리는 ytflow 직접 API(hybrid·voice-sample) — MCP 생성 금지(AGENTS, 2026-11-22). 웹에서 받은 장별 파일만 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
   # 크레딧: 원고 1자 ≈ 0.85 크레딧/테이크 (2,500~3,300자에서 2,100~2,800 측정). 롱폼을 매일 만들면 월 1만 무료 한도로는 부족
 youtube:   # 유튜브 올리기·관리 (python -m ytflow yt-publish, docs/24-youtube-publish.md)
   category_id: "25"          # 뉴스/정치 (시장 브리핑)
   default_language: ko
   made_for_kids: false
-  publish_time: "08:30"      # 한국 시간 예약 공개 (지났으면 바로 공개) — 2026-11-19 사용자: 07:00 제작 시작·08:30 공개 (11-17 의 08:00·10:00 을 대신함)
+  publish_time: "none"     # 2026-11-29·12-04 사용자: 끝나면 바로 비공개, 사용자가 본 뒤 --update-meta --at 으로 예약 (예전 기본 08:30 예약 공개 — 옵션을 빠뜨리면 검토 전에 공개될 수 있었음)
+  publish_time_after_review: "08:30"  # 사용자가 예약을 요청할 때 권하는 시각      # 한국 시간 예약 공개 (지났으면 바로 공개) — 2026-11-19 사용자: 07:00 제작 시작·08:30 공개 (11-17 의 08:00·10:00 을 대신함)
   publish_slots: ["08:30", "12:00", "18:00"]   # 같은 날 2·3번째 영상 (2026-11-17 사용자: 하루 여러 편 가능, 상한 없음 — 넘으면 2시간씩 뒤로)
                              # 2026-11-24: 감시 작업의 심층은 이 칸을 쓰지 않고 검수 통과 즉시 공개(--at 지금). 사람이 손으로 만든 편만 이 칸으로
-  privacy: public
+  privacy: private           # 2026-12-04: 기본값을 비공개로 (예전 public)
   captions: true             # subs.ass → 한국어 자막 트랙
   synthetic_media: false     # 실제 인물·사건처럼 보이는 합성 없음 (AI 목소리 내레이션은 채널 정보에 밝힘)
   playlists:                 # 영상 종류 → 재생목록 (없으면 만듦)
