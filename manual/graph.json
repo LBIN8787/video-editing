@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-05T19:13:39",
- "source_hash": "b78f14bce6e1",
+ "generated": "2026-12-05T19:28:02",
+ "source_hash": "ac97445ba4a8",
  "audit": {
   "date": "2026-12-05T00:18",
   "counts": {
@@ -177,14 +177,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 449,
+  "intents": 450,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 12,
-  "feedback": 412,
+  "feedback": 413,
   "topics": 4,
   "episodes": 73,
   "main_situations": 18,
@@ -23203,6 +23203,32 @@
    "annotated": false
   },
   {
+   "id": "intent:ce9b2c9a",
+   "kind": "intent",
+   "quote": "기존 영상의 템플릿이나 메뉴얼 스킬 확인했나요? 시작부분부터 규칙을 벌써 어겼습니다.",
+   "label": "기존 영상의 템플릿이나 메뉴얼 스킬 확인했나요? 시작부분부터 규칙을 벌써 어겼습니다.",
+   "versions": [],
+   "date": "2026-12-05",
+   "sources": [
+    {
+     "ref": "fb:413",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:ce9b2c9a"
+   ],
+   "themes": [],
+   "ann_key": "intent:ce9b2c9a",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:fad0c9c7",
    "kind": "intent",
    "quote": "크리도 매출 2배 영상 중 장면입니다. 이 장면에서 gpu gpu연결이라던지 등등 설명을 3d그래픽으로 추가 설명해주세요 제생각엔 이런 부분은 3d그래픽이 이해하기 좋아보입니다. 보면 gpu관련해서 설명하는 그래픽이 없고 글로만 적혀있더라구요",
@@ -40857,6 +40883,34 @@
    "tier_note": "",
    "tier_fixed": true,
    "tier_label": "실험 기록"
+  },
+  {
+   "id": "fb:413",
+   "kind": "feedback",
+   "date": "2026-12-05",
+   "quote": "기존 영상의 템플릿이나 메뉴얼 스킬 확인했나요? 시작부분부터 규칙을 벌써 어겼습니다.",
+   "label": "기존 영상의 템플릿이나 메뉴얼 스킬 확인했나요? 시작부분부터 규칙을 벌써 어겼습니다.",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261202-market-deep-optics-after-earnings",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:ce9b2c9a",
+   "tier_key": "fb:ce9b2c9a",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
   },
   {
    "id": "layer:main",
@@ -88434,6 +88488,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:ce9b2c9a",
+   "t": "fb:413",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:57ae38fe",
    "t": "ver:34",
    "kind": "interpreted_in"
@@ -96126,6 +96185,11 @@
   {
    "s": "fb:412",
    "t": "intent:a3569eb6",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:413",
+   "t": "intent:ce9b2c9a",
    "kind": "quoted_as"
   }
  ]
