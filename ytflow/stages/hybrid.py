@@ -1925,6 +1925,8 @@ def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
         shutil.copy(edir / "draft.mp4", edir / "final.mp4")
     else:
         master(project)
+    from .preflight import mark_engine
+    mark_engine(edir / "final.mp4", "hybrid")   # DESIGN.md §1 — 엔진 밖에서 덧댄 완성본은 preflight 가 막음
     print(f"[hybrid] {edir}/final.mp4 ({t_acc:.1f}초)")
     if FAST:   # 2026-12-04 사용자: "매번 렌더하느라 두시간 이후 수정 두시간" — 고치는 중에는 점검을 건너뛰고, 확정 직전에 한 번만 전체로
         print("[hybrid] 빠른 수정 모드: 움직임·겹침·썸네일·싱크 점검 건너뜀 → 확정 전에 --fast 없이 한 번 돌리세요")

@@ -232,5 +232,7 @@ tl.seek(0);
         syncqa.run(project)
     except Exception as e:  # noqa: BLE001
         print(f"[hookshort] 싱크 점검 건너뜀: {e}")
+    from .preflight import mark_engine
+    mark_engine(final, "hookshort")
     print(f"[hookshort] {final} ({_dur(final):.1f}초) · 박자 {len(plan)}개")
     return final

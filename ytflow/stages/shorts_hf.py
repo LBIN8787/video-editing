@@ -192,5 +192,7 @@ def make(project: Project) -> Path:
                                                        for sc, (t0, d, bt) in zip(spec["scenes"], P)])
     from . import syncqa
     syncqa.run(project)
+    from .preflight import mark_engine
+    mark_engine(final, "short")
     print(f"[short] {final} ({_dur(final):.1f}초)")
     return final

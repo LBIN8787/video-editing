@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-05T19:28:02",
- "source_hash": "ac97445ba4a8",
+ "generated": "2026-12-05T19:39:53",
+ "source_hash": "fa271d475a9c",
  "audit": {
   "date": "2026-12-05T00:18",
   "counts": {
@@ -166,8 +166,8 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 185,
-  "versions": 185,
+  "manual_version": 186,
+  "versions": 186,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
@@ -476,7 +476,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 (v185)",
-   "lines": 100,
+   "lines": 101,
    "versions": [
     1,
     2,
@@ -532,7 +532,7 @@
    "label": "지키게 하는 장치",
    "title": "0. 지키게 하는 장치",
    "line": 6,
-   "end": 20,
+   "end": 21,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -545,8 +545,8 @@
    "level": 2,
    "label": "채널",
    "title": "1. 채널",
-   "line": 21,
-   "end": 28,
+   "line": 22,
+   "end": 29,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -559,8 +559,8 @@
    "level": 2,
    "label": "한 편의 흐름",
    "title": "2. 한 편의 흐름",
-   "line": 29,
-   "end": 33,
+   "line": 30,
+   "end": 34,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -573,8 +573,8 @@
    "level": 2,
    "label": "화면 (모든 채널)",
    "title": "3. 화면 (모든 채널)",
-   "line": 34,
-   "end": 42,
+   "line": 35,
+   "end": 43,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -587,8 +587,8 @@
    "level": 2,
    "label": "대본 (모든 채널)",
    "title": "4. 대본 (모든 채널)",
-   "line": 43,
-   "end": 51,
+   "line": 44,
+   "end": 52,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -601,8 +601,8 @@
    "level": 2,
    "label": "원칙 (한 번만 말했어도 영구)",
    "title": "5. 원칙 (한 번만 말했어도 영구)",
-   "line": 52,
-   "end": 60,
+   "line": 53,
+   "end": 61,
    "tag_version": null,
    "versions": [
     38
@@ -620,8 +620,8 @@
    "level": 2,
    "label": "시장",
    "title": "6. 시장",
-   "line": 61,
-   "end": 70,
+   "line": 62,
+   "end": 71,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -634,8 +634,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "7. 제목·썸네일 (모든 채널)",
-   "line": 71,
-   "end": 76,
+   "line": 72,
+   "end": 77,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -648,8 +648,8 @@
    "level": 2,
    "label": "운영 (사용자가 정한 것)",
    "title": "8. 운영 (사용자가 정한 것)",
-   "line": 77,
-   "end": 86,
+   "line": 78,
+   "end": 87,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -662,8 +662,8 @@
    "level": 2,
    "label": "정리한 모순 (최신 피드백을 따름)",
    "title": "9. 정리한 모순 (최신 피드백을 따름)",
-   "line": 87,
-   "end": 100,
+   "line": 88,
+   "end": 101,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -7346,6 +7346,16 @@
    }
   },
   {
+   "id": "ver:186",
+   "kind": "version",
+   "v": 186,
+   "date": "2026-12-05",
+   "label": "v186",
+   "summary": "DESIGN.md 신설 — 어떤 AI 든 같은 디자인: 화면은 엔진으로만(PIL·자체 HTML·덧대기 금지, preflight engine_render 가 막음), 디자인 토큰·장면 사전·3D·견본 편, 시장 시작 틀 templates/market-analysis.hybrid.json",
+   "applied": [],
+   "themes": []
+  },
+  {
    "id": "rev:1",
    "kind": "review",
    "date": "2026-11-09",
@@ -9556,10 +9566,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1965",
+   "id": "code:ytflow/stages/hybrid.py:1967",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1965,
+   "line": 1967,
    "versions": [
     2
    ],
@@ -9571,10 +9581,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1983",
+   "id": "code:ytflow/stages/hybrid.py:1985",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1983,
+   "line": 1985,
    "versions": [
     22
    ],
@@ -10504,7 +10514,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1965",
+     "ref": "code:ytflow/stages/hybrid.py:1967",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10585,7 +10595,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1983",
+     "ref": "code:ytflow/stages/hybrid.py:1985",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -25130,7 +25140,7 @@
    "mentioned_in": [
     "ver:21",
     "code:ytflow/stages/hybrid.py:1480",
-    "code:ytflow/stages/hybrid.py:1983",
+    "code:ytflow/stages/hybrid.py:1985",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -25221,7 +25231,7 @@
     "term:stage"
    ],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1965",
+    "code:ytflow/stages/hybrid.py:1967",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -25608,7 +25618,7 @@
    "mentioned_in": [
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:1983",
+    "code:ytflow/stages/hybrid.py:1985",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -26517,7 +26527,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1965",
+    "code:ytflow/stages/hybrid.py:1967",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -28603,7 +28613,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1935,
+     "line": 1937,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -85254,12 +85264,12 @@
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1965",
+   "t": "code:ytflow/stages/hybrid.py:1967",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:1983",
+   "t": "code:ytflow/stages/hybrid.py:1985",
    "kind": "implemented_by"
   },
   {

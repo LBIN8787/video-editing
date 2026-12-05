@@ -14,11 +14,12 @@ Claude Code, Codex 등 어떤 코딩 에이전트든 이 파일과 `manual/READM
 |---|---|---|
 | **제작 매뉴얼 — 한 장** | `manual/README.md` (처음부터 끝까지) | 지금 효력 있는 기준 전부. 다른 문서와 부딪히면 이것이 이김 |
 | 시장 분석 영상 화면 | `manual/templates/market-analysis.md` | 고정 템플릿. 세션이 바꾸지 않음 |
+| **화면 디자인 (색·글꼴·자막·장면 종류·3D)** | `DESIGN.md` | 고정. **화면은 엔진(`python -m ytflow hybrid`)으로만 그림** — PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, `preflight` 가 막음 |
 | 일하는 순서 | `skills/` (video-make · video-script · video-edit · channel-run · market-analysis-video · **video-pitfalls**) | 절차와 명령 |
 | 조사 기록 | `docs/` | **효력 없음.** 근거·배경으로만 읽음 |
 | 옛 매뉴얼 (v183까지, 19개 문서) | 브랜치 `manual/v183` | 효력 없음. 코드·스타일 문서의 옛 절 번호(`09 §6` 등)는 옛 근거를 가리킬 뿐 |
 
-**작업 시작 전:** `git fetch origin` → 뒤처졌으면 `git merge origin/main`(안 하면 `check`·`hybrid`·`preflight` 가 멈춤) → `manual/README.md` → 렌더 전 `skills/video-pitfalls`.
+**작업 시작 전:** `git fetch origin` → 뒤처졌으면 `git merge origin/main`(안 하면 `check`·`hybrid`·`preflight` 가 멈춤) → `manual/README.md` → `DESIGN.md` → 렌더 전 `skills/video-pitfalls`.
 스킬은 `skills/` 가 원본입니다. `.claude/skills/`(Claude Code)와 `.agents/skills/`(Codex)는 `python scripts/sync_skills.py` 로 만든 복사본이므로 **원본만 고치고 동기화**합니다.
 
 ## 환경
@@ -56,6 +57,7 @@ python -m ytflow upload <프로젝트>                         # 완성 영상 �
 ## 규칙 (모든 에이전트 공통)
 - **사실:** 숫자와 발언은 출처로 확인된 것만 씁니다. '재확인 필요'는 단정하지 않습니다. 투자 권유 표현은 금지합니다.
 - **소스:** YouTube 봇 확인이나 사이트 접근 차단을 **우회하지 않습니다.** 막히면 임시 화면을 두고 사용자 PC 에서 `rebuild` 하게 안내합니다.
+- **디자인은 하나:** 어떤 에이전트(Claude·Codex 등)든 `DESIGN.md` 를 먼저 읽고, 화면은 엔진의 장면 종류로만 만듭니다. 엔진에 없는 그래픽이 필요하면 프로젝트 폴더에 그리지 말고 엔진에 공용 장면으로 추가합니다.
 - **복제 금지:** 레퍼런스 채널의 대사·고유 캐릭터·로고·썸네일을 복제하지 않고 구조와 기법만 가져옵니다.
 - **승인:** 최종 승인(주제·대본·영상·포장)은 사용자만 합니다. 작업이 끝나면 비공개로 올리고, 공개·예약은 사용자가 정합니다.
 - **제목·썸네일:** 모든 영상은 제목 후보와 썸네일 A/B/C 를 함께 만들고, 업로드 전에 보여 주고 통과받습니다.

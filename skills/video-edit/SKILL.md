@@ -9,7 +9,8 @@ description: 대본과 소스로 음성(TTS/녹음), 장면 화면(카드·애�
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
 2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 화면은 §3, 운영은 §9.
 3. 시장이면 `manual/templates/market-analysis.md` 를 읽습니다(잠금 표 §1).
-4. **렌더 전에 `skills/video-pitfalls` 를 훑습니다.** 대본이 D2 를 통과하지 않았으면 렌더하지 않습니다(README).
+4. **`DESIGN.md` 를 읽습니다 — 화면은 엔진으로만**(PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, 없는 그래픽은 엔진에 공용 장면으로). 엔진이 남긴 표시와 완성본이 다르면 `preflight` 가 업로드를 막습니다.
+5. **렌더 전에 `skills/video-pitfalls` 를 훑습니다.** 대본이 D2 를 통과하지 않았으면 렌더하지 않습니다(README).
 
 ## 1. 렌더
 - 연출 결정 먼저: `python -m ytflow edit-plan <프로젝트>` → `python -m ytflow decide <프로젝트>` (장면마다 의도·근거·문제·보완·체크, README).

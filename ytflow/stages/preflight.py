@@ -36,6 +36,34 @@ def _stamp(f: Path) -> dict:
     return {"size": st.st_size, "mtime": int(st.st_mtime)}
 
 
+ENGINE_STAMP = "engine_stamp.json"
+
+
+def mark_engine(final: Path, engine: str) -> None:
+    """엔진(hybrid·short·hookshort·presenter)이 final.mp4 를 막 만들었다는 표시 (DESIGN.md §1, 2026-12-05).
+
+    사용자: "codex가 수정한 부분만 유독 그래픽이 괴리감" — 엔진 밖 스크립트(PIL·자체 HTML)로 완성본 위에 그림을 덧대어
+    채널 디자인과 다른 화면이 나갔다. 엔진이 남긴 표시와 지금 final.mp4 가 다르면 preflight 가 업로드를 막는다.
+    """
+    if final.exists():
+        (final.parent / ENGINE_STAMP).write_text(json.dumps({"engine": engine, "final": _stamp(final),
+                                                             "at": time.strftime("%Y-%m-%dT%H:%M:%S")}, ensure_ascii=False), encoding="utf-8")
+
+
+def engine_made(project: Project) -> dict:
+    """final.mp4 가 엔진이 만든 그대로인가. 엔진 밖 편집이 꼭 필요했으면 02_script/design_exceptions.md 에 무엇을·왜."""
+    edir = project.dir("edit")
+    final, f = edir / "final.mp4", edir / ENGINE_STAMP
+    exc = project.path / "02_script" / "design_exceptions.md"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    ok = bool(d) and final.exists() and d.get("final") == _stamp(final)
+    note = ("엔진(python -m ytflow hybrid 등)으로 다시 렌더하세요 — 완성본 위에 PIL·자체 HTML·ffmpeg 로 그림을 덧대면 "
+            "채널 디자인과 달라집니다(DESIGN.md). 없는 그래픽은 엔진의 공용 장면으로 추가합니다.")
+    if not ok and exc.exists() and exc.read_text(encoding="utf-8").strip():
+        return {"pass": True, "engine": d.get("engine"), "exception": "02_script/design_exceptions.md", "note": "엔진 밖 편집 — 예외 기록 있음, 사용자에게 알릴 것"}
+    return {"pass": ok, "engine": d.get("engine"), "note": "" if ok else note}
+
+
 def frames_sheet(project: Project) -> Path:
     """장면마다 끝 무렵 프레임 한 장씩 → 한 장의 모음 그림 (사람 눈 확인용)."""
     from PIL import Image, ImageDraw
@@ -153,6 +181,9 @@ def run(project: Project, looked: bool = False) -> dict:
     pi = _th.packaging_issues(project)
     C["packaging"] = {"pass": not pi, "issues": pi[:5], "notes": _th.packaging_notes(project),
                       "note": "새 사진으로 썸네일을 다시 만들거나 제목·썸네일 글을 고친 뒤 thumbnail → preflight"}
+
+    # 9. 엔진이 만든 그대로인가 (DESIGN.md §1 — 다른 AI 가 엔진 밖에서 그린 화면이 채널 디자인과 달랐음, 2026-12-05)
+    C["engine_render"] = engine_made(project)
 
     # 6. 사람 눈
     sheet = frames_sheet(project)

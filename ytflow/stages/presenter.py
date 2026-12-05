@@ -202,5 +202,7 @@ tl.seek(0);
     _ass(subs, edir / "subs.ass")
     project.write_json("edit", "presenter_timeline.json", {"cuts": len(segs), "removed_s": round(sum(w["end"] - w["start"] for w in words) and
                                                                                          (words[-1]["end"] - words[0]["start"]) - total, 2), "duration": total})
+    from .preflight import mark_engine
+    mark_engine(final, "presenter")
     print(f"[presenter] {final} ({_dur(final):.1f}초) · 컷 {len(segs)}개")
     return final

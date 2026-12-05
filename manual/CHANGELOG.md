@@ -6,6 +6,9 @@
 
 ## 반영 대기
 
+## v186 — 2026-12-05
+- DESIGN.md 신설 — 어떤 AI 든 같은 디자인: 화면은 엔진으로만(PIL·자체 HTML·덧대기 금지, preflight engine_render 가 막음), 디자인 토큰·장면 사전·3D·견본 편, 시장 시작 틀 templates/market-analysis.hybrid.json
+
 ## v185 — 2026-12-05
 - v185: 매뉴얼을 짜임새 위주 두 장(README·시장 포맷)으로, 설명 장면 카드 고정 해제, 실무 노하우는 skills/market-analysis-video, 피드백 성적표 check 연결
 

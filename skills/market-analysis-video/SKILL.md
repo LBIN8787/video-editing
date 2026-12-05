@@ -9,7 +9,7 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 
 ## 0. 시작 전에 (매번)
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`. 안 하면 `check`·`hybrid`·`preflight` 가 멈춥니다.
-2. 매뉴얼 두 장을 처음부터 끝까지 읽습니다.
+2. 매뉴얼 두 장과 `DESIGN.md` 를 처음부터 끝까지 읽습니다.
 3. `skills/video-pitfalls` 장부를 훑습니다.
 4. 고치는 일이면 **바탕이 된 판**(어느 판에서 고치는지)을 `05_edit/revision_log.md` 첫 줄에 적습니다. 옛 판에서 고쳐 3D·목소리를 잃은 사고가 있었습니다.
 
@@ -45,6 +45,7 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 7. **대본을 쓰지 않은 새 세션**이 결론 숫자부터 팩트체크 → **D2 사용자 통과**.
 
 ## 5. 화면 만들기
+- **디자인은 `DESIGN.md` 그대로 — 화면은 엔진(`hybrid`)으로만.** 새 편은 `manual/templates/market-analysis.hybrid.json` 을 복사해 시작하고, 장면 필드는 견본 편(`20261201-market-deep-asic`)을 따릅니다. PIL·자체 HTML·three.js·ffmpeg 덧대기는 `preflight` 가 막습니다. 없는 그래픽(GPU 연결·건물 사이 길 등)은 엔진의 공용 장면·3D 세트에 더합니다.
 - **옛 편 `make.py` 의 도우미 함수는 복사하지 않습니다.** 원문 확대는 `from ytflow.stages.directions import zoom_focus` → `zoom_focus(doc_boxes[key], i, beat, ko="그 문장의 한글 뜻")`. 끝 화면은 `{"type": "outro", "title", "sub"}` 만(엔진이 흰 카드로).
 - 화면은 박자가 하는 일로(시장 포맷 표). 같은 화면 종류를 다시 쓰면 장면표에 '이번엔 왜 이것'을 적습니다 — 반복 피로를 막은 방법입니다.
 - **체크리스트 그림 하나 고르기:** 받침과 어긋남 → 두 칸 표(`twocol`), 무게 → 저울(`balance`), 누가·언제 → 달력 핀(`pins`). 뜻 없는 자동 아이콘은 `g_skip: true`. 맞는 그림이 없으면 `no_pics: "이유"`. 줄의 핵심 낱말을 `t` 로 적으면 말하는 순간 그 줄이 나타납니다.
