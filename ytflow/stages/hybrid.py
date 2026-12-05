@@ -1428,6 +1428,23 @@ def voice(project: Project, spec: dict) -> dict:
         cfg["rate"] = spec["tts_rate"]
     el = cfg.get("backend") == "elevenlabs"
     tag = f"\n#voice={(cfg.get('elevenlabs') or {}).get('voice_id', '')}" if el else (f"\n#rate={cfg['rate']}" if spec.get("tts_rate") else "")   # 목소리·빠르기를 바꾸면 박자 음성을 다시 만듦
+    # 2026-12-05 사용자: 'ASIC'·'SRAM' 을 '에이 에스 아이 씨'처럼 한 글자씩 끊어 읽음 → 목소리에 보내는 글자만 읽는 법으로 바꿈(자막은 원래 표기).
+    # channel.yaml tts.pronounce {표기: 읽는 법} (+ hybrid.json pronounce). 바뀐 박자만 기록(.txt)이 달라져 다시 녹음된다.
+    pron = {**((ch_tts or {}).get("pronounce") or {}), **(cfg.get("pronounce") or {}), **(spec.get("pronounce") or {})}   # 무료 렌더(YTFLOW_TTS=edge)에도 적용
+    _josa = r"(?: (?=(?:이|가|은|는|을|를|의|과|와|도|만|으로|로|에서|에|이라|이다|입니다)(?![가-힣])))?"   # 'SRAM 이' → '에스램이'
+
+    def _spoken(t: str) -> str:
+        for k in sorted(pron, key=len, reverse=True):
+            t = re.sub(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z0-9]){_josa}", pron[k], t)
+        return t
+
+    def _tag(t: str) -> str:
+        sp = _spoken(t)
+        return tag + ("\n#spoken=" + sp if sp != t else "")
+    if el:   # 읽는 법을 안 정한 영어 약어는 ElevenLabs 가 한 글자씩 읽을 수 있음 — 녹음 전에 알림 (manual/README §8-2)
+        _ab = sorted({w for sc in spec["scenes"] for b in sc["beats"] for w in re.findall(r"(?<![A-Za-z])[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*", _spoken(b["say"]))})
+        if _ab:
+            print(f"[hybrid] 읽는 법 확인: {', '.join(_ab)} — 한 글자씩 읽으면 안 되는 말은 channel.yaml tts.pronounce 에 (예: ASIC: 에이직)")
     durs = {}
     # 2026-11-20: 장면이 끼어들어 번호가 밀려도 같은 대사(+같은 목소리)는 다시 녹음하지 않고 옮겨 씀 (ElevenLabs 크레딧 절약)
     import tempfile as _tf
@@ -1447,14 +1464,14 @@ def voice(project: Project, spec: dict) -> dict:
             key = f"{sc['id']:03d}_{k}"
             wav = vdir / f"hb_{key}.wav"
             side = vdir / f"hb_{key}.txt"   # 대사가 바뀌면(장면 번호가 밀려도) 다시 만든다
-            if wav.exists() and (not side.exists() or side.read_text(encoding="utf-8") != b["say"] + tag):
+            if wav.exists() and (not side.exists() or side.read_text(encoding="utf-8") != b["say"] + _tag(b["say"])):
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     (vdir / f"hb_{key}{ext}").unlink(missing_ok=True)
             own = (vdir / f"hb_{key}.mp3")
-            own_ok = own.exists() and own.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + tag
+            own_ok = own.exists() and own.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + _tag(b["say"])
             # 2026-11-30: 이 번호에 대사가 맞는 mp3 가 이미 있으면(예: 넣어 둔 ElevenLabs 녹음) 다른 번호의 녹음으로 덮지 않음
-            if not wav.exists() and not own_ok and (b["say"] + tag) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
-                old = have[b["say"] + tag]
+            if not wav.exists() and not own_ok and (b["say"] + _tag(b["say"])) in have:   # 같은 대사의 녹음이 다른 번호로 있으면 옮겨 씀
+                old = have[b["say"] + _tag(b["say"])]
                 for ext in (".wav", ".mp3", ".words.json", ".align.json"):
                     f = Path(pool) / f"{old}{ext}"
                     if f.exists():
@@ -1462,18 +1479,18 @@ def voice(project: Project, spec: dict) -> dict:
             if not wav.exists():
                 mp3 = vdir / f"hb_{key}.mp3"
                 # mp3 와 대사 기록이 맞으면 녹음은 있음 → wav 만 다시 만듦 (PC 로 mp3 만 보낼 때, docs/50)
-                done = mp3.exists() and mp3.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + tag
+                done = mp3.exists() and mp3.stat().st_size > 1000 and side.exists() and side.read_text(encoding="utf-8") == b["say"] + _tag(b["say"])
                 if el and not done:
                     from .media import _elevenlabs
                     try:
-                        _elevenlabs(b["say"], mp3, cfg.get("elevenlabs") or {})
+                        _elevenlabs(_spoken(b["say"]), mp3, cfg.get("elevenlabs") or {})
                         done = True
                     except Exception as e:  # noqa: BLE001  키 없음·크레딧 부족 → 초안 목소리로 (영상은 멈추지 않음, 기록만)
                         print(f"[hybrid] ElevenLabs 실패 → edge 초안 목소리로: {str(e)[:160]}")
                         el, tag = False, ""
                 if not done:
                     cmd = [shutil.which("edge-tts") or "edge-tts", "--voice", cfg.get("voice", "ko-KR-InJoonNeural"),
-                           f"--rate={cfg.get('rate', '+0%')}", "--text", b["say"], "--write-media", str(mp3)]
+                           f"--rate={cfg.get('rate', '+0%')}", "--text", _spoken(b["say"]), "--write-media", str(mp3)]
                     px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
                     if px:
                         cmd[1:1] = ["--proxy", px]
@@ -1483,7 +1500,7 @@ def voice(project: Project, spec: dict) -> dict:
                 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp3), "-af",
                                 "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
                                 "-ar", "48000", "-ac", "2", str(wav)], check=True)
-            side.write_text(b["say"] + tag, encoding="utf-8")
+            side.write_text(b["say"] + _tag(b["say"]), encoding="utf-8")
             durs[key] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)],
                                              capture_output=True, text=True).stdout)
     shutil.rmtree(pool, ignore_errors=True)
