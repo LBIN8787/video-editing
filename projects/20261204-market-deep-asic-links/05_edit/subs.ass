@@ -1,0 +1,378 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,NanumGothic,52,&H00FFFFFF,&H00FFFFFF,&H00202020,&H6A1E2A44,1,0,0,0,100,100,0,0,3,14,0,2,80,80,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:02.48,Sub,,0,0,0,,12월 1일 라스베이거스,
+Dialogue: 0,0:00:02.50,0:00:04.88,Sub,,0,0,0,,아마존 클라우드의 연례 행사.
+Dialogue: 0,0:00:04.90,0:00:08.00,Sub,,0,0,0,,아마존에서 AI 모델과 자체 칩을 함께 맡은
+Dialogue: 0,0:00:08.02,0:00:10.51,Sub,,0,0,0,,피터 드산티스 수석부사장이,
+Dialogue: 0,0:00:10.53,0:00:12.96,Sub,,0,0,0,,AI 가 답을 쓰는 순간 칩 안에서 무슨
+Dialogue: 0,0:00:12.98,0:00:15.44,Sub,,0,0,0,,일이 벌어지는지 직접 설명했습니다.
+Dialogue: 0,0:00:15.64,0:00:17.16,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}To understand that,\N{\r}그걸 이해하려면,
+Dialogue: 0,0:00:17.20,0:00:21.83,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}I need to explain a bit about how inference works.\N{\r}AI 가 답을 내는 과정을 먼저 설명해야 합니다.
+Dialogue: 0,0:00:21.92,0:00:23.08,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Inference is actually\N{\r}답을 내는 일은 사실,
+Dialogue: 0,0:00:23.12,0:00:25.77,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}a couple of distinct workloads working in 10.\N{\r}서로 다른 두 가지 일이 함께 돌아가는 것입니다.
+Dialogue: 0,0:00:25.86,0:00:27.93,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}The first workload is called pre-filled,\N{\r}첫째는 프리필,
+Dialogue: 0,0:00:27.97,0:00:36.89,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}and this is where the model reads the entire prompt and builds a working representation of the conversation.\N{\r}모델이 질문 전체를 읽고 대화를 머릿속에 정리하는 단계입니다.
+Dialogue: 0,0:00:36.98,0:00:39.56,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Pre-fill is compute intensive,\N{\r}이 단계는 계산이 많이 들어서,
+Dialogue: 0,0:00:39.60,0:00:43.11,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}so it benefits from Tranium 3's high compute capacity.\N{\r}계산력이 큰 트레이니엄3 에 잘 맞습니다.
+Dialogue: 0,0:00:43.20,0:00:44.63,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Now, once the pre-fill is done,\N{\r}질문 읽기가 끝나면,
+Dialogue: 0,0:00:44.67,0:00:47.83,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}the working memory gets handed off to a second workload.\N{\r}정리한 대화 기억을 두 번째 일로 넘깁니다.
+Dialogue: 0,0:00:47.92,0:00:48.65,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}This is\N{\r}이것을 디코드,
+Dialogue: 0,0:00:48.69,0:00:51.25,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}called decode or token generation.\N{\r}곧 글자(토큰)를 만들어 내는 단계라고 부릅니다.
+Dialogue: 0,0:00:51.34,0:00:55.59,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}And decode puts entirely different demands on the AI hardware.\N{\r}글자를 쓰는 이 단계는 칩에 전혀 다른 것을 요구합니다.
+Dialogue: 0,0:00:55.68,0:00:57.66,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}For every token that's generated,\N{\r}글자를 하나 만들 때마다,
+Dialogue: 0,0:00:57.70,0:01:01.56,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}the model has to read the weights plus the\N{\r}모델은 자기가 외운 숫자 전체와 대화 기억을 다시
+Dialogue: 0,0:01:01.60,0:01:04.59,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}conversational memory to generate the next token.\N{\r}읽어야 다음 글자를 만들 수 있습니다.
+Dialogue: 0,0:01:04.68,0:01:08.14,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}So decode speeds depend on how fast you can\N{\r}그래서 글자 쓰는 속도는 계산 능력이 아니라,
+Dialogue: 0,0:01:08.18,0:01:12.35,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}move data around in memory, not how much compute you have.\N{\r}메모리에서 데이터를 얼마나 빨리 옮기느냐에 달렸습니다.
+Dialogue: 0,0:01:12.44,0:01:13.83,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}You essentially go\N{\r}계산이 아니라,
+Dialogue: 0,0:01:13.87,0:01:18.66,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}from being compute bound to memory bandwidth bound.\N{\r}메모리에서 꺼내 오는 길의 넓이에 묶이게 됩니다.
+Dialogue: 0,0:01:18.75,0:01:22.69,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}That's why high-end chips like Tranium use\N{\r}그래서 트레이니엄 같은 고급 칩은 HBM,
+Dialogue: 0,0:01:22.73,0:01:25.80,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}HBM or high bandwidth memory.\N{\r}길이 아주 넓은 메모리를 씁니다.
+Dialogue: 0,0:01:25.89,0:01:29.08,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}HBM is much faster than traditional memory.\N{\r}HBM 은 일반 메모리보다 훨씬 빠릅니다.
+Dialogue: 0,0:01:29.17,0:01:31.26,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}But even the fastest HBM still\N{\r}하지만 가장 빠른 HBM 도,
+Dialogue: 0,0:01:31.30,0:01:34.06,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}limits how quickly you can generate tokens.\N{\r}글자를 만드는 속도를 여전히 막습니다.
+Dialogue: 0,0:01:34.88,0:01:36.49,Sub,,0,0,0,,그런데 이틀 뒤,
+Dialogue: 0,0:01:36.51,0:01:40.42,Sub,,0,0,0,,한국경제가 라스베이거스발로 이런 기사를 냅니다.
+Dialogue: 0,0:01:40.44,0:01:43.57,Sub,,0,0,0,,아마존이 다음 세대 AI 칩에 삼성전자와
+Dialogue: 0,0:01:43.59,0:01:45.85,Sub,,0,0,0,,SK하이닉스의 HBM4,
+Dialogue: 0,0:01:45.87,0:01:50.31,Sub,,0,0,0,,HBM4E 를 싣기 위해 두 회사와 협력하고 있다.
+Dialogue: 0,0:01:50.33,0:01:53.30,Sub,,0,0,0,,AWS 고위 임원이 한 말로 보도됐습니다.
+Dialogue: 0,0:01:53.42,0:01:56.19,Sub,,0,0,0,,같은 기사의 부제는 이렇게 적었습니다.
+Dialogue: 0,0:01:56.21,0:02:00.24,Sub,,0,0,0,,SRAM 이 AI 가 답을 내는 일,
+Dialogue: 0,0:02:00.26,0:02:01.95,Sub,,0,0,0,,곧 추론에서 뜨면서,
+Dialogue: 0,0:02:01.97,0:02:04.61,Sub,,0,0,0,,HBM 의 앞날은 한국 메모리 회사들이
+Dialogue: 0,0:02:04.63,0:02:07.86,Sub,,0,0,0,,성능과 값으로 얼마나 싸우느냐에 달렸다.
+Dialogue: 0,0:02:08.62,0:02:11.83,Sub,,0,0,0,,HBM 의 한계를 말하며 SRAM 칩,
+Dialogue: 0,0:02:11.85,0:02:14.33,Sub,,0,0,0,,트레이니엄3SR 을 내놓은 회사가,
+Dialogue: 0,0:02:14.35,0:02:16.67,Sub,,0,0,0,,같은 주에 다음 칩에는 HBM 을 더
+Dialogue: 0,0:02:16.69,0:02:18.67,Sub,,0,0,0,,싣는다고 보도됐습니다.
+Dialogue: 0,0:02:18.69,0:02:20.37,Sub,,0,0,0,,HBM 이 밀려나는지 알려면,
+Dialogue: 0,0:02:20.39,0:02:22.84,Sub,,0,0,0,,먼저 이것부터 알아야 합니다.
+Dialogue: 0,0:02:22.86,0:02:25.79,Sub,,0,0,0,,그래서 이 영상의 질문은 하나입니다.
+Dialogue: 0,0:02:25.81,0:02:27.56,Sub,,0,0,0,,AI 칩이 빨라질수록,
+Dialogue: 0,0:02:27.58,0:02:30.13,Sub,,0,0,0,,왜 메모리가 먼저 모자랄까.
+Dialogue: 0,0:02:30.15,0:02:33.23,Sub,,0,0,0,,걸린 것은 HBM 을 만드는 SK하이닉스와
+Dialogue: 0,0:02:33.25,0:02:34.57,Sub,,0,0,0,,삼성전자입니다.
+Dialogue: 0,0:02:34.71,0:02:35.97,Sub,,0,0,0,,결론부터 말하면,
+Dialogue: 0,0:02:35.99,0:02:39.29,Sub,,0,0,0,,병목은 사라지지 않고 자리를 옮깁니다.
+Dialogue: 0,0:02:39.31,0:02:41.04,Sub,,0,0,0,,계산에서 메모리로,
+Dialogue: 0,0:02:41.06,0:02:44.40,Sub,,0,0,0,,메모리에서 칩과 칩 사이의 연결로.
+Dialogue: 0,0:02:44.42,0:02:49.24,Sub,,0,0,0,,SRAM 칩은 HBM 을 대신한다기보다 일을 나눠 갖고,
+Dialogue: 0,0:02:49.26,0:02:51.51,Sub,,0,0,0,,그만큼 연결을 더 바쁘게 만듭니다.
+Dialogue: 0,0:02:51.64,0:02:54.17,Sub,,0,0,0,,그 그림을 처음 숫자로 확인할 날은 한국
+Dialogue: 0,0:02:54.19,0:02:56.65,Sub,,0,0,0,,시간 12월 18일 아침,
+Dialogue: 0,0:02:56.67,0:02:58.09,Sub,,0,0,0,,마이크론의 실적입니다.
+Dialogue: 0,0:02:59.20,0:03:02.30,Sub,,0,0,0,,먼저, 왜 그렇게 되는지부터 보겠습니다.
+Dialogue: 0,0:03:03.05,0:03:05.82,Sub,,0,0,0,,드산티스의 말을 그림으로 보겠습니다.
+Dialogue: 0,0:03:05.84,0:03:08.59,Sub,,0,0,0,,왼쪽은 AI 모델이 들어 있는 메모리,
+Dialogue: 0,0:03:08.61,0:03:10.03,Sub,,0,0,0,,HBM 이고,
+Dialogue: 0,0:03:10.05,0:03:12.62,Sub,,0,0,0,,오른쪽은 계산을 하는 곳입니다.
+Dialogue: 0,0:03:12.64,0:03:15.01,Sub,,0,0,0,,AI 는 글자 하나를 쓸 때마다,
+Dialogue: 0,0:03:15.03,0:03:17.76,Sub,,0,0,0,,모델 전체를 이 길로 계산하는 곳까지 실어
+Dialogue: 0,0:03:17.78,0:03:19.32,Sub,,0,0,0,,와야 합니다.
+Dialogue: 0,0:03:19.34,0:03:22.52,Sub,,0,0,0,,그가 말한 메모리 대역폭은 이 길의 넓이입니다.
+Dialogue: 0,0:03:22.65,0:03:24.91,Sub,,0,0,0,,계산하는 곳은 아주 빠릅니다.
+Dialogue: 0,0:03:24.93,0:03:27.44,Sub,,0,0,0,,실어 온 것만 있으면 순식간에 끝냅니다.
+Dialogue: 0,0:03:27.58,0:03:30.26,Sub,,0,0,0,,문제는 길이 좁다는 것입니다.
+Dialogue: 0,0:03:30.28,0:03:31.67,Sub,,0,0,0,,모델을 한 번 실어 오는 동안,
+Dialogue: 0,0:03:31.69,0:03:35.16,Sub,,0,0,0,,계산하는 곳은 할 일이 없어 기다립니다.
+Dialogue: 0,0:03:35.18,0:03:38.54,Sub,,0,0,0,,실어 오면 잠깐 일하고, 다시 기다립니다.
+Dialogue: 0,0:03:38.56,0:03:41.45,Sub,,0,0,0,,그래서 답을 쓰는 속도는 계산이 아니라 이
+Dialogue: 0,0:03:41.47,0:03:42.69,Sub,,0,0,0,,길이 정합니다.
+Dialogue: 0,0:03:42.81,0:03:45.18,Sub,,0,0,0,,숫자로는 한 번만 보겠습니다.
+Dialogue: 0,0:03:45.20,0:03:47.80,Sub,,0,0,0,,아마존의 지금 칩 하나로 설명용 모델을
+Dialogue: 0,0:03:47.82,0:03:50.16,Sub,,0,0,0,,돌린다고 단순하게 계산하면,
+Dialogue: 0,0:03:50.18,0:03:54.16,Sub,,0,0,0,,계산만 보면 1초에 1만 8천 글자를 쓸 수 있지만,
+Dialogue: 0,0:03:54.18,0:03:58.08,Sub,,0,0,0,,길 때문에 실제로는 1초에 약 70 글자입니다.
+Dialogue: 0,0:03:58.10,0:04:01.14,Sub,,0,0,0,,계산하는 곳은 대부분의 시간을 기다립니다.
+Dialogue: 0,0:04:01.95,0:04:02.86,Sub,,0,0,0,,칩 전체로 보면,
+Dialogue: 0,0:04:02.88,0:04:05.88,Sub,,0,0,0,,이렇게 계산이 메모리를 기다리는 현상을
+Dialogue: 0,0:04:05.90,0:04:07.96,Sub,,0,0,0,,메모리 벽이라고 부릅니다.
+Dialogue: 0,0:04:08.09,0:04:11.39,Sub,,0,0,0,,물론 실제로는 여러 사람의 질문을 묶어서,
+Dialogue: 0,0:04:11.41,0:04:14.50,Sub,,0,0,0,,한 번 읽어 온 모델을 여럿이 함께 씁니다.
+Dialogue: 0,0:04:14.52,0:04:16.53,Sub,,0,0,0,,그러면 기다림은 줄지만,
+Dialogue: 0,0:04:16.55,0:04:20.54,Sub,,0,0,0,,이번엔 사람마다의 대화 기억이 메모리를 채웁니다.
+Dialogue: 0,0:04:20.56,0:04:23.82,Sub,,0,0,0,,드산티스가 말한 대화 기억이 이것입니다.
+Dialogue: 0,0:04:23.84,0:04:25.28,Sub,,0,0,0,,길이 좁은 문제가,
+Dialogue: 0,0:04:25.30,0:04:27.54,Sub,,0,0,0,,창고가 좁은 문제로 이어집니다.
+Dialogue: 0,0:04:28.35,0:04:30.84,Sub,,0,0,0,,이건 한 칩만의 일이 아닙니다.
+Dialogue: 0,0:04:30.86,0:04:34.00,Sub,,0,0,0,,2024년 미국 UC 버클리 연구진의 논문은
+Dialogue: 0,0:04:34.02,0:04:37.20,Sub,,0,0,0,,지난 20년을 이렇게 정리했습니다.
+Dialogue: 0,0:04:37.22,0:04:41.14,Sub,,0,0,0,,서버의 계산 성능은 20년 동안 6만 배 커졌습니다.
+Dialogue: 0,0:04:41.27,0:04:45.12,Sub,,0,0,0,,그런데 같은 20년 동안 메모리 길은 100배,
+Dialogue: 0,0:04:45.14,0:04:48.60,Sub,,0,0,0,,칩과 칩을 잇는 연결은 30배 커졌습니다.
+Dialogue: 0,0:04:48.62,0:04:51.49,Sub,,0,0,0,,계산이 달리는 동안 길은 걸어온 셈입니다.
+Dialogue: 0,0:04:51.62,0:04:53.85,Sub,,0,0,0,,그래서 연구진은 AI,
+Dialogue: 0,0:04:53.87,0:04:56.79,Sub,,0,0,0,,특히 답을 내는 서비스에서는 계산보다
+Dialogue: 0,0:04:56.81,0:05:00.69,Sub,,0,0,0,,메모리가 주된 병목이 됐다고 결론 내렸습니다.
+Dialogue: 0,0:05:00.71,0:05:03.81,Sub,,0,0,0,,셋 중 가장 느리게 큰 게 연결이라는 점도
+Dialogue: 0,0:05:03.83,0:05:05.42,Sub,,0,0,0,,기억해 두겠습니다.
+Dialogue: 0,0:05:05.44,0:05:06.86,Sub,,0,0,0,,뒤에서 다시 나옵니다.
+Dialogue: 0,0:05:07.65,0:05:10.84,Sub,,0,0,0,,다음 칩의 목표에서도 같은 순서가 보입니다.
+Dialogue: 0,0:05:10.86,0:05:14.22,Sub,,0,0,0,,같은 키노트에서 AWS 의 맷 가먼 CEO
+Dialogue: 0,0:05:14.24,0:05:17.36,Sub,,0,0,0,,는 다음 칩을 이렇게 소개했습니다.
+Dialogue: 0,0:05:17.56,0:05:20.18,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Last year, we announced Trainium 4,\N{\r}작년에 트레이니엄4 를 예고했는데,
+Dialogue: 0,0:05:20.22,0:05:24.67,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}and the chip-level performance that we're seeing is actually higher than we projected last year.\N{\r}지금 칩에서 보이는 성능은 작년 예상보다 오히려 높습니다.
+Dialogue: 0,0:05:24.76,0:05:29.69,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Compared to Trainium 3, Trainium 4 will deliver 10 times higher FP4 compute,\N{\r}트레이니엄3 와 비교해 트레이니엄4 는 계산이 10배,
+Dialogue: 0,0:05:29.73,0:05:31.34,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}5 times more memory bandwidth,\N{\r}메모리 길이 5배,
+Dialogue: 0,0:05:31.38,0:05:33.99,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}and twice as much memory capacity,\N{\r}메모리 용량이 2배가 됩니다.
+Dialogue: 0,0:05:34.08,0:05:38.27,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}all while being twice as power-efficient as Trainium 3.\N{\r}그러면서 전기 효율도 트레이니엄3 의 두 배입니다.
+Dialogue: 0,0:05:38.36,0:05:41.90,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}We expect Trainium 4 Ultra Servers to start landing in production in\N{\r}트레이니엄4 서버는 2027년 하반기부터 실제로 깔리기
+Dialogue: 0,0:05:41.94,0:05:43.33,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}the second half of 2027.\N{\r}시작할 것으로 봅니다.
+Dialogue: 0,0:05:44.25,0:05:45.73,Sub,,0,0,0,,계산은 10배,
+Dialogue: 0,0:05:45.75,0:05:47.52,Sub,,0,0,0,,메모리 길은 5배,
+Dialogue: 0,0:05:47.54,0:05:49.18,Sub,,0,0,0,,메모리 용량은 2배.
+Dialogue: 0,0:05:49.31,0:05:52.86,Sub,,0,0,0,,계산 목표가 메모리 길 목표의 두 배입니다.
+Dialogue: 0,0:05:52.88,0:05:55.82,Sub,,0,0,0,,다만 계산은 더 가벼운 방식으로 센 숫자라,
+Dialogue: 0,0:05:55.84,0:05:58.42,Sub,,0,0,0,,그대로 견줄 수는 없습니다.
+Dialogue: 0,0:05:58.44,0:06:01.52,Sub,,0,0,0,,분명한 것은 계산을 늘리려면 메모리도 함께
+Dialogue: 0,0:06:01.54,0:06:03.96,Sub,,0,0,0,,크게 늘려야 한다는 점입니다.
+Dialogue: 0,0:06:03.98,0:06:06.90,Sub,,0,0,0,,그래서 칩 회사들은 메모리를 칩에 최대한
+Dialogue: 0,0:06:06.92,0:06:08.48,Sub,,0,0,0,,가까이 붙입니다.
+Dialogue: 0,0:06:08.50,0:06:09.69,Sub,,0,0,0,,HBM 입니다.
+Dialogue: 0,0:06:10.80,0:06:13.01,Sub,,0,0,0,,그럼 HBM 은 어떻게 생겼고,
+Dialogue: 0,0:06:13.03,0:06:16.02,Sub,,0,0,0,,왜 칩 바로 옆에 붙는지 보겠습니다.
+Dialogue: 0,0:06:16.78,0:06:20.21,Sub,,0,0,0,,HBM 은 D램 칩을 아파트처럼 층층이 쌓은
+Dialogue: 0,0:06:20.23,0:06:21.52,Sub,,0,0,0,,메모리입니다.
+Dialogue: 0,0:06:21.54,0:06:23.55,Sub,,0,0,0,,지금 주력은 12층.
+Dialogue: 0,0:06:23.57,0:06:26.86,Sub,,0,0,0,,층마다 구멍을 뚫어 위아래를 수직 통로로 잇고,
+Dialogue: 0,0:06:26.88,0:06:30.08,Sub,,0,0,0,,맨 아래에는 신호를 정리하는 바닥 칩이 있습니다.
+Dialogue: 0,0:06:30.20,0:06:33.42,Sub,,0,0,0,,이렇게 쌓는 건 길을 넓히기 위해서입니다.
+Dialogue: 0,0:06:33.44,0:06:37.79,Sub,,0,0,0,,HBM 한 묶음과 칩 사이에는 데이터 선이 1천 가닥,
+Dialogue: 0,0:06:37.81,0:06:41.35,Sub,,0,0,0,,새 HBM4 는 2천 가닥 넘게 깔립니다.
+Dialogue: 0,0:06:41.37,0:06:44.59,Sub,,0,0,0,,이렇게 촘촘한 선은 보통 기판에는 못 깔아서,
+Dialogue: 0,0:06:44.61,0:06:47.39,Sub,,0,0,0,,칩과 메모리를 얇은 실리콘 판 위에 바로
+Dialogue: 0,0:06:47.41,0:06:48.85,Sub,,0,0,0,,붙여 올립니다.
+Dialogue: 0,0:06:48.87,0:06:52.04,Sub,,0,0,0,,HBM 이 칩 바로 옆에 붙는 이유입니다.
+Dialogue: 0,0:06:52.17,0:06:54.39,Sub,,0,0,0,,그런데 한계가 있습니다.
+Dialogue: 0,0:06:54.41,0:06:58.38,Sub,,0,0,0,,위에서 보면 HBM 은 칩의 가장자리에 붙는데,
+Dialogue: 0,0:06:58.40,0:07:00.84,Sub,,0,0,0,,칩 밖으로 결과를 내보내는 회로도 같은
+Dialogue: 0,0:07:00.86,0:07:02.67,Sub,,0,0,0,,가장자리를 씁니다.
+Dialogue: 0,0:07:02.69,0:07:05.26,Sub,,0,0,0,,둘레는 정해져 있으니 메모리를 끝없이 붙일
+Dialogue: 0,0:07:05.28,0:07:06.63,Sub,,0,0,0,,수는 없습니다.
+Dialogue: 0,0:07:06.65,0:07:09.51,Sub,,0,0,0,,층을 더 쌓으면 열이 빠지기 어렵습니다.
+Dialogue: 0,0:07:09.64,0:07:12.64,Sub,,0,0,0,,그래서 메모리 회사는 다른 길도 엽니다.
+Dialogue: 0,0:07:12.66,0:07:15.51,Sub,,0,0,0,,맨 아래 바닥 칩을 고객의 칩에 맞춰 만드는
+Dialogue: 0,0:07:15.53,0:07:18.12,Sub,,0,0,0,,맞춤 HBM 입니다.
+Dialogue: 0,0:07:18.14,0:07:20.99,Sub,,0,0,0,,바닥 칩에는 고객이 원하는 회로를 담고,
+Dialogue: 0,0:07:21.01,0:07:23.63,Sub,,0,0,0,,위의 D램 층은 메모리 회사가 쌓습니다.
+Dialogue: 0,0:07:24.38,0:07:27.85,Sub,,0,0,0,,이 HBM 을 만드는 곳은 사실상 셋,
+Dialogue: 0,0:07:27.87,0:07:30.13,Sub,,0,0,0,,SK하이닉스와 삼성전자,
+Dialogue: 0,0:07:30.15,0:07:32.31,Sub,,0,0,0,,그리고 미국의 마이크론입니다.
+Dialogue: 0,0:07:32.44,0:07:34.00,Sub,,0,0,0,,그리고 맞춤 칩,
+Dialogue: 0,0:07:34.02,0:07:38.86,Sub,,0,0,0,,ASIC 이 커질수록 이 회사들의 일은 달라집니다.
+Dialogue: 0,0:07:38.88,0:07:41.89,Sub,,0,0,0,,칩이 고객 맞춤이면 바닥 칩도 그 칩에
+Dialogue: 0,0:07:41.91,0:07:43.51,Sub,,0,0,0,,맞춰야 합니다.
+Dialogue: 0,0:07:43.53,0:07:46.75,Sub,,0,0,0,,삼성전자는 메타용 맞춤 HBM4E 를
+Dialogue: 0,0:07:46.77,0:07:48.97,Sub,,0,0,0,,개발하고 있다는 보도가 나왔고,
+Dialogue: 0,0:07:48.99,0:07:52.27,Sub,,0,0,0,,마이크론은 엔비디아와 맞춤 HBM4E 를
+Dialogue: 0,0:07:52.29,0:07:55.08,Sub,,0,0,0,,만든다고 밝힌 것으로 보도됐습니다.
+Dialogue: 0,0:07:55.10,0:07:57.99,Sub,,0,0,0,,아마존도 다음 칩의 HBM 을 삼성,
+Dialogue: 0,0:07:58.01,0:08:00.96,Sub,,0,0,0,,SK하이닉스와 함께한다고 보도됐습니다.
+Dialogue: 0,0:08:01.08,0:08:02.76,Sub,,0,0,0,,이 채널의 해석으로는,
+Dialogue: 0,0:08:02.78,0:08:06.29,Sub,,0,0,0,,메모리가 더 이상 아무 칩에나 꽂는 부품이 아니라,
+Dialogue: 0,0:08:06.31,0:08:08.53,Sub,,0,0,0,,고객의 칩과 같이 설계하는 부품이 되어
+Dialogue: 0,0:08:08.55,0:08:10.55,Sub,,0,0,0,,간다는 뜻입니다.
+Dialogue: 0,0:08:10.57,0:08:12.05,Sub,,0,0,0,,메모리 길이 모자란 데 더해,
+Dialogue: 0,0:08:12.07,0:08:14.97,Sub,,0,0,0,,ASIC 이 커질수록 메모리 회사가 바빠지는
+Dialogue: 0,0:08:14.99,0:08:16.58,Sub,,0,0,0,,또 하나의 이유입니다.
+Dialogue: 0,0:08:17.73,0:08:20.18,Sub,,0,0,0,,지금까지는 메모리를 칩 옆으로 당기는
+Dialogue: 0,0:08:20.20,0:08:21.67,Sub,,0,0,0,,이야기였습니다.
+Dialogue: 0,0:08:21.69,0:08:22.60,Sub,,0,0,0,,계산은 빨라지고,
+Dialogue: 0,0:08:22.62,0:08:24.68,Sub,,0,0,0,,메모리 길은 못 따라오고,
+Dialogue: 0,0:08:24.70,0:08:27.48,Sub,,0,0,0,,그래서 HBM 을 옆에 쌓지만 둘레와
+Dialogue: 0,0:08:27.50,0:08:29.82,Sub,,0,0,0,,높이에는 한계가 있습니다.
+Dialogue: 0,0:08:29.84,0:08:32.75,Sub,,0,0,0,,그런데 아마존은 한 걸음 더 갑니다.
+Dialogue: 0,0:08:32.77,0:08:35.15,Sub,,0,0,0,,글자 쓰기를 칩 안의 메모리로.
+Dialogue: 0,0:08:35.92,0:08:39.69,Sub,,0,0,0,,드산티스는 HBM 의 한계를 말한 바로 다음,
+Dialogue: 0,0:08:39.71,0:08:42.00,Sub,,0,0,0,,아마존의 답을 이렇게 내놓았습니다.
+Dialogue: 0,0:08:42.20,0:08:46.97,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}That's where SRAM or on-chip memory comes into play.\N{\r}그래서 SRAM, 곧 칩 안의 메모리가 등장합니다.
+Dialogue: 0,0:08:47.06,0:08:53.12,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}SRAM largely removes the memory access bottleneck, but SRAM costs more and\N{\r}SRAM 은 메모리에서 꺼내 오는 병목을 대부분 없애 주지만,
+Dialogue: 0,0:08:53.16,0:08:56.53,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}takes up space on your chip.\N{\r}더 비싸고 칩의 자리를 차지합니다.
+Dialogue: 0,0:08:56.62,0:09:00.40,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}So if you put too much SRAM on your chip,\N{\r}그래서 칩에 SRAM 을 너무 많이 넣으면,
+Dialogue: 0,0:09:00.44,0:09:05.35,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}you end up compromising those other workloads like pre-fill or model training.\N{\r}질문 읽기나 모델 학습 같은 다른 일을 희생하게 됩니다.
+Dialogue: 0,0:09:05.44,0:09:11.42,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Now, Tranium 3 already has an immense amount of SRAM for an AI accelerator chip,\N{\r}트레이니엄3 에는 이미 AI 칩치고 아주 많은 SRAM
+Dialogue: 0,0:09:11.46,0:09:13.03,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}and we used that\N{\r}이 들어 있고,
+Dialogue: 0,0:09:13.07,0:09:18.05,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}SRAM to achieve those speeds that I mentioned to you a moment ago.\N{\r}앞서 말한 속도도 그 SRAM 으로 냈습니다.
+Dialogue: 0,0:09:18.14,0:09:21.20,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}But we asked ourselves,\N{\r}그런데 우리는 물었습니다.
+Dialogue: 0,0:09:21.24,0:09:24.08,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}what if we had more SRAM?\N{\r}SRAM 이 더 있다면?
+Dialogue: 0,0:09:24.12,0:09:25.19,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}A lot more.\N{\r}훨씬 더.
+Dialogue: 0,0:09:25.28,0:09:28.16,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}And that's why we built Tranium 3 SR,\N{\r}그래서 만든 것이 트레이니엄3SR,
+Dialogue: 0,0:09:28.20,0:09:32.30,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}a brand new Tranium instance with specialized\N{\r}SRAM 을 중심으로 만든 AI 전용 칩을 쓴 새
+Dialogue: 0,0:09:32.34,0:09:33.69,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}SRAM-based AI chips.\N{\r}트레이니엄입니다.
+Dialogue: 0,0:09:33.78,0:09:38.11,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}And this allows us to further optimize the token generation workload.\N{\r}이것으로 글자 쓰는 일을 더 빠르게 다듬을 수 있습니다.
+Dialogue: 0,0:09:38.20,0:09:44.33,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Tranium 3 SR is built from specialized Annapurna hardware,\N{\r}트레이니엄3SR 은 아마존 칩 팀(안나푸르나)이 만든 장비로,
+Dialogue: 0,0:09:44.37,0:09:49.42,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}including a new SRAM-based chip that works in conjunction with Tranium 3 to offload the\N{\r}새 SRAM 칩이 트레이니엄3 와 함께 일하며 글자
+Dialogue: 0,0:09:49.46,0:09:51.97,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}decode phase of the inference workload.\N{\r}쓰는 단계를 넘겨받습니다.
+Dialogue: 0,0:09:52.06,0:09:56.23,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}And this allows us to speed up token generation significantly.\N{\r}그래서 글자를 훨씬 빨리 만들어 냅니다.
+Dialogue: 0,0:09:56.32,0:10:00.46,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}All of it runs on one fully integrated inference stack,\N{\r}이 모두가 하나로 묶인 구조 위에서 돕니다.
+Dialogue: 0,0:10:00.50,0:10:05.51,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}two chips, one scale-out network, EFA, and one software development kit.\N{\r}칩 둘, 칩을 잇는 네트워크 하나, 개발 도구 하나.
+Dialogue: 0,0:10:06.32,0:10:09.03,Sub,,0,0,0,,SRAM 은 계산 회로 바로 곁,
+Dialogue: 0,0:10:09.05,0:10:11.00,Sub,,0,0,0,,칩 안에 있는 메모리입니다.
+Dialogue: 0,0:10:11.02,0:10:14.25,Sub,,0,0,0,,칩 밖으로 나갈 필요가 없으니 훨씬 빠릅니다.
+Dialogue: 0,0:10:14.27,0:10:18.01,Sub,,0,0,0,,대신 칩 면적을 계산 회로와 나눠 써야 합니다.
+Dialogue: 0,0:10:18.03,0:10:20.67,Sub,,0,0,0,,게다가 SRAM 은 한 칸을 만드는 데
+Dialogue: 0,0:10:20.69,0:10:22.35,Sub,,0,0,0,,부품이 여섯 개 들고,
+Dialogue: 0,0:10:22.37,0:10:24.40,Sub,,0,0,0,,D램은 둘이면 됩니다.
+Dialogue: 0,0:10:24.42,0:10:27.94,Sub,,0,0,0,,그래서 같은 자리에 담는 양이 훨씬 적습니다.
+Dialogue: 0,0:10:27.96,0:10:31.95,Sub,,0,0,0,,드산티스가 말한 '비싸고 자리를 차지한다'가 이것입니다.
+Dialogue: 0,0:10:32.09,0:10:35.44,Sub,,0,0,0,,원리대로라면 큰 모델은 SRAM 칩 하나에
+Dialogue: 0,0:10:35.46,0:10:37.06,Sub,,0,0,0,,다 담기 어렵고,
+Dialogue: 0,0:10:37.08,0:10:39.91,Sub,,0,0,0,,여러 칩에 조각내 나눠 담게 됩니다.
+Dialogue: 0,0:10:39.93,0:10:42.80,Sub,,0,0,0,,아마존은 칩 구성을 밝히지 않았습니다.
+Dialogue: 0,0:10:42.82,0:10:45.72,Sub,,0,0,0,,나눠 담으면 글자 하나를 쓸 때마다 조각들이
+Dialogue: 0,0:10:45.74,0:10:48.06,Sub,,0,0,0,,서로 결과를 주고받아야 합니다.
+Dialogue: 0,0:10:48.08,0:10:49.87,Sub,,0,0,0,,메모리를 기다리던 문제가,
+Dialogue: 0,0:10:49.89,0:10:53.19,Sub,,0,0,0,,칩과 칩 사이의 길을 기다리는 문제로 옮겨 갑니다.
+Dialogue: 0,0:10:53.32,0:10:56.45,Sub,,0,0,0,,그래서 아마존도 드산티스의 말대로 이 칩을
+Dialogue: 0,0:10:56.47,0:10:58.42,Sub,,0,0,0,,혼자 두지 않았습니다.
+Dialogue: 0,0:10:58.44,0:11:02.18,Sub,,0,0,0,,질문 읽기는 HBM 을 단 트레이니엄3 가,
+Dialogue: 0,0:11:02.20,0:11:05.14,Sub,,0,0,0,,글자 쓰기는 SRAM 칩이 맡고,
+Dialogue: 0,0:11:05.16,0:11:07.87,Sub,,0,0,0,,둘을 네트워크 하나로 묶었습니다.
+Dialogue: 0,0:11:07.89,0:11:11.37,Sub,,0,0,0,,SRAM 칩은 HBM 칩을 대신하는 게 아니라,
+Dialogue: 0,0:11:11.39,0:11:12.50,Sub,,0,0,0,,짝으로 일합니다.
+Dialogue: 0,0:11:13.32,0:11:15.07,Sub,,0,0,0,,정리하면 이렇습니다.
+Dialogue: 0,0:11:15.09,0:11:17.80,Sub,,0,0,0,,아마존은 HBM 의 한계를 말하며 SRAM
+Dialogue: 0,0:11:17.82,0:11:21.49,Sub,,0,0,0,,으로 글자를 쓰는 칩을 내놓았습니다.
+Dialogue: 0,0:11:21.51,0:11:24.47,Sub,,0,0,0,,그런데 같은 날 밝힌 트레이니엄4 의 목표는
+Dialogue: 0,0:11:24.49,0:11:25.93,Sub,,0,0,0,,메모리 길 다섯 배,
+Dialogue: 0,0:11:25.95,0:11:27.71,Sub,,0,0,0,,용량 두 배입니다.
+Dialogue: 0,0:11:27.73,0:11:28.92,Sub,,0,0,0,,그리고 이틀 뒤,
+Dialogue: 0,0:11:28.94,0:11:31.15,Sub,,0,0,0,,다음 세대 칩의 HBM 을 삼성,
+Dialogue: 0,0:11:31.17,0:11:34.15,Sub,,0,0,0,,SK하이닉스와 함께한다는 보도가 나왔습니다.
+Dialogue: 0,0:11:34.29,0:11:37.92,Sub,,0,0,0,,그래서 질문은 'HBM 이 밀려나나'에서
+Dialogue: 0,0:11:37.94,0:11:40.06,Sub,,0,0,0,,이렇게 바뀝니다.
+Dialogue: 0,0:11:40.08,0:11:43.30,Sub,,0,0,0,,SRAM 칩이 HBM 의 일을 빼앗는가,
+Dialogue: 0,0:11:43.32,0:11:45.78,Sub,,0,0,0,,아니면 일을 나눠 갖는가.
+Dialogue: 0,0:11:45.80,0:11:47.65,Sub,,0,0,0,,여기서 두 시각이 갈립니다.
+Dialogue: 0,0:11:48.42,0:11:50.92,Sub,,0,0,0,,두 시각이 가리키는 곳은 같습니다.
+Dialogue: 0,0:11:50.94,0:11:54.71,Sub,,0,0,0,,칩 안의 SRAM 은 계산 바로 옆이라 빠르지만,
+Dialogue: 0,0:11:54.73,0:11:56.92,Sub,,0,0,0,,담을 수 있는 양이 작습니다.
+Dialogue: 0,0:11:56.94,0:11:59.27,Sub,,0,0,0,,칩 옆의 HBM 은 조금 멀지만,
+Dialogue: 0,0:11:59.29,0:12:01.49,Sub,,0,0,0,,훨씬 많이 담습니다.
+Dialogue: 0,0:12:01.51,0:12:03.62,Sub,,0,0,0,,이 둘을 두고 해석이 갈립니다.
+Dialogue: 0,0:12:03.76,0:12:06.90,Sub,,0,0,0,,국내 매체 한국경제는 기사 부제에서,
+Dialogue: 0,0:12:06.92,0:12:10.01,Sub,,0,0,0,,SRAM 이 추론에서 뜨면서 HBM 의
+Dialogue: 0,0:12:10.03,0:12:13.01,Sub,,0,0,0,,앞날은 한국 회사들의 성능과 값 경쟁에
+Dialogue: 0,0:12:13.03,0:12:15.26,Sub,,0,0,0,,달렸다고 적었습니다.
+Dialogue: 0,0:12:15.28,0:12:18.41,Sub,,0,0,0,,반면 SK하이닉스는 아마존의 새 칩이 나오기
+Dialogue: 0,0:12:18.43,0:12:21.35,Sub,,0,0,0,,일곱 달 전인 4월 실적 발표에서,
+Dialogue: 0,0:12:21.37,0:12:24.09,Sub,,0,0,0,,다른 회사의 SRAM 칩을 두고 이렇게 말한
+Dialogue: 0,0:12:24.11,0:12:26.13,Sub,,0,0,0,,것으로 보도됐습니다.
+Dialogue: 0,0:12:26.15,0:12:29.23,Sub,,0,0,0,,SRAM 칩은 빠르지만 용량이 작아 기존
+Dialogue: 0,0:12:29.25,0:12:32.11,Sub,,0,0,0,,구조를 대체하지 않고 보완한다.
+Dialogue: 0,0:12:32.13,0:12:34.31,Sub,,0,0,0,,빠른 답은 SRAM 칩이,
+Dialogue: 0,0:12:34.33,0:12:37.05,Sub,,0,0,0,,크고 복잡한 일은 HBM 을 단 칩이 맡는
+Dialogue: 0,0:12:37.07,0:12:39.91,Sub,,0,0,0,,하이브리드가 될 가능성이 높다고 봤습니다.
+Dialogue: 0,0:12:40.04,0:12:42.13,Sub,,0,0,0,,갈리는 곳은 하나입니다.
+Dialogue: 0,0:12:42.15,0:12:44.94,Sub,,0,0,0,,AI 의 일 가운데 빠른 답,
+Dialogue: 0,0:12:44.96,0:12:47.86,Sub,,0,0,0,,곧 글자 쓰기가 얼마나 커지느냐.
+Dialogue: 0,0:12:47.88,0:12:50.97,Sub,,0,0,0,,대화가 길어지고 모델이 커질수록 큰 창고인
+Dialogue: 0,0:12:50.99,0:12:53.11,Sub,,0,0,0,,HBM 이 더 필요하고,
+Dialogue: 0,0:12:53.13,0:12:57.20,Sub,,0,0,0,,빠른 답 경쟁이 커질수록 SRAM 칩의 몫이 커집니다.
+Dialogue: 0,0:12:57.33,0:13:01.36,Sub,,0,0,0,,다만 SK하이닉스는 HBM 을 파는 회사이고,
+Dialogue: 0,0:13:01.38,0:13:04.38,Sub,,0,0,0,,보완이라는 건 그 회사의 주장입니다.
+Dialogue: 0,0:13:04.40,0:13:07.38,Sub,,0,0,0,,지금 확인된 것은 아마존 스스로 두 칩을
+Dialogue: 0,0:13:07.40,0:13:09.75,Sub,,0,0,0,,짝으로 묶었다는 것까지입니다.
+Dialogue: 0,0:13:09.77,0:13:11.90,Sub,,0,0,0,,나머지는 숫자로 확인해야 합니다.
+Dialogue: 0,0:13:12.72,0:13:16.54,Sub,,0,0,0,,그리고 어느 쪽이든 더 바빠지는 곳이 하나 있습니다.
+Dialogue: 0,0:13:16.56,0:13:18.79,Sub,,0,0,0,,칩과 칩을 잇는 회사,
+Dialogue: 0,0:13:18.81,0:13:21.29,Sub,,0,0,0,,마벨의 맷 머피 CEO 는 지난 9월
+Dialogue: 0,0:13:21.31,0:13:23.30,Sub,,0,0,0,,인터뷰에서 이렇게 말했습니다.
+Dialogue: 0,0:13:23.51,0:13:25.21,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}But when I look going forward,\N{\r}앞을 보면,
+Dialogue: 0,0:13:25.25,0:13:29.58,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}the, the, the,\N{\r}시장 기회는 엄청나게 크고,
+Dialogue: 0,0:13:29.62,0:13:34.24,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}the TAM opportunity is massive and the technological advancement right now is still early.\N{\r}기술 발전은 아직 초기입니다.
+Dialogue: 0,0:13:34.33,0:13:39.38,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}I mean, the real big one is this is where the connectivity comes in guys, just to, just to kind of wrap this.\N{\r}정말 큰 건, 바로 여기서 연결이 들어옵니다.
+Dialogue: 0,0:13:39.47,0:13:46.05,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}You still haven't seen mass deployments of,\N{\r}GPU 와 AI 칩을 크게 묶어 대량으로 까는 건 아직
+Dialogue: 0,0:13:46.09,0:13:48.04,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}of GPUs and AI accelerators scaled up.\N{\r}보지 못했습니다.
+Dialogue: 0,0:13:48.13,0:13:49.71,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}You haven't seen it. It's, it's,\N{\r}아직 안 왔습니다.
+Dialogue: 0,0:13:49.75,0:13:52.30,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}you know, this is all in front of us.\N{\r}이건 전부 앞으로의 일입니다.
+Dialogue: 0,0:13:52.39,0:13:56.97,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}I mean, think about the compute and memory power that's going to get\N{\r}칩들을 줄줄이 엮을 수 있게 되면 풀려날 계산과
+Dialogue: 0,0:13:57.01,0:13:60.00,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}unlocked when you can gang up in daisy chain.\N{\r}메모리의 힘을 생각해 보십시오.
+Dialogue: 0,0:14:00.09,0:14:02.48,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}Now, you know, multiples of DPUs inside a rack,\N{\r}랙 안의 여러 칩,
+Dialogue: 0,0:14:02.52,0:14:04.67,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}multiple racks and pods together\N{\r}여러 랙과 묶음,
+Dialogue: 0,0:14:04.71,0:14:11.00,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}scale across is one that we didn't really talk about, but that DCI application I talked about,\N{\r}그리고 데이터센터와 데이터센터 사이까지 데이터를
+Dialogue: 0,0:14:11.04,0:14:13.68,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}which was just sending data traffic between data centers.\N{\r}주고받는 연결입니다.
+Dialogue: 0,0:14:13.77,0:14:19.13,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}You're going to be able to fairly soon,\N{\r}머지않아 서로 다른 데이터센터의 칩 묶음을 이어,
+Dialogue: 0,0:14:19.17,0:14:23.54,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}coherently connect up clusters in different data centers and have them operate as one.\N{\r}하나처럼 움직이게 할 수 있을 것입니다.
+Dialogue: 0,0:14:23.63,0:14:26.37,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}So this era of connectivity, I'm telling you,\N{\r}그래서 이 연결의 시대가,
+Dialogue: 0,0:14:26.41,0:14:30.76,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}is going to unleash a whole new wave of innovation.\N{\r}새로운 혁신의 물결을 풀어놓을 것입니다.
+Dialogue: 0,0:14:30.85,0:14:32.44,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}It's going to enable new use cases.\N{\r}새로운 쓰임이 생기고,
+Dialogue: 0,0:14:32.48,0:14:33.54,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}It's going\N{\r}값은 내려가고,
+Dialogue: 0,0:14:33.58,0:14:34.90,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}to enable costs to come down,\N{\r}성능은 올라갑니다.
+Dialogue: 0,0:14:34.94,0:14:38.18,Sub,bite2,0,0,0,,{\fs34\c&H00D8D8D8&\b0}performance to go up. None of this has happened yet.\N{\r}이 중 어느 것도 아직 일어나지 않았습니다.
+Dialogue: 0,0:14:39.05,0:14:42.28,Sub,,0,0,0,,머피의 말은 메모리 벽의 다음 장입니다.
+Dialogue: 0,0:14:42.30,0:14:43.98,Sub,,0,0,0,,메모리를 칩 옆으로,
+Dialogue: 0,0:14:44.00,0:14:48.08,Sub,,0,0,0,,칩 안으로 당길수록 칩 하나에 담기는 양은 한정되고,
+Dialogue: 0,0:14:48.10,0:14:50.54,Sub,,0,0,0,,모델과 대화 기억은 여러 칩,
+Dialogue: 0,0:14:50.56,0:14:52.31,Sub,,0,0,0,,여러 랙에 나눠 담깁니다.
+Dialogue: 0,0:14:52.44,0:14:55.84,Sub,,0,0,0,,그러면 칩 사이의 길이 다음 병목이 됩니다.
+Dialogue: 0,0:14:55.86,0:14:58.86,Sub,,0,0,0,,앞의 논문에서 셋 중 가장 느리게 큰 게
+Dialogue: 0,0:14:58.88,0:15:00.83,Sub,,0,0,0,,바로 이 연결이었습니다.
+Dialogue: 0,0:15:00.85,0:15:03.82,Sub,,0,0,0,,계산, 메모리, 그리고 연결.
+Dialogue: 0,0:15:03.84,0:15:07.01,Sub,,0,0,0,,1편 끝에서 머피가 말한 순서 그대로입니다.
+Dialogue: 0,0:15:07.03,0:15:09.66,Sub,,0,0,0,,다만 마벨은 연결을 파는 회사입니다.
+Dialogue: 0,0:15:09.79,0:15:12.44,Sub,,0,0,0,,그래서 메모리 다음으로 지켜볼 곳은,
+Dialogue: 0,0:15:12.46,0:15:14.64,Sub,,0,0,0,,칩과 칩을 잇는 길입니다.
+Dialogue: 0,0:15:15.45,0:15:17.80,Sub,,0,0,0,,처음 질문으로 돌아가 보겠습니다.
+Dialogue: 0,0:15:17.82,0:15:19.54,Sub,,0,0,0,,AI 칩이 빨라질수록,
+Dialogue: 0,0:15:19.56,0:15:22.02,Sub,,0,0,0,,왜 메모리가 먼저 모자랄까.
+Dialogue: 0,0:15:22.04,0:15:25.18,Sub,,0,0,0,,글자 하나마다 모델 전체를 읽어야 하는데,
+Dialogue: 0,0:15:25.20,0:15:27.59,Sub,,0,0,0,,지난 20년 계산은 6만 배,
+Dialogue: 0,0:15:27.61,0:15:30.04,Sub,,0,0,0,,메모리 길은 100배 커졌기 때문입니다.
+Dialogue: 0,0:15:30.17,0:15:32.29,Sub,,0,0,0,,그래서 이 채널의 해석으로는,
+Dialogue: 0,0:15:32.31,0:15:35.02,Sub,,0,0,0,,답을 조건으로 말할 수 있습니다.
+Dialogue: 0,0:15:35.04,0:15:37.86,Sub,,0,0,0,,HBM 을 큰 창고라고 본다면,
+Dialogue: 0,0:15:37.88,0:15:42.29,Sub,,0,0,0,,대화가 길어지고 모델이 커지는 한 그 자리는 커집니다.
+Dialogue: 0,0:15:42.31,0:15:46.51,Sub,,0,0,0,,빠른 답 경쟁이 커지면 SRAM 칩의 몫이 늘어납니다.
+Dialogue: 0,0:15:46.64,0:15:48.40,Sub,,0,0,0,,그리고 어느 쪽이든,
+Dialogue: 0,0:15:48.42,0:15:51.32,Sub,,0,0,0,,칩과 칩 사이의 연결은 더 바빠집니다.
+Dialogue: 0,0:15:52.08,0:15:54.75,Sub,,0,0,0,,그 답을 처음 숫자로 볼 날이 한국 시간
+Dialogue: 0,0:15:54.77,0:15:56.80,Sub,,0,0,0,,12월 18일 아침,
+Dialogue: 0,0:15:56.82,0:15:58.67,Sub,,0,0,0,,마이크론의 실적입니다.
+Dialogue: 0,0:15:58.69,0:16:00.41,Sub,,0,0,0,,볼 것은 셋입니다.
+Dialogue: 0,0:16:00.43,0:16:04.07,Sub,,0,0,0,,첫째, HBM 매출을 어떻게 말하는지, 지난
+Dialogue: 0,0:16:04.09,0:16:06.04,Sub,,0,0,0,,분기보다 늘었다고 하는지.
+Dialogue: 0,0:16:06.16,0:16:09.87,Sub,,0,0,0,,둘째, 내년 HBM 물량과 값.
+Dialogue: 0,0:16:09.89,0:16:12.97,Sub,,0,0,0,,마이크론 경영진은 지난 분기에 2027년
+Dialogue: 0,0:16:12.99,0:16:16.35,Sub,,0,0,0,,HBM 물량 대부분을 이미 계약했고 값도
+Dialogue: 0,0:16:16.37,0:16:19.38,Sub,,0,0,0,,크게 올랐다고 말한 것으로 보도됐습니다.
+Dialogue: 0,0:16:19.40,0:16:22.17,Sub,,0,0,0,,이 말이 유지되면 큰 창고 쪽 수요가 아직
+Dialogue: 0,0:16:22.19,0:16:23.65,Sub,,0,0,0,,단단하다는 뜻입니다.
+Dialogue: 0,0:16:23.78,0:16:28.32,Sub,,0,0,0,,셋째, 맞춤 HBM4E 의 고객과 일정.
+Dialogue: 0,0:16:28.34,0:16:29.59,Sub,,0,0,0,,그리고 하나 더,
+Dialogue: 0,0:16:29.61,0:16:32.49,Sub,,0,0,0,,아마존이 앞으로 몇 달 동안 SRAM 칩을
+Dialogue: 0,0:16:32.51,0:16:34.25,Sub,,0,0,0,,얼마나 늘리는지.
+Dialogue: 0,0:16:34.27,0:16:36.45,Sub,,0,0,0,,빠른 답 쪽의 몫을 보여 줄 신호입니다.
+Dialogue: 0,0:16:37.22,0:16:39.87,Sub,,0,0,0,,이 그림이 틀릴 수 있는 길도 있습니다.
+Dialogue: 0,0:16:39.89,0:16:43.75,Sub,,0,0,0,,하나, 압축이 메모리를 크게 줄이는 경우.
+Dialogue: 0,0:16:43.77,0:16:46.05,Sub,,0,0,0,,아마존은 같은 날 새 압축 기술로 대화
+Dialogue: 0,0:16:46.07,0:16:51.31,Sub,,0,0,0,,기억을 시험에서 3.5분의 1로 줄였다고 밝혔습니다.
+Dialogue: 0,0:16:51.33,0:16:54.43,Sub,,0,0,0,,SK하이닉스는 4월에 이런 효율화가 메모리를
+Dialogue: 0,0:16:54.45,0:16:57.37,Sub,,0,0,0,,덜 쓰는 게 아니라 같은 메모리를 더 잘
+Dialogue: 0,0:16:57.39,0:17:00.25,Sub,,0,0,0,,쓰는 것이라고 말한 것으로 보도됐지만,
+Dialogue: 0,0:17:00.27,0:17:02.77,Sub,,0,0,0,,창고 수요가 생각보다 느리게 클 수 있습니다.
+Dialogue: 0,0:17:02.90,0:17:06.87,Sub,,0,0,0,,둘, SRAM 칩이 예상보다 빨리 커져 글자
+Dialogue: 0,0:17:06.89,0:17:09.15,Sub,,0,0,0,,쓰기 대부분을 가져가는 경우.
+Dialogue: 0,0:17:09.17,0:17:12.51,Sub,,0,0,0,,그러면 HBM 은 큰 창고 몫만 남습니다.
+Dialogue: 0,0:17:12.64,0:17:15.87,Sub,,0,0,0,,셋, 수요가 늘어도 HBM 을 만드는 곳이
+Dialogue: 0,0:17:15.89,0:17:18.43,Sub,,0,0,0,,늘어 값이 내려가는 경우.
+Dialogue: 0,0:17:18.45,0:17:20.65,Sub,,0,0,0,,수요와 메모리 회사의 이익은 다른
+Dialogue: 0,0:17:20.67,0:17:21.64,Sub,,0,0,0,,이야기입니다.
+Dialogue: 0,0:17:22.42,0:17:23.87,Sub,,0,0,0,,정리하겠습니다.
+Dialogue: 0,0:17:23.89,0:17:28.00,Sub,,0,0,0,,칩이 빨라질수록 병목은 사라지지 않고 옮겨 갑니다.
+Dialogue: 0,0:17:28.02,0:17:31.15,Sub,,0,0,0,,계산에서 메모리로, 그리고 연결로.
+Dialogue: 0,0:17:31.28,0:17:33.28,Sub,,0,0,0,,HBM 은 큰 창고로,
+Dialogue: 0,0:17:33.30,0:17:36.14,Sub,,0,0,0,,SRAM 은 빠른 답으로 일을 나누고,
+Dialogue: 0,0:17:36.16,0:17:39.00,Sub,,0,0,0,,그 둘을 잇는 길이 다음 병목입니다.
+Dialogue: 0,0:17:39.02,0:17:40.81,Sub,,0,0,0,,12월 18일 아침,
+Dialogue: 0,0:17:40.83,0:17:43.72,Sub,,0,0,0,,마이크론의 HBM 숫자가 첫 신호입니다.
