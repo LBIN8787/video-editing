@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-05T18:04:19",
- "source_hash": "0907c470422a",
+ "generated": "2026-12-05T19:13:39",
+ "source_hash": "b78f14bce6e1",
  "audit": {
   "date": "2026-12-05T00:18",
   "counts": {
@@ -177,14 +177,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 445,
+  "intents": 449,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 12,
-  "feedback": 408,
+  "feedback": 412,
   "topics": 4,
   "episodes": 73,
   "main_situations": 18,
@@ -23068,6 +23068,113 @@
    "annotated": false
   },
   {
+   "id": "intent:0b894957",
+   "kind": "intent",
+   "quote": "저는 분명 메뉴얼에 처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?",
+   "label": "저는 분명 메뉴얼에 처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?",
+   "versions": [],
+   "date": "2026-12-05",
+   "sources": [
+    {
+     "ref": "fb:409",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:0b894957"
+   ],
+   "themes": [],
+   "ann_key": "intent:0b894957",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:41edf9bb",
+   "kind": "intent",
+   "quote": "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요",
+   "label": "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요",
+   "versions": [],
+   "date": "2026-12-05",
+   "sources": [
+    {
+     "ref": "fb:411",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:41edf9bb"
+   ],
+   "themes": [],
+   "ann_key": "intent:41edf9bb",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:8086ddca",
+   "kind": "intent",
+   "quote": "그리고 첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요",
+   "label": "그리고 첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요",
+   "versions": [],
+   "date": "2026-12-05",
+   "sources": [
+    {
+     "ref": "fb:410",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:8086ddca"
+   ],
+   "themes": [],
+   "ann_key": "intent:8086ddca",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false,
+   "terms": [
+    "term:tech-spread"
+   ]
+  },
+  {
+   "id": "intent:a3569eb6",
+   "kind": "intent",
+   "quote": "그리고 이부분 건물사이 길도 그래픽으로 보여주세요",
+   "label": "그리고 이부분 건물사이 길도 그래픽으로 보여주세요",
+   "versions": [],
+   "date": "2026-12-05",
+   "sources": [
+    {
+     "ref": "fb:412",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:a3569eb6"
+   ],
+   "themes": [],
+   "ann_key": "intent:a3569eb6",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:c36988e6",
    "kind": "intent",
    "quote": "아 그리고 이 영상에서 뭘 말하고 싶은지 결론이 뭔지도 좀 추가해주세요 말하고자하는게 사실 직관적이지 않아서 처음에 명확히 말해줬으면 해요",
@@ -28057,9 +28164,11 @@
     "intent:a9c58f2c",
     "intent:df69fddc",
     "intent:e51c20e6",
+    "intent:8086ddca",
     "fb:57",
     "fb:82",
-    "fb:196"
+    "fb:196",
+    "fb:410"
    ]
   },
   {
@@ -40624,6 +40733,121 @@
    "repo_label": "시장",
    "intent": "intent:c36988e6",
    "tier_key": "fb:c36988e6",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "trial",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "실험 기록"
+  },
+  {
+   "id": "fb:409",
+   "kind": "feedback",
+   "date": "2026-12-05",
+   "quote": "저는 분명 메뉴얼에 처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?",
+   "label": "저는 분명 메뉴얼에 처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261202-market-deep-optics-after-earnings",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "trial",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:0b894957",
+   "tier_key": "fb:0b894957",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "trial",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "실험 기록"
+  },
+  {
+   "id": "fb:410",
+   "kind": "feedback",
+   "date": "2026-12-05",
+   "quote": "그리고 첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요",
+   "label": "그리고 첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261202-market-deep-optics-after-earnings",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "trial",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:8086ddca",
+   "terms": [
+    "term:tech-spread"
+   ],
+   "tier_key": "fb:8086ddca",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "trial",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "실험 기록"
+  },
+  {
+   "id": "fb:411",
+   "kind": "feedback",
+   "date": "2026-12-05",
+   "quote": "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요",
+   "label": "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261202-market-deep-optics-after-earnings",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "trial",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:41edf9bb",
+   "tier_key": "fb:41edf9bb",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "trial",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "실험 기록"
+  },
+  {
+   "id": "fb:412",
+   "kind": "feedback",
+   "date": "2026-12-05",
+   "quote": "그리고 이부분 건물사이 길도 그래픽으로 보여주세요",
+   "label": "그리고 이부분 건물사이 길도 그래픽으로 보여주세요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261202-market-deep-optics-after-earnings",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "trial",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:a3569eb6",
+   "tier_key": "fb:a3569eb6",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -87885,6 +88109,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:8086ddca",
+   "t": "fb:410",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:652fc668",
    "t": "fb:44",
    "kind": "quoted_in"
@@ -88008,6 +88237,11 @@
    "s": "intent:be42e015",
    "t": "theme:background",
    "kind": "about"
+  },
+  {
+   "s": "intent:0b894957",
+   "t": "fb:409",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:e1311d78",
@@ -88835,6 +89069,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:41edf9bb",
+   "t": "fb:411",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:23479b78",
    "t": "fb:18",
    "kind": "quoted_in"
@@ -88897,6 +89136,11 @@
   {
    "s": "intent:ce5d1915",
    "t": "fb:378",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:a3569eb6",
+   "t": "fb:412",
    "kind": "quoted_in"
   },
   {
@@ -95862,6 +96106,26 @@
   {
    "s": "fb:408",
    "t": "intent:c36988e6",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:409",
+   "t": "intent:0b894957",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:410",
+   "t": "intent:8086ddca",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:411",
+   "t": "intent:41edf9bb",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:412",
+   "t": "intent:a3569eb6",
    "kind": "quoted_as"
   }
  ]
