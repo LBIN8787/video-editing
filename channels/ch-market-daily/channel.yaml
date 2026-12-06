@@ -41,6 +41,7 @@ sourcing:
 tts:   # 2026-11-13 사용자 선택 (docs/08-voice.md §2차 후보 8명): Teo — 오래 듣기 편한 차분한 중저음. 예비 Sung-ho (AgA5UKT9OrVg7jxVBZd4)
   backend: elevenlabs
   elevenlabs: {voice_id: 0mlAtfsvMzFpppUuNWkV, model_id: eleven_v4_turbo, language_code: ko, stability: 0.55, speed: 1.0}
+  pronounce: {ASIC: 에이직, SRAM: 에스램}   # 목소리에만 쓰는 읽는 법(자막은 원래 표기) — 한 글자씩 읽으면 어색한 약어를 더함 (2026-12-05 사용자, manual/README §8-2)
   # 목소리는 ytflow 직접 API(hybrid·voice-sample) — MCP 생성 금지(AGENTS, 2026-11-22). 웹에서 받은 장별 파일만 → python -m ytflow voice-import <프로젝트> part1.mp3 part2.mp3 (테이크 중 대본과 다 맞는 것)
   # 크레딧: 원고 1자 ≈ 0.85 크레딧/테이크 (2,500~3,300자에서 2,100~2,800 측정). 롱폼을 매일 만들면 월 1만 무료 한도로는 부족
 youtube:   # 유튜브 올리기·관리 (python -m ytflow yt-publish, docs/24-youtube-publish.md)

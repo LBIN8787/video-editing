@@ -6,6 +6,9 @@
 
 ## 반영 대기
 
+## v187 — 2026-12-06
+- 전문용어 읽는 법: 단어로 읽는 약어(ASIC 에이직·SRAM 에스램)는 녹음 전에 tts.pronounce 로 정함, 자막은 원래 표기 — hybrid 가 목소리에만 적용·안 정한 약어 목록 출력 (12-05 사용자, 12-06 main 합침 — 같은 v186 번호가 DESIGN.md 와 겹쳐 v187)
+
 ## v186 — 2026-12-05
 - DESIGN.md 신설 — 어떤 AI 든 같은 디자인: 화면은 엔진으로만(PIL·자체 HTML·덧대기 금지, preflight engine_render 가 막음), 디자인 토큰·장면 사전·3D·견본 편, 시장 시작 틀 templates/market-analysis.hybrid.json
 
