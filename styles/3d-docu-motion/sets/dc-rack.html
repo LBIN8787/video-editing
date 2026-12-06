@@ -197,6 +197,18 @@ for(let i=0;i<9;i++){let y=1.00+i*.182;box(1.958,y,-.210,.053,.038,.076,'59636a'
 box(1.47,2.739,.659,.104,.105,.105,'6f7270');box(1.47,2.737,.721,.072,.056,.042,'566a6f');
 const ogBack=rounded([[1.66,2.740,.722],[1.997,2.740,.54],[2.02,2.63,.03],[2.032,2.47,-.10],[2.032,.932,-.10]],.12);
 const ogBranches=levels.map(y=>rounded([[2.032,y+.164,-.10],[2.029,y+.164,.438],[1.890,y+.161,.484],[1.28,y+.149,.484],[1.097,y+.093,.194]],.10));
+// ---- 캠퍼스 (2026-12-06 크리도 편 #21: "건물사이 길도 그래픽으로") — 방 밖 x≈40 에 건물 두 동. 방 샷의 화면에는 들어오지 않음
+const CA=[37,0,0],CB=[43,0,0];
+function building(c,a=1,g=1){
+ const [cx,,cz]=c,h=1.55*a;if(h<.02)return;
+ box(cx,h/2,cz,3.2,h,2.4,'2b3743',1);box(cx,h+.03,cz,3.28,.06,2.48,'3b4956',1);
+ for(let r=0;r<2;r++)for(let k=0;k<7;k++){let y=(.42+r*.62)*a;if(y>h-.12)continue;box(cx-1.26+k*.42,y,cz+1.215,.26,.11,.02,'8edee8',0,.30*g);}
+ for(const dx of [-.8,.2,.9])if(a>.98)box(cx+dx,h+.17,cz-.3,.42,.22,.5,'45525e',1);
+}
+box(40,-.08,1,30,.15,22,'1c242d',2);
+box(40,-.002,4.7,30,.008,1.25,'262f38',2);for(let i=0;i<14;i++)box(27.5+i*2,.004,4.7,.9,.006,.05,'5d6b76',0,.12);
+building(CA);
+const linkAB=rounded([[38.6,.06,.6],[38.6,.06,2.9],[41.4,.06,2.9],[41.4,.06,.6]],.25);
 fill(stB,boxes,gl.STATIC_DRAW);fill(stT,tubes,gl.STATIC_DRAW);
 const shadow=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadow);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,1536,1536,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
@@ -274,8 +286,40 @@ function lights(t){
   pulse(back,p*2.51,.41,'e5ae6f','fff4d9',.053);
  }
 }
+// ---- 추가 샷 (2026-12-06): exchange 32.3–42.3 · lanes 42.3–54.3 · campus 54.3–62.3 (긴 대사에도 멈추지 않게 카메라가 천천히 움직임)
+const T_EX=32.3,T_LN=42.3,T_CP=54.3,T_END=62.3, CYC=2.4;
+const gpuAt=levels.flatMap(y=>[[1.097,y+.096,.193],[1.691,y+.096,.193]]);
+function partial(p,u){const l=len(p)*clamp(u),o=[p[0]];let d=0;for(let i=1;i<p.length;i++){let m=mag(sub(p[i],p[i-1]));if(d+m>=l){o.push(mixV(p[i-1],p[i],clamp((l-d)/m)));return o;}o.push(p[i]);d+=m;}return o;}
+function moreLights(t){
+ if(t>=T_EX&&t<T_LN){
+  const ph=((t-T_EX)%CYC)/CYC, comp=ph<.5, a=smooth(T_EX,T_EX+.4,t);
+  for(const [x,y,z] of gpuAt){box(x,y+.006,z,.17,.016,.15,'ffe9b8',0,comp?a*(1.9-.9*Math.abs(ph/.5-.5)*2):.04);}
+  if(!comp){
+   const u=(ph-.5)/.5;
+   for(let j=0;j<4;j++)for(let i=0;i<2;i++){const p=branches[j][i],r=p.slice().reverse(),L=len(p);
+     pulse(p,u*(L+.3),.22,'e2ae68','fff1ca',.05);pulse(r,(u-.12)*(L+.3),.22,'e2ae68','fff1ca',.05);
+     path(p,.016,'c39060',.40,0);}
+   pulse(back,u*3.2,.4,'e5ae6f','fff4d9',.05);
+  }
+ }
+ if(t>=T_LN&&t<T_CP){
+  const a=smooth(T_LN,T_LN+.5,t);
+  path(offset(back,-.022),.026,'b88551',a*.55,0);path(offset(back,.022),.026,'9d6d43',a*.4,0);
+  for(let j=0;j<4;j++)for(let i=0;i<2;i++){const p=branches[j][i];path(offset(p,-.022),.019,'c39060',a*.6,0);path(offset(p,.022),.019,'a8754d',a*.5,0);
+   for(let k=0;k<4;k++)pulse(p,((t-T_LN+k*.31+j*.07+i*.13)%1.24)*1.9,.2,'e2ae68','fff1ca',.05);}
+  for(let k=0;k<5;k++)pulse(back,((t-T_LN+k*.36)%1.8)*2.4,.35,'e5ae6f','fff4d9',.055);
+  const q=(t-T_LN)%3.4;pulse(outAll[0],q*1.4,.30,'55bcc7','c7f2e9',.034);
+ }
+ if(t>=T_CP){
+  const rise=smooth(T_CP+1.4,T_CP+3.0,t), lay=smooth(T_CP+3.3,T_CP+5.0,t);
+  building(CB,rise,rise);
+  if(lay>.001){const p=partial(linkAB,lay);path(p,.075,'27424f',0,1);path(p.map(q=>add(q,[0,.045,0])),.03,'5fc4d0',.55,0);}
+  if(lay>.999)for(let k=0;k<3;k++)pulse(linkAB.map(q=>add(q,[0,.05,0])),((t-T_CP-5.0+k*.7)%2.1)*4.6,.7,'55bcc7','dffff4',.07);
+  if(rise>.01)for(const x of [38.6,41.4])box(x,.03,.62,.22,.05,.22,'3e4b56',1);
+ }
+}
 function ghostLights(t){
- const ghost=smooth(28.36,29.12,t);
+ const ghost=smooth(28.36,29.12,t)*(1-smooth(32.25,32.3,t));
  if(ghost>.001){
   const e=(t*.115)%.178;
   dashed(ogBack,e,.028,'86d0db',ghost*.64,.178,.092);
@@ -309,8 +353,15 @@ function camera(t){
  if(t<15.075)return optic;
  if(t<19.095)return copper;
  if(t<30.62)return between(copper,spread,smooth(19.095,20.13,t));
- return between(spread,master,smooth(30.62,31.82,t));
+ if(t<T_EX)return between(spread,master,smooth(30.62,31.82,t));
+ if(t<T_LN)return t<T_EX+1.0?between(exCam0,exCam,smooth(T_EX,T_EX+1.0,t)):between(exCam,exCam2,smooth(T_EX+1.0,T_LN,t));
+ if(t<T_CP)return t<T_LN+1.1?between(exCam2,lanesCam,smooth(T_LN,T_LN+1.1,t)):between(lanesCam,lanesCam2,smooth(T_LN+1.1,T_CP,t));
+ return between(campA,campW,smooth(T_CP+.3,T_CP+2.6,t));
 }
+const exCam0={eye:[3.25,2.95,3.7],aim:[1.40,1.62,.12],fov:35},exCam={eye:[2.85,2.62,2.75],aim:[1.42,1.55,.16],fov:34};
+const exCam2={eye:[2.55,2.35,2.45],aim:[1.45,1.48,.17],fov:33};
+const lanesCam={eye:[3.7,2.75,7.6],aim:[.25,1.8,.1],fov:33},lanesCam2={eye:[2.9,2.55,7.0],aim:[.15,1.75,.1],fov:32};
+const campA={eye:[35.6,2.3,6.0],aim:[37.6,.8,.2],fov:34},campW={eye:[40,5.0,10.6],aim:[40,.25,1.2],fov:38};
 function matView(cam){return mm(persp(cam.fov*Math.PI/180,W/H,.055,45),view(cam.eye,cam.aim));}
 const lower=cc.createLinearGradient(0,505,0,720);lower.addColorStop(0,'rgba(4,8,13,0)');lower.addColorStop(.46,'rgba(4,8,13,.37)');lower.addColorStop(1,'rgba(4,8,13,.75)');cc.fillStyle=lower;cc.fillRect(0,505,W,215);
 function tag(x,y,id){
@@ -348,9 +399,12 @@ function title0(t){
  if(t<19.11)return ['05','랙 내부 구리 연결','한 랙 안의 구리 링크','',themes.gold];
  if(t<26.34)return ['06','연결 규모 확대','묶는 GPU가 늘어나면',t<22.2?'연결 경로가 늘어나는 개념 예시':'구리 연결의 거리·전송량 제약',themes.gold];
  if(t<28.37)return ['07','현재의 예시','랙 안에 남아 있는 구리 링크','',themes.gold];
- return ['08','기업 전망','랙 내부까지 광 연결이 들어온다면','점선은 기업의 전망을 재현한 경로',themes.ghost];
+ if(t<T_EX)return ['08','기업 전망','랙 내부까지 광 연결이 들어온다면','점선은 기업의 전망을 재현한 경로',themes.ghost];
+ if(t<T_LN)return ['09','계산과 주고받기','GPU 는 계산하고, 결과를 서로 건넨다','',themes.gold];
+ if(t<T_CP)return ['10','길의 폭','랙 안 길은 넓고, 랙 밖 길은 좁다','',themes.gold];
+ return ['11','건물 사이','건물이 흩어지면 건물 사이에도 길을 놓는다','',themes.blue];
 }
-const SEG=[['room',0],['scaleout',4.38],['open',6.95],['optic',10.74],['copper',15.07],['scale',19.11],['now',26.34],['future',28.37]];
+const SEG=[['room',0],['scaleout',4.38],['open',6.95],['optic',10.74],['copper',15.07],['scale',19.11],['now',26.34],['future',28.37],['exchange',T_EX],['lanes',T_LN],['campus',T_CP]];
 function segOf(t){let id='room';for(const [k,a] of SEG)if(t>=a)id=k;return id;}
 function title(t){const r=title0(t).slice(),o=(CFG.titles||{})[segOf(t)];if(o){if(o[0]!=null)r[1]=o[0];if(o[1]!=null)r[2]=o[1];if(o[2]!=null)r[3]=o[2];}if(r[3]==='이 장면의 설명 예시')r[3]='';return r;}
 function overlay(t,vp){
@@ -388,14 +442,31 @@ function overlay(t,vp){
    callout(vp,[1.959,1.865,-.20],'트레이로 분기',themes.gold,1,51,q);
    if(t>=22.2)lineLegend(965,648,'수치 없는 개념도',themes.soft,'copper');
  }
- if(t>=28.37){
+ if(t>=28.37&&t<T_EX){
    lineLegend(994,626,'구리 · 이중선',themes.gold,'copper');
    lineLegend(994,669,'광 · 점선 투영',themes.ghost,'ghost');
    if(t<30.61)callout(vp,[2.032,2.27,-.10],'가상 광 경로',themes.ghost,1,21,smooth(28.51,29.04,t));
  }
+ if(t>=T_EX&&t<T_LN){
+   const ph=((t-T_EX)%CYC)/CYC,q=smooth(T_EX+.9,T_EX+1.2,t);
+   callout(vp,[1.097,levels[2]+.10,.193],'계산',themes.white,-1,-30,q*(ph<.5?1:.25));
+   callout(vp,[1.959,levels[1]+.105,.05],'결과 주고받기',themes.gold,1,40,q*(ph<.5?.25:1));
+   lineLegend(880,648,'계산 : 주고받기 ≈ 1 : 1',themes.gold,'copper');
+ }
+ if(t>=T_LN&&t<T_CP){
+   const q=smooth(T_LN+1.0,T_LN+1.4,t);
+   callout(vp,[1.959,1.60,-.21],'랙 안 길 · 1.8TB/s',themes.gold,1,40,q);
+   callout(vp,[.08,3.085,.925],'랙 밖 길 · 0.1TB/s',themes.blue,-1,-20,smooth(T_LN+2.2,T_LN+2.6,t));
+   lineLegend(800,648,'GPU 하나가 1초에 주고받는 양',themes.gold,'copper');
+ }
+ if(t>=T_CP){
+   callout(vp,[37,1.6,0],'데이터센터 A',themes.white,-1,-10,smooth(T_CP+1.0,T_CP+1.4,t));
+   callout(vp,[43,1.6,0],'데이터센터 B',themes.white,1,-10,smooth(T_CP+2.6,T_CP+3.0,t));
+   callout(vp,[40.6,.1,2.9],'건물 사이 길 · 광섬유',themes.blue,1,-60,smooth(T_CP+4.4,T_CP+4.8,t));
+ }
 }
 function frame(t,type='image/jpeg'){
- const cam=camera(t),vp=matView(cam);boxes=[];tubes=[];doors(t);gl.useProgram(prog);lights(t);fill(dyB,boxes);fill(dyT,tubes);boxes=[];tubes=[];ghostLights(t);fill(ghostB,boxes);fill(ghostT,tubes);
+ const cam=camera(t),vp=matView(cam);boxes=[];tubes=[];doors(t);gl.useProgram(prog);lights(t);moreLights(t);fill(dyB,boxes);fill(dyT,tubes);boxes=[];tubes=[];ghostLights(t);fill(ghostB,boxes);fill(ghostT,tubes);
  gl.viewport(0,0,W*S,H*S);gl.clearColor(.038,.057,.078,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);
  gl.uniformMatrix4fv(uniforms.vp,false,vp);gl.uniformMatrix4fv(uniforms.light,false,lightVP);gl.uniform3fv(uniforms.eye,cam.eye);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadow);gl.uniform1i(uniforms.shadow,0);
