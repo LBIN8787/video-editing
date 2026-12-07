@@ -589,7 +589,7 @@ def _tiles_html(el: dict) -> tuple[str, float, float]:
         else:
             rx, ry, rw, rh = (m - dl if side == "w" else m + W), m + y - dw / 2, dl, dw
         parts.append(f'<rect class="dr" x="{rx:.1f}" y="{ry:.1f}" width="{rw}" height="{rh}" rx="3" fill="{TILE_DOOR}" opacity="0" '
-                     f'style="transform-box:fill-box;transform-origin:center"/>')
+                     f'/>')
     sw, sh = W + 2 * m, Hh + 2 * m
     lab = el.get("label", "")
     lsz = el.get("size", 40)
@@ -738,11 +738,12 @@ def s_board(D, sc: dict, bt: list, dur: float):
                 # 문(데이터가 드나드는 가장자리)이 하나씩 켜짐 — 넓이가 4배여도 문은 둘레만큼만
                 col = TILE_HOT if act.get("color", "red") == "red" else TILE_DOOR
                 nd = len(_tiles_geom(el)["doors"]) or 1
-                D.js.append(f'tl.fromTo("#{bx["id"]} .dr",{{opacity:0,scale:0}},{{opacity:1,scale:1,fill:"{col}",duration:.25,'
-                            f'stagger:{min(0.12, 1.2 / nd):.3f},ease:"back.out(3)"}},{t:.2f});')
+                D.js.append(f'tl.fromTo("#{bx["id"]} .dr",{{opacity:0}},{{opacity:1,fill:"{col}",duration:.2,'
+                            f'stagger:{min(0.12, 1.2 / nd):.3f}}},{t:.2f});')
                 D.sfx.append(("click-soft", t))
             elif bx and "jam" in act and el.get("kind") == "tiles":
                 # 칸마다 데이터 점이 가장 가까운 문으로 몰려 줄을 섬 — 계산은 빨라지는데 길목이 못 따라감
+                import math
                 G = _tiles_geom(el)
                 L, T, _, _ = _tiles_body(bx, el)
                 c = G["cell"]
@@ -753,23 +754,23 @@ def s_board(D, sc: dict, bt: list, dur: float):
                 for (cx, cy) in G["cells"]:
                     ccx, ccy = cx + c / 2, cy + c / 2
                     for q in range(per):
-                        ox, oy = (q % 2 - 0.5) * c * 0.4, (q // 2 - 0.5) * c * 0.4
+                        kq = math.ceil(math.sqrt(per))   # 칸 안에 고르게 (칸 밖에서 출발하지 않게)
+                        ox, oy = ((q % kq + 0.5) / kq - 0.5) * c * 0.75, ((q // kq + 0.5) / kq - 0.5) * c * 0.75
                         sx, sy = ccx + ox, ccy + oy
                         dx_, dy_ = min(doors, key=lambda p: (p[0] - sx) ** 2 + (p[1] - sy) ** 2) if doors else (sx, sy)
                         slot = used.get((dx_, dy_), 0)
                         used[(dx_, dy_)] = slot + 1
-                        import math
                         vx, vy = sx - dx_, sy - dy_
                         vl = math.hypot(vx, vy) or 1
-                        qx, qy = dx_ + vx / vl * (14 + slot * 20), dy_ + vy / vl * (14 + slot * 20)
+                        qx, qy = dx_ + vx / vl * (16 + slot * 19), dy_ + vy / vl * (16 + slot * 19)
                         j = D._id()
                         D.items.append(f'<div id="{j}" style="position:absolute;left:{L + sx - 8:.0f}px;top:{T + sy - 8:.0f}px;width:16px;height:16px;'
-                                       f'border-radius:50%;background:#F4F1EA;box-shadow:0 0 0 3px {TILE_HOT}55;opacity:0;z-index:5"></div>')
+                                       f'border-radius:50%;background:#F4F1EA;opacity:0;z-index:5"></div>')
                         tj = t + k_ * 0.05
                         D.js.append(f'tl.to("#{j}",{{opacity:1,duration:.15}},{tj:.2f});'
                                     f'tl.to("#{j}",{{x:{qx - sx:.0f},y:{qy - sy:.0f},duration:.9,ease:"power2.in"}},{tj + 0.15:.2f});')
                         k_ += 1
-                D.js.append(f'tl.to("#{bx["id"]} .dr",{{scale:1.5,duration:.22,yoyo:true,repeat:5,ease:"sine.inOut"}},{t + 1.0:.2f});')
+                D.js.append(f'tl.to("#{bx["id"]} .dr",{{opacity:.35,duration:.22,yoyo:true,repeat:5,ease:"sine.inOut"}},{t + 1.0:.2f});')
                 D.sfx.append(("whoosh-short", t))
             elif bx and "bridge" in act and box.get(act.get("to")):
                 # 두 칩을 바짝 붙이면 맞닿은 변 전체가 길목이 됨 — 마주 보는 변 사이에 연결선이 촘촘히
