@@ -3,9 +3,49 @@
 확인 표시: **확인** = 1차 원문(회사 보도자료·공식 녹취)을 직접 읽음 · **보도** = 언론·요약 매체로 확인, 회사 원문은 아직 안 읽음 · **재확인 필요** = 출처 하나뿐이거나 서로 엇갈림, 영상에 단정하지 않음 · 💭 = 이름 있는 사람의 판단 · 💬 = 이 채널의 해석(가설).
 날짜는 현지 날짜. 미국 실적 발표는 한국 시간으로 다음 날 아침.
 
-## 질문과 가설
+## 질문과 가설 (12-07 보강: 드와케시 칩 편 중심)
 - 질문: AI 칩은 앞으로 어떻게 바뀌나 — 그 길목에서 누구의 매출이 커질 수 있나
-- 💬 가설: 추론이 커지면서 '더 큰 칩 하나'가 아니라 '랙 하나를 한 컴퓨터로' 만드는 경쟁이 됨 → 중요해지는 것은 칩 안이 아니라 칩 사이(나누기·쌓기·잇기)와 랙 둘레(전기·열). 길목: 패키징 장비, 스케일업 스위치, 전력 변환, 액체 냉각.
+- 💬 가설: 칩의 모양은 '데이터를 옮기는 비용'이 정한다(포프). 앞으로의 변화도 옮기는 거리를 줄이는 쪽 — 메모리 벽 때문에 추론을 나누거나 섞고, 묶는 단위를 랙으로 키우고, 위로 쌓고, 그 끝에서 열·전기가 한계. 특화(포프·MatX) vs 범용(젠슨 황)이 갈리는 조건은 알고리즘이 바뀌는 속도. 길목: 패키징 장비, 스케일업 스위치, 전력·냉각.
+- 고리(보강 후): ① 왜 지금 모양인가(옮기는 비용) ② 메모리 벽 — 나누기 vs 섞기 ③ 잇기 — 묶는 단위가 랙으로 ④ 쌓기 ⑤ 열과 전기. 아래 '고리 1~5' 표는 보강 전 번호(일 나누기·쌓기·잇기·전기·열)로 쓴 실적 근거 — 새 고리 ②·④·③·⑤ 에 그대로 옮겨 씀.
+
+## 드와케시 팟캐스트 발언원 (원문 녹취를 읽음 — 요약 도구 경유라 대본 전 영상에서 받아쓰기·시각 재확인)
+시각은 그 장(섹션) 시작 시각. 인용은 15단어 이내.
+
+| 편 (공개일) | 인물·역할 | 장 시각 | 원문 | 뜻 | 쓰는 고리 | 상태 |
+|---|---|---|---|---|---|---|
+| 'Chip design from the bottom up' (2026-05-22) https://www.dwarkesh.com/p/reiner-pope-2 | 라이너 포프 — MatX CEO, 전 구글(소프트웨어 효율·컴파일러·TPU 아키텍처). 드와케시는 MatX 엔젤 투자자라고 밝힘 | 00:16:31 | "many, many times more expensive than the logic unit." | 데이터를 계산기로 옮기는 비용이 계산보다 몇 배 | ① | 확인(녹취) |
+| 〃 | 〃 | 00:16:31 | "Make this one bigger somehow while keeping this at the same size." | 계산 부분은 키우고 옮기는 부분은 그대로 — 시스톨릭 어레이의 동기 | ① | 확인 |
+| 〃 | 〃 | 00:26:10 | "the most efficient known circuit for implementing a matrix multiply." | 시스톨릭 어레이 = 알려진 가장 효율적인 행렬 곱 회로 | ① | 확인 |
+| 〃 | 〃 | 00:26:10 | "This shows up all the way up and down the stack." | 계산 대 통신 비율의 원리가 칩 안부터 여러 칩까지 반복 | ①→③ | 확인 |
+| 〃 | 〃 | 00:00:00 | "the single reason low-precision arithmetic has worked so well" | 곱셈기 넓이가 비트 수의 제곱 → 낮은 정밀도가 통한 이유 | ① | 확인 |
+| 〃 | 〃 | 00:51:51 | "You don't want to pay that tape-out cost every time." | 일이 자주 바뀌면 유연한 칩, 안 바뀌면 전용(ASIC)이 싸고 효율적 | 맞대기 | 확인 |
+| 〃 | 〃 | 01:12:00 | "most of the energy is consumed in toggling bits" | 에너지는 비트를 뒤집는 데 — 느리게 돌려도 크게 안 줆 | ⑤ | 확인 |
+| 〃 | 〃 | 01:15:33 | "the GPU has a lot of tiny TPUs tiled across the whole chip." | GPU = 작은 TPU 를 칩 전체에 깐 것, TPU = 큰 블록 몇 개 | ① | 확인 |
+| 〃 | 〃 | 01:15:33 | "something we call a splittable systolic array" | MatX: 크게도 작게도 나눠 쓰는 행렬 블록 | ② | 확인 |
+| 'The math behind how LLMs are trained and served' (2026-04-29) https://www.dwarkesh.com/p/reiner-pope | 라이너 포프 | 00:00:00 | "I need to read all of my total parameters from memory" | 한 글자마다 모델 전체를 메모리에서 읽음 → 지연의 바닥 | ② | 확인 |
+| 〃 | 〃 | 00:00:00 | "20 milliseconds on many different generations of HBM" | HBM 전체를 읽는 데 약 20ms, 세대가 바뀌어도 비슷 | ② | 확인 |
+| 〃 | 〃 | 00:00:00 | "the KV fetch time will go up and up" | 문맥이 길수록 메모리에 더 묶임 | ② | 확인 |
+| 〃 | 〃 | 00:32:09 | "One rack bounds the size of an expert layer you can do" | 랙(스케일업 범위)이 모델 한 층의 크기를 묶음 | ③ | 확인 |
+| 〃 | 〃 | 01:03:37 | "this one increased by a factor of 8 from Hopper" | 스케일업 대역폭(묶음 전체) 호퍼→블랙웰 8배, GPU 하나당은 세대마다 1.5~2배 | ③ | 확인 |
+| 〃 | 〃 | 01:33:02 | "prefill is compute-limited and decode is memory bandwidth-limited" | 추론 두 단계의 한계가 다름 | ② | 확인 |
+| 〃 | 〃 | 후반(메모리 계층) | "The HBM is where it is. It's not getting hugely better." | HBM 은 크게 좋아지지 않음 — 메모리 벽의 뚜렷한 해법 없음 | ② | 확인(장 시각 재확인 필요) |
+| 'Jensen Huang – TPU competition…' (2026-04-15) https://dwarkesh.com/p/jensen-huang | 젠슨 황 — 엔비디아 CEO | 00:16:25 | "You want an architecture that's generally programmable." | 알고리즘이 바뀌니 범용 구조 | 맞대기 | 확인 |
+| 〃 | 〃 | 00:16:25 | "We are the highest tokens per watt architecture in the world." | 전력 한정 데이터센터의 기준 = 와트당 토큰 | ⑤ | 확인 |
+| 〃 | 〃 | 00:16:25 | "We can even offload some of the computation into the fabric itself" | 계산 일부를 연결망(NVLink) 안으로 | ③ | 확인 |
+| 〃 | 〃 | 00:57:36 | "You could gang them together, just like we gang them together with NVL72" | 묶으면 약한 칩도 보완 | ③ | 확인 |
+| 〃 | 〃 | 01:35:06 | "we're going to fold Groq into our CUDA ecosystem" | 빠른 응답 추론 칸을 그록으로, CUDA 안에서 | ② | 확인 |
+| 〃 | 〃 | 01:35:06 | "We simulate it all in our simulator, proveably worse." | 다른 구조는 시뮬레이션해 보니 더 나빴다 | 맞대기 | 확인 |
+| 인텔 팹 견학 (2026-10-22) https://www.dwarkesh.com/p/intel-tour | 크리스 오스 — 인텔 현 공정 개발 책임 | 00:19:20 | "It is a limiter, and it will be a limiter" | 열은 한계이고 앞으로도 — 단 풀 수 있는 공학 문제 | ⑤ | 확인 |
+| 〃 | 〃 | 00:19:20 | "Thermals." (무엇이 연산을 제한하나: 속도·전력·열) | 연산을 제한하는 세 가지 중 열 (기존 bites I6) | ⑤ | 확인 |
+| 〃 | 〃 | 00:13:13 | "We use backside power." | 뒷면 전력으로 앞면 배선이 쉬워짐 (기존 bites I7) | ⑤ | 확인 |
+| 〃 | 〃 | 00:19:20 | "DRAM inevitably is going to go there too." | 3D 구조는 메모리도 결국 | ④ | 확인 |
+| 〃 | 타일러 오스본 — 인텔 첨단 패키징 기술 개발 디렉터 | 00:43:53 | "Today in HVM, we're doing 25 micrometer pitch in Foveros." | 접합 간격 130~150µm(15년 전) → 25µm 양산 → 10µm 미만 시험 (기존 bites I5) | ④ | 확인 |
+| 〃 | 〃 | 00:43:53 | "So I see a long runway there." | 하이브리드 본딩은 더 좁힐 여지가 김 | ④ | 확인 |
+| 〃 | 푸시카 라나데 — 인텔 CTO | 00:48:00 | "Not 10X, but probably 2X, yes." | 장비로는 2배 — 공급 이야기라 이 편에선 쓰지 않음(기각 편 축) | — | 확인 |
+| 'Dylan Patel – Anthropic & OpenAI will have most of the world's compute by 2028' (2026-08-25) https://dwarkesh.com/p/dylan-patel-3 | 딜런 파텔 — 세미애널리시스 | 00:00:00 | "3-5x more performance per watt than the prior-generation chips." | 새 칩(GB300·TPUv7·트레이니엄3)이 와트당 3~5배 | ⑤ 보조 | 확인 — 아키텍처 발언은 이것뿐 |
+
+- 6월 전후 다른 구글 인물 편: 찾지 못함(6/4 편은 이마스·트래멀, 칩 무관). 사용자가 말한 '구글에서 나온 사람' = 라이너 포프(코디네이터 통해 사용자 확인).
+- MatX: 2026-02-24 시리즈 B 5억 달러(제인 스트리트·시추에이셔널 어웨어니스 주도, 마벨 참여, 가치 약 46.5억 달러 보도), 'MatX One' = SRAM 우선의 낮은 지연 + HBM 으로 긴 문맥(보도), 출시 2026 말 vs 2027 엇갈림 — https://siliconangle.com/2026/02/24/chip-startup-matx-raises-500m-speed-large-language-models/ · https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/ — 보도, 회사 원문 재확인 필요
 
 ## 고리 1 — 일 나누기 (프리필/디코드 분리)
 | 날짜 | 사실 | 출처 | 상태 |
@@ -61,7 +101,15 @@
 | 2026-11-19 | 버티브·솔레니스 액체 냉각 관리 제휴(제목만) · 킹 인바이런멘털(유체 관리) 인수 완료 | finviz 사이드바·실적 보도 | 재확인 필요 |
 | — | 공기 대비 물의 열 운반 능력 비교 숫자 | 대본 단계에서 교과서·공식 자료로 확인 | 확인 못 함 |
 
-## 이름 있는 사람의 엇갈리는 '앞으로' 판단
+## 이름 있는 사람의 엇갈리는 '앞으로' 판단 (보강 후)
+**주 맞대기: 라이너 포프 vs 젠슨 황 — 특화냐 범용이냐**
+- 💭 포프(5/22·4/29): 칩 모양은 옮기는 비용이 정함, 일이 안 바뀌면 전용 회로가 싸다, HBM 은 크게 안 좋아짐·디코드는 메모리 대역폭이 한계 → MatX 는 LLM 전용, 한 칩에 SRAM+HBM(보도).
+- 💭 황(4/15): 알고리즘이 바뀌니 범용 프로그래밍 구조여야, 다른 구조는 시뮬레이션해 보니 더 나빴다, 와트당 토큰 최고 → 그래도 빠른 응답 추론은 그록을 CUDA 안에 들여 두 칩으로 나눔.
+- 💬 갈리는 조건(가설): 모델 구조(어텐션·MoE 등)가 얼마나 빨리 바뀌나. 빨리 바뀌면 범용이, 굳으면 전용이 유리 — 포프 자신의 FPGA/ASIC 기준(00:51:51)이 곧 이 조건. 엔비디아가 그록을 들인 것은 '한 칸만큼은 특화가 이긴다'를 인정한 행동으로 읽을 수 있음(해석).
+- 주의: 포프는 엔비디아를 직접 반박하지 않음 — 대본에서 '맞받아친 말'로 쓰지 않는다.
+- 보조: 인텔 오스·오스본(다음은 쌓기, 한계는 열 — 고리 ④⑤), 나델라(한 세대에 묶이지 않기 — 예비).
+
+**보강 전 기록 (예비로 남김)**
 | 누가 | 언제·어디서 | 요지 | 상태 |
 |---|---|---|---|
 | 💭 젠슨 황 | GTC 2025 기조연설(2025-03-18) | "Every single data centre in the future will be power-limited" · "Your revenues are power limited" | 보도(원본 영상 시각 받아쓰기 필요) |
