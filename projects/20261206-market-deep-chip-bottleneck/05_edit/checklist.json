@@ -1,8 +1,8 @@
 {
  "project": "20261206-market-deep-chip-bottleneck",
- "manual_version": "187",
- "checked": "2026-12-07T10:58:41",
- "pass": true,
+ "manual_version": "191",
+ "checked": "2026-12-08T00:37:31",
+ "pass": false,
  "rows": [
   {
    "gate": "G0",
@@ -15,7 +15,7 @@
    "gate": "G0",
    "level": "SHOULD",
    "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
-   "ok": false,
+   "ok": true,
    "detail": "manual/graph.json"
   },
   {
@@ -356,7 +356,7 @@
   },
   {
    "gate": "G4",
-   "level": "참고",
+   "level": "MUST",
    "item": "v26: 대본에 매체가 어떻게 다뤘나 + 말과 행동 맞대기 (03 §0-2)",
    "ok": false,
    "detail": ""
@@ -457,7 +457,7 @@
    "level": "참고",
    "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
    "ok": true,
-   "detail": "19.1분"
+   "detail": "19.2분"
   },
   {
    "gate": "G5",
@@ -555,14 +555,14 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 1138초"
+   "detail": "최장 1146초"
   },
   {
    "gate": "G5",
    "level": "참고",
    "item": "장 전환 없이 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 419초"
+   "detail": "최장 423초"
   },
   {
    "gate": "G5",
@@ -660,7 +660,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.07, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
+   "detail": "{'within_0_5s': 0.992, 'p95_abs_offset': 0.1, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
   },
   {
    "gate": "G6",
@@ -674,7 +674,7 @@
    "level": "참고",
    "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
    "ok": true,
-   "detail": "변화 15.4/분 · 정지 0.47"
+   "detail": "변화 13.7/분 · 정지 0.47"
   },
   {
    "gate": "G6",
@@ -748,10 +748,17 @@
   },
   {
    "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: \"이유\"",
+   "ok": true,
+   "detail": "글자 카드뿐인 판 0장 []"
+  },
+  {
+   "gate": "G4",
    "level": "참고",
    "item": "성적표: 설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
-   "ok": false,
-   "detail": "이 편 91% (['2', '4', '6', '9', '12', '15']) · 통과 편 45%"
+   "ok": true,
+   "detail": "이 편 0% ([]) · 통과 편 45%"
   },
   {
    "gate": "G8",
