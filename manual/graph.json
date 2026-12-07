@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-06T22:20:25",
- "source_hash": "7d48a1b4ce6f",
+ "generated": "2026-12-07T11:52:20",
+ "source_hash": "5979f92dd16b",
  "audit": {
   "date": "2026-12-05T13:20",
   "counts": {
@@ -153,8 +153,8 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 187,
-  "versions": 187,
+  "manual_version": 189,
+  "versions": 189,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
@@ -164,25 +164,25 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 450,
+  "intents": 454,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
-  "bans": 12,
-  "feedback": 413,
+  "bans": 13,
+  "feedback": 417,
   "topics": 4,
-  "episodes": 73,
+  "episodes": 74,
   "main_situations": 18,
   "tiers": {
-   "principle": 7,
+   "principle": 8,
    "standard": 4,
    "style": 1,
    "trial": 0
   },
   "overfit": 0,
-  "principle_bans": 7
+  "principle_bans": 8
  },
  "pending": [],
  "status_labels": {
@@ -213,6 +213,26 @@
    "tier_note": "",
    "tier_fixed": false,
    "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "0. 목적은 정보 전달이 아니라 정보 이해입니다. 시청자는 비전공자이고, 이미 안다고 전제하지 않습니다. 숫자·용어만 말하면 무엇을 뜻하는지 머릿속에 그려지지 않으니, 그래픽으로 이미지를 잡아 주고 그 위에서 설명합니다 — 크기는 익숙한 것과 견주고(10배 = 막대 열 개), 구조는 보이게, 변화는 움직이게. 그래픽은 장식이 아니라 인지부하를 줄이는 도구입니다(12-04·12-07 사용자).",
+   "themes": [
+    "motion",
+    "intent"
+   ],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:d05f811e",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
   },
   {
    "section": "sec:README§3",
@@ -463,7 +483,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 (v187)",
-   "lines": 102,
+   "lines": 103,
    "versions": [
     1,
     2,
@@ -507,9 +527,12 @@
     182,
     183,
     184,
-    186
+    186,
+    187,
+    188,
+    189
    ],
-   "last_version": 186
+   "last_version": 189
   },
   {
    "id": "sec:README§0",
@@ -562,7 +585,7 @@
    "label": "화면 (모든 채널)",
    "title": "3. 화면 (모든 채널)",
    "line": 35,
-   "end": 43,
+   "end": 44,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -575,8 +598,8 @@
    "level": 2,
    "label": "대본 (모든 채널)",
    "title": "4. 대본 (모든 채널)",
-   "line": 44,
-   "end": 52,
+   "line": 45,
+   "end": 53,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -589,8 +612,8 @@
    "level": 2,
    "label": "원칙 (한 번만 말했어도 영구)",
    "title": "5. 원칙 (한 번만 말했어도 영구)",
-   "line": 53,
-   "end": 61,
+   "line": 54,
+   "end": 62,
    "tag_version": null,
    "versions": [
     38
@@ -608,8 +631,8 @@
    "level": 2,
    "label": "시장",
    "title": "6. 시장",
-   "line": 62,
-   "end": 71,
+   "line": 63,
+   "end": 72,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -622,8 +645,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "7. 제목·썸네일 (모든 채널)",
-   "line": 72,
-   "end": 77,
+   "line": 73,
+   "end": 78,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -636,8 +659,8 @@
    "level": 2,
    "label": "운영 (사용자가 정한 것)",
    "title": "8. 운영 (사용자가 정한 것)",
-   "line": 78,
-   "end": 88,
+   "line": 79,
+   "end": 89,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -650,8 +673,8 @@
    "level": 2,
    "label": "정리한 모순 (최신 피드백을 따름)",
    "title": "9. 정리한 모순 (최신 피드백을 따름)",
-   "line": 89,
-   "end": 102,
+   "line": 90,
+   "end": 103,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -7377,6 +7400,53 @@
    "themes": [
     "sound",
     "emphasis"
+   ],
+   "commit": {
+    "sha": "de348b24e0a36efc51eba63bb426043c2661f332",
+    "subject": "매뉴얼 v187: 전문용어 읽는 법(ASIC 에이직·SRAM 에스램, tts.pronounce) main 합침",
+    "date": "2026-12-06",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/hybrid.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:188",
+   "kind": "version",
+   "v": 188,
+   "date": "2026-12-07",
+   "label": "v188",
+   "summary": "미래 주제 = 앞으로 중요해질 것 → 풀 구조 → 길목의 기술·기업(정해진 로드맵·알려진 병목 아님), 요청 주제를 바꾸면 D2 때 밝힘 · 설명 판이 글자 카드뿐이면 성적표 MUST(explain-has-graphic, cards_only 이유) (2026-12-07 칩 병목 편 사용자)",
+   "applied": [],
+   "themes": [],
+   "commit": {
+    "sha": "e4c9806451ec66fb368afb85a3758848fd7657dd",
+    "subject": "매뉴얼 v188: 미래 주제 기준 + 설명 판 글자 카드뿐이면 MUST (12-07 칩 병목 편 사용자)",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/guards.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:189",
+   "kind": "version",
+   "v": 189,
+   "date": "2026-12-07",
+   "label": "v189",
+   "summary": "정보 이해가 목적: 시청자가 안다고 전제하지 않고, 숫자·용어만으로 설명하지 않음 — 숫자는 그래픽으로 크기를 잡아 준 뒤 설명, 카드는 설명이 아님 (README §3-0·§4-3, 템플릿 §1·§4·§6 '크기·비율' 줄, DESIGN §3, 스킬 2) (2026-12-07 사용자)",
+   "applied": [],
+   "themes": [
+    "intent"
    ]
   },
   {
@@ -23281,6 +23351,112 @@
    ],
    "themes": [],
    "ann_key": "intent:fad0c9c7",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:3a293e2e",
+   "kind": "intent",
+   "quote": "나는 칩 아키텍처가 어떤식으로 변화하고 발전할거냐에 대해서 다루길 원했어 지금은 딱히 앞으로 칩 아키텍처가 어떻게 될거냐 다루는 내용이 없어서 아쉬운거같아",
+   "label": "나는 칩 아키텍처가 어떤식으로 변화하고 발전할거냐에 대해서 다루길 원했어 지금은 딱히 앞으로 칩 아키텍처가 ",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:414",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:3a293e2e"
+   ],
+   "themes": [],
+   "ann_key": "intent:3a293e2e",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:3d3469c5",
+   "kind": "intent",
+   "quote": "미래를 보고싶은거야 이미 정해진 로드맵을 알고싶은게 아니라 앞으로 무엇이 더 중요해지는지 그리고 그걸 해결하기 위해선 어떻게 해야하는지 그 아키텍처와 아키텍처에서 중요한 기업 기술 등등 말이야 사람들은 결국 기술자체로 인하여 어떤 기업이 매출이 오르고 중요해질지를 알고싶은거거든 그래서 이미 알려진 메모리나 asml에만 집중하는게 아니라 앞으로 어떤게 중요해지는지 기술근거와 향후 매출이 좋아질 기업을 알고싶은거거든",
+   "label": "미래를 보고싶은거야 이미 정해진 로드맵을 알고싶은게 아니라 앞으로 무엇이 더 중요해지는지 그리고 그걸 해결하",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:416",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:3d3469c5"
+   ],
+   "themes": [],
+   "ann_key": "intent:3d3469c5",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:cdfdf942",
+   "kind": "intent",
+   "quote": "설명카드만 잇고 그래픽 설명이 없어서 이해하기 힘든 부분이 많아",
+   "label": "설명카드만 잇고 그래픽 설명이 없어서 이해하기 힘든 부분이 많아",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:415",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:cdfdf942"
+   ],
+   "themes": [],
+   "ann_key": "intent:cdfdf942",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:db5fe6ae",
+   "kind": "intent",
+   "quote": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로 이미지를 잡아주고 설명해서 이해시켜줘야 해 그래서 내가 그래픽을 강조한거야 인지부하를 줄여주고 이해를 돕거든 사람들이 정보를 안다 전제로 정보전달을 하지말고 정보이해가 목적이라고 생각하면 돼 메뉴얼과 스킬 디자인 등에 반영해줘",
+   "label": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:417",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:db5fe6ae"
+   ],
+   "themes": [
+    "emphasis"
+   ],
+   "ann_key": "intent:db5fe6ae",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -40945,6 +41121,120 @@
    "tier_note": "",
    "tier_fixed": true,
    "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:414",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "나는 칩 아키텍처가 어떤식으로 변화하고 발전할거냐에 대해서 다루길 원했어 지금은 딱히 앞으로 칩 아키텍처가 어떻게 될거냐 다루는 내용이 없어서 아쉬운거같아",
+   "label": "나는 칩 아키텍처가 어떤식으로 변화하고 발전할거냐에 대해서 다루길 원했어 지금은 딱히 앞으로 칩 아키텍처가 ",
+   "fb_kind": "review",
+   "fb_kind_label": "영상 검토",
+   "project": "20261206-market-deep-chip-bottleneck",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:3a293e2e",
+   "tier_key": "fb:3a293e2e",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:415",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "설명카드만 잇고 그래픽 설명이 없어서 이해하기 힘든 부분이 많아",
+   "label": "설명카드만 잇고 그래픽 설명이 없어서 이해하기 힘든 부분이 많아",
+   "fb_kind": "review",
+   "fb_kind_label": "영상 검토",
+   "project": "20261206-market-deep-chip-bottleneck",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:cdfdf942",
+   "tier_key": "fb:cdfdf942",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:416",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "미래를 보고싶은거야 이미 정해진 로드맵을 알고싶은게 아니라 앞으로 무엇이 더 중요해지는지 그리고 그걸 해결하기 위해선 어떻게 해야하는지 그 아키텍처와 아키텍처에서 중요한 기업 기술 등등 말이야 사람들은 결국 기술자체로 인하여 어떤 기업이 매출이 오르고 중요해질지를 알고싶은거거든 그래서 이미 알려진 메모리나 asml에만 집중하는게 아니라 앞으로 어떤게 중요해지는지 기술근거와 향후 매출이 좋아질 기업을 알고싶은거거든",
+   "label": "미래를 보고싶은거야 이미 정해진 로드맵을 알고싶은게 아니라 앞으로 무엇이 더 중요해지는지 그리고 그걸 해결하",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261206-market-deep-chip-bottleneck",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:3d3469c5",
+   "tier_key": "fb:3d3469c5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:417",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로 이미지를 잡아주고 설명해서 이해시켜줘야 해 그래서 내가 그래픽을 강조한거야 인지부하를 줄여주고 이해를 돕거든 사람들이 정보를 안다 전제로 정보전달을 하지말고 정보이해가 목적이라고 생각하면 돼 메뉴얼과 스킬 디자인 등에 반영해줘",
+   "label": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261206-market-deep-chip-bottleneck",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "emphasis"
+   ],
+   "scope": "principle",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:db5fe6ae",
+   "tier_key": "fb:db5fe6ae",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "영구 원칙"
   },
   {
    "id": "layer:main",
@@ -66211,6 +66501,287 @@
        "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 그 말은 첫 번째 고리, 직접 고객에 대한 답입니다."
       }
      ]
+    },
+    {
+     "project": "20261206-market-deep-pqc-joint-statement",
+     "scenes": 26,
+     "coverage": 0.77,
+     "fit": 0.2,
+     "rows": [
+      {
+       "s": 1,
+       "type": "zoomshot",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "클로드를 만든 앤트로픽과 챗GPT 를 만든 오픈AI 가 함께 짧은 성명을 냈습니다. 아직 공개하지 않은 AI 모델을 시험하다가, 두 회사 연구진이 따로따로 인터넷"
+      },
+      {
+       "s": 2,
+       "type": "zoomshot",
+       "sit": "next-week",
+       "fit": false,
+       "rec": [
+        "timeline",
+        "checklist"
+       ],
+       "say": "그런데 같은 성명 몇 줄 아래에는 이런 문장이 있습니다. 새 암호로 옮기는 일을 서두르자는 정부의 요구를 강하게 지지한다."
+      },
+      {
+       "s": 3,
+       "type": "chart",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "같은 주, 돈은 성명보다 먼저 움직였습니다."
+      },
+      {
+       "s": 4,
+       "type": "bars",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "반대로 12월 3일 하루, 미국 보안 회사 주가는 크게 뛰었습니다. 클라우드플레어, 크라우드스트라이크, 팰로앨토 같은 회사들이 11에서 14% 올랐습니다."
+      },
+      {
+       "s": 5,
+       "type": "motionboard",
+       "sit": "next-week",
+       "fit": false,
+       "rec": [
+        "timeline",
+        "checklist"
+       ],
+       "say": "정리하면 이상한 장면입니다. 위협은 당장이 아니라면서, 두 회사는 일정을 당기고, 시장은 코인을 팔고 보안주를 샀습니다. 이 영상의 질문은 하나입니다. 다들 당장"
+      },
+      {
+       "s": 6,
+       "type": "chapter",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "먼저, 당장 아니라는 말과 서두른다는 말이 어떻게 한 문서에 같이 있을 수 있는지부터 보겠습니다."
+      },
+      {
+       "s": 7,
+       "type": "motionboard",
+       "sit": "point",
+       "fit": false,
+       "rec": [
+        "zoomshot"
+       ],
+       "say": "인터넷의 암호는 자물쇠와 같습니다. 은행 앱 로그인, 메시지, 소프트웨어 업데이트가 모두 이 자물쇠로 잠겨서 오갑니다. 두 회사가 찾은 건 이 자물쇠 일부의 약점"
+      },
+      {
+       "s": 8,
+       "type": "zoomshot",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "첫째 시계에 대한 단서는 성명에 있습니다. AI 는 빠르게 발전하고 있고, 연구소는 미국 연구소만 있는 게 아니다."
+      },
+      {
+       "s": 9,
+       "type": "chapter",
+       "sit": "compare",
+       "fit": true,
+       "rec": [
+        "versus",
+        "bars",
+        "compare"
+       ],
+       "say": "이 두 마디를 먼저 말한 곳은 미국 정부였습니다. 두 회사 성명보다 사흘 앞선 12월 2일입니다."
+      },
+      {
+       "s": 10,
+       "type": "zoomshot",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "백악관 국가사이버국장실과 국가안보국 NSA, 사이버보안·인프라보안청이 함께 낸 성명입니다. 미국의 첨단 AI 회사들이, 지금 쓰는 일부 암호의 보안에 영향을 주는"
+      },
+      {
+       "s": 11,
+       "type": "zoomshot",
+       "sit": "media",
+       "fit": false,
+       "rec": [
+        "newspapers",
+        "quote"
+       ],
+       "say": "같은 날 NSA 는 따로 권고를 냈습니다. 국가 안보 시스템을 가진 기관과 납품 업체에, 양자 내성 암호로의 전환을 즉시 앞당기라는 겁니다. 국방 전문 매체 브레"
+      },
+      {
+       "s": 12,
+       "type": "zoomshot",
+       "sit": "call-bite",
+       "fit": false,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "인터넷 접속을 지켜 주는 회사 클라우드플레어의 CEO 매슈 프린스는, 정부 발표 다음 날 자기 계정에 이렇게 썼습니다. 지금 최선은 NSA 지침을 따라 양자 내성"
+      },
+      {
+       "s": 13,
+       "type": "chapter",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "코인 쪽에서도 같은 일이 벌어졌습니다. 대형 코인 거래소 바이낸스입니다."
+      },
+      {
+       "s": 14,
+       "type": "zoomshot",
+       "sit": "call-bite",
+       "fit": false,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "비트코인이 미끄러지던 12월 3일, 바이낸스 공동 CEO 리처드 텅은 이렇게 썼습니다. 분명히 말하겠다, 여러분의 코인은 안전하다. 지금의 양자컴퓨터는 비트코인도"
+      },
+      {
+       "s": 15,
+       "type": "zoomshot",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "이틀 뒤, 두 회사 성명과 같은 날, 바이낸스는 회사 이름으로 공지를 냈습니다. 양자컴퓨터가 비트코인과 이더리움의 서명 방식, 곧 코인의 주인임을 증명하는 방식을"
+      },
+      {
+       "s": 16,
+       "type": "zoomshot",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "그리고 같은 공지에서 바이낸스는, 자기 콜드월렛, 곧 인터넷과 떨어뜨려 보관하는 지갑의 자산을 나눠서 새 주소로 옮기겠다고 했습니다. 공개키가 한 번도 블록체인에"
+      },
+      {
+       "s": 17,
+       "type": "motionboard",
+       "sit": "question",
+       "fit": false,
+       "rec": [
+        "card_type",
+        "chapter"
+       ],
+       "say": "왜 새 주소일까요. 코인 지갑에는 열쇠가 두 개 있습니다. 남에게 보여 줘도 되는 공개키, 그리고 주인만 아는 개인키. 코인을 보내려면 개인키로 서명하고, 그때 "
+      },
+      {
+       "s": 18,
+       "type": "zoomshot",
+       "sit": "said",
+       "fit": false,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "바이낸스도 이렇게 썼습니다. 비트코인이 양자에 완전히 버티려면, 양자 내성 서명이 들어와야 한다."
+      },
+      {
+       "s": 19,
+       "type": "compare",
+       "sit": "said",
+       "fit": false,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "여기까지 네 곳을 나란히 놓겠습니다. 정부는 당장 널리 퍼진 위협은 아니라면서, 즉시 앞당기라고 했습니다."
+      },
+      {
+       "s": 20,
+       "type": "chapter",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "그런데 이 안심의 말들을 다시 읽으면, 하나가 어긋납니다."
+      },
+      {
+       "s": 21,
+       "type": "zoomshot",
+       "sit": "media",
+       "fit": false,
+       "rec": [
+        "newspapers",
+        "quote"
+       ],
+       "say": "NSA 의 권고를 옮긴 같은 기사에 이 문장이 있습니다. 이 위협은, 기존의 양자컴퓨터에 대한 걱정과 나란히, 민감한 정보를 지키는 암호에 큰 위협이 된다."
+      },
+      {
+       "s": 22,
+       "type": "motionboard",
+       "sit": "call-bite",
+       "fit": false,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "바이낸스와 텅의 안심은 양자컴퓨터와 지금의 계산 능력에 대한 말이었습니다. 지금의 양자컴퓨터로는 비트코인을 깰 수 없다."
+      },
+      {
+       "s": 23,
+       "type": "chapter",
+       "sit": "question",
+       "fit": true,
+       "rec": [
+        "card_type",
+        "chapter"
+       ],
+       "say": "처음 질문으로 돌아가겠습니다. 다들 당장 위협은 아니라는데, 왜 서두르고, 돈은 왜 움직였을까요."
+      },
+      {
+       "s": 24,
+       "type": "motionboard",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "저희의 답은 이렇습니다. 당장 아니라는 말과 서두른다는 말은 모순이 아닙니다. 오늘 열 수는 없지만, 다 바꾸는 데 몇 년이 걸리고, 남이 같은 약점을 찾기까지 "
+      },
+      {
+       "s": 25,
+       "type": "checklist",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "답을 먼저 알려 줄 신호는 하나입니다. 두 회사와 정부가 방법이나 발견 시점을 언제 공개하느냐."
+      },
+      {
+       "s": 26,
+       "type": "outro",
+       "sit": "route",
+       "fit": false,
+       "rec": [
+        "journey",
+        "usmap"
+       ],
+       "say": "당장 아니라는 건 오늘 열 수 있느냐에 대한 답이고, 서두른다는 건 다 바꾸는 데 걸리는 시간에 대한 답입니다."
+      }
+     ]
     }
    ]
   },
@@ -66295,8 +66866,8 @@
     "일까요",
     "을까요"
    ],
-   "count": 123,
-   "fit": 82,
+   "count": 125,
+   "fit": 83,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -66349,7 +66920,7 @@
     "답했",
     "라고 했"
    ],
-   "count": 56,
+   "count": 58,
    "fit": 40,
    "examples": [
     {
@@ -66403,7 +66974,7 @@
     "파급",
     "결과"
    ],
-   "count": 34,
+   "count": 37,
    "fit": 7,
    "examples": [
     {
@@ -66456,7 +67027,7 @@
     "옮겨",
     "퍼졌"
    ],
-   "count": 16,
+   "count": 17,
    "fit": 2,
    "examples": [
     {
@@ -66514,8 +67085,8 @@
     "하락",
     "급등"
    ],
-   "count": 325,
-   "fit": 135,
+   "count": 327,
+   "fit": 137,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -66568,8 +67139,8 @@
     "와 달리",
     "에 비해"
    ],
-   "count": 16,
-   "fit": 4,
+   "count": 17,
+   "fit": 5,
    "examples": [
     {
      "project": "20261114-market-weekly",
@@ -66721,7 +67292,7 @@
     "헤드라인",
     "로이터"
    ],
-   "count": 24,
+   "count": 26,
    "fit": 10,
    "examples": [
     {
@@ -66866,7 +67437,7 @@
     "이 대목",
     "이 문장"
    ],
-   "count": 24,
+   "count": 25,
    "fit": 0,
    "examples": [
     {
@@ -67251,7 +67822,7 @@
     "분기",
     "EPS"
    ],
-   "count": 176,
+   "count": 177,
    "fit": 46,
    "examples": [
     {
@@ -67304,7 +67875,7 @@
     "CEO",
     "CFO"
    ],
-   "count": 54,
+   "count": 57,
    "fit": 40,
    "examples": [
     {
@@ -67354,7 +67925,7 @@
     "일정",
     "한국 시간"
    ],
-   "count": 7,
+   "count": 9,
    "fit": 1,
    "examples": [
     {
@@ -82498,6 +83069,291 @@
      "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 그 말은 첫 번째 고리, 직접 고객에 대한 답입니다."
     }
    ]
+  },
+  {
+   "id": "ep:20261206-market-deep-pqc-joint-statement",
+   "kind": "episode",
+   "topic": "market",
+   "label": "20261206-market-deep-pqc-joint-statement",
+   "project": "20261206-market-deep-pqc-joint-statement",
+   "scenes": 26,
+   "coverage": 0.77,
+   "fit": 0.2,
+   "rows": [
+    {
+     "s": 1,
+     "type": "zoomshot",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "클로드를 만든 앤트로픽과 챗GPT 를 만든 오픈AI 가 함께 짧은 성명을 냈습니다. 아직 공개하지 않은 AI 모델을 시험하다가, 두 회사 연구진이 따로따로 인터넷"
+    },
+    {
+     "s": 2,
+     "type": "zoomshot",
+     "sit": "next-week",
+     "fit": false,
+     "rec": [
+      "timeline",
+      "checklist"
+     ],
+     "say": "그런데 같은 성명 몇 줄 아래에는 이런 문장이 있습니다. 새 암호로 옮기는 일을 서두르자는 정부의 요구를 강하게 지지한다."
+    },
+    {
+     "s": 3,
+     "type": "chart",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "같은 주, 돈은 성명보다 먼저 움직였습니다."
+    },
+    {
+     "s": 4,
+     "type": "bars",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "반대로 12월 3일 하루, 미국 보안 회사 주가는 크게 뛰었습니다. 클라우드플레어, 크라우드스트라이크, 팰로앨토 같은 회사들이 11에서 14% 올랐습니다."
+    },
+    {
+     "s": 5,
+     "type": "motionboard",
+     "sit": "next-week",
+     "fit": false,
+     "rec": [
+      "timeline",
+      "checklist"
+     ],
+     "say": "정리하면 이상한 장면입니다. 위협은 당장이 아니라면서, 두 회사는 일정을 당기고, 시장은 코인을 팔고 보안주를 샀습니다. 이 영상의 질문은 하나입니다. 다들 당장"
+    },
+    {
+     "s": 6,
+     "type": "chapter",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "먼저, 당장 아니라는 말과 서두른다는 말이 어떻게 한 문서에 같이 있을 수 있는지부터 보겠습니다."
+    },
+    {
+     "s": 7,
+     "type": "motionboard",
+     "sit": "point",
+     "fit": false,
+     "rec": [
+      "zoomshot"
+     ],
+     "say": "인터넷의 암호는 자물쇠와 같습니다. 은행 앱 로그인, 메시지, 소프트웨어 업데이트가 모두 이 자물쇠로 잠겨서 오갑니다. 두 회사가 찾은 건 이 자물쇠 일부의 약점"
+    },
+    {
+     "s": 8,
+     "type": "zoomshot",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "첫째 시계에 대한 단서는 성명에 있습니다. AI 는 빠르게 발전하고 있고, 연구소는 미국 연구소만 있는 게 아니다."
+    },
+    {
+     "s": 9,
+     "type": "chapter",
+     "sit": "compare",
+     "fit": true,
+     "rec": [
+      "versus",
+      "bars",
+      "compare"
+     ],
+     "say": "이 두 마디를 먼저 말한 곳은 미국 정부였습니다. 두 회사 성명보다 사흘 앞선 12월 2일입니다."
+    },
+    {
+     "s": 10,
+     "type": "zoomshot",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "백악관 국가사이버국장실과 국가안보국 NSA, 사이버보안·인프라보안청이 함께 낸 성명입니다. 미국의 첨단 AI 회사들이, 지금 쓰는 일부 암호의 보안에 영향을 주는"
+    },
+    {
+     "s": 11,
+     "type": "zoomshot",
+     "sit": "media",
+     "fit": false,
+     "rec": [
+      "newspapers",
+      "quote"
+     ],
+     "say": "같은 날 NSA 는 따로 권고를 냈습니다. 국가 안보 시스템을 가진 기관과 납품 업체에, 양자 내성 암호로의 전환을 즉시 앞당기라는 겁니다. 국방 전문 매체 브레"
+    },
+    {
+     "s": 12,
+     "type": "zoomshot",
+     "sit": "call-bite",
+     "fit": false,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "인터넷 접속을 지켜 주는 회사 클라우드플레어의 CEO 매슈 프린스는, 정부 발표 다음 날 자기 계정에 이렇게 썼습니다. 지금 최선은 NSA 지침을 따라 양자 내성"
+    },
+    {
+     "s": 13,
+     "type": "chapter",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "코인 쪽에서도 같은 일이 벌어졌습니다. 대형 코인 거래소 바이낸스입니다."
+    },
+    {
+     "s": 14,
+     "type": "zoomshot",
+     "sit": "call-bite",
+     "fit": false,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "비트코인이 미끄러지던 12월 3일, 바이낸스 공동 CEO 리처드 텅은 이렇게 썼습니다. 분명히 말하겠다, 여러분의 코인은 안전하다. 지금의 양자컴퓨터는 비트코인도"
+    },
+    {
+     "s": 15,
+     "type": "zoomshot",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "이틀 뒤, 두 회사 성명과 같은 날, 바이낸스는 회사 이름으로 공지를 냈습니다. 양자컴퓨터가 비트코인과 이더리움의 서명 방식, 곧 코인의 주인임을 증명하는 방식을"
+    },
+    {
+     "s": 16,
+     "type": "zoomshot",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "그리고 같은 공지에서 바이낸스는, 자기 콜드월렛, 곧 인터넷과 떨어뜨려 보관하는 지갑의 자산을 나눠서 새 주소로 옮기겠다고 했습니다. 공개키가 한 번도 블록체인에"
+    },
+    {
+     "s": 17,
+     "type": "motionboard",
+     "sit": "question",
+     "fit": false,
+     "rec": [
+      "card_type",
+      "chapter"
+     ],
+     "say": "왜 새 주소일까요. 코인 지갑에는 열쇠가 두 개 있습니다. 남에게 보여 줘도 되는 공개키, 그리고 주인만 아는 개인키. 코인을 보내려면 개인키로 서명하고, 그때 "
+    },
+    {
+     "s": 18,
+     "type": "zoomshot",
+     "sit": "said",
+     "fit": false,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "바이낸스도 이렇게 썼습니다. 비트코인이 양자에 완전히 버티려면, 양자 내성 서명이 들어와야 한다."
+    },
+    {
+     "s": 19,
+     "type": "compare",
+     "sit": "said",
+     "fit": false,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "여기까지 네 곳을 나란히 놓겠습니다. 정부는 당장 널리 퍼진 위협은 아니라면서, 즉시 앞당기라고 했습니다."
+    },
+    {
+     "s": 20,
+     "type": "chapter",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "그런데 이 안심의 말들을 다시 읽으면, 하나가 어긋납니다."
+    },
+    {
+     "s": 21,
+     "type": "zoomshot",
+     "sit": "media",
+     "fit": false,
+     "rec": [
+      "newspapers",
+      "quote"
+     ],
+     "say": "NSA 의 권고를 옮긴 같은 기사에 이 문장이 있습니다. 이 위협은, 기존의 양자컴퓨터에 대한 걱정과 나란히, 민감한 정보를 지키는 암호에 큰 위협이 된다."
+    },
+    {
+     "s": 22,
+     "type": "motionboard",
+     "sit": "call-bite",
+     "fit": false,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "바이낸스와 텅의 안심은 양자컴퓨터와 지금의 계산 능력에 대한 말이었습니다. 지금의 양자컴퓨터로는 비트코인을 깰 수 없다."
+    },
+    {
+     "s": 23,
+     "type": "chapter",
+     "sit": "question",
+     "fit": true,
+     "rec": [
+      "card_type",
+      "chapter"
+     ],
+     "say": "처음 질문으로 돌아가겠습니다. 다들 당장 위협은 아니라는데, 왜 서두르고, 돈은 왜 움직였을까요."
+    },
+    {
+     "s": 24,
+     "type": "motionboard",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "저희의 답은 이렇습니다. 당장 아니라는 말과 서두른다는 말은 모순이 아닙니다. 오늘 열 수는 없지만, 다 바꾸는 데 몇 년이 걸리고, 남이 같은 약점을 찾기까지 "
+    },
+    {
+     "s": 25,
+     "type": "checklist",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "답을 먼저 알려 줄 신호는 하나입니다. 두 회사와 정부가 방법이나 발견 시점을 언제 공개하느냐."
+    },
+    {
+     "s": 26,
+     "type": "outro",
+     "sit": "route",
+     "fit": false,
+     "rec": [
+      "journey",
+      "usmap"
+     ],
+     "say": "당장 아니라는 건 오늘 열 수 있느냐에 대한 답이고, 서두른다는 건 다 바꾸는 데 걸리는 시간에 대한 답입니다."
+    }
+   ]
   }
  ],
  "edges": [
@@ -83386,6 +84242,30 @@
    "kind": "touched",
    "via": [
     "git"
+   ]
+  },
+  {
+   "s": "ver:187",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:188",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:189",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "changelog"
    ]
   },
   {
@@ -84985,6 +85865,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:189",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -85670,6 +86555,11 @@
    "kind": "about"
   },
   {
+   "s": "intent:3d3469c5",
+   "t": "fb:416",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:1d8cb8a2",
    "t": "fb:30",
    "kind": "quoted_in"
@@ -85897,6 +86787,16 @@
   {
    "s": "intent:1d19194b",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:db5fe6ae",
+   "t": "fb:417",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:db5fe6ae",
+   "t": "theme:emphasis",
    "kind": "about"
   },
   {
@@ -87228,6 +88128,11 @@
    "s": "intent:53a0fe51",
    "t": "theme:emphasis",
    "kind": "about"
+  },
+  {
+   "s": "intent:3a293e2e",
+   "t": "fb:414",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:f976ad69",
@@ -89015,6 +89920,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:cdfdf942",
+   "t": "fb:415",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:a21b07e5",
    "t": "ver:31",
    "kind": "interpreted_in"
@@ -90717,6 +91627,11 @@
   {
    "s": "topic:market",
    "t": "ep:20261204-market-deep-huang-senate-oath",
+   "kind": "episode"
+  },
+  {
+   "s": "topic:market",
+   "t": "ep:20261206-market-deep-pqc-joint-statement",
    "kind": "episode"
   },
   {
@@ -96242,6 +97157,31 @@
   {
    "s": "fb:413",
    "t": "intent:ce9b2c9a",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:414",
+   "t": "intent:3a293e2e",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:415",
+   "t": "intent:cdfdf942",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:416",
+   "t": "intent:3d3469c5",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:417",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "fb:417",
+   "t": "intent:db5fe6ae",
    "kind": "quoted_as"
   }
  ]
