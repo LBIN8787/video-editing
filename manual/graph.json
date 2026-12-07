@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-07T11:52:20",
- "source_hash": "5979f92dd16b",
+ "generated": "2026-12-07T18:07:07",
+ "source_hash": "efd56e329fd5",
  "audit": {
   "date": "2026-12-05T13:20",
   "counts": {
@@ -153,8 +153,8 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 189,
-  "versions": 189,
+  "manual_version": 190,
+  "versions": 190,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
@@ -164,14 +164,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 454,
+  "intents": 455,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 417,
+  "feedback": 418,
   "topics": 4,
   "episodes": 74,
   "main_situations": 18,
@@ -345,11 +345,13 @@
   },
   {
    "section": "sec:README§4",
-   "text": "1. 나열하지 않고 원리와 인과로 '왜'를 이해시킵니다. 공식을 외우는 게 아니라 증명을 따라간 느낌이어야 합니다.",
-   "themes": [],
+   "text": "1. 나열하지 않고 원리와 인과로 '왜'를 이해시킵니다. 공식을 외우는 게 아니라 증명을 따라간 느낌이어야 합니다. 세부정보를 다 전하려 애쓰지 말고, 그것이 갖는 의미를 전합니다 — AI 가 쓴 대본은 숫자·이름·세부 사실을 촘촘히 담는 버릇이 있어, 다 듣고도 '그래서 뭐가 중요한데'가 남지 않습니다. 문장마다 '그래서 이게 무슨 뜻인가'에 쉬운 말로 답하고, 그 뜻을 이해시키는 데 필요 없는 숫자·세부는 뺍니다(11-20·12-01·12-07 사용자).",
+   "themes": [
+    "script"
+   ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:97615185",
+   "tier_key": "ban:21761d0c",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -7447,6 +7449,32 @@
    "applied": [],
    "themes": [
     "intent"
+   ],
+   "commit": {
+    "sha": "0aec795e3e556fcee41de30ed9eb73a1b09bd59b",
+    "subject": "매뉴얼 v189: 정보 이해가 목적 — 숫자는 그래픽으로 크기를 잡아 준 뒤 설명, 카드는 설명이 아님 (12-07 사용자)",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "DESIGN.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-pitfalls/SKILL.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:190",
+   "kind": "version",
+   "v": 190,
+   "date": "2026-12-07",
+   "label": "v190",
+   "summary": "대본: 세부정보를 다 전하려 하지 말고 그것이 갖는 의미를 쉬운 말로 (§4-1, Fable 물음, script 프롬프트)",
+   "applied": [],
+   "themes": [
+    "script"
    ]
   },
   {
@@ -23403,6 +23431,34 @@
    ],
    "themes": [],
    "ann_key": "intent:3d3469c5",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:456c6470",
+   "kind": "intent",
+   "quote": "Ai로 영상이나 대본을 제작하면 설명과 원리 알기쉽게 전달 하기보다는 특유의 많은 정보와 숫자 등 세부정보를 전달하려 하는데 이 세부정보를 전달하려 애쓰지 말고 이것이 가지는 의미 자체를 알기쉽게 설명해서 이해시키세요",
+   "label": "Ai로 영상이나 대본을 제작하면 설명과 원리 알기쉽게 전달 하기보다는 특유의 많은 정보와 숫자 등 세부정보를",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:418",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:456c6470"
+   ],
+   "themes": [
+    "script"
+   ],
+   "ann_key": "intent:456c6470",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -41228,6 +41284,36 @@
    "tier_key": "fb:db5fe6ae",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "id": "fb:418",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "Ai로 영상이나 대본을 제작하면 설명과 원리 알기쉽게 전달 하기보다는 특유의 많은 정보와 숫자 등 세부정보를 전달하려 하는데 이 세부정보를 전달하려 애쓰지 말고 이것이 가지는 의미 자체를 알기쉽게 설명해서 이해시키세요",
+   "label": "Ai로 영상이나 대본을 제작하면 설명과 원리 알기쉽게 전달 하기보다는 특유의 많은 정보와 숫자 등 세부정보를",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "script"
+   ],
+   "scope": "principle",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:456c6470",
+   "tier_key": "fb:456c6470",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
    "overfit": false,
    "single": false,
    "tier": "principle",
@@ -84265,7 +84351,8 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
    ]
   },
   {
@@ -85870,6 +85957,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:190",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -87407,6 +87499,16 @@
   {
    "s": "intent:7b56f24f",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:456c6470",
+   "t": "fb:418",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:456c6470",
+   "t": "theme:script",
    "kind": "about"
   },
   {
@@ -97182,6 +97284,16 @@
   {
    "s": "fb:417",
    "t": "intent:db5fe6ae",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:418",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "fb:418",
+   "t": "intent:456c6470",
    "kind": "quoted_as"
   }
  ]
