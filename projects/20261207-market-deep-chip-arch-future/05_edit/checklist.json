@@ -1,7 +1,7 @@
 {
  "project": "20261207-market-deep-chip-arch-future",
- "manual_version": "190",
- "checked": "2026-12-07T21:34:38",
+ "manual_version": "191",
+ "checked": "2026-12-07T23:18:47",
  "pass": true,
  "rows": [
   {
@@ -87,6 +87,426 @@
    "item": "무엇이 띄우나(driver: 소재·각도·형식 + 근거)",
    "ok": true,
    "detail": "각도 · 전 구글 TPU 설계자의 '바닥부터' 설명(원본 영상)으로 원리를 세우고"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "시장: SAVE(오선) 시장 소식 알림 확인 기록 — 상태 '확인함' 또는 '확인 못 함: 이유' (01_research/save_check.md)",
+   "ok": true,
+   "detail": "확인 못 함: 사용자 지정 주제(2026-12-07 'AI 칩 아키텍처의 미래') 심층 편이라 SAVE 소식에서 출발하지 않음"
+  },
+  {
+   "gate": "G2",
+   "level": "SHOULD",
+   "item": "시장: SAVE 실제로 확인함 (항목 1개 이상)",
+   "ok": false,
+   "detail": "확인 못 함: 사용자 지정 주제(2026-12-07 'AI 칩 아키텍처의 미래') 심층 편이라 SAVE 소식에서 출발하지 않음 · 항목 0"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "자료 화면마다 credit·url",
+   "ok": true,
+   "detail": "15개, 빠짐 []"
+  },
+  {
+   "gate": "G2",
+   "level": "MUST",
+   "item": "금지 라이선스(NC·ND) 없음",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G2",
+   "level": "참고",
+   "item": "자료 화면 소스 종류 (한 곳에서만 가져오면 화면이 단조로워짐)",
+   "ok": true,
+   "detail": "7종"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "팩트시트 + 출처 링크 3개 이상",
+   "ok": true,
+   "detail": "링크 58개"
+  },
+  {
+   "gate": "G3",
+   "level": "SHOULD",
+   "item": "확인 상태 표시(✅/⚠️)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G3",
+   "level": "SHOULD",
+   "item": "'쓰지 않는 것' 목록",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "core_message·question·logic",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3",
+   "ok": true,
+   "detail": "{'compare_to': 6, 'analogies': 3, 'past_cases': 0, 'glossary': 23}"
+  },
+  {
+   "gate": "G4",
+   "level": "참고",
+   "item": "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (README §4-3, v184)",
+   "ok": true,
+   "detail": "{'compare_to': 6, 'analogies': 3, 'past_cases': 0, 'glossary': 23}"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "투자 권유 표현 0개",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "레퍼런스 채널 이름 0개",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "미완성 표시 0개",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "과장 단어 0개",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (README §2-2, 2026-11-20 사용자: 필수 아님)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "연결·의미: 팩트시트에 '## 해석'(근거 번호와 함께) — 사실만 옮기지 않기 (03 §0-1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "연결·의미: 대본에서 해석을 해석이라고 밝힘 ('해석'·'의미'·'로 볼 수 있')",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "매일 브리핑: daily_brief.json 있음 (python -m ytflow daily)",
+   "ok": true,
+   "detail": "01_research/daily_brief.json"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "시간대: 팩트시트에 현지(ET)·한국(KST) 시각을 함께 적음 — 날짜·장 구분 착각 방지 (09 §3-6, 2026-11-22 사용자)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "매일 시장: 이야기마다 원인 종류(이슈·보고서·전망·실적)와 1차 출처를 팩트시트에",
+   "ok": true,
+   "detail": "['보고서', '전망', '실적']"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "v26: topic_brief 에 known(이미 알려진 것)·new_angle(자료를 엮어야 보이는 것) — 제목·훅은 new_angle 에서 (03 §0-2)",
+   "ok": true,
+   "detail": "칩의 모양을 정하는 것은 계산이 아니라 '데이터를 옮기는 비용'이다(포프"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v26: 팩트시트 '## 자료 지도' — 서로 다른 종류(보고서·발언·행동)를 맞대고, 자료마다 의미 칸 (03 §0-2)",
+   "ok": true,
+   "detail": "10줄 {'보고서': 3, '발언': 4, '행동': 3} 의미✓"
+  },
+  {
+   "gate": "G3",
+   "level": "참고",
+   "item": "v26: 자료 지도 분량 (종류별 줄 수)",
+   "ok": true,
+   "detail": "10줄 {'보고서': 3, '발언': 4, '행동': 3}"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v33: 팩트시트 '## 직접 계산' 1개+ (식·출처 숫자) — 연결 비율·민감도 (03 §0-4)",
+   "ok": true,
+   "detail": "7개"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v33: 팩트시트 '## 틀리는 경우' — 이 판단이 틀리는 조건 (03 §0-4)",
+   "ok": true,
+   "detail": "4개"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v33: 팩트시트 '## 신호' — 숫자 기준선·날짜가 있는 확인 신호 (03 §0-4)",
+   "ok": true,
+   "detail": "5개"
+  },
+  {
+   "gate": "G3",
+   "level": "참고",
+   "item": "v33: 틀리는 경우·신호 개수",
+   "ok": true,
+   "detail": "틀림 4 · 신호 5"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "v28: topic_brief hub_event — 시장을 흔든 사건이 있으면 중심축, 없으면 '없음: 이유' (03 §0-3)",
+   "ok": true,
+   "detail": "드와케시 팟캐스트 2026년 칩 편 — 라이너 포프(전 구글 TPU, M"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v28: 팩트시트 '## 파급 경로'·'## 주의할 점' (03 §0-3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "v28: 여는 부분에 중심 사건 (03 §0-3)",
+   "ok": true,
+   "detail": "라이너 포프"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v26: 팩트시트 '## 매체 프레임' — 매체끼리 어떻게 다르게 읽었나 (제목·강조점·빠진 것, 03 §0-2)",
+   "ok": true,
+   "detail": "2곳"
+  },
+  {
+   "gate": "G3",
+   "level": "참고",
+   "item": "v26: 매체 프레임 범위 (국내·해외를 함께 보면 프레임 차이가 더 잘 보임)",
+   "ok": false,
+   "detail": "2곳"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v28: 매체 프레임에 '입장' 칸 (낙관·우려·중립, 03 §0-3)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "v26: 대본에 매체가 어떻게 다뤘나 + 말과 행동 맞대기 (03 §0-2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v143: 팩트시트 '## 인사이트' — 이름·직함 있는 사람의 판단(찬반이 갈리면 반박도), 원문·근거·출처 (09 §3-4)",
+   "ok": true,
+   "detail": "5줄 · 입장 ['낙관', '우려', '중립'] · 국내 ✓ 해외 ✓"
+  },
+  {
+   "gate": "G3",
+   "level": "SHOULD",
+   "item": "중립: 이름 있는 시각이 한쪽만이 아님 — 입장 둘 이상(낙관·우려·중립) (19 §1-1)",
+   "ok": true,
+   "detail": "입장 ['낙관', '우려', '중립'] · 5줄"
+  },
+  {
+   "gate": "G3",
+   "level": "MUST",
+   "item": "v36: 팩트시트 '## 영상 소스' — 인터뷰·방송 원본 후보 1줄+ (못 찾으면 '없음: 이유') (09 §3-5)",
+   "ok": true,
+   "detail": "7줄"
+  },
+  {
+   "gate": "G3",
+   "level": "SHOULD",
+   "item": "v42: 팩트시트 '## CEO 소식' — 오늘 이야기와 이어지는 경영진의 말·행동 1줄+, 원문·공시 출처 (09 §3-4-2)",
+   "ok": false,
+   "detail": "0줄"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "v36: 대본에 인사이트 장면 (\"insight\": true — 사람의 판단과 사실을 나눔, 화면에 '의견' 배지는 붙이지 않음)",
+   "ok": true,
+   "detail": "13개"
+  },
+  {
+   "gate": "G4",
+   "level": "참고",
+   "item": "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)",
+   "ok": true,
+   "detail": "장면 13 · 팩트시트 5줄 · 국내 ✓ 해외 ✓"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "v36: 매체·인물의 원본 발언 장면(bite) 1개+ — 원본이 없으면 인용 카드로 그려짐 (09 §3-5)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "v27: 말로 숫자를 늘어놓는 순간 화면이 따라 바뀜 — 말은 많은데 화면이 멈춘 박자 없음 (manual/09 §6)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G6",
+   "level": "MUST",
+   "item": "제목·썸네일에 채널 이름(이어 읽는 시장) 없음 — 날짜만 (manual/09 §7)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G6",
+   "level": "SHOULD",
+   "item": "심층·분석 제목·썸네일에 날짜·'심층' 없음 — 브리핑에만 (manual/09 §7)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "market: 끝에 확인할 신호(checklist)",
+   "ok": true,
+   "detail": "['motionboard', 'checklist', 'outro']"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음 (README §2-1)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "SHOULD",
+   "item": "말투: 말 걸기·감탄 표현 없음 (README §2-3, 참고용)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "gate": "G4",
+   "level": "참고",
+   "item": "성적표: 원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님)",
+   "ok": false,
+   "detail": "이 편 12% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
+   "ok": true,
+   "detail": "0곳 [] · 가장 긴 0.0초  · 설명 시간 중 0%"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: \"이유\"",
+   "ok": true,
+   "detail": "그림 없는 체크리스트 [] · 항목 2 그림 1 · 종류 ['lamps']"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 첫 장면은 이름 있는 사람의 결론 발언(bite) — 원본이 없으면 첫 장면에 open_reason: \"이유\"",
+   "ok": true,
+   "detail": "첫 장면: bite"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 끝(끝 화면 앞)이 체크리스트 여러 장이 아니다 — 처음 질문에 답 한 줄, 볼 것은 판가름에 쓰는 것만 한 장",
+   "ok": true,
+   "detail": "끝 화면 앞 연속 체크리스트 1장"
+  },
+  {
+   "gate": "G4",
+   "level": "MUST",
+   "item": "성적표: 설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: \"이유\"",
+   "ok": true,
+   "detail": "글자 카드뿐인 판 0장 []"
+  },
+  {
+   "gate": "G4",
+   "level": "참고",
+   "item": "성적표: 설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
+   "ok": true,
+   "detail": "이 편 0% ([]) · 통과 편 45%"
   }
  ]
 }

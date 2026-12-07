@@ -1,0 +1,122 @@
+{
+  "measure": {
+    "project": "20261207-market-deep-chip-arch-future",
+    "timeline": false,
+    "total_s": 868.3,
+    "bite_share": 0.124,
+    "bite_s": 108.0,
+    "chapters": 6,
+    "chapters_open_bite": 6,
+    "chapters_no_bite": [],
+    "explain_static_share": 0.0,
+    "static_beats": [],
+    "longest_static": [
+      0.0,
+      ""
+    ],
+    "checklists": 1,
+    "checklist_rows": 2,
+    "checklist_pics": 1,
+    "checklist_pic_share": 0.5,
+    "checklists_no_pic": [],
+    "pic_kinds": [
+      "lamps"
+    ],
+    "boards": 20,
+    "card_only_boards": [],
+    "card_only_share": 0.0,
+    "motion_beats": 0
+  },
+  "baseline": {
+    "bite_share": 0.134,
+    "explain_static_share": 0.127,
+    "checklist_pic_share": 0.429,
+    "card_only_share": 0.45,
+    "_from": [
+      "20261122-market-deep-memory-chicken",
+      "20261122-market-deep-nvidia-circular",
+      "20261122-market-deep-nvidia-insight",
+      "20261122-market-deep-memory-insight",
+      "20261122-market-deep-openai",
+      "20261126-market-deep-dc-funding"
+    ]
+  },
+  "bite_baseline": {
+    "bite_share": 0.486,
+    "explain_static_share": 0.213,
+    "checklist_pic_share": 0.053,
+    "card_only_share": 1.0,
+    "_from": [
+      "20261126-market-deep-eisman-capex",
+      "20261127-market-deep-anthropic-damodaran",
+      "20261130-market-deep-sharma-korea-ai-trade"
+    ]
+  },
+  "rows": [
+    {
+      "id": "bite-each-chapter",
+      "level": "MUST",
+      "ok": true,
+      "rule": "장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
+      "detail": [],
+      "feedback": "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중"
+    },
+    {
+      "id": "bite-share-regress",
+      "level": "참고",
+      "ok": false,
+      "rule": "원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님)",
+      "detail": "이 편 12% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)",
+      "feedback": ""
+    },
+    {
+      "id": "explain-beat-changes",
+      "level": "MUST",
+      "ok": true,
+      "rule": "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
+      "detail": "0곳 [] · 가장 긴 0.0초  · 설명 시간 중 0%",
+      "feedback": "11-15 PPT 다음 PPT 말고 / 12-04 슬라이드쇼"
+    },
+    {
+      "id": "checklist-pics",
+      "level": "MUST",
+      "ok": true,
+      "rule": "체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: \"이유\"",
+      "detail": "그림 없는 체크리스트 [] · 항목 2 그림 1 · 종류 ['lamps']",
+      "feedback": "12-04 애니메이션 효과 들쭉날쭉"
+    },
+    {
+      "id": "opens-with-bite",
+      "level": "MUST",
+      "ok": true,
+      "rule": "첫 장면은 이름 있는 사람의 결론 발언(bite) — 원본이 없으면 첫 장면에 open_reason: \"이유\"",
+      "detail": "첫 장면: bite",
+      "feedback": "11-23 숫자로 열지 않기 / 11-29 기-1 결론 발언"
+    },
+    {
+      "id": "ends-with-answer",
+      "level": "MUST",
+      "ok": true,
+      "rule": "끝(끝 화면 앞)이 체크리스트 여러 장이 아니다 — 처음 질문에 답 한 줄, 볼 것은 판가름에 쓰는 것만 한 장",
+      "detail": "끝 화면 앞 연속 체크리스트 1장",
+      "feedback": "11-29 결에 두지 않는 것: 체크리스트 여러 장"
+    },
+    {
+      "id": "explain-has-graphic",
+      "level": "MUST",
+      "ok": true,
+      "rule": "설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: \"이유\"",
+      "detail": "글자 카드뿐인 판 0장 []",
+      "feedback": "12-04 그래픽과 카드를 같이 / 12-07 설명카드만 있고 그래픽 설명이 없다"
+    },
+    {
+      "id": "card-only-regress",
+      "level": "참고",
+      "ok": true,
+      "rule": "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
+      "detail": "이 편 0% ([]) · 통과 편 45%",
+      "feedback": ""
+    }
+  ],
+  "must_fail": []
+}
