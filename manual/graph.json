@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-07T11:48:41",
- "source_hash": "95e994ebf5d6",
+ "generated": "2026-12-07T11:52:20",
+ "source_hash": "5979f92dd16b",
  "audit": {
   "date": "2026-12-05T13:20",
   "counts": {
@@ -153,8 +153,8 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 188,
-  "versions": 188,
+  "manual_version": 189,
+  "versions": 189,
   "reviews": 67,
   "rejects": 36,
   "passes": 31,
@@ -164,25 +164,25 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 453,
+  "intents": 454,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
-  "bans": 12,
-  "feedback": 416,
+  "bans": 13,
+  "feedback": 417,
   "topics": 4,
   "episodes": 74,
   "main_situations": 18,
   "tiers": {
-   "principle": 7,
+   "principle": 8,
    "standard": 4,
    "style": 1,
    "trial": 0
   },
   "overfit": 0,
-  "principle_bans": 7
+  "principle_bans": 8
  },
  "pending": [],
  "status_labels": {
@@ -213,6 +213,26 @@
    "tier_note": "",
    "tier_fixed": false,
    "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§3",
+   "text": "0. 목적은 정보 전달이 아니라 정보 이해입니다. 시청자는 비전공자이고, 이미 안다고 전제하지 않습니다. 숫자·용어만 말하면 무엇을 뜻하는지 머릿속에 그려지지 않으니, 그래픽으로 이미지를 잡아 주고 그 위에서 설명합니다 — 크기는 익숙한 것과 견주고(10배 = 막대 열 개), 구조는 보이게, 변화는 움직이게. 그래픽은 장식이 아니라 인지부하를 줄이는 도구입니다(12-04·12-07 사용자).",
+   "themes": [
+    "motion",
+    "intent"
+   ],
+   "absolute": true,
+   "must": false,
+   "tier_key": "ban:d05f811e",
+   "tier_auto": "principle",
+   "why": "README §3 절대 하지 않는 것",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
   },
   {
    "section": "sec:README§3",
@@ -463,7 +483,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "제작 매뉴얼 (v187)",
-   "lines": 102,
+   "lines": 103,
    "versions": [
     1,
     2,
@@ -508,9 +528,11 @@
     183,
     184,
     186,
-    187
+    187,
+    188,
+    189
    ],
-   "last_version": 187
+   "last_version": 189
   },
   {
    "id": "sec:README§0",
@@ -563,7 +585,7 @@
    "label": "화면 (모든 채널)",
    "title": "3. 화면 (모든 채널)",
    "line": 35,
-   "end": 43,
+   "end": 44,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -576,8 +598,8 @@
    "level": 2,
    "label": "대본 (모든 채널)",
    "title": "4. 대본 (모든 채널)",
-   "line": 44,
-   "end": 52,
+   "line": 45,
+   "end": 53,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -590,8 +612,8 @@
    "level": 2,
    "label": "원칙 (한 번만 말했어도 영구)",
    "title": "5. 원칙 (한 번만 말했어도 영구)",
-   "line": 53,
-   "end": 61,
+   "line": 54,
+   "end": 62,
    "tag_version": null,
    "versions": [
     38
@@ -609,8 +631,8 @@
    "level": 2,
    "label": "시장",
    "title": "6. 시장",
-   "line": 62,
-   "end": 71,
+   "line": 63,
+   "end": 72,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -623,8 +645,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "7. 제목·썸네일 (모든 채널)",
-   "line": 72,
-   "end": 77,
+   "line": 73,
+   "end": 78,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -637,8 +659,8 @@
    "level": 2,
    "label": "운영 (사용자가 정한 것)",
    "title": "8. 운영 (사용자가 정한 것)",
-   "line": 78,
-   "end": 88,
+   "line": 79,
+   "end": 89,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -651,8 +673,8 @@
    "level": 2,
    "label": "정리한 모순 (최신 피드백을 따름)",
    "title": "9. 정리한 모순 (최신 피드백을 따름)",
-   "line": 89,
-   "end": 102,
+   "line": 90,
+   "end": 103,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -7402,7 +7424,30 @@
    "label": "v188",
    "summary": "미래 주제 = 앞으로 중요해질 것 → 풀 구조 → 길목의 기술·기업(정해진 로드맵·알려진 병목 아님), 요청 주제를 바꾸면 D2 때 밝힘 · 설명 판이 글자 카드뿐이면 성적표 MUST(explain-has-graphic, cards_only 이유) (2026-12-07 칩 병목 편 사용자)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "e4c9806451ec66fb368afb85a3758848fd7657dd",
+    "subject": "매뉴얼 v188: 미래 주제 기준 + 설명 판 글자 카드뿐이면 MUST (12-07 칩 병목 편 사용자)",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/guards.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:189",
+   "kind": "version",
+   "v": 189,
+   "date": "2026-12-07",
+   "label": "v189",
+   "summary": "정보 이해가 목적: 시청자가 안다고 전제하지 않고, 숫자·용어만으로 설명하지 않음 — 숫자는 그래픽으로 크기를 잡아 준 뒤 설명, 카드는 설명이 아님 (README §3-0·§4-3, 템플릿 §1·§4·§6 '크기·비율' 줄, DESIGN §3, 스킬 2) (2026-12-07 사용자)",
+   "applied": [],
+   "themes": [
+    "intent"
+   ]
   },
   {
    "id": "rev:1",
@@ -23384,6 +23429,34 @@
    ],
    "themes": [],
    "ann_key": "intent:cdfdf942",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:db5fe6ae",
+   "kind": "intent",
+   "quote": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로 이미지를 잡아주고 설명해서 이해시켜줘야 해 그래서 내가 그래픽을 강조한거야 인지부하를 줄여주고 이해를 돕거든 사람들이 정보를 안다 전제로 정보전달을 하지말고 정보이해가 목적이라고 생각하면 돼 메뉴얼과 스킬 디자인 등에 반영해줘",
+   "label": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로",
+   "versions": [],
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "ref": "fb:417",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:db5fe6ae"
+   ],
+   "themes": [
+    "emphasis"
+   ],
+   "ann_key": "intent:db5fe6ae",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -41132,6 +41205,36 @@
    "tier_note": "",
    "tier_fixed": true,
    "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:417",
+   "kind": "feedback",
+   "date": "2026-12-07",
+   "quote": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로 이미지를 잡아주고 설명해서 이해시켜줘야 해 그래서 내가 그래픽을 강조한거야 인지부하를 줄여주고 이해를 돕거든 사람들이 정보를 안다 전제로 정보전달을 하지말고 정보이해가 목적이라고 생각하면 돼 메뉴얼과 스킬 디자인 등에 반영해줘",
+   "label": "사람들은 전공자가 아니야 단순 숫자로만 설명하면 그게 무얼 의미하는지 머리속에 상상이 안가 그런걸 그래픽으로",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "20261206-market-deep-chip-bottleneck",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "emphasis"
+   ],
+   "scope": "principle",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:db5fe6ae",
+   "tier_key": "fb:db5fe6ae",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "영구 원칙"
   },
   {
    "id": "layer:main",
@@ -84150,6 +84253,22 @@
    ]
   },
   {
+   "s": "ver:188",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:189",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "changelog"
+   ]
+  },
+  {
    "s": "rev:1",
    "t": "ver:3",
    "kind": "applied_in",
@@ -85746,6 +85865,11 @@
    "kind": "about"
   },
   {
+   "s": "ver:189",
+   "t": "theme:intent",
+   "kind": "about"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -86663,6 +86787,16 @@
   {
    "s": "intent:1d19194b",
    "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "intent:db5fe6ae",
+   "t": "fb:417",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:db5fe6ae",
+   "t": "theme:emphasis",
    "kind": "about"
   },
   {
@@ -97038,6 +97172,16 @@
   {
    "s": "fb:416",
    "t": "intent:3d3469c5",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:417",
+   "t": "theme:emphasis",
+   "kind": "about"
+  },
+  {
+   "s": "fb:417",
+   "t": "intent:db5fe6ae",
    "kind": "quoted_as"
   }
  ]
