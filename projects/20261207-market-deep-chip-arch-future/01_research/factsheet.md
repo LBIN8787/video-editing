@@ -11,7 +11,7 @@
 |---|---|---|---|
 | 포프·MatX 5/22 뒤 | 찾지 못함. MatX 공식 글 목록(https://matx.com/research)의 최신 공지는 2026-02-24 'MatX One and our Series B' — 5월 이후 글 없음. 2/26 치키 파인트 출연이 드와케시 외 유일한 2026 인터뷰. 2/24 원문: SRAM 우선의 낮은 지연 + HBM 의 긴 문맥, 쪼갤 수 있는 시스톨릭 어레이, 테이프아웃 "in under a year"(출시 날짜는 원문에 없음, 2027 출하는 보도) | MatX One 구조는 회사 원문으로 **확인**으로 올림. 출하 시점은 여전히 보도 | 포프 5/22·4/29 발언은 **더 새 원본이 없어서** 유지 |
 | 드와케시 10-22 뒤 칩 편 | 없음 — 10/29·10/30(로버트 카로), 11/5~12/2 는 AI 안전·초지능 주제(https://www.dwarkesh.com/archive) | 없음 | 인텔 견학(10-22)이 가장 새 칩 편 |
-| 젠슨 황 | **2026-11-12 사임 → 11-23 이사회가 복귀 결정**(SEC 8-K 원문 https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm). 그사이 Q3 실적 발표(11-17)는 크레스 임시 CEO 가 진행. GTC 워싱턴(12-01~03) 기조연설은 하지 않고 12-02 깜짝 등장(CNBC 보도) | 황의 '범용 vs 특화'에 대한 4/15 이후 새 발언 **없음** → 4/15 드와케시 발언 유지(더 새 원본이 없어서). 사임·복귀 소동은 이 편 주제와 무관 — 대본에 쓰지 않음(쓰면 '11월 잠시 물러났다 복귀' 한 줄 이상 금지) | 사임·복귀 **확인**(8-K), 배경(스캔들) 보도 — 쓰지 않음 |
+| 젠슨 황 | **사임 효력 2026-11-11(8-K 보고일, 공시 11-12) → 복귀 11-22(8-K 보고일, 공시 11-23)**(SEC 8-K https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm · https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm, 12-07 팩트체크 정정). 그사이 Q3 실적 발표(11-17)는 크레스 임시 CEO 가 진행. GTC 워싱턴(12-01~03) 기조연설은 하지 않고 12-02 깜짝 등장(CNBC 보도) | 황의 '범용 vs 특화'에 대한 4/15 이후 새 발언 **없음** → 4/15 드와케시 발언 유지(더 새 원본이 없어서). 사임·복귀 소동은 이 편 주제와 무관 — 대본에 쓰지 않음(쓰면 '11월 잠시 물러났다 복귀' 한 줄 이상 금지) | 사임·복귀 **확인**(8-K), 배경(스캔들) 보도 — 쓰지 않음 |
 
 **고리 ② 메모리 벽 — 나누기 vs 섞기 (가장 크게 새로워짐)**
 - **2026-12-01 엔비디아·세레브라스 다년 협력**: GB300 NVL72 가 프리필, 세레브라스 CS-3(웨이퍼 칩)가 토큰 생성(디코드), 엔비디아 Dynamo 가 둘을 묶음. 2027 에 베라 루빈 NVL72·CS-4/CS-5 로 확장, '어텐션–FFN 나누기'도 검토. 원문 "separates prompt processing (prefill) from token generation (decode)" — 엔비디아 보도자료 https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference **확인**. 금액 미공개.
@@ -217,7 +217,7 @@
 - 베시 하이브리드 본딩 1~9월 주문 > 2025년 전체 × 2 → '두 배 넘게'
 - 버티브 유기 주문 +100% 넘음 → 1년 전의 2배 넘음
 - NVLink 묶음 1,000 ÷ 72 ≈ 13.9배 (계획 기준)
-- 묶음 전체 연결 8배(호퍼→블랙웰) vs GPU 하나당 1.5~2배/세대 → 묶음 쪽이 4~5배 빨리 큼
+- 한 묶음의 GPU 수 8배(호퍼 8개→블랙웰 72개) vs GPU 하나의 메모리 대역폭 1.5~2배/세대 → 묶는 수가 4~5배 빨리 큼 (12-07 팩트체크 정정)
 
 ## 틀리는 경우
 1. 모델 구조가 빨리 바뀌면 — 전용 칩(MatX·나눠 맡는 특화 칩)의 칸이 줄고 범용 GPU 쪽으로 무게가 감
@@ -245,8 +245,8 @@
 ## 영상 소스
 | id | 자료 | 주소 | 구간 |
 |---|---|---|---|
-| pope_cost·pope_bigger·pope_stack·pope_tapeout | 드와케시 'Chip design from the bottom up' (2026-05-22) | https://www.dwarkesh.com/p/reiner-pope-2 | 장 16:31·26:10·51:51 (초 구간은 받아쓰기로) |
-| pope_read·pope_split·pope_rack | 드와케시 'The math behind how LLMs are trained and served' (2026-04-29) | https://www.dwarkesh.com/p/reiner-pope | 00:00·1:33:02·32:09 |
+| pope_cost·pope_bigger·pope_stack·pope_tapeout | 드와케시 'Chip design from the bottom up' (2026-05-22) | https://www.youtube.com/watch?v=oIk3R-sMX5o (녹취 https://www.dwarkesh.com/p/reiner-pope-2) | 장 16:31·26:10·51:51 (초 구간은 받아쓰기로) |
+| pope_read·pope_split·pope_rack | 드와케시 'The math behind how LLMs are trained and served' (2026-04-29) | https://www.youtube.com/watch?v=xmkSf5IS-zw (녹취 https://www.dwarkesh.com/p/reiner-pope) | 00:00·1:33:02·32:09 |
 | jh_prog·jh_groq·jh_tpw | 드와케시 젠슨 황 (2026-04-15) | https://www.youtube.com/watch?v=Hrbq66XqtCo | 16:25·1:35:06 |
 | in_osborn·in_auth | 드와케시 인텔 팹 견학 (2026-10-22) | https://www.youtube.com/watch?v=frYSOKvNiiE | 45:35.5–46:18.5 · 22:42.5–23:33.5 |
 | doc_cerebras | 엔비디아 보도자료 (2026-12-01) | https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference | 캡처 |
