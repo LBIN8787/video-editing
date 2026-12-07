@@ -1,0 +1,23 @@
+# 주제 판단 — 20261208-market-deep-cembalest-token-demand (S1)
+
+- 고른 주제 · 유형: 마이클 셈벨레스트(JP모건 자산·자산관리 시장·투자 전략 회장) The Diary Of A CEO (공개 2026-12-03 17:00 KST, 118분) — **인사이트형(원본형 창 안, 공개 +4.6일)**. 한 사람의 구체적 판단 → 드러켄밀러형 편 + 맞서는 판단 하나.
+- 질문(제목과 같은 말): AI 토큰 수요는 진짜 기업 돈인가, 벤처 투자금이 돌고 있는 것인가 — 하이닉스·삼성 보유자는 무엇으로 가려 보나.
+- 결론 원본(이 질문에 답한 구간 — 자동 자막으로 확인, 받아쓰기 원문 대조는 제작 단계):
+  - `?t=3618`~`3742` "it would be a great sign for the AI industry if the average Fortune 500 company was the one driving the majority of the token consumption. But that's not what's happening… The big token consumption is coming from venture capital funded private companies that aren't making those token purchase decisions based on how much money they're making. They're still spending the limited partner money…" → "it's not fake, but it's not organic corporate demand from going concern companies" → 'When does the reality catch up?' "Usually recessions are a big reset."
+  - `?t=3465` 근거 하나 더: AI 를 많이 쓰는 회사·적게 쓰는 회사의 이익 차이가 아직 없음 — "We're not seeing yet the benefits and the earnings of people that would be using them."
+  - `?t=3557`~`3618` 대기업은 토큰을 값싼 오픈 웨이트 모델로 나눠 보내는 라우팅을 짓는 중 → 프런티어 랩 매출의 질 문제(12/4 WSJ 오픈AI 매출 정체와 이어짐).
+  - `?t=244`~`306` 빅테크가 자기 현금 → 남의 돈으로 짓기 시작(38년 경력에 전례 없음). **이 축은 11/26 dc-funding 이 이미 다룸 → 영상에서는 앞 편을 이어 받는 다리 한 문장으로만.**
+  - `?t=3281` 첫 예측: 40~70% 조정 뒤 AI 바구니(S&P 500 의 약 55종목) 내년 '완만한 수익' — 결론 쪽 숫자.
+  - 이 질문에 직접 답한 문장인가: **예** — 진행자가 묻지 않았는데 본인이 '토큰 소비 = 새 지표'를 꺼내 결론(유기적 기업 수요 아님)까지 말함. 곁가지를 늘린 것 아님(기준 6).
+- 앞 편과의 관계(기준 7, 12-02 사용자 '자주 다룬 계열은 심화로만'): 'AI 돈줄' 계열 = 11/21·11/22 오픈AI, 11/22 순환금융, 11/26 dc-funding·eisman-capex, 11/30 샤르마. 출발점은 **11/26 dc-funding 의 결론 '칩을 사는 돈의 추가분은 빌린 돈 — 지속은 신용시장이 정한다'**. 그 편이 답하지 못한 것: 그 빚을 갚을 **매출 쪽(토큰을 사는 사람)**의 돈은 어디서 오나. 이 편은 공급(짓는 돈)이 아니라 수요(쓰는 돈)의 출처를 판다. 영상은 "지난 편에서 칩 사는 돈이 빌린 돈이라 했습니다. 그럼 그 빚을 갚을 매출은 누가 내고 있을까요" 로 연다. eisman-capex(수요가 '꺾이나')와도 다름 — 이번엔 수요의 '주인'.
+- 버린 것: 2031 국채 위기·'철도 경기' 비유 축(11/30 샤르마 '채권시장'과 같은 질문) · 빚 축 본문화(dc-funding 반복) · 셰리던 "no demand problem" 따옴표(eisman-capex 에서 이미 씀 — 반박은 새 사람으로).
+- 견준 후보(DEEP_SCAN 12/08):
+  - #2 번스타인 마크 리 메모리 정점 — 영상 원본 없음(유료 보고서·보도만), 메모리 계열 최근 4편(12-02 사용자 '같은 주제 최대한 피함') → 안 만듦, 12/17 마이크론 실적 뒤 심화 후보.
+  - #3 엔비디아 테터 녹취·NT 10-Q — 보류 중인 20261204 huang-senate-oath 의 전(轉)으로 합칠 몫(진행 중인 편).
+  - #4 12/9 FOMC — 결정 전이라 질문이 바뀜 → 12/10 아침.
+  - #5 브로드컴 맞춤 칩 — 실적 콜 뒤에만 → 12/10 아침.
+- 하위 유형: 인사이트형 · 드러켄밀러형(한 사람의 구체적 판단 해부) + 맞서는 판단 하나.
+- 맞서는 판단(제작 단계에서 원본 구간 찾기): 샤민 모사바-라마니(골드만 투자전략그룹, https://youtu.be/ijKv4HiYFr0) · 릭 리더(블랙록, https://youtu.be/ux0ZcGJ1Q_o) · 기업 수요를 숫자로 말한 경영진(하이퍼스케일러 실적 콜의 기업 고객·백로그 발언) — 셈벨레스트와 같은 질문(수요의 질)에 답한 구간이 있을 때만 맞대기, 없으면 별개 판단으로 세우지 않음.
+- 한국 고리: 토큰 수요 → 랩·네오클라우드 매출 → 하이퍼스케일러·네오클라우드 GPU 주문 → 엔비디아·브로드컴 → SK하이닉스·삼성전자 HBM (공시로 확인된 연결만, 단정 금지).
+- 약한 곳(그대로 둠): 따옴표는 자동 자막 기준 — 제작 단계에서 원 음성으로 대조 · '토큰 소비 대부분이 VC 스타트업' 숫자 근거를 그가 말하지 않음(본인 Eye on the Market 글에서 차트 출처를 찾아야 함, 못 찾으면 '그의 판단'으로만) · 영상 안 '앤트로픽 상장'에 대해서는 JP모건 주관이라 말을 아낌(쓰지 않음).
+- 자막 사본(작업용, git 아님): `%TEMP%\cemb_tx_H09zz0PMOIQ.txt`
