@@ -3,6 +3,48 @@
 확인 표시: **확인** = 1차 원문(회사 보도자료·공식 녹취)을 직접 읽음 · **보도** = 언론·요약 매체로 확인, 회사 원문은 아직 안 읽음 · **재확인 필요** = 출처 하나뿐이거나 서로 엇갈림, 영상에 단정하지 않음 · 💭 = 이름 있는 사람의 판단 · 💬 = 이 채널의 해석(가설).
 날짜는 현지 날짜. 미국 실적 발표는 한국 시간으로 다음 날 아침.
 
+## 최신 자료 점검 (2026-12-07)
+매뉴얼 5-7(최대한 최신 자료)에 따라 고리마다 10~12월 자료를 다시 찾음. 표에서 바뀐 줄은 옛 값을 ~~지움~~ 또는 '(옛)'으로 남김.
+
+**맞대기·인물 — 포프·젠슨 황의 뒤 발언**
+| 무엇 | 더 새 자료 | 바뀌는 것 | 상태 |
+|---|---|---|---|
+| 포프·MatX 5/22 뒤 | 찾지 못함. MatX 공식 글 목록(https://matx.com/research)의 최신 공지는 2026-02-24 'MatX One and our Series B' — 5월 이후 글 없음. 2/26 치키 파인트 출연이 드와케시 외 유일한 2026 인터뷰. 2/24 원문: SRAM 우선의 낮은 지연 + HBM 의 긴 문맥, 쪼갤 수 있는 시스톨릭 어레이, 테이프아웃 "in under a year"(출시 날짜는 원문에 없음, 2027 출하는 보도) | MatX One 구조는 회사 원문으로 **확인**으로 올림. 출하 시점은 여전히 보도 | 포프 5/22·4/29 발언은 **더 새 원본이 없어서** 유지 |
+| 드와케시 10-22 뒤 칩 편 | 없음 — 10/29·10/30(로버트 카로), 11/5~12/2 는 AI 안전·초지능 주제(https://www.dwarkesh.com/archive) | 없음 | 인텔 견학(10-22)이 가장 새 칩 편 |
+| 젠슨 황 | **2026-11-12 사임 → 11-23 이사회가 복귀 결정**(SEC 8-K 원문 https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm). 그사이 Q3 실적 발표(11-17)는 크레스 임시 CEO 가 진행. GTC 워싱턴(12-01~03) 기조연설은 하지 않고 12-02 깜짝 등장(CNBC 보도) | 황의 '범용 vs 특화'에 대한 4/15 이후 새 발언 **없음** → 4/15 드와케시 발언 유지(더 새 원본이 없어서). 사임·복귀 소동은 이 편 주제와 무관 — 대본에 쓰지 않음(쓰면 '11월 잠시 물러났다 복귀' 한 줄 이상 금지) | 사임·복귀 **확인**(8-K), 배경(스캔들) 보도 — 쓰지 않음 |
+
+**고리 ② 메모리 벽 — 나누기 vs 섞기 (가장 크게 새로워짐)**
+- **2026-12-01 엔비디아·세레브라스 다년 협력**: GB300 NVL72 가 프리필, 세레브라스 CS-3(웨이퍼 칩)가 토큰 생성(디코드), 엔비디아 Dynamo 가 둘을 묶음. 2027 에 베라 루빈 NVL72·CS-4/CS-5 로 확장, '어텐션–FFN 나누기'도 검토. 원문 "separates prompt processing (prefill) from token generation (decode)" — 엔비디아 보도자료 https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference **확인**. 금액 미공개.
+  → 💬 엔비디아가 디코드 칸을 그록(자기 것) 말고 **바깥 특화 칩**에도 내줌. '범용 회사도 한 칸은 특화에 맡긴다'는 맞대기 해석이 그록 한 건에서 두 건으로 강해짐. 3월 그록 LPX 보다 새 대표 사례로 쓸 수 있음.
+- **그록3 LPX**: 8-24 전량 생산·첫 고객 네뷸러스(SiliconANGLE 보도) → 12-01 이안 벅 "now shipping"(엔비디아 블로그 https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/ **확인**). 출하 대수·매출은 미공개(Q3 실적 녹취에 그록·LPX 언급 없음 — Motley Fool 녹취 확인).
+- **그록 거래 금액**: 회사가 총액을 밝힌 원문은 여전히 못 찾음. 엔비디아 10-Q(2026-07-26 분기) 원문: 그록 비독점 라이선스 관련 미지급 대가 9.86억 달러(1월 말 39.21억), 상반기 지급 29.44억. 1차 지급 130억·영업권 144억은 2차 요약만 → **200억 달러는 계속 재확인 필요**, 말할 때 '약 200억 달러로 보도'.
+- 세레브라스: **2026-05-14 나스닥 상장 완료(CBRS), 공모가 185달러·약 55.5억 달러 조달**(TechCrunch·TheNextWeb 보도 — 회사 보도자료 본문은 안 읽음) — 옛 'S-1 제출, 상장 여부 미확인' 줄을 바꿈.
+- 구글: TPU 8세대를 처음으로 **학습용 8t·추론용 8i 두 칩으로 나눔**(2026-04-22 클라우드 넥스트, 2027 말 목표, TheNextWeb 보도). 아이언우드는 4-21 일반 공개. 💬 '나누기'가 구글 안에서도 — 보조로만, 보도.
+- 남는 옛 자료: 포프 'HBM 은 크게 안 좋아짐'(4/29) — 더 새 원본 없음. 루빈 CPX 보류 — 여전히 공식 확인 없음(12월 발표도 CPX 언급 없음).
+
+**고리 ③ 잇기 — 묶는 단위가 랙으로**
+- **아스테라랩스 3분기(11-03)** 가 여전히 가장 새 분기(4분기 발표는 2027-02). 이번에 SEC 8-K 원문 https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000044/q326exhibit991.htm 을 읽어 **확인**으로 올림: 매출 5.849억(+154% 전년, +49% 전분기), 4분기 가이던스 7.3~7.5억, Scorpio 최대 제품군 "led by volume production of the Scorpio X-Series 320-lane fabric switch". 원문은 Scorpio X 를 '스케일업'이라 부르지 않음 → 대본에서 '연결 스위치'로.
+- 엔비디아 Q3 FY27(10-25 마감, 11-17 발표): 매출 1,158억(+103%), 데이터센터 1,076억(+110%), 네트워킹 210억 달러 넘음, 루빈 첫 분기 약 200억. 4분기 가이던스 1,300억 ±3%. 크레스 "CPO scale-out in volume production"(공동 패키징 광, 스케일아웃 먼저 양산) — 녹취(Motley Fool) 보도.
+- 12-03 엔비디아 블로그(길라드 샤이너, GTC DC): NVLink 스케일업은 지금 GPU 72개, "plans to grow to more than 1,000"(글쓴이 문장) · 샤이너 "This is one computer." https://blogs.nvidia.com/?p=100466 **확인**. → 포프의 '랙이 모델 한 층 크기를 묶는다'에 대한 회사 쪽 최신 표현.
+- Kyber: GTC 2026(3월)에서 'NVLink 한 묶음에 GPU 144개(패키지 기준), 백플레인 스위치, 2027' 로 보도 — 2025 '576개'는 다이 기준 셈. 숫자를 쓸 때 기준을 밝힘(재확인 필요).
+
+**고리 ④ 쌓기**
+- **베시 3분기(10-22)** 회사 원문을 읽어 **확인**: 매출 2.834억 유로(+113.6%), 주문 3.426억(+96.1% 전년, +17.0% 전분기), 1~9월 주문 +108.3%, 하이브리드 본딩 1~9월 주문 > 2025 전체의 2배, 누적 수요 "Exceeds 215 Systems". 4분기 매출 ±5% 보합 — 일부 고객이 납기를 2027 상반기 증설에 맞춰 달라고 함. 원문 https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/ . 10-27 어플라이드 머티리얼즈가 베시 지분 투자 확대 발표(제목만 확인 — 재확인 필요). 가장 새 분기 그대로.
+- **TSMC 3분기 콜(10-15)** 이 가장 새 분기. 웨이 발언(녹취, Investing.com 전재): "CoWoS is still the number one choice for our customer" · "the demand is higher than the supply" · "real-world production of 5X reticle size", 9배 개발, 14배로 · 2027 은 "being prudent". 공식 PDF 녹취는 글자 추출이 안 돼 보도로 둠. SoIC·CoPoS 는 콜에 언급 없음.
+- 오스본(인텔, 10-22) 25µm 발언은 더 새 원본이 없어 유지.
+
+**고리 ⑤ 열과 전기**
+- 와트당 토큰 최신: 크레스(11-17 콜) "Vera Rubin delivered 10x more tokens per watt over GB300"(보도, 녹취) · 벅(12-01 블로그) 베라 루빈은 그레이스 블랙웰보다 메가와트당 토큰 10배(**확인**). → 황 4/15 'highest tokens per watt' 를 받쳐 주는 더 새 숫자. 둘 다 회사 주장.
+- 버티브: 3분기(10-28)가 가장 새 분기 — 그대로. 11-17 '800 VDC 진전' 발표 본문은 여전히 못 찾음.
+- **LS일렉트릭 3분기(10-21)**: 매출 1조 8,778억 원(+54.4%), 영업이익 2,335억(+131.7%, 분기 최대), 신규 수주 약 1.6조(전년 2.3배), 수주잔고 약 7조, 북미 매출 약 5,000억(전분기 +25%, 최대), 배전반 매출 +120%. 북미 데이터센터 수주 10-13 1,853억(블룸에너지 누적 5억 달러 넘음)·10-19 1,690억·11-16 약 1,300억(38kV 배전반, 빅테크 — 이름 미공개). MTN 등 보도 — 회사 공시 원문 재확인 필요.
+- 인텔 오스 '열은 한계'(10-22)는 더 새 원본이 없어 유지. Kyber 600kW 는 12월 발표에도 숫자 없음 — 계속 '처음 발표 기준'.
+- 참고: 12-01 GTC DC '케이버 갤럭시'는 우주용 베라 루빈 NVL72(SpaceX, 2027) — 지상 Kyber 랙과 다름, 쓰지 않음.
+
+**D1 방향에 주는 영향**
+- 뒤집힌 것은 없음. 원리(옮기는 비용)·다섯 고리 그대로.
+- 💬 새 중심 사례 후보: **엔비디아–세레브라스(12-01)**. 범용을 말한 엔비디아가 디코드 칸을 그록에 이어 바깥 웨이퍼 칩에도 맡김 — 고리 ②의 '나누기'와 맞대기 해석을 가장 최신 원문으로 받침. 그록 LPX(3월)는 그 앞 단계로.
+- 황 본인의 새 '범용' 발언은 없음(11월 사임·복귀). 4/15 인용을 쓰되 '4월 인터뷰'라고 날짜를 밝힘.
+
 ## 질문과 가설 (12-07 보강: 드와케시 칩 편 중심)
 - 질문: AI 칩은 앞으로 어떻게 바뀌나 — 그 길목에서 누구의 매출이 커질 수 있나
 - 💬 가설: 칩의 모양은 '데이터를 옮기는 비용'이 정한다(포프). 앞으로의 변화도 옮기는 거리를 줄이는 쪽 — 메모리 벽 때문에 추론을 나누거나 섞고, 묶는 단위를 랙으로 키우고, 위로 쌓고, 그 끝에서 열·전기가 한계. 특화(포프·MatX) vs 범용(젠슨 황)이 갈리는 조건은 알고리즘이 바뀌는 속도. 길목: 패키징 장비, 스케일업 스위치, 전력·냉각.
@@ -45,19 +87,22 @@
 | 'Dylan Patel – Anthropic & OpenAI will have most of the world's compute by 2028' (2026-08-25) https://dwarkesh.com/p/dylan-patel-3 | 딜런 파텔 — 세미애널리시스 | 00:00:00 | "3-5x more performance per watt than the prior-generation chips." | 새 칩(GB300·TPUv7·트레이니엄3)이 와트당 3~5배 | ⑤ 보조 | 확인 — 아키텍처 발언은 이것뿐 |
 
 - 6월 전후 다른 구글 인물 편: 찾지 못함(6/4 편은 이마스·트래멀, 칩 무관). 사용자가 말한 '구글에서 나온 사람' = 라이너 포프(코디네이터 통해 사용자 확인).
-- MatX: 2026-02-24 시리즈 B 5억 달러(제인 스트리트·시추에이셔널 어웨어니스 주도, 마벨 참여, 가치 약 46.5억 달러 보도), 'MatX One' = SRAM 우선의 낮은 지연 + HBM 으로 긴 문맥(보도), 출시 2026 말 vs 2027 엇갈림 — https://siliconangle.com/2026/02/24/chip-startup-matx-raises-500m-speed-large-language-models/ · https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/ — 보도, 회사 원문 재확인 필요
+- MatX: 2026-02-24 시리즈 B 5억 달러(제인 스트리트·시추에이셔널 어웨어니스 주도, 마벨 참여, 가치 약 46.5억 달러 보도), 'MatX One' = SRAM 우선의 낮은 지연 + HBM 으로 긴 문맥(보도), 출시 2026 말 vs 2027 엇갈림 — https://siliconangle.com/2026/02/24/chip-startup-matx-raises-500m-speed-large-language-models/ · https://techcrunch.com/2026/02/24/nvidia-challenger-ai-chip-startup-matx-raised-500m/ — 보도. **12-07 갱신:** 회사 원문 https://matx.com/research/series_b 읽음 — 구조(SRAM+HBM, 쪼갤 수 있는 시스톨릭 어레이)·투자 주도사·테이프아웃 1년 안은 **확인**, 출하 연도는 원문에 없어 보도. 5월 이후 MatX 새 발표 없음
 
 ## 고리 1 — 일 나누기 (프리필/디코드 분리)
 | 날짜 | 사실 | 출처 | 상태 |
 |---|---|---|---|
 | 2025-09-09 | 엔비디아 루빈 CPX 발표: 프리필(문맥 처리)용, GDDR7 128GB, NVFP4 30PF. HBM GPU 는 디코드 | https://developer.nvidia.com/blog/nvidia-rubin-cpx-accelerates-inference-performance-and-efficiency-for-1m-token-context-workloads/ · https://www.theregister.com/2025/09/10/nvidia_rubin_cpx/ | 보도(공식 블로그 원문 재확인 필요) |
 | 2025-12-24 | 엔비디아가 그록 추론 기술을 비독점 라이선스하고 조너선 로스 등 인력 합류. 인수 아님, 그록은 독립 유지 | https://www.tomshardware.com/tech-industry/semiconductors/nvidia-confirms-20-billion-groq-deal-to-bolster-ai-inference-dominance · https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/ | 보도 |
-| 2025-12-24 | 거래 금액 약 200억 달러 | CNBC 보도(위 기사 인용) — 회사 미공개 | 재확인 필요 |
+| 2025-12-24 | 거래 금액 약 200억 달러 | CNBC 보도(위 기사 인용) — 회사 미공개. 12-07: 10-Q(7-26 분기) 원문엔 미지급 대가 9.86억·상반기 지급 29.44억만, 총액 없음 | 재확인 필요 |
 | 2026-03-16 | GTC 2026: 그록3 LPU 256개를 담은 LPX 랙이 베라 루빈 NVL72 옆에 붙어 디코드를 맡음(Spectrum-X 로 연결), 2026 하반기, 완전 액체 냉각, CUDA 변경 없음 | https://www.theregister.com/2026/03/16/nvidia_lpx_groq_3/ · https://www.storagereview.com/news/nvidia-gtc-2026-rubin-gpus-groq-lpus-vera-cpus-and-what-nvidia-is-building-for-trillion-parameter-inference | 보도 |
 | 2026-03-16 | 이안 벅: 디코드는 Dynamo 로 돌리고 그록 소프트웨어 팀이 Dynamo 팀에 합류 | https://www.tomshardware.com/pc-components/gpus/nvidia-groq-3-lpu-and-groq-lpx-racks-join-rubin-platform-at-gtc-sram-packed-accelerator-boosts-every-layer-of-the-ai-model-on-every-token | 보도 |
 | 2026-03-16 | NVL72+LPX 가 GB300 NVL72 대비 메가와트당 토큰 35배(사용자당 500 TPS 조건) | 모노이스트 https://monoist.itmedia.co.jp/mn/articles/2603/17/news055.html | 엔비디아 주장 — '회사 주장'으로만 |
 | 2026-03 | 루빈 CPX 계획은 LPX 로 대체돼 보류된 것으로 보임 | The Register(3/16)·Hashrate Index | 재확인 필요(엔비디아 공식 확인 없음) |
-| 2026-04-17 | 세레브라스 S-1 제출(약 230억 달러 가치), 오픈AI 와 750MW·200억 달러 계약 | https://futurumgroup.com/?p=89005 | 보도 — 상장 완료 여부 미확인 |
+| 2026-04-17 | 세레브라스 S-1 제출(약 230억 달러 가치), 오픈AI 와 750MW·200억 달러 계약 | https://futurumgroup.com/?p=89005 | 보도 — ~~상장 완료 여부 미확인~~ → 05-14 나스닥 상장(CBRS, 185달러, 약 55.5억 조달) https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang 보도 |
+| 2026-08-24 | 그록3 LPX 전량 생산, 첫 고객 네뷸러스 | https://siliconangle.com/2026/08/24/nvidias-dedicated-inference-accelerator-groq-3-lpx-enters-full-production-to-supercharge-ai-agents/ | 보도 |
+| 2026-12-01 | 이안 벅(GTC DC): 그록3 LPX "now shipping", 에이전트 보안 판단 약 50ms | https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/ | **확인** |
+| 2026-12-01 | **엔비디아·세레브라스 다년 협력**: GB300 NVL72 프리필 + 세레브라스 CS-3 디코드, Dynamo 로 묶음. 2027 베라 루빈·CS-4/CS-5, 어텐션–FFN 나누기 검토. 금액 미공개 | https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference | **확인** |
 | 2026-07 | 💭 펠드먼(세레브라스): 추론은 속도가 경쟁력, 웨이퍼 칩 SRAM 에 가중치를 둬 메모리 제약을 피함 | https://siliconangle.com/2026/07/09/inference-speed-gives-cerebras-edge-ai-infrastructure-race-raisesummit/ | 보도(원문 영상 재확인 필요) |
 
 ## 고리 2 — 쌓기 (칩렛·하이브리드 본딩·대형 인터포저·패널)
@@ -67,8 +112,8 @@
 | 2026-04~06 | CoWoS 능력 2026 말 월 11.5만~14만 장, 2027 약 17만 장 추정 | 트렌드포스 | 재확인 필요(기관마다 다름) |
 | 2026-05 | TSMC 기술 심포지엄: CoWoS 능력 수년간 연 80% 넘게 증가 | 트렌드포스·디지타임스 요약 | 보도 |
 | 2026-04/06 | CoPoS(사각 패널) — 시험 라인 2026 중반·시험 생산 2027 중반 vs 양산 2028~29 (보도 엇갈림), 기판이 커질수록 휨이 최대 난관 | https://www.trendforce.com/news/2026/04/13/news-tsmc-advances-panel-level-packaging-copos-pilot-line-reportedly-set-for-june-completion-2028-29-ramp-eyed/ | 재확인 필요 |
-| 2026-10-15 | TSMC 3분기 매출 467억 달러, 4분기 가이던스 523~543억. 💭 웨이: 수요가 공급을 넘음, 격차를 좁히려 애씀. CoWoS 는 '고객의 첫 선택'이나 경쟁사도 매우 경쟁력 있는 해법. AI 수요가 가속기 밖 CPU·네트워크 칩으로 번짐. 2027 계획은 신중 | https://thenextweb.com/news/tsmc-q3-2026-record-profit-prudent-2027 · https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema | 보도(공식 녹취 재확인 필요) |
-| 2026-10-22 | 베시 3분기: 매출 2.834억 유로(+113.6%), 주문 3.426억 유로(+96% 전년, +17% 전분기, 예상 약 2.98억 상회), 순이익 1.072억. 하이브리드 본딩 1~9월 주문 > 2025년 전체의 2배, 고객 23곳, 누적 수요 215대+. 4분기 매출 3분기와 비슷(±5%). 💭 CEO "ASML 을 하이브리드 본딩 경쟁자로 보지 않는다" | https://quartr.com/events/be-semiconductor-industries-n-v-besi-q3-2026_3eFihym3 · https://www.cxodigitalpulse.com/besi-orders-beat-forecasts-as-ai-drives-hybrid-bonding-demand/ (로이터 전재) | 보도(회사 보도자료 재확인 필요) |
+| 2026-10-15 | TSMC 3분기 매출 467억 달러, 4분기 가이던스 523~543억. 💭 웨이: 수요가 공급을 넘음, 격차를 좁히려 애씀. CoWoS 는 '고객의 첫 선택'이나 경쟁사도 매우 경쟁력 있는 해법. AI 수요가 가속기 밖 CPU·네트워크 칩으로 번짐. 2027 계획은 신중 | https://thenextweb.com/news/tsmc-q3-2026-record-profit-prudent-2027 · https://www.crnasia.com/news/2026/components-and-peripherals/tsmc-third-quarter-revenue-tops-guidance-as-ceo-says-ai-dema · 녹취 전재 https://www.investing.com/news/transcripts/earnings-call-transcript-tsmc-beats-q3-2026-estimates-as-stock-slips-93CH-4950695 ("CoWoS is still the number one choice", 5배 레티클 양산·9배 개발·14배) | 보도(공식 PDF 녹취는 글자 추출 안 됨 — 가장 새 분기 그대로) |
+| 2026-10-22 | 베시 3분기: 매출 2.834억 유로(+113.6%), 주문 3.426억 유로(+96% 전년, +17% 전분기, 예상 약 2.98억 상회), 순이익 1.072억. 하이브리드 본딩 1~9월 주문 > 2025년 전체의 2배, 고객 23곳, 누적 수요 215대+. 4분기 매출 3분기와 비슷(±5%). 💭 CEO "ASML 을 하이브리드 본딩 경쟁자로 보지 않는다" | 회사 원문 https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/ · https://quartr.com/events/be-semiconductor-industries-n-v-besi-q3-2026_3eFihym3 · https://www.cxodigitalpulse.com/besi-orders-beat-forecasts-as-ai-drives-hybrid-bonding-demand/ (로이터 전재) | 숫자·215대·4분기 가이던스 **확인**(12-07 원문, 주문 +96.1%·+17.0%), 고객 23곳·ASML 발언은 보도 |
 | 2026-10 | 주류 HBM 에 하이브리드 본딩이 들어가는 시점은 고객에 달림, 2년 안에 적층 높이별로 채택 예상 | 위 요약 | 보도 — HBM 은 앞 편과 겹쳐 쓰지 않음 |
 | 2026-07~09 | SKC 앱솔릭스 유리 기판: 양산 2027 로 밀림(보도), 고객 미공개(AMD·AWS 샘플 보도), 삼성전기·LG이노텍도 2027 이후 | https://tomshardware.com/tech-industry/manufacturing/glass-substrate-roadmap-examined · https://www.trendforce.com/news/2026/09/23/news-boe-joins-glass-substrate-race-as-samsung-electro-mechanics-skc-lg-eye-2027-2028-ramp/ | 재확인 필요 — '지켜볼 것'으로만 |
 
@@ -77,8 +122,11 @@
 |---|---|---|---|
 | 2025-03-18 | GTC 2025: Kyber 랙에 루빈 울트라 GPU 576개(2027 하반기) | https://datacenterdynamics.com/en/news/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027 | 보도 |
 | 2025-11-11 | AMD 애널리스트 데이: 데이터센터 매출 연평균 60%+, 데이터센터 AI 80%+ 목표. 헬리오스 랙(MI450, GPU 72개, UALink·울트라 이더넷) | https://ir.amd.com/news-events/press-releases/detail/1266/amd-unveils-strategy-to-lead-the-1-trillion-compute-market | 보도(IR 원문 링크, 본문 재확인 필요) |
-| 2026-11-03 | 아스테라랩스 3분기: 매출 5.849억 달러(+154% 전년, +49% 전분기, 예상 5.484억 상회). Scorpio 가 최대 제품군, Scorpio X(320레인 스케일업 스위치) 양산, Scorpio 연환산 10억 달러 넘음. 4분기 가이던스 7.3~7.5억 | https://www.financialcontent.com/article/gnwcq-2026-11-3-astera-labs-reports-third-quarter-2026-financial-results · https://futurumgroup.com/insights/astera-labs-q3-fy-2026-orion-and-scorpio-expand-infrastructure-content-opportunity/ | 보도(보도자료 전재 — 원문 재확인 권장) |
+| 2026-11-03 | 아스테라랩스 3분기: 매출 5.849억 달러(+154% 전년, +49% 전분기, 예상 5.484억 상회). Scorpio 가 최대 제품군, Scorpio X(320레인 스케일업 스위치) 양산, Scorpio 연환산 10억 달러 넘음. 4분기 가이던스 7.3~7.5억 | SEC 8-K 원문 https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000044/q326exhibit991.htm · https://futurumgroup.com/insights/astera-labs-q3-fy-2026-orion-and-scorpio-expand-infrastructure-content-opportunity/ | **확인**(12-07 원문; '연환산 10억 달러'는 보도, 원문은 Scorpio X 를 '스케일업'이라 부르지 않음). 4분기 실적은 2027-02 — 이것이 가장 새 분기 |
 | — | UALink 관련 매출 숫자 | 없음 | 확인 못 함 — 말하지 않음 |
+| 2026-11-17 | 엔비디아 Q3 FY27: 매출 1,158억(+103%), 데이터센터 1,076억(+110%), 네트워킹 210억 넘음, 루빈 첫 분기 약 200억, 4분기 1,300억 ±3%. 크레스 "CPO scale-out in volume production" | 녹취 https://www.fool.com/earnings/call-transcripts/2026/11/18/nvidia-nvda-q3-2027-earnings-call-transcript/ | 보도(녹취) |
+| 2026-12-03 | 샤이너(엔비디아 네트워킹): "This is one computer." NVLink 지금 72개 → 1,000개 넘게 계획(글쓴이 문장) | https://blogs.nvidia.com/?p=100466 | **확인** |
+| 2026-03 | Kyber: NVLink 한 묶음 GPU 144개(패키지 기준; 2025 '576'은 다이 기준), 백플레인 스위치, 2027 | GTC 2026 요약 보도(TheNeuron 등) | 재확인 필요 |
 
 ## 고리 4 — 전기 (800V 직류)
 | 날짜 | 사실 | 출처 | 상태 |
@@ -87,6 +135,8 @@
 | 2026 | MGX 호환 800V 전력 랙 2026 하반기(기존 건물용 혼합형), 본격 800V 데이터센터는 2027 Kyber 와 함께. 엔비디아·구글·마이크로소프트가 OCP 에서 공동 백서(2026-03)·저압 직류 반도체 변압기 사양 v0.3(2026-07) | https://blogs.nvidia.com/blog/800-vdc-power-architecture/ | 보도(공식 블로그 검색 요약, 본문 재확인 필요) |
 | 2025-03 | 💭 Kyber 랙 약 600kW, 415/480V 교류 → 800V 직류, 100% 액체 냉각 | https://www.tomshardware.com/pc-components/gpus/nvidias-rubin-ultra-nvl576-rack-expected-to-be-600kw-coming-second-half-of-2027 · DCD | 보도 |
 | 2026-03 이후 | GTC 2026 에서 Kyber 밀도가 반으로 줄어 300kW 일 수 있다는 개인 기록 | https://glennklockwood.com/garden/kyber | 재확인 필요 — 600kW 를 단정하지 말고 '처음 발표 기준'으로 |
+| 2026-10-21 | LS일렉트릭 3분기: 매출 1조 8,778억(+54.4%), 영업이익 2,335억(+131.7%), 신규 수주 약 1.6조, 잔고 약 7조, 북미 매출 약 5,000억(최대). 북미 데이터센터 수주 10-13 1,853억·10-19 1,690억·11-16 약 1,300억(38kV 배전반) | https://news.mtn.co.kr/article/2026102115542153390 · https://www.wikitree.co.kr/articles/1174896 | 보도(공시 원문 재확인 필요) |
+| 2026-11-17 / 12-01 | 와트당 토큰: 크레스 "Vera Rubin delivered 10x more tokens per watt over GB300" · 벅 '메가와트당 토큰 10배' | Fool 녹취 · https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/ | 회사 주장(벅은 원문 확인) |
 | 2026-07-13 | LS일렉트릭·인피니언, AI 데이터센터 차세대(직류) 전력 공동 개발 | https://www.koreatimes.co.kr/business/companies/20260713/ls-electric-infineon-team-up-to-power-ai-data-center-boom · https://www.newsis.com/view/NISX20260713_0003706179 | 보도 |
 | 2026-07-21 | LS일렉트릭·LG유플러스, 엔비디아 베라 루빈용 800V 직류 전력 실증 MOU(반도체 변압기·반도체 차단기·전력 변환) | https://www.datacenterdynamics.com/en/news/ls-electric-lg-uplus-ink-mou-to-develop-dc-based-power-infrastructure-for-ai-data-center-sector/ · https://news.mtn.co.kr/news-detail/2026072209040887964 | 보도 — 엔비디아와 직접 계약 아님(엔비디아 미확인) |
 | 2026-10-28 | 버티브 3분기: 매출 43.13억 달러(+61%, 유기 +55%, 인수 약 6%), 유기 주문 +100% 넘음. 2026 매출 가이던스 144.5~148.5억 달러(6.5억 상향), 유기 성장 37~39%. 백로그 금액은 본문에 없음 | 버티브 보도자료(PR Newswire 전재) https://finviz.com/news/409734/ | **확인** |
@@ -127,7 +177,9 @@
 | 실적 요약 매체 | 분기 숫자·가이던스 | 숫자 뒤의 기술 원인(800V·액체 냉각 비중은 회사도 미공개) |
 
 ## 확인 못 한 것 (영상에 단정하지 않음)
-- 루빈 CPX 보류(공식 확인 없음), 그록 200억 달러(회사 미공개), Kyber 600kW 유지 여부
-- 베시·아스테라·TSMC 숫자의 회사 원문 대조, 젠슨 황 발언 원본 영상 시각
+- 루빈 CPX 보류(공식 확인 없음, 12월에도 언급 없음), 그록 200억 달러(회사 미공개 — 10-Q 에 총액 없음), Kyber 600kW 유지 여부
+- MatX One 출하 연도·고객(회사 원문에 없음), 엔비디아–세레브라스 금액·규모
+- TSMC 3분기 공식 녹취 PDF 대조, LS일렉트릭 3분기 공시 원문, 버티브 11-17 800V 발표 본문
+- ~~베시·아스테라~~ 회사 원문 대조 완료(12-07). 젠슨 황 발언 원본 영상 시각
 - 버티브의 800V·액체 냉각 매출 비중, 유리 기판 고객·양산 시점, LS일렉트릭–엔비디아 직접 관계
 - CXL 메모리 풀·근접 메모리 연산의 2026 매출 근거(못 찾아 고리에서 뺌)
