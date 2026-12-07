@@ -1,0 +1,92 @@
+{
+ "project": "20261207-market-deep-chip-arch-future",
+ "manual_version": "189",
+ "checked": "2026-12-07T17:15:59",
+ "pass": true,
+ "rows": [
+  {
+   "gate": "G0",
+   "level": "MUST",
+   "item": "기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "gate": "G0",
+   "level": "SHOULD",
+   "item": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
+   "ok": true,
+   "detail": "manual/graph.json"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "topic_brief.json 있음",
+   "ok": true,
+   "detail": "01_research/topic_brief.json (schemas/topic_brief.schema.json)"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "브랜드(ai/market/curiosity)",
+   "ok": true,
+   "detail": "market"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "욕망·시청자 질문",
+   "ok": true,
+   "detail": "AI 칩은 앞으로 어떻게 바뀌나"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "트리거·왜 지금",
+   "ok": true,
+   "detail": "사용자 요청 2026-12-07 — 'AI 칩 아키텍처의 미래': 정해진 로드맵·알려진 병목(HBM·EUV)이 아니라 앞으로 무엇이 중요해지고 구조가 어떻게 바뀌며 그 길목에서 누가 매출을 키우나 (12-06 칩 병목 편이 이 요청을 '언제까지 모자랄까'로 바꿔 기각된 뒤 다시 만드는 편)"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "욕망을 분명히 건드리고, 보여 줄 자료가 있다 (둘 중 하나라도 약하면 만들지 않음, 01 §3)",
+   "ok": true,
+   "detail": "강도 3 · 자료 2"
+  },
+  {
+   "gate": "G1",
+   "level": "참고",
+   "item": "욕망 점수 합계 (후보끼리 비교할 때 씀)",
+   "ok": true,
+   "detail": "합계 15 {'desire': 3, 'clarity': 2, 'timeliness': 2, 'demand': 3, 'visuals': 2, 'angle': 3}"
+  },
+  {
+   "gate": "G1",
+   "level": "MUST",
+   "item": "수요 증거 1개 이상",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "후보 3개 비교 기록",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "우리만의 답(our_angle)",
+   "ok": true,
+   "detail": "로드맵 나열이 아니라 '일이 바뀌면(추론) → 구조가 바뀌고 → 길목이 생긴다'를 다섯 고리로 따라가고, 고리마다 그 길목 회사의 최근 실적 숫자로 '정말 돈이 오고 있나'를 확인. 마지막에 젠슨 황('전력이 한정이니 와트당 성능이 곧 매출 — 새 구조로 빨리')과 사티아 나델라('한 세대에 몇 기가와트를 묶이고 싶지 않다 — 랙 전력·냉각이 세대마다 너무 달라짐')를 맞대어, 구조가 빨리 바뀔수록 누가 이기고 누가 위험한지를 조건으로 닫음"
+  },
+  {
+   "gate": "G1",
+   "level": "SHOULD",
+   "item": "무엇이 띄우나(driver: 소재·각도·형식 + 근거)",
+   "ok": true,
+   "detail": "각도 · 남들이 칩 이름·로드맵을 나열할 때, '일이 바뀌면 구조가 바뀌고 길목이"
+  }
+ ]
+}
