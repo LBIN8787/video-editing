@@ -545,7 +545,68 @@ def _el_html(D, sc, key: str, el: dict) -> tuple[str, float, float]:
         inner = (f'<div style="font-family:{fam};font-size:{size}px;color:{col};white-space:nowrap;line-height:1.1;'
                  f'transform:rotate({rot}deg)">{H.escape(el.get("text", ""))}</div>')
         return inner, w, size * 1.15
+    if k == "tiles":
+        return _tiles_html(el)
     return "", 0, 0
+
+
+# 2026-12-07 사용자: "이런 부분 그래픽으로 시각화하면 더 잘 이해할 수 있지 않나요? 굳이 카드로 할 이유가 없어 보이네요"
+# (칩 병목 편 '가로세로 2배 칩 넓이 ×4 · 문 ×2' 카드) — 넓이·둘레·개수처럼 '얼마만큼'을 칸으로 보여 주는 무대 사물.
+TILE_FILL, TILE_BODY, TILE_LINE, TILE_DOOR, TILE_HOT = "#D9AE57", "#353B47", "#9DA2AA", "#7FB7E8", "#E5533F"
+
+
+def _tiles_geom(el: dict) -> dict:
+    """칸 사물의 크기·칸·문(바깥 둘레에만) 좌표. 좌표는 칩 몸체 왼쪽 위 기준."""
+    cols, rows = el.get("cols", 1), el.get("rows", 1)
+    c, g, pad = el.get("cell", 120), el.get("gap", 10), el.get("pad", 26)
+    W, Hh = cols * c + (cols - 1) * g + 2 * pad, rows * c + (rows - 1) * g + 2 * pad
+    cells = [(pad + i * (c + g), pad + j * (c + g)) for j in range(rows) for i in range(cols)]
+    nd = el.get("doors", 0)   # 바깥 둘레의 칸 한 변마다 문 개수
+    doors = []
+    for i in range(cols):
+        for q in range(nd):
+            x = pad + i * (c + g) + c * (q + 1) / (nd + 1)
+            doors += [("n", x, 0), ("s", x, Hh)]
+    for j in range(rows):
+        for q in range(nd):
+            y = pad + j * (c + g) + c * (q + 1) / (nd + 1)
+            doors += [("w", 0, y), ("e", W, y)]
+    dl = 22
+    return {"W": W, "H": Hh, "cell": c, "cells": cells, "doors": doors, "dl": dl, "dw": 12, "m": dl + 4}
+
+
+def _tiles_html(el: dict) -> tuple[str, float, float]:
+    G = _tiles_geom(el)
+    m, W, Hh, c = G["m"], G["W"], G["H"], G["cell"]
+    parts = [f'<rect x="{m}" y="{m}" width="{W}" height="{Hh}" rx="14" fill="{TILE_BODY}" stroke="{TILE_LINE}" stroke-width="3"/>']
+    for (x, y) in G["cells"]:
+        parts.append(f'<rect class="cl" x="{m + x}" y="{m + y}" width="{c}" height="{c}" rx="8" fill="{TILE_FILL}" '
+                     f'style="transform-box:fill-box;transform-origin:center"/>')
+    dl, dw = G["dl"], G["dw"]
+    for side, x, y in G["doors"]:
+        if side in "ns":
+            rx, ry, rw, rh = m + x - dw / 2, (m - dl if side == "n" else m + Hh), dw, dl
+        else:
+            rx, ry, rw, rh = (m - dl if side == "w" else m + W), m + y - dw / 2, dl, dw
+        parts.append(f'<rect class="dr" x="{rx:.1f}" y="{ry:.1f}" width="{rw}" height="{rh}" rx="3" fill="{TILE_DOOR}" opacity="0" '
+                     f'style="transform-box:fill-box;transform-origin:center"/>')
+    sw, sh = W + 2 * m, Hh + 2 * m
+    lab = el.get("label", "")
+    lsz = el.get("size", 40)
+    lw = paper.F(HEAVY, lsz).getlength(lab) + 10 if lab else 0
+    inner = (f'<div style="display:flex;flex-direction:column;align-items:center;gap:10px">'
+             f'<svg width="{sw:.0f}" height="{sh:.0f}" viewBox="0 0 {sw:.0f} {sh:.0f}" style="overflow:visible">{"".join(parts)}</svg>'
+             + (f'<div class="lb" style="font-family:heavy;font-size:{lsz}px;color:#ECE8E0;white-space:nowrap;line-height:1.1">{H.escape(lab)}</div>' if lab else "")
+             + '</div>')
+    return inner, max(sw, lw), sh + (lsz * 1.1 + 10 if lab else 0)
+
+
+def _tiles_body(bx: dict, el: dict) -> tuple[float, float, float, float]:
+    """화면에서 칩 몸체(칸 사물의 네모)의 왼쪽·위·폭·높이 — 이름표 아래 공간을 뺀 위치."""
+    G = _tiles_geom(el)
+    top = bx["y"] - bx["h"] / 2 + G["m"]
+    left = bx["x"] - G["W"] / 2
+    return left, top, G["W"], G["H"]
 
 
 SAFE_BOTTOM = 925   # 자막 상자(아래 여백 48 + 글자 52 + 테두리 14) 위쪽 약 953 — 장면 요소는 이 선 위에서 끝남
@@ -602,7 +663,7 @@ def s_board(D, sc: dict, bt: list, dur: float):
         words = b.get("at") or {}
         t = t0 + 0.15
         for act in b.get("do") or []:
-            name = act if isinstance(act, str) else next((act[x] for x in ("move", "hi", "dim", "hide", "swap") if x in act), None)
+            name = act if isinstance(act, str) else next((act[x] for x in ("move", "hi", "dim", "hide", "swap", "doors", "jam", "bridge") if x in act), None)
             if name in words and sc.get("_project_dir"):
                 t = max(t0, motion2.row_time(sc, k, b, t0, d, words[name]) - 0.1)
             if isinstance(act, dict) and act.get("t") and sc.get("_project_dir"):   # 동작마다 자기 낱말 (같은 요소를 두 번 강조할 때)
@@ -614,6 +675,10 @@ def s_board(D, sc: dict, bt: list, dur: float):
                 if bx:
                     frm = {"person": "opacity:0,y:40,scale:0.9", "text": "opacity:0,y:20"}.get(kind, "opacity:0,y:-34,scale:0.86")
                     _pop(D, bx["id"], t, frm, "opacity:1,y:0,scale:1", 0.42, "back.out(1.7)")
+                    if kind == "tiles":   # 칸이 하나씩 차오름 — 개수가 곧 넓이
+                        n = el.get("cols", 1) * el.get("rows", 1)
+                        D.js.append(f'tl.fromTo("#{bx["id"]} .cl",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:.32,'
+                                    f'stagger:{min(0.28, 1.1 / max(n, 1)):.2f},ease:"back.out(2)"}},{t + 0.25:.2f});')
                     D.sfx.append(("click-soft" if kind != "text" else "pop", t))
                 elif kind == "arrow":
                     a_, b_ = box.get(el["from"]), box.get(el["to"])
@@ -669,6 +734,58 @@ def s_board(D, sc: dict, bt: list, dur: float):
                     (x0, y0), (x1, y1) = _safe_pts(el["pts"])
                     _dashed(D, x0, y0, x1, y1, "#20242C", t, el.get("width", 3), 0.5)
                 shown.add(name)
+            elif bx and "doors" in act and el.get("kind") == "tiles":
+                # 문(데이터가 드나드는 가장자리)이 하나씩 켜짐 — 넓이가 4배여도 문은 둘레만큼만
+                col = TILE_HOT if act.get("color", "red") == "red" else TILE_DOOR
+                nd = len(_tiles_geom(el)["doors"]) or 1
+                D.js.append(f'tl.fromTo("#{bx["id"]} .dr",{{opacity:0,scale:0}},{{opacity:1,scale:1,fill:"{col}",duration:.25,'
+                            f'stagger:{min(0.12, 1.2 / nd):.3f},ease:"back.out(3)"}},{t:.2f});')
+                D.sfx.append(("click-soft", t))
+            elif bx and "jam" in act and el.get("kind") == "tiles":
+                # 칸마다 데이터 점이 가장 가까운 문으로 몰려 줄을 섬 — 계산은 빨라지는데 길목이 못 따라감
+                G = _tiles_geom(el)
+                L, T, _, _ = _tiles_body(bx, el)
+                c = G["cell"]
+                doors = [(x, y) for _, x, y in G["doors"]]
+                per = act.get("n", 4)
+                used: dict = {}
+                k_ = 0
+                for (cx, cy) in G["cells"]:
+                    ccx, ccy = cx + c / 2, cy + c / 2
+                    for q in range(per):
+                        ox, oy = (q % 2 - 0.5) * c * 0.4, (q // 2 - 0.5) * c * 0.4
+                        sx, sy = ccx + ox, ccy + oy
+                        dx_, dy_ = min(doors, key=lambda p: (p[0] - sx) ** 2 + (p[1] - sy) ** 2) if doors else (sx, sy)
+                        slot = used.get((dx_, dy_), 0)
+                        used[(dx_, dy_)] = slot + 1
+                        import math
+                        vx, vy = sx - dx_, sy - dy_
+                        vl = math.hypot(vx, vy) or 1
+                        qx, qy = dx_ + vx / vl * (14 + slot * 20), dy_ + vy / vl * (14 + slot * 20)
+                        j = D._id()
+                        D.items.append(f'<div id="{j}" style="position:absolute;left:{L + sx - 8:.0f}px;top:{T + sy - 8:.0f}px;width:16px;height:16px;'
+                                       f'border-radius:50%;background:#F4F1EA;box-shadow:0 0 0 3px {TILE_HOT}55;opacity:0;z-index:5"></div>')
+                        tj = t + k_ * 0.05
+                        D.js.append(f'tl.to("#{j}",{{opacity:1,duration:.15}},{tj:.2f});'
+                                    f'tl.to("#{j}",{{x:{qx - sx:.0f},y:{qy - sy:.0f},duration:.9,ease:"power2.in"}},{tj + 0.15:.2f});')
+                        k_ += 1
+                D.js.append(f'tl.to("#{bx["id"]} .dr",{{scale:1.5,duration:.22,yoyo:true,repeat:5,ease:"sine.inOut"}},{t + 1.0:.2f});')
+                D.sfx.append(("whoosh-short", t))
+            elif bx and "bridge" in act and box.get(act.get("to")):
+                # 두 칩을 바짝 붙이면 맞닿은 변 전체가 길목이 됨 — 마주 보는 변 사이에 연결선이 촘촘히
+                b2 = box[act["to"]]
+                e1, e2 = els[name], els[act["to"]]
+                L1, T1, W1, H1 = _tiles_body(bx, e1) if e1.get("kind") == "tiles" else (bx["x"] - bx["w"] / 2, bx["y"] - bx["h"] / 2, bx["w"], bx["h"])
+                L2, T2, W2, H2 = _tiles_body(b2, e2) if e2.get("kind") == "tiles" else (b2["x"] - b2["w"] / 2, b2["y"] - b2["h"] / 2, b2["w"], b2["h"])
+                if L1 > L2:
+                    L1, T1, W1, H1, L2, T2, W2, H2 = L2, T2, W2, H2, L1, T1, W1, H1
+                xa, xb = L1 + W1, L2
+                y0, y1 = max(T1, T2) + 14, min(T1 + H1, T2 + H2) - 14
+                n = act.get("n", 10)
+                for q in range(n):
+                    yy = y0 + (y1 - y0) * q / max(n - 1, 1)
+                    _path_draw(D, f"M{xa - 6:.0f} {yy:.0f} L{xb + 6:.0f} {yy:.0f}", "#62C98A", 7, t + q * 0.05, 0.25)
+                D.sfx.append(("pencil", t))
             elif bx and "move" in act:
                 tx, ty = act["to"]
                 ox, oy = bx.get("x0", bx["x"]), bx.get("y0", bx["y"])
