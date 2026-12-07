@@ -1,0 +1,1479 @@
+{
+ "project": "20261206-market-deep-ai-both-ways",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bars",
+   "chapter": 0,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [],
+   "beats": [
+    {
+     "say": "11월, 엔비디아 주가는 한 달 만에 25% 넘게 빠졌습니다. AI 에 돈이 계속 들어갈 수 있느냐는 의심이 한꺼번에 터진 달이었습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "25%",
+      "주가"
+     ]
+    },
+    {
+     "say": "S&P500 도 3% 내렸습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "3%"
+     ]
+    },
+    {
+     "say": "그런데 같은 달, 오른 회사들이 있습니다. 옵션 거래소 Cboe 는 7%, 세계 최대급 선물 거래소 CME 는 5%, 뉴욕증권거래소의 모회사 ICE 는 6% 가까이 올랐습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "7%",
+      "올랐"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 2,
+   "type": "zoomshot",
+   "chapter": 0,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그 달 11월 23일, CME 에서는 하루 거래량 역대 최고 기록이 나왔습니다. 테리 더피 최고경영자는 지난 10월 실적 발표문에서 이미 이렇게 밝혔습니다.",
+     "situations": [
+      "earnings",
+      "said"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "3분기에 불확실성이 커지자, 고객들이 위험을 관리하고 기회를 잡으려고 기록적인 수로 CME 를 찾았습니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 3,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "이 영상의 질문은 이것입니다. AI 투자가 꺾여도, 더 빨라져도, 시장보다 더 벌었던 곳은 어디였나.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "기준부터 분명히 하겠습니다. 덜 떨어지는 것만으로는 답이 아닙니다. 덜 떨어지는 대신 덜 오르기만 한다면, 그 돈은 그냥 시장 전체를 사 두는 것보다 못합니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "그래서 세 가지를 모두 통과해야 답으로 칩니다. 시장보다 확실히 더 벌었는가. AI 가 꺾인 구간에도 벌었는가. AI 가 빨라진 구간에도 벌었는가.",
+     "situations": [
+      "cause",
+      "compare"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "안전해 보이는 곳은 정말 답일까요?",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "?",
+      "일까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 5,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "conclusion",
+   "inset3d": false,
+   "situation_name": "꼭 기억할 한 문장 (결론·훅)",
+   "origin": "main",
+   "also": [
+    "structure",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "50년 넘게 거품과 폭락을 지켜본 오크트리의 하워드 마크스는 11월 11일 메모에서, AI 인프라를 금광의 곡괭이와 삽에 빗대는 생각을 짚은 뒤 이렇게 적었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "핵심은 데이터센터가 쉬운 골이 아니라는 겁니다.",
+     "situations": [
+      "conclusion",
+      "structure"
+     ],
+     "hits": [
+      "핵심은"
+     ]
+    },
+    {
+     "say": "승자의 성공과 패자의 실패는,",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "보통의 '인프라'보다 더 크게 벌어질 수 있다고 봅니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kinetic",
+    "card_type",
+    "recap"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "영상 내내 키네틱, 자막과 같은 문장 다시 쓰기",
+   "why": "강조는 아껴서 — 결론 한 번 (05 §0-1)"
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "흔히 나오는 두 가지 답을 먼저 세 가지 시험에 대 보겠습니다. 저희가 S&P500 전 종목과 한국 대형주를 놓고 직접 잰 숫자입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "2025년 1월부터 12월 초까지, 엔비디아가 20거래일 동안 5% 넘게 빠진 구간과 5% 넘게 오른 구간으로 나눠, 각 종목이 평균 얼마나 벌었는지 봤습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "5%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 7,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "첫째, 전력망 장비. GE버노바와 콴타는 2년 동안 시장보다 80~100%포인트 넘게 더 벌었습니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "100%"
+     ]
+    },
+    {
+     "say": "그런데 AI 가 꺾인 구간에는 평균 3~4% 를 잃었습니다. 일감은 쌓여 있어도, 주가에 AI 기대가 얹혀 있어서입니다. 둘째 시험에서 떨어집니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "4%",
+      "주가"
+     ]
+    },
+    {
+     "say": "둘째, 요금이 정부에 묶인 전력회사. AI 가 꺾일 때도 주가가 거의 빠지지 않았습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "주가"
+     ]
+    },
+    {
+     "say": "그런데 2년 성적은 시장보다 평균 7%포인트 더 번 데 그쳤고, 서던은 시장보다 못했습니다. 덜 흔들렸지만, 더 벌지 못했습니다. 첫째 시험에서 떨어집니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "7%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "559개 종목 가운데 세 시험을 모두 통과한 건 50개였습니다. 한두 종목의 운을 걸러내려고 같은 업종끼리 묶고, 구간을 자르는 법을 아홉 가지로 바꿔 다시 쟀습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "끝까지 남은 업종은 셋입니다. 방산, 제약, 그리고 거래소입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "방산과 제약은 시장을 크게 이겼지만, AI 와는 상관없이 번 돈입니다. 전쟁과 비만 치료제가 끈 것으로 풀이됩니다. AI 가 어느 쪽으로 가든 '덕을 보는' 곳은 아닙니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "거래소는 달랐습니다. 네 곳을 묶어 아홉 가지 방법으로 재 보면, 열에 여덟 번 넘게 AI 가 꺾인 구간과 빨라진 구간 모두 벌었습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 9,
+   "type": "bars",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "2년 동안 네 곳은 평균 시장보다 24%포인트 더 벌었고, 가장 많이 번 Cboe 는 92% 올라 시장보다 65%포인트 앞섰습니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "24%"
+     ]
+    },
+    {
+     "say": "다만 ICE 는 시장보다 6%포인트 덜 벌었습니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "6%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 10,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "거래소는 무엇을 팔길래, AI 가 어느 쪽으로 가도 벌었을까요?",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "?",
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 11,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "거래소는 주식이나 선물을 직접 사지 않습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "사고파는 사람이 많아질 때마다 수수료를 받습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그리고 사람들이 가장 많이 사고팔 때는, 앞날이 가장 불확실할 때입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 12,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "AI 가 꺾일 때를 보겠습니다. 2025년 1월 딥시크 충격 날, 엔비디아가 17% 빠지는 동안 Cboe 주가는 3% 가까이 올랐고, 그날 S&P500 지수옵션의 야간 거래는 기록을 세웠습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "17%",
+      "올랐",
+      "주가",
+      "지수"
+     ]
+    },
+    {
+     "say": "11월, 엔비디아가 25% 넘게 빠진 달에는, Cboe 의 자체 지수옵션 거래가 하루 평균 800만 계약으로 월 기준 역대 최고였습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "25%",
+      "지수"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 13,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "주식을 들고 있는 사람은 떨어질 때를 대비해 보험을 사고,",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "대비"
+     ]
+    },
+    {
+     "say": "떨어진 뒤엔 다시 사려고 또 거래합니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "어느 쪽이든 거래소에는 수수료가 남습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 14,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "그럼 AI 가 빨라지는 조용한 상승장에서는요. 변동성 지수가 14에서 20 사이에 머문 올해 3분기에도,",
+     "situations": [
+      "metric",
+      "earnings"
+     ],
+     "hits": [
+      "상승",
+      "지수"
+     ]
+    },
+    {
+     "say": "Cboe 의 옵션 거래는 하루 평균 14% 늘었습니다. S&P500 하루짜리 옵션에서 개인 투자자의 거래는 46% 늘었습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "14%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 15,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "크레이그 도노휴 최고경영자는 실적 콜에서 이렇게 말했습니다.",
+     "situations": [
+      "earnings",
+      "said"
+     ],
+     "hits": [
+      "실적"
+     ]
+    },
+    {
+     "say": "S&P500 옵션 거래량은 시장 국면과 변동성 수준을 가리지 않고 계속 늘어 왔습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 16,
+   "type": "bars",
+   "chapter": 2,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "오르는 장에서는 더 벌려는 사람이, 내리는 장에서는 지키려는 사람이 거래합니다. 거래소 네 곳의 3분기 매출은 모두 1년 전보다 13~18% 늘었습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    },
+    {
+     "say": "나스닥은 거래보다 지수 사업과 금융 소프트웨어가 더 크게 끌었습니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "지수"
+     ]
+    },
+    {
+     "say": "Cboe 의 분기 매출은 2024년 말 5억 2천만 달러에서 올해 3분기 7억 1천만 달러로 36% 커졌습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 17,
+   "type": "bars",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "say-vs-do",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "한 가지는 솔직하게 말씀드려야 합니다. AI 가 빨라지는 구간에, 거래소는 벌긴 했지만 시장보다는 덜 벌었습니다. 엔비디아가 오른 구간에 S&P500 이 평균 4.2% 오를 때, 거래소 네 곳 평균은 3.2% 였습니다.",
+     "situations": [
+      "say-vs-do",
+      "metric"
+     ],
+     "hits": [
+      "했지만"
+     ]
+    },
+    {
+     "say": "Cboe 와 나스닥은 시장만큼 벌었지만, CME 와 ICE 가 크게 뒤졌습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "실제로 AI 열기가 가장 뜨거웠던 2024년, Cboe 는 시장보다 14%포인트 뒤졌습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "14%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 18,
+   "type": "compare",
+   "chapter": 2,
+   "situation": "explain",
+   "inset3d": false,
+   "situation_name": "상황을 쉽게 풀어 준다 (원리·구조·누가 무엇을 누구에게)",
+   "origin": "main",
+   "also": [
+    "metric",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "대신 꺾이는 구간에서 시장이 잃을 때 거래소는 벌었습니다. 오를 땐 조금 덜 받고, 내릴 땐 반대로 버는 구조.",
+     "situations": [
+      "explain",
+      "structure"
+     ],
+     "hits": [
+      "구조"
+     ]
+    },
+    {
+     "say": "그 차이가 쌓여 2년 동안 네 곳 평균으로 시장을 24%포인트 앞섰습니다.",
+     "situations": [
+      "metric",
+      "explain"
+     ],
+     "hits": [
+      "24%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글·숫자 카드만으로 설명, 'PPT 도형' 같은 평면 도식",
+   "why": "2026-11-20 사용자: \"쉽게 설명해야 하는 부분이다 상황설명이 필요하다 = 모션그래픽 을 주로 사용\" — 설명 무대(styles/explain-stage), 12 §0-1"
+  },
+  {
+   "scene": 19,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 거래소가 시장과 함께, 아니 더 크게 무너진 때도 있습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 20,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "2008년 금융위기. 2007년 10월 고점부터 2009년 3월 바닥까지, S&P500 지수는 57% 빠졌습니다. 그런데 CME 는 70%, ICE 는 63% 빠졌습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "57%",
+      "지수"
+     ]
+    },
+    {
+     "say": "2020년 코로나 폭락 한 달 동안에도 Cboe 는 36%, CME 는 32% 빠져 시장만큼 떨어졌습니다. 2020년 3월 거래량은 기록이었는데 말입니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "36%",
+      "떨어졌"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 21,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "explain",
+   "inset3d": false,
+   "situation_name": "상황을 쉽게 풀어 준다 (원리·구조·누가 무엇을 누구에게)",
+   "origin": "main",
+   "also": [
+    "metric",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "거래가 늘어도 주가가 무너진 건, 그때 문제가 주식 값이 아니라 돈줄이었기 때문으로 보입니다.",
+     "situations": [
+      "metric",
+      "cause"
+     ],
+     "hits": [
+      "주가"
+     ]
+    },
+    {
+     "say": "돈을 빌릴 수 없게 되면 모두가 팔 수 있는 건 다 팝니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "팔 수 있"
+     ]
+    },
+    {
+     "say": "거래소 주식도 그 '팔 수 있는 것' 가운데 하나입니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "팔 수 있"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글·숫자 카드만으로 설명, 'PPT 도형' 같은 평면 도식",
+   "why": "2026-11-20 사용자: \"쉽게 설명해야 하는 부분이다 상황설명이 필요하다 = 모션그래픽 을 주로 사용\" — 설명 무대(styles/explain-stage), 12 §0-1"
+  },
+  {
+   "scene": 22,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그래서 이 답은 하나의 갈림길에서 갈립니다. AI 의 꺾임이 주식 시장 안의 공포로 끝나는가,",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    },
+    {
+     "say": "아니면 AI 에 돈을 빌려준 시장이 막히는 신용 위기로 번지는가.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 23,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "media",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "GPU 를 빌려주는 코어위브 같은 AI 데이터센터 회사의 채권 가산금리가 바로 그 경계에 있습니다. 로이터는 12월 2일, 코어위브의 가산금리가 석 달 사이 5%포인트 넘게 뛰었다고 분석했습니다. 같은 기간 구글·아마존·메타·마이크로소프트는 0.15%포인트였습니다.",
+     "situations": [
+      "metric",
+      "media"
+     ],
+     "hits": [
+      "5%"
+     ]
+    },
+    {
+     "say": "지금까지는 불안이 AI 를 하는 몇몇 회사에 머물러 있습니다. 이 불안이 채권 시장 전체로 번지면, 거래소의 다리도 흔들립니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 24,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "거래소를 흔드는 건 위기만이 아닙니다. 올해 5월 말, 미국 상품선물거래위원회가 칼시 등 다른 업체의 비트코인 무기한 선물을 허용하자, 경쟁을 걱정한 시장에서 한 달 사이 Cboe 는 33%, CME 는 21% 빠졌습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "33%"
+     ]
+    },
+    {
+     "say": "같은 해 S&P500 이 가장 크게 빠졌을 때는 12% 였습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "12%"
+     ]
+    },
+    {
+     "say": "그리고 변동성이 터졌던 1년 전과 달리 잠잠했던 2019년 1분기, Cboe 매출은 15% 가까이 줄었습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 25,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "정리하겠습니다. AI 투자가 꺾여도, 빨라져도, 시장보다 더 벌었던 곳. 이번에 저희가 잰 숫자로는, AI 를 만드는 쪽도, 전기를 대는 쪽도 아니었습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "AI 를 둘러싼 불안을 사고팔게 해 주는 곳, 거래소였습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "단, 조건이 둘 있습니다. 하나, AI 의 꺾임이 돈줄이 막히는 신용 위기로 번지지 않을 것. 둘, 거래소끼리의 경쟁과 규제가 수수료를 깎지 않을 것.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 26,
+   "type": "versus",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "media",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "반대 시각도 있습니다. 뱅크오브아메리카는 Cboe 가 비슷한 회사들보다 15% 가량 비싸다며 투자 의견을 낮췄다고 금융 매체들이 보도했습니다.",
+     "situations": [
+      "media",
+      "metric"
+     ],
+     "hits": [
+      "보도",
+      "매체"
+     ]
+    },
+    {
+     "say": "이미 많이 오른 주가에는 이 이야기가 어느 정도 들어 있을 수 있습니다.",
+     "situations": [
+      "metric",
+      "structure"
+     ],
+     "hits": [
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 27,
+   "type": "checklist",
+   "chapter": 3,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "compare",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "앞으로 볼 신호는 셋입니다. 하나, 하이일드 채권과 코어위브 같은 AI 회사들의 가산금리. 몇몇 회사를 넘어 채권 시장 전체로 번지는지.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    },
+    {
+     "say": "둘, Cboe 와 CME 가 매달 초 내는 거래량 발표.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "셋, 하루짜리 옵션과 무기한 선물에 대한 규제 당국의 결정.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "한국에는 같은 구조의 상장 회사가 없습니다. 한국거래소는 상장돼 있지 않고, 증권사는 변동성보다 주식 거래대금에 더 기대어, 시장이 식으면 이익도 같이 줄어듭니다.",
+     "situations": [
+      "compare",
+      "point"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임",
+   "card_gap": {
+    "because": [
+     "cause"
+    ],
+    "scenes": [
+     "map_causal",
+     "analogy"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "AI 가 어느 쪽으로 가든 돈을 번 곳은, AI 를 만드는 곳이 아니라 AI 에 대한 불안을 거래하게 해 주는 곳이었습니다. 그 불안이 돈줄의 위기가 되지 않는 동안에는요.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "이 영상은 투자 권유가 아닙니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  }
+ ],
+ "coverage": 0.86,
+ "fit": 0.42,
+ "counts": {
+  "metric": 11,
+  "earnings": 3,
+  "compare": 3,
+  "question": 2,
+  "explain": 2,
+  "cause": 2,
+  "conclusion": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 1
+}
