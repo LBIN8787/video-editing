@@ -43,10 +43,11 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 | **근거 — 정말 그렇게 말했나** | `bite`(원본 발언, 주장 하나 전체) | `who`·`role`·`label`·`clip{src, lang, cuts[{find, ko}]}`·`show_en`·`insight` |
 | 근거 — 글로 남은 원문 | `zoomshot`(원문 화면 확대, 글자에 테두리 + 한글 뜻) | `clip{src}`·`focus[{beat, box[x,y,w,h], label}]` — 코드에서는 `directions.zoom_focus()` |
 | 근거 — 실제 화면 | `footage`(영상 + 이름 자막), `chart`(실제 주가 선) | |
-| **이해 — 어떻게 작동하나** | `motionboard`(대사의 동사를 연기하는 사물) | `els{이름:{kind: person·card·img·text·arrow·brush·ban·dashed, x, y, w, icon, label, value, color}}` + 박자 `do`·`at{이름:"낱말"}` |
+| **이해 — 어떻게 작동하나** | `motionboard`(대사의 동사를 연기하는 사물) | `els{이름:{kind: person·card·img·text·arrow·brush·ban·dashed·**tiles**, x, y, w, icon, label, value, color}}` + 박자 `do`·`at{이름:"낱말"}` |
 | 이해 — 돈·주문·위험의 흐름 | `mechanism`(loop·tank·timeline·bars·decay·switch·survive) | `kind`·`cues` |
 | 이해 — 구조·공간·내부·연결 | **`cutaway3d`**(3D 세트, §4) | `set`·`titles`·`labels`·박자 `shot`·`at` |
 | 이해 — 숫자가 얼마만큼인가 | `motionboard` 의 사물을 개수·크기로(아이콘 n개, `brush` 막대), `mechanism` `bars`, `studio3d` `stack` | 숫자는 그림의 이름표(`value`), 말하는 순간 자라거나 늘어남 |
+| 이해 — 넓이·둘레·개수·층·몫 (칩·웨이퍼·공장·물량) | `motionboard` 의 **`tiles`**(칸 사물, §3-1) | `cols`·`rows`·`cell`(또는 `cw`·`ch`)·`doors`·`sides`·`round`·`shape`·`fills` + 박자 `doors`·`paint`·`jam`·`bridge` |
 | **한눈에 보기 — 여러 항목** | `checklist`(줄은 대본에 맞춰 하나씩, 그림 하나 `pics`), `compare`, `bars`, `versus`(맞서는 두 결론) | 정리 판은 `"skin": "dark-doc"`, 줄마다 `t`(그 낱말을 말할 때 나타남) |
 | **마디** | `chapter`(사진 장 표지 `look/bg: photo`, `bg_src` = 그 장 첫 발언 클립), `outro`(`title`·`sub` 만) | |
 
@@ -54,6 +55,28 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 - 장면마다 `decide{situation, pick, why, intent, over[{id, why_not}]}` 를 씁니다(`python -m ytflow decide`, G5 MUST). 같은 종류를 다시 쓰면 `differs` 에 '이번엔 왜'.
 - 말하는 순간 화면이 바뀌게 — 박자마다 `do`·`at`·`upto`·`shot` 중 하나. 이유 없이 두 문장 넘게 같은 화면이면 `guards` 가 실패시킵니다.
 - 위 표에 없는 `type`(`kinetic`·`bignum`·`quote`·`newsdesk`·`noir*`·`story`·`illust` 등)은 다른 채널·옛 실험용입니다. 시장 편에 쓰려면 장면표에 이유를 적고 사용자에게 먼저 보입니다.
+
+### 3-1. 칸 그래픽 `tiles` — '얼마만큼'을 칸으로 (12-07)
+
+2026-12-07 사용자: "이런 부분 그래픽으로 시각화하면 더 잘 이해할 수 있지 않나요? 굳이 카드로 할 이유가 없어 보이네요" — 칩 병목 편 '가로세로 2배 칩 · 넓이 ×4 · 문 ×2' 카드를 칸 그림으로 바꾼 뒤 통과. 숫자·비율을 글자로 적지 말고 **칸의 개수·색·문으로 보이게** 합니다. 엔진 `ytflow/stages/explain.py` (`_tiles_geom`·`_tiles_html`·`s_board`).
+
+**생김새** (어두운 설명 무대 §2 위)
+- 몸체: 먹색 판 `#353B47` + 흐린 테두리 `#9DA2AA`, 둥근 모서리. `round: true` 면 둥근 판(웨이퍼)이고 원 밖 칸은 뺍니다. `body: false` 면 몸체 없이 칸만(개수 그림).
+- 칸: 기본 금색 `#D9AE57`(계산·물량). 색 이름 `gold`·`blue`(메모리·문 `#7FB7E8`)·`red`(막힘·열 `#E5533F`)·`green`(`#62C98A`)·`navy`·`gray`·`dim`(아직 없음·빈 자리 `#4A505C`)·`white`. `shape: "circle"` 이면 동그라미(장비 대수·연결 범프).
+- 문: 바깥 둘레에만 붙는 작은 막대(데이터·열이 드나드는 길). `doors` = 칸 한 변마다 개수, `sides` = 붙일 변(`nswe` 중), `dl`·`dw` = 길이·폭(`dw` 를 칸 폭과 같게 하면 변 전체를 덮는 판 = 트랜지스터 게이트).
+- 이름표: 칸 아래 굵은 글씨 한 줄(`label`, 크기 `size`). 숫자의 뜻은 칸이 보여 주고, 이름표에는 이름·짧은 비율만.
+
+**움직임** (박자 `do`, 각 동작에 `t` 로 그 낱말을 말할 때)
+- 나타남(`"이름"`): 몸체가 뜨고 칸이 하나씩 차오름 — 개수가 곧 크기.
+- `{"doors": 이름, "color": "red"}`: 문이 하나씩 켜짐.
+- `{"paint": 이름, "from": i, "n": k, "color": c}`: i 번째부터 k 칸 색이 바뀜 — 수요가 물량을 채움·다른 쪽으로 끌려감·한 대 더·2배씩.
+- `{"jam": 이름, "n": 점 개수, "color": c}`: 칸마다 점이 가장 가까운 문으로 몰려 줄을 섬 — 길목·열 갇힘. 비교할 때는 두 사물에 같은 `n` 을 줘서 줄 길이 차이로 보이게.
+- `{"bridge": 이름, "to": 이름2, "n": 12}`: 맞붙인 두 사물의 마주 보는 변 사이에 초록 연결선 — 포장·본딩. 먼저 `move` 로 붙입니다.
+
+**쓰는 법**
+- 같은 판에서 비교는 같은 크기 칸으로(굵은 선 3×3 vs 가는 선 6×6, 간격 넓음 4×4 vs 1/5 간격 20×20). 확인된 숫자만 칸 수로 옮기고, 비율을 그림으로 지어낼 때는 이름표에 `(그림)` 을 붙입니다.
+- 시간 순서·기간은 `brush` 막대(길이 = 기간), 기준선은 `dashed`, 막힘은 `ban`, 흐름은 장면 `flow`(동전) 와 함께 씁니다.
+- 실제 쓰임: `projects/20261206-market-deep-chip-bottleneck` 장면 2·4·6·9·12·15·17·20~22·25·26·28·30·32·34·36·40·41·43.
 
 ## 4. 3D·모션그래픽
 

@@ -355,45 +355,63 @@
    "label": "딜런 파텔(세미애널리시스) 2026.03 · 젠슨 황 대담 2026.04.15 (Dwarkesh 팟캐스트)",
    "els": {
     "euv": {
-     "kind": "card",
-     "x": 560,
-     "y": 360,
-     "label": "EUV 장비 한 해",
-     "value": "100대 남짓 (2030년쯤)",
-     "icon": "factory",
-     "w": 560
+     "kind": "tiles",
+     "x": 360,
+     "y": 470,
+     "label": "EUV 장비 한 해 약 100대",
+     "cols": 10,
+     "rows": 10,
+     "cell": 26,
+     "gap": 6,
+     "shape": "circle"
     },
-    "chip": {
-     "kind": "card",
-     "x": 1360,
-     "y": 360,
-     "label": "AI 칩",
-     "value": "그보다 빨리 못 늚",
-     "icon": "cpu",
-     "w": 560
+    "ceil": {
+     "kind": "dashed",
+     "pts": [
+      [
+       140,
+       220
+      ],
+      [
+       1000,
+       220
+      ]
+     ]
     },
-    "a1": {
-     "kind": "arrow",
-     "from": "euv",
-     "to": "chip",
-     "label": "천장"
+    "ctext": {
+     "kind": "text",
+     "x": 780,
+     "y": 180,
+     "text": "AI 칩도 이보다 빨리 못 는다",
+     "size": 38,
+     "color": "red"
+    },
+    "euv2": {
+     "kind": "tiles",
+     "x": 820,
+     "y": 470,
+     "label": "해마다 ×2 ?",
+     "cols": 10,
+     "rows": 10,
+     "cell": 26,
+     "gap": 6,
+     "shape": "circle",
+     "fill": "dim"
     },
     "boss": {
-     "kind": "card",
-     "x": 960,
-     "y": 690,
-     "label": "AI 칩을 가장 많이 파는 회사의 수장",
-     "icon": "user",
-     "w": 760
+     "kind": "person",
+     "x": 1480,
+     "y": 430,
+     "name": "엔비디아 수장",
+     "role": "한 달여 뒤 같은 팟캐스트",
+     "tone": "green"
     },
     "q": {
      "kind": "text",
-     "x": 960,
-     "y": 885,
+     "x": 1480,
+     "y": 820,
      "text": "드와케시: \"EUV 를 어떻게 해마다 두 배로?\"",
-     "size": 44,
-     "color": "red",
-     "pen": true
+     "size": 34
     }
    },
    "beats": [
@@ -401,24 +419,25 @@
      "say": "칩을 찍는 기계가 한 해 100대 남짓이면, AI 칩은 그보다 빨리 늘 수 없다는 말입니다. 그런데 한 달여 뒤, 같은 팟캐스트에 AI 칩을 가장 많이 파는 회사의 수장이 나왔습니다. 드와케시가 메모리도 로직 칩도 결국 EUV 에 막혀 있는데, 그 장비를 어떻게 해마다 두 배로 늘리느냐고 묻자,",
      "do": [
       "euv",
-      "a1",
-      "chip",
+      "ceil",
+      "ctext",
       "boss",
-      "q"
+      "q",
+      "euv2"
      ],
      "at": {
-      "euv": "해",
-      "a1": "남짓이면",
-      "chip": "빨리",
-      "boss": "수장",
-      "q": "두 배로"
+      "euv": "기계가",
+      "ceil": "빨리",
+      "boss": "수장이",
+      "q": "드와케시가",
+      "euv2": "두 배로"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "열기의 부딪힘 — 앞 발언의 천장을 한 줄로 세우고, 그 천장에 대해 질문을 받는 반대쪽 인물을 등장시킴",
+    "why": "열기의 부딪힘 — 앞 발언의 천장을 한 줄로 세우고, 그 천장에 대해 질문을 받는 반대쪽 인물을 등장시킴 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "딜런의 천장(100대)과 그것을 겨눈 질문을 눈으로 잇는다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -536,44 +555,76 @@
    "label": "",
    "els": {
     "d": {
-     "kind": "card",
-     "x": 560,
-     "y": 330,
-     "label": "딜런 파텔",
-     "value": "기계 100대 남짓 = 2030년까지의 천장",
-     "icon": "factory",
-     "w": 700
+     "kind": "person",
+     "x": 300,
+     "y": 380,
+     "name": "딜런 파텔",
+     "role": "2030년까지 천장",
+     "tone": "gray"
     },
     "j": {
-     "kind": "card",
-     "x": 1360,
-     "y": 330,
-     "label": "젠슨 황",
-     "value": "수요 신호만 있으면 2~3년",
-     "icon": "zap",
-     "w": 700
+     "kind": "person",
+     "x": 1620,
+     "y": 380,
+     "name": "젠슨 황",
+     "role": "2~3년 안에 풀린다",
+     "tone": "green"
     },
-    "same": {
-     "kind": "text",
+    "gpu": {
+     "kind": "tiles",
+     "x": 760,
+     "y": 300,
+     "label": "엔비디아 GPU",
+     "cols": 3,
+     "rows": 3,
+     "cell": 40,
+     "gap": 6,
+     "fill": "navy",
+     "size": 34
+    },
+    "tpu": {
+     "kind": "tiles",
+     "x": 1160,
+     "y": 300,
+     "label": "구글 TPU",
+     "cols": 3,
+     "rows": 3,
+     "cell": 40,
+     "gap": 6,
+     "fill": "green",
+     "size": 34
+    },
+    "fab": {
+     "kind": "tiles",
      "x": 960,
-     "y": 520,
-     "text": "GPU 든 TPU 든 → 같은 공장 · 같은 기계",
-     "size": 46
+     "y": 640,
+     "label": "같은 공장 · 같은 기계",
+     "cols": 4,
+     "rows": 1,
+     "cell": 60,
+     "gap": 8,
+     "fill": "gray",
+     "doors": 1,
+     "door_color": "gold",
+     "size": 34
+    },
+    "a1": {
+     "kind": "arrow",
+     "from": "gpu",
+     "to": "fab"
+    },
+    "a2": {
+     "kind": "arrow",
+     "from": "tpu",
+     "to": "fab"
     },
     "q": {
      "kind": "text",
      "x": 960,
-     "y": 680,
+     "y": 850,
      "text": "AI 칩은 언제까지 모자랄까",
-     "size": 76,
+     "size": 50,
      "color": "red"
-    },
-    "q2": {
-     "kind": "text",
-     "x": 960,
-     "y": 820,
-     "text": "무엇이 막고, 누가 푸나",
-     "size": 50
     }
    },
    "beats": [
@@ -582,23 +633,31 @@
      "do": [
       "d",
       "j",
-      "same",
-      "q",
-      "q2"
+      "gpu",
+      "tpu",
+      "fab",
+      "a1",
+      "a2",
+      {
+       "doors": "fab",
+       "color": "gold"
+      },
+      "q"
      ],
      "at": {
-      "d": "기계",
+      "d": "한 사람은",
       "j": "수요 신호",
-      "same": "같은 공장",
-      "q": "언제까지",
-      "q2": "무엇이 막고"
+      "gpu": "GPU",
+      "tpu": "TPU",
+      "fab": "같은 공장",
+      "q": "언제까지"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "열기의 마지막 — 두 판단을 나란히 두고 영상 전체의 질문 한 줄",
+    "why": "열기의 마지막 — 두 판단을 나란히 두고 영상 전체의 질문 한 줄 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "질문 하나(언제까지·무엇이·누가)를 들고 본론으로",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -641,40 +700,75 @@
    "label": "회사 이름은 예시 · 웨이퍼 층수는 대략",
    "els": {
     "c1": {
-     "kind": "card",
-     "x": 300,
-     "y": 360,
+     "kind": "tiles",
+     "x": 260,
+     "y": 420,
      "label": "설계",
-     "value": "회로 도면",
-     "icon": "file-text",
-     "w": 330
+     "cols": 3,
+     "rows": 3,
+     "cell": 40,
+     "gap": 6,
+     "fill": "blue"
     },
     "c2": {
-     "kind": "card",
-     "x": 740,
-     "y": 360,
-     "label": "찍기",
-     "value": "웨이퍼에 빛으로",
-     "icon": "factory",
-     "w": 330
+     "kind": "tiles",
+     "x": 720,
+     "y": 420,
+     "label": "찍기 — 웨이퍼",
+     "cols": 7,
+     "rows": 7,
+     "cell": 26,
+     "gap": 4,
+     "round": true,
+     "fill": "dim"
     },
     "c3": {
-     "kind": "card",
+     "kind": "tiles",
      "x": 1180,
-     "y": 360,
+     "y": 420,
      "label": "메모리",
-     "value": "숫자를 담는 칩",
-     "icon": "memory-stick",
-     "w": 330
+     "cols": 1,
+     "rows": 6,
+     "cw": 130,
+     "ch": 20,
+     "gap": 6,
+     "fill": "blue"
     },
     "c4": {
-     "kind": "card",
-     "x": 1620,
-     "y": 360,
+     "kind": "tiles",
+     "x": 1640,
+     "y": 420,
      "label": "포장",
-     "value": "한 덩어리로",
-     "icon": "package",
-     "w": 330
+     "cols": 3,
+     "rows": 2,
+     "cell": 55,
+     "gap": 6,
+     "fills": [
+      [
+       1,
+       "blue"
+      ],
+      [
+       1,
+       "gold"
+      ],
+      [
+       1,
+       "blue"
+      ],
+      [
+       1,
+       "blue"
+      ],
+      [
+       1,
+       "gold"
+      ],
+      [
+       1,
+       "blue"
+      ]
+     ]
     },
     "a1": {
      "kind": "arrow",
@@ -693,40 +787,35 @@
     },
     "n1": {
      "kind": "text",
-     "x": 300,
-     "y": 545,
+     "x": 260,
+     "y": 720,
      "text": "엔비디아·구글·브로드컴",
-     "size": 30
+     "size": 28,
+     "color": "muted"
     },
     "n2": {
      "kind": "text",
-     "x": 740,
-     "y": 545,
+     "x": 720,
+     "y": 720,
      "text": "TSMC·삼성전자·인텔",
-     "size": 30
+     "size": 28,
+     "color": "muted"
     },
     "n3": {
      "kind": "text",
      "x": 1180,
-     "y": 545,
+     "y": 720,
      "text": "SK하이닉스·삼성전자·마이크론",
-     "size": 30
+     "size": 28,
+     "color": "muted"
     },
     "n4": {
      "kind": "text",
-     "x": 1620,
-     "y": 545,
+     "x": 1640,
+     "y": 720,
      "text": "TSMC 코워스",
-     "size": 30
-    },
-    "w": {
-     "kind": "card",
-     "x": 960,
-     "y": 760,
-     "label": "웨이퍼",
-     "value": "칩을 찍는 동그란 실리콘 판",
-     "icon": "circle",
-     "w": 700
+     "size": 28,
+     "color": "muted"
     }
    },
    "beats": [
@@ -738,48 +827,40 @@
       "a1",
       "c2",
       "n2",
-      "w"
+      {
+       "paint": "c2",
+       "color": "gold",
+       "t": "빛으로"
+      }
      ],
      "at": {
       "c1": "설계",
       "n1": "엔비디아",
-      "a1": "둘째",
       "c2": "찍기",
-      "n2": "대만",
-      "w": "웨이퍼"
+      "n2": "TSMC"
      }
     },
     {
      "say": "셋째, 메모리. 계산할 숫자를 담아 둘 메모리 칩을 따로 만듭니다. 넷째, 포장. 계산 칩과 메모리를 판 하나 위에 나란히 붙여 한 덩어리로 만듭니다. TSMC 의 코워스가 대표적인 포장 공정입니다.",
      "do": [
-      {
-       "hide": "w"
-      },
       "a2",
       "c3",
       "n3",
       "a3",
       "c4",
-      {
-       "hi": "c4"
-      },
       "n4"
      ],
      "at": {
-      "w": "셋째",
-      "a2": "셋째",
       "c3": "메모리",
-      "n3": "따로",
-      "a3": "넷째",
       "c4": "포장",
-      "n4": "코워스"
+      "n4": "코워스가"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "원리 먼저 — 칩이 거치는 칸을 왼쪽→오른쪽 길로 하나씩",
+    "why": "원리 먼저 — 칩이 거치는 칸을 왼쪽→오른쪽 길로 하나씩 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "'칩이 모자라다'가 GPU 하나가 아니라 네 칸의 이야기라는 것을 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -1020,72 +1101,88 @@
    "title": "EUV — 가장 가는 회로를 찍는 빛",
    "label": "ASML 이 EUV 장비를 상용으로 만드는 유일한 회사 (드와케시 인텔 편 설명)",
    "els": {
+    "thick": {
+     "kind": "tiles",
+     "x": 320,
+     "y": 400,
+     "label": "굵은 선",
+     "cols": 3,
+     "rows": 3,
+     "cell": 70,
+     "gap": 14
+    },
     "thin": {
-     "kind": "card",
-     "x": 480,
-     "y": 380,
-     "label": "회로 선이 가늘수록",
-     "value": "칩 하나에 더 많은 계산",
-     "icon": "cpu",
-     "w": 600
+     "kind": "tiles",
+     "x": 760,
+     "y": 400,
+     "label": "가는 선 — 같은 넓이에 더 많이",
+     "cols": 6,
+     "rows": 6,
+     "cell": 31,
+     "gap": 6,
+     "size": 34
     },
     "euv": {
      "kind": "card",
-     "x": 480,
-     "y": 690,
+     "x": 1160,
+     "y": 300,
      "label": "EUV (극자외선)",
-     "value": "아주 짧은 빛",
-     "icon": "sun",
-     "w": 600
+     "w": 300,
+     "size": 34
+    },
+    "beam": {
+     "kind": "brush",
+     "pts": [
+      [
+       1160,
+       430
+      ],
+      [
+       1160,
+       650
+      ]
+     ],
+     "width": 18
     },
     "asml": {
      "kind": "card",
-     "x": 1380,
-     "y": 380,
-     "label": "ASML (네덜란드)",
-     "value": "세계에 한 곳",
-     "icon": "factory",
-     "w": 600
+     "x": 1700,
+     "y": 300,
+     "label": "ASML",
+     "value": "세계에 하나",
+     "w": 240
     },
     "a": {
      "kind": "arrow",
-     "from": "euv",
-     "to": "asml",
+     "from": "asml",
+     "to": "euv",
      "label": "만드는 곳"
-    },
-    "m": {
-     "kind": "card",
-     "x": 1380,
-     "y": 690,
-     "label": "EUV 노광",
-     "value": "가장 가는 회로를 찍는 장비",
-     "icon": "zap",
-     "w": 600
     }
    },
    "beats": [
     {
      "say": "회로 선이 가늘수록 칩 하나에 더 많은 계산을 넣을 수 있습니다. 가장 앞선 칩을 대량으로 찍으려면 극자외선, EUV 라는 아주 짧은 빛이 있어야 하고, 이 장비를 상용으로 만드는 회사는 세계에 네덜란드 ASML 하나입니다.",
      "do": [
+      "thick",
       "thin",
       "euv",
-      "m",
-      "a",
-      "asml"
+      "beam",
+      "asml",
+      "a"
      ],
      "at": {
-      "thin": "가늘수록",
-      "euv": "극자외선",
-      "m": "아주 짧은",
-      "a": "상용으로",
-      "asml": "네덜란드"
+      "thick": "회로 선이",
+      "thin": "더 많은 계산",
+      "euv": "EUV",
+      "beam": "짧은 빛",
+      "asml": "ASML"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "용어 EUV 의 뜻 먼저 — 가는 회로 → 짧은 빛 → 만드는 곳 하나",
+    "why": "용어 EUV 의 뜻 먼저 — 가는 회로 → 짧은 빛 → 만드는 곳 하나 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "EUV 가 무엇이고 왜 한 회사에 몰리는지 안다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -1299,63 +1396,90 @@
    "label": "칼 자이스(독일)가 ASML EUV 장비의 거울을 만듦 · 장비당 약 18장(딜런 파텔)",
    "els": {
     "tool": {
-     "kind": "card",
+     "kind": "tiles",
      "x": 320,
-     "y": 450,
-     "label": "EUV 장비 1대",
-     "icon": "factory",
-     "w": 360
+     "y": 330,
+     "label": "EUV 장비",
+     "cols": 2,
+     "rows": 1,
+     "cell": 110,
+     "gap": 12,
+     "fills": [
+      [
+       1,
+       "gold"
+      ]
+     ],
+     "fill": "dim"
     },
     "mir": {
-     "kind": "card",
-     "x": 800,
-     "y": 450,
-     "label": "거울 약 18장",
-     "value": "얇은 층 수십 겹",
-     "icon": "layers",
-     "w": 360
+     "kind": "tiles",
+     "x": 820,
+     "y": 360,
+     "label": "거울 (한 대에 약 18장)",
+     "cols": 6,
+     "rows": 6,
+     "cell": 26,
+     "gap": 6,
+     "fills": [
+      [
+       18,
+       "blue"
+      ]
+     ],
+     "fill": "dim",
+     "size": 34
     },
     "zeiss": {
      "kind": "card",
-     "x": 1280,
-     "y": 450,
+     "x": 1300,
+     "y": 300,
      "label": "칼 자이스",
      "value": "독일",
-     "icon": "building",
-     "w": 360
-    },
-    "a1": {
-     "kind": "arrow",
-     "from": "tool",
-     "to": "mir"
-    },
-    "a2": {
-     "kind": "arrow",
-     "from": "mir",
-     "to": "zeiss"
+     "w": 240
     },
     "fab": {
-     "kind": "card",
-     "x": 800,
-     "y": 720,
+     "kind": "tiles",
+     "x": 320,
+     "y": 690,
      "label": "거울 공장",
-     "icon": "warehouse",
-     "w": 360
+     "cols": 2,
+     "rows": 1,
+     "cell": 80,
+     "gap": 10,
+     "fills": [
+      [
+       1,
+       "gray"
+      ]
+     ],
+     "fill": "dim",
+     "size": 34
     },
-    "man": {
-     "kind": "card",
-     "x": 1280,
-     "y": 720,
-     "label": "숙련공",
-     "icon": "users",
-     "w": 360
+    "man1": {
+     "kind": "person",
+     "x": 1250,
+     "y": 650,
+     "name": "숙련공",
+     "role": "",
+     "tone": "gold",
+     "w": 170
+    },
+    "man2": {
+     "kind": "person",
+     "x": 1460,
+     "y": 650,
+     "name": "숙련공",
+     "role": "",
+     "tone": "dim",
+     "w": 170
     },
     "plus": {
      "kind": "text",
-     "x": 1660,
-     "y": 600,
-     "text": "함께 늘어야",
-     "size": 44,
+     "x": 820,
+     "y": 790,
+     "text": "장비·거울 공장·숙련공이 함께 늘어야",
+     "size": 38,
      "color": "red"
     }
    },
@@ -1364,22 +1488,39 @@
      "say": "이 거울은 독일 칼 자이스가 만듭니다. 장비 한 대를 더 만들려면 거울 공장도, 그 거울을 다듬을 숙련공도 함께 늘어야 합니다.",
      "do": [
       "tool",
-      "a1",
       "mir",
-      "a2",
       "zeiss",
+      {
+       "paint": "tool",
+       "from": 1,
+       "n": 1,
+       "color": "gold",
+       "t": "한 대를"
+      },
+      {
+       "paint": "mir",
+       "from": 18,
+       "n": 18,
+       "color": "blue",
+       "gap": 0.6
+      },
       "fab",
-      "man",
+      {
+       "paint": "fab",
+       "from": 1,
+       "n": 1,
+       "color": "gray"
+      },
+      "man1",
+      "man2",
       "plus"
      ],
      "at": {
       "tool": "이 거울은",
-      "a1": "이 거울은",
       "mir": "거울은",
-      "a2": "칼 자이스",
-      "zeiss": "독일",
+      "zeiss": "자이스",
       "fab": "거울 공장",
-      "man": "숙련공",
+      "man1": "숙련공",
       "plus": "함께"
      }
     }
@@ -1387,7 +1528,7 @@
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "발언 다음의 설명 — 장비 한 대 뒤에 줄줄이 달린 것",
+    "why": "발언 다음의 설명 — 장비 한 대 뒤에 줄줄이 달린 것 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "장비를 늘리려면 거울 공장과 사람까지 늘어야 한다는 사슬을 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -1550,46 +1691,53 @@
    "label": "딜런 파텔이 전한 말 (Dwarkesh 팟캐스트 2026.03) — TSMC·구글 공식 확인 아님",
    "els": {
     "tsmc": {
-     "kind": "card",
-     "x": 1560,
-     "y": 480,
-     "label": "TSMC 창구",
-     "icon": "factory",
-     "w": 380
+     "kind": "tiles",
+     "x": 1380,
+     "y": 380,
+     "label": "TSMC 2026년 물량 (그림)",
+     "cols": 6,
+     "rows": 2,
+     "cell": 60,
+     "gap": 10,
+     "fill": "dim",
+     "size": 34
     },
     "nv": {
-     "kind": "card",
-     "x": 1080,
-     "y": 480,
-     "label": "엔비디아",
-     "value": "취소 불가 주문 · 먼저",
-     "icon": "cpu",
-     "w": 380
+     "kind": "person",
+     "x": 860,
+     "y": 420,
+     "name": "엔비디아",
+     "role": "취소 못 하는 주문, 먼저",
+     "tone": "green"
     },
     "gg": {
-     "kind": "card",
-     "x": 600,
-     "y": 480,
-     "label": "구글 · 아마존",
-     "value": "뒤늦게",
-     "icon": "users",
-     "w": 380
+     "kind": "person",
+     "x": 400,
+     "y": 420,
+     "name": "구글 · 아마존",
+     "role": "뒤늦게",
+     "tone": "gray"
+    },
+    "a": {
+     "kind": "arrow",
+     "from": "nv",
+     "to": "tsmc",
+     "label": "먼저 줄"
     },
     "tag": {
      "kind": "text",
-     "x": 600,
-     "y": 640,
-     "text": "\"2026년엔 여유 거의 없음\"",
-     "size": 40,
-     "color": "red",
-     "pen": true
+     "x": 1380,
+     "y": 650,
+     "text": "\"2026년엔 더 줄 물량 거의 없음\"",
+     "size": 34
     },
     "win": {
      "kind": "text",
      "x": 960,
-     "y": 800,
+     "y": 840,
      "text": "칸이 좁을수록 먼저 줄 선 회사가 이긴다",
-     "size": 46
+     "size": 44,
+     "color": "red"
     }
    },
    "beats": [
@@ -1598,18 +1746,25 @@
      "do": [
       "tsmc",
       "nv",
+      "a",
+      {
+       "paint": "tsmc",
+       "color": "green",
+       "t": "먼저"
+      },
       "gg",
       "tag",
       {
-       "hi": "nv"
+       "dim": "gg",
+       "t": "거의"
       },
       "win"
      ],
      "at": {
-      "tsmc": "줄이",
+      "tsmc": "모자라면",
       "nv": "엔비디아는",
-      "gg": "구글·아마존보다",
-      "tag": "거의 없다",
+      "gg": "구글·아마존",
+      "tag": "2026년엔",
       "win": "먼저 줄을"
      }
     }
@@ -1617,7 +1772,7 @@
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "부족의 결과 — 창구 앞 줄로",
+    "why": "부족의 결과 — 창구 앞 줄로 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "모자랄 때 누가 이기는지(먼저 주문한 쪽) 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -1657,64 +1812,133 @@
    "title": "AI 칩은 왜 메모리를 먹나",
    "label": "HBM 3~4배: 드와케시의 질문 속 설명 (Dwarkesh 팟캐스트 2026.03)",
    "els": {
-    "gpu": {
-     "kind": "card",
-     "x": 300,
-     "y": 380,
-     "label": "AI 칩",
-     "value": "계산",
-     "icon": "cpu",
-     "w": 300
-    },
     "h1": {
-     "kind": "card",
-     "x": 700,
+     "kind": "tiles",
+     "x": 330,
      "y": 380,
      "label": "HBM",
-     "value": "메모리 여러 층",
-     "icon": "layers",
-     "w": 360
+     "cols": 1,
+     "rows": 12,
+     "cw": 110,
+     "ch": 11,
+     "gap": 4,
+     "fills": [
+      [
+       4,
+       "dim"
+      ],
+      [
+       8,
+       "blue"
+      ]
+     ],
+     "size": 34
     },
-    "m": {
-     "kind": "card",
-     "x": 500,
-     "y": 690,
-     "label": "HBM (고대역폭 메모리)",
-     "value": "칩 바로 옆에 층층이 쌓은 빠른 메모리",
-     "icon": "layers",
-     "w": 760
+    "gpu": {
+     "kind": "tiles",
+     "x": 560,
+     "y": 380,
+     "label": "AI 칩",
+     "cols": 1,
+     "rows": 1,
+     "cell": 170
+    },
+    "h2": {
+     "kind": "tiles",
+     "x": 790,
+     "y": 380,
+     "label": "HBM",
+     "cols": 1,
+     "rows": 12,
+     "cw": 110,
+     "ch": 11,
+     "gap": 4,
+     "fills": [
+      [
+       4,
+       "dim"
+      ],
+      [
+       8,
+       "blue"
+      ]
+     ],
+     "size": 34
     },
     "long": {
      "kind": "text",
-     "x": 500,
-     "y": 885,
-     "text": "긴 글·긴 기억 → 담을 것 ↑",
-     "size": 38
+     "x": 560,
+     "y": 660,
+     "text": "긴 글·긴 기억 → 옆에 담을 것 ↑",
+     "size": 36
     },
     "d": {
-     "kind": "card",
-     "x": 1450,
-     "y": 380,
-     "label": "일반 D램",
-     "value": "웨이퍼 한 장에 촘촘",
-     "icon": "memory-stick",
-     "w": 520
+     "kind": "tiles",
+     "x": 1300,
+     "y": 330,
+     "label": "일반 D램 — 웨이퍼 1장",
+     "cols": 7,
+     "rows": 7,
+     "cell": 20,
+     "gap": 4,
+     "round": true,
+     "fill": "blue",
+     "size": 32
     },
-    "hb": {
-     "kind": "card",
-     "x": 1450,
-     "y": 690,
-     "label": "HBM",
-     "value": "같은 넓이에 3~4배 적게",
-     "icon": "layers",
-     "w": 520
+    "hb1": {
+     "kind": "tiles",
+     "x": 1160,
+     "y": 700,
+     "label": "",
+     "cols": 5,
+     "rows": 5,
+     "cell": 13,
+     "gap": 3,
+     "round": true,
+     "fill": "blue"
+    },
+    "hb2": {
+     "kind": "tiles",
+     "x": 1330,
+     "y": 700,
+     "label": "",
+     "cols": 5,
+     "rows": 5,
+     "cell": 13,
+     "gap": 3,
+     "round": true,
+     "fill": "blue"
+    },
+    "hb3": {
+     "kind": "tiles",
+     "x": 1500,
+     "y": 700,
+     "label": "",
+     "cols": 5,
+     "rows": 5,
+     "cell": 13,
+     "gap": 3,
+     "round": true,
+     "fill": "blue"
+    },
+    "hb4": {
+     "kind": "tiles",
+     "x": 1670,
+     "y": 700,
+     "label": "",
+     "cols": 5,
+     "rows": 5,
+     "cell": 13,
+     "gap": 3,
+     "round": true,
+     "fill": "dim"
     },
     "more": {
      "kind": "text",
-     "x": 1450,
-     "y": 885,
-     "text": "→ 웨이퍼를 그만큼 더 먹는다",
-     "size": 40,
+     "x": 1415,
+     "y": 850,
+     "text": "HBM 으로 같은 양 = 웨이퍼 3~4장",
+     "size": 34,
      "color": "red"
     }
    },
@@ -1724,13 +1948,25 @@
      "do": [
       "gpu",
       "h1",
-      "m",
-      "long"
+      "h2",
+      "long",
+      {
+       "paint": "h1",
+       "from": 0,
+       "n": 4,
+       "color": "blue",
+       "t": "늘어납니다"
+      },
+      {
+       "paint": "h2",
+       "from": 0,
+       "n": 4,
+       "color": "blue"
+      }
      ],
      "at": {
-      "gpu": "칩",
+      "gpu": "AI 칩",
       "h1": "여러 층",
-      "m": "고대역폭",
       "long": "긴 글"
      }
     },
@@ -1738,20 +1974,23 @@
      "say": "게다가 HBM 은 같은 넓이의 웨이퍼에서 일반 D램보다 담는 양이 3~4배 적습니다. 같은 양을 담으려면 웨이퍼를 그만큼 더 먹습니다.",
      "do": [
       "d",
-      "hb",
+      "hb1",
+      "hb2",
+      "hb3",
+      "hb4",
       "more"
      ],
      "at": {
-      "d": "일반",
-      "hb": "양이",
-      "more": "같은 양을"
+      "d": "일반 D램",
+      "hb1": "3~4배",
+      "more": "웨이퍼를 그만큼"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "용어 HBM 의 뜻을 먼저, 그다음 왜 웨이퍼를 더 먹는지",
+    "why": "용어 HBM 의 뜻을 먼저, 그다음 왜 웨이퍼를 더 먹는지 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "메모리가 왜 AI 칩 수요와 함께 모자라는지 안다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -1902,67 +2141,92 @@
     "rush": {
      "kind": "text",
      "x": 960,
-     "y": 250,
-     "text": "메모리에도 몰려들었다",
-     "size": 46
+     "y": 220,
+     "text": "메모리에도 업계가 몰려들었다",
+     "size": 44
     },
-    "t1": {
-     "kind": "card",
-     "x": 330,
-     "y": 420,
-     "label": "값 오름",
-     "value": "1년",
-     "icon": "trending-up",
-     "w": 320
+    "s1": {
+     "kind": "brush",
+     "pts": [
+      [
+       240,
+       420
+      ],
+      [
+       640,
+       420
+      ]
+     ],
+     "width": 26
     },
-    "t2": {
-     "kind": "card",
-     "x": 760,
-     "y": 420,
-     "label": "착공 결정",
-     "value": "3~6개월",
-     "icon": "hammer",
-     "w": 320
+    "l1": {
+     "kind": "text",
+     "x": 440,
+     "y": 365,
+     "text": "값 반영 ~1년",
+     "size": 34
     },
-    "t3": {
-     "kind": "card",
-     "x": 1190,
-     "y": 420,
-     "label": "공장",
-     "value": "2년",
-     "icon": "factory",
-     "w": 320
+    "s2": {
+     "kind": "brush",
+     "pts": [
+      [
+       650,
+       500
+      ],
+      [
+       800,
+       500
+      ]
+     ],
+     "width": 26
     },
-    "end": {
-     "kind": "card",
-     "x": 1620,
-     "y": 420,
-     "label": "새 공장",
-     "value": "2027 말~28",
-     "icon": "calendar",
-     "w": 320
+    "l2": {
+     "kind": "text",
+     "x": 725,
+     "y": 445,
+     "text": "착공 결정 3~6개월",
+     "size": 30
     },
-    "ta": {
-     "kind": "arrow",
-     "from": "t1",
-     "to": "t2"
+    "s3": {
+     "kind": "brush",
+     "pts": [
+      [
+       810,
+       580
+      ],
+      [
+       1660,
+       580
+      ]
+     ],
+     "width": 26
     },
-    "tb": {
-     "kind": "arrow",
-     "from": "t2",
-     "to": "t3"
+    "l3": {
+     "kind": "text",
+     "x": 1235,
+     "y": 525,
+     "text": "공장 짓기 ~2년",
+     "size": 34
     },
-    "tc": {
-     "kind": "arrow",
-     "from": "t3",
-     "to": "end"
+    "gl": {
+     "kind": "dashed",
+     "pts": [
+      [
+       240,
+       680
+      ],
+      [
+       1660,
+       680
+      ]
+     ]
     },
     "gap": {
      "kind": "text",
-     "x": 960,
-     "y": 700,
+     "x": 950,
+     "y": 740,
      "text": "몰려드는 것과 풀리는 것 사이 = 2년 넘는 틈",
-     "size": 46,
+     "size": 42,
      "color": "red"
     }
    },
@@ -1971,32 +2235,28 @@
      "say": "메모리에도 업계가 몰려들었습니다. 다만 값이 오르고, 공장을 짓기로 하고, 공장이 서기까지 순서대로 시간이 쌓였습니다. 몰려드는 것과 풀리는 것 사이에 2년 넘는 틈이 있는 겁니다.",
      "do": [
       "rush",
-      "t1",
-      "ta",
-      "t2",
-      "tb",
-      "t3",
-      "tc",
-      "end",
+      "s1",
+      "l1",
+      "s2",
+      "l2",
+      "s3",
+      "l3",
+      "gl",
       "gap"
      ],
      "at": {
-      "rush": "메모리에도",
-      "t1": "값이 오르고",
-      "ta": "짓기로",
-      "t2": "짓기로",
-      "tb": "공장이 서기",
-      "t3": "공장이 서기",
-      "tc": "순서대로",
-      "end": "순서대로",
-      "gap": "사이에"
+      "rush": "몰려들었습니다",
+      "s1": "값이 오르고",
+      "s2": "짓기로",
+      "s3": "서기까지",
+      "gl": "2년 넘는"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "두 발언 뒤의 설명 ① — 늦어지는 순서를 시간 칸으로",
+    "why": "두 발언 뒤의 설명 ① — 늦어지는 순서를 시간 칸으로 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "몰려들어도 풀리기까지 시간이 쌓이는 순서를 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -2020,88 +2280,123 @@
    "title": "새 공장이 없으니 — 지금 가장 좁은 칸",
    "label": "IDC 스마트폰 전망(2026.12) · SK하이닉스 3분기 실적 콜(2026.10.28, 박준덕 VP 발언 보도) · 딜런 파텔(2026.08)",
    "els": {
+    "pool": {
+     "kind": "tiles",
+     "x": 400,
+     "y": 400,
+     "label": "메모리 공급 (그림)",
+     "cols": 10,
+     "rows": 4,
+     "cell": 32,
+     "gap": 6,
+     "fills": [
+      [
+       20,
+       "gray"
+      ]
+     ],
+     "fill": "gold",
+     "size": 34
+    },
     "ph": {
      "kind": "card",
-     "x": 420,
-     "y": 360,
+     "x": 900,
+     "y": 330,
      "label": "스마트폰",
-     "value": "올해 판매 -14% (IDC)",
      "icon": "smartphone",
-     "w": 520
+     "value": "−14%",
+     "w": 220
     },
-    "ai": {
-     "kind": "card",
-     "x": 1500,
-     "y": 360,
-     "label": "AI 칩",
-     "value": "메모리를 끌어감",
-     "icon": "cpu",
-     "w": 420
-    },
-    "pull": {
-     "kind": "arrow",
-     "from": "ph",
-     "to": "ai",
-     "label": "메모리",
-     "color": "red"
-    },
-    "hx": {
+    "pht": {
      "kind": "text",
-     "x": 960,
-     "y": 560,
-     "text": "SK하이닉스: 2029년까지 D램·HBM 사실상 매진",
-     "size": 42
+     "x": 900,
+     "y": 520,
+     "text": "IDC 2026 전망",
+     "size": 28,
+     "color": "muted"
+    },
+    "sold": {
+     "kind": "tiles",
+     "x": 1450,
+     "y": 330,
+     "label": "SK하이닉스 D램·HBM ~2029",
+     "cols": 4,
+     "rows": 1,
+     "cell": 80,
+     "gap": 10,
+     "fill": "dim",
+     "size": 32
+    },
+    "st": {
+     "kind": "text",
+     "x": 1450,
+     "y": 520,
+     "text": "사실상 다 팔림",
+     "size": 36,
+     "color": "red"
     },
     "px": {
      "kind": "text",
-     "x": 960,
-     "y": 650,
-     "text": "메모리 회사는 값을 아주 빨리 올린다 (딜런)",
-     "size": 38
+     "x": 1450,
+     "y": 620,
+     "text": "값을 아주 빨리 올린다 (딜런)",
+     "size": 32
     },
     "nar": {
      "kind": "text",
      "x": 960,
-     "y": 770,
+     "y": 760,
      "text": "지금 가장 좁은 칸 = 메모리",
-     "size": 54,
+     "size": 50,
      "color": "red"
     },
     "keys": {
      "kind": "text",
      "x": 960,
-     "y": 870,
+     "y": 850,
      "text": "열쇠: SK하이닉스 · 삼성전자 · 마이크론",
-     "size": 42
+     "size": 38
     }
    },
    "beats": [
     {
      "say": "새 공장이 없으니 메모리는 다른 데서 끌려옵니다. 스마트폰입니다. IDC 는 12월, 올해 스마트폰 판매가 14% 줄 것이고 메모리 부족이 주된 이유라고 봤습니다. 그리고 SK하이닉스는 10월 실적 발표에서 2029년까지 D램과 HBM 물량이 사실상 다 팔렸다고 했습니다. 딜런은 메모리 회사들이 값을 아주 빨리 올린다고 했습니다. 지금 가장 좁은 칸이 메모리라는 신호입니다. 이 칸의 열쇠는 SK하이닉스, 삼성전자, 마이크론 세 회사가 쥐고 있습니다.",
      "do": [
-      "ai",
+      "pool",
+      {
+       "paint": "pool",
+       "from": 0,
+       "n": 12,
+       "color": "gold",
+       "t": "끌려옵니다"
+      },
       "ph",
-      "pull",
-      "hx",
+      "pht",
+      "sold",
+      {
+       "paint": "sold",
+       "color": "red",
+       "t": "다 팔렸다"
+      },
+      "st",
       "px",
       "nar",
       "keys"
      ],
      "at": {
-      "ai": "새 공장이",
+      "pool": "새 공장이",
       "ph": "스마트폰입니다",
-      "pull": "판매가",
-      "hx": "그리고",
-      "px": "값을 아주",
+      "sold": "SK하이닉스는",
+      "px": "딜런은",
       "nar": "가장 좁은",
-      "keys": "세 회사"
+      "keys": "열쇠는"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "두 발언 뒤의 설명 ② — 지금 신호(스마트폰·매진·값)를 한 판에",
+    "why": "두 발언 뒤의 설명 ② — 지금 신호(스마트폰·매진·값)를 한 판에 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "지금 가장 좁은 칸이 메모리라는 신호와 열쇠를 쥔 세 회사를 안다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -2127,43 +2422,56 @@
    "label": "ASML 3분기 발표(2026.10.14) · '이어받음'은 이 영상의 가설",
    "els": {
     "mf": {
-     "kind": "card",
-     "x": 520,
-     "y": 420,
-     "label": "메모리 새 공장",
-     "value": "2027 말",
-     "icon": "factory",
-     "w": 520
+     "kind": "tiles",
+     "x": 420,
+     "y": 400,
+     "label": "메모리 새 공장 (2027년 말)",
+     "cols": 3,
+     "rows": 2,
+     "cell": 60,
+     "gap": 10,
+     "fill": "dim",
+     "size": 34
     },
     "eu": {
-     "kind": "card",
-     "x": 1400,
-     "y": 420,
-     "label": "EUV 장비",
-     "value": "2027·28 수요 못 맞춤 (ASML)",
-     "icon": "alert-triangle",
-     "w": 640
+     "kind": "tiles",
+     "x": 1320,
+     "y": 400,
+     "label": "넣을 EUV 장비 — 모자람 (그림)",
+     "cols": 5,
+     "rows": 1,
+     "cell": 70,
+     "gap": 12,
+     "fills": [
+      [
+       2,
+       "gold"
+      ]
+     ],
+     "fill": "dim",
+     "size": 34
     },
     "relay": {
      "kind": "arrow",
      "from": "mf",
      "to": "eu",
-     "color": "red"
+     "color": "red",
+     "label": "다음 좁은 칸"
     },
     "rl": {
      "kind": "text",
      "x": 960,
-     "y": 650,
-     "text": "→ EUV 칸이 이어받음 (가설)",
-     "size": 46,
-     "color": "red"
+     "y": 740,
+     "text": "→ 찍는 기계 칸이 이어받음 (가설)",
+     "size": 38
     },
     "same": {
      "kind": "text",
      "x": 960,
-     "y": 790,
+     "y": 840,
      "text": "메모리도 같은 EUV 로 찍는다",
-     "size": 46
+     "size": 44,
+     "color": "red"
     }
    },
    "beats": [
@@ -2171,27 +2479,32 @@
      "say": "그런데 그 새 공장이 서는 2027년 말, 공장에 넣을 장비는 ASML 말로 모자랍니다. 메모리 칸이 풀리는 자리에서 찍는 기계 칸이 이어받는 셈입니다(가설). 메모리도 결국 같은 EUV 장비로 찍기 때문입니다.",
      "do": [
       "mf",
+      {
+       "paint": "mf",
+       "color": "gold",
+       "t": "2027년"
+      },
       "eu",
+      {
+       "hi": "eu",
+       "t": "모자랍니다"
+      },
       "relay",
       "rl",
-      {
-       "hi": "eu"
-      },
       "same"
      ],
      "at": {
-      "mf": "서는",
+      "mf": "새 공장이",
       "eu": "장비는",
       "relay": "이어받는",
-      "rl": "이어받는",
-      "same": "같은"
+      "same": "같은 EUV"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "두 발언 뒤의 설명 ③ — 메모리 칸 끝에서 EUV 칸이 이어받는 고리(가설)",
+    "why": "두 발언 뒤의 설명 ③ — 메모리 칸 끝에서 EUV 칸이 이어받는 고리(가설) · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "메모리가 풀리는 시점에 EUV 가 다음 병목이 된다는 사슬을 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -2290,30 +2603,24 @@
    "els": {
     "nv": {
      "kind": "card",
-     "x": 330,
-     "y": 400,
-     "label": "엔비디아",
-     "value": "주문",
-     "icon": "cpu",
-     "w": 340
+     "x": 300,
+     "y": 320,
+     "label": "AI 칩 주문",
+     "w": 260
     },
     "ts": {
      "kind": "card",
-     "x": 800,
-     "y": 400,
+     "x": 760,
+     "y": 320,
      "label": "TSMC",
-     "value": "주문",
-     "icon": "factory",
-     "w": 340
+     "w": 260
     },
     "eq": {
      "kind": "card",
-     "x": 1270,
-     "y": 400,
+     "x": 1220,
+     "y": 320,
      "label": "장비 회사",
-     "value": "증설",
-     "icon": "cog",
-     "w": 340
+     "w": 260
     },
     "o1": {
      "kind": "arrow",
@@ -2326,19 +2633,30 @@
      "to": "eq"
     },
     "cw": {
-     "kind": "text",
-     "x": 1680,
-     "y": 400,
-     "text": "코워스 ×2 ×2 ×2",
-     "size": 44,
-     "color": "red"
+     "kind": "tiles",
+     "x": 960,
+     "y": 640,
+     "label": "코워스(포장) — 2년간 doubled, doubled, doubled",
+     "cols": 8,
+     "rows": 1,
+     "cell": 78,
+     "gap": 12,
+     "fills": [
+      [
+       1,
+       "gold"
+      ]
+     ],
+     "fill": "dim",
+     "size": 34
     },
     "few": {
      "kind": "text",
      "x": 960,
-     "y": 700,
-     "text": "포장: 2년 새 몇 배 (젠슨 황)",
-     "size": 48
+     "y": 860,
+     "text": "포장은 2년 새 몇 배 (젠슨 황)",
+     "size": 38,
+     "color": "red"
     }
    },
    "beats": [
@@ -2351,23 +2669,42 @@
       "o2",
       "eq",
       "cw",
+      {
+       "paint": "cw",
+       "from": 1,
+       "n": 1,
+       "color": "gold",
+       "t": "증거입니다"
+      },
+      {
+       "paint": "cw",
+       "from": 2,
+       "n": 2,
+       "color": "gold",
+       "t": "2년"
+      },
+      {
+       "paint": "cw",
+       "from": 4,
+       "n": 4,
+       "color": "gold",
+       "t": "몇 배로"
+      },
       "few"
      ],
      "at": {
-      "nv": "논리는",
-      "o1": "주문과",
-      "ts": "주문이",
-      "o2": "장비 회사",
+      "nv": "모자란 칸",
+      "ts": "TSMC",
       "eq": "장비 회사",
       "cw": "코워스가",
-      "few": "포장은"
+      "few": "늘었습니다"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "젠슨 황 논리를 그대로 세움(반대편도 같은 깊이) — 주문이 공급망을 타고 내려감",
+    "why": "젠슨 황 논리를 그대로 세움(반대편도 같은 깊이) — 주문이 공급망을 타고 내려감 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "몰려들면 풀린다는 논리와 그 증거(코워스)를 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -2384,7 +2721,18 @@
     ]
    },
    "id": 25,
-   "chapter": 4
+   "chapter": 4,
+   "flow": {
+    "path": [
+     "nv",
+     "ts",
+     "eq"
+    ],
+    "cue": "내려가면",
+    "tokens": [
+     "coin"
+    ]
+   }
   },
   {
    "type": "motionboard",
@@ -2634,112 +2982,89 @@
    "title": "간격이 줄면 길목이 넓어진다",
    "label": "130→25µm: 인텔(오스본) · 0.45µm 는 연구 논문(양산 아님) · HBM 하이브리드 본딩: SK하이닉스 Hot Chips 2026·TrendForce 2026.07",
    "els": {
-    "g1": {
-     "kind": "card",
-     "x": 360,
-     "y": 360,
-     "label": "15년 전",
-     "value": "130~150µm",
-     "icon": "link",
-     "w": 330
+    "big": {
+     "kind": "tiles",
+     "x": 330,
+     "y": 380,
+     "label": "넓은 간격",
+     "cols": 4,
+     "rows": 4,
+     "cell": 44,
+     "gap": 24,
+     "shape": "circle"
     },
-    "g2": {
-     "kind": "card",
+    "small": {
+     "kind": "tiles",
      "x": 800,
-     "y": 360,
-     "label": "지금 양산",
-     "value": "25µm",
-     "icon": "link",
-     "w": 330
+     "y": 380,
+     "label": "간격 1/5 → 연결 25배",
+     "cols": 20,
+     "rows": 20,
+     "cell": 9,
+     "gap": 3.8,
+     "shape": "circle"
     },
-    "g3": {
-     "kind": "card",
-     "x": 1240,
-     "y": 360,
-     "label": "연구 논문",
-     "value": "0.45µm (양산 아님)",
-     "icon": "flask-conical",
-     "w": 380
-    },
-    "r1": {
-     "kind": "arrow",
-     "from": "g1",
-     "to": "g2"
-    },
-    "r2": {
-     "kind": "arrow",
-     "from": "g2",
-     "to": "g3"
-    },
-    "ex": {
+    "g": {
      "kind": "text",
-     "x": 960,
-     "y": 540,
-     "text": "간격 1/5 → 같은 넓이 연결 25배 (예시)",
-     "size": 46,
-     "color": "red"
+     "x": 565,
+     "y": 690,
+     "text": "130µm(15년 전) → 25µm(양산) → 0.45µm(연구 논문)",
+     "size": 30,
+     "color": "muted"
     },
     "no": {
      "kind": "text",
-     "x": 960,
-     "y": 630,
+     "x": 565,
+     "y": 780,
      "text": "칩을 더 찍지 않고 길목을 넓힌다",
      "size": 40
     },
-    "hb": {
-     "kind": "card",
-     "x": 700,
-     "y": 790,
-     "label": "하이브리드 본딩",
-     "value": "납 없이 구리끼리 바로 붙이기",
-     "icon": "link",
-     "w": 620
-    },
     "hbm": {
-     "kind": "card",
-     "x": 1400,
-     "y": 790,
-     "label": "HBM 20층+",
-     "value": "개발 중 · 아직 양산 전",
-     "icon": "layers",
-     "w": 520
+     "kind": "tiles",
+     "x": 1450,
+     "y": 400,
+     "label": "HBM 20층+ — 하이브리드 본딩",
+     "cols": 1,
+     "rows": 20,
+     "cw": 160,
+     "ch": 8,
+     "gap": 3,
+     "fill": "blue",
+     "size": 34
+    },
+    "pre": {
+     "kind": "text",
+     "x": 1450,
+     "y": 760,
+     "text": "아직 양산 전",
+     "size": 40,
+     "color": "red"
     }
    },
    "beats": [
     {
      "say": "간격이 5분의 1로 줄면, 같은 넓이에 놓을 수 있는 연결은 25배가 됩니다. 칩을 더 찍지 않고도 길목을 넓히는 방법입니다. 하이브리드 본딩은 칩과 칩을 납땜 없이 구리끼리 바로 붙이는 방법인데, 메모리 회사들도 HBM 을 20층 넘게 쌓으려고 이 기술을 개발하고 있습니다. 다만 아직 양산 전입니다.",
      "do": [
-      "g1",
-      "r1",
-      "g2",
-      "r2",
-      "g3",
-      "ex",
+      "big",
+      "g",
+      "small",
       "no",
-      "hb",
       "hbm",
-      {
-       "hi": "hbm",
-       "t": "양산 전"
-      }
+      "pre"
      ],
      "at": {
-      "g1": "간격이",
-      "r1": "간격이",
-      "g2": "간격이",
-      "r2": "같은 넓이",
-      "g3": "같은 넓이",
-      "ex": "연결은",
+      "big": "간격이",
+      "small": "25배",
       "no": "더 찍지",
-      "hb": "하이브리드 본딩은",
-      "hbm": "을"
+      "hbm": "20층",
+      "pre": "양산 전"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "발언의 숫자를 뜻으로 — 간격이 줄면 연결이 제곱으로",
+    "why": "발언의 숫자를 뜻으로 — 간격이 줄면 연결이 제곱으로 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "포장이 기계를 늘리지 않고 길목을 넓히는 방법이라는 것과, 아직 양산 전이라는 한계를 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -2779,166 +3104,149 @@
    "title": "트랜지스터를 바꾼다",
    "label": "게이트 올 어라운드·뒷면 전력·위아래 포개기(CFET, 원리상 약 2배·연구 단계): 드와케시 인텔 편 설명",
    "els": {
-    "ch": {
-     "kind": "card",
-     "x": 380,
-     "y": 360,
-     "label": "통로",
-     "value": "전기가 흐름",
-     "icon": "zap",
-     "w": 340
+    "t1": {
+     "kind": "tiles",
+     "x": 280,
+     "y": 380,
+     "label": "① 위 한 면",
+     "cols": 1,
+     "rows": 1,
+     "cell": 90,
+     "doors": 1,
+     "sides": "n",
+     "dw": 90,
+     "dl": 26,
+     "fill": "blue",
+     "size": 34
     },
-    "gt": {
-     "kind": "card",
-     "x": 820,
-     "y": 360,
-     "label": "문",
-     "value": "흐름을 막고 엶",
-     "icon": "lock",
-     "w": 340
+    "t2": {
+     "kind": "tiles",
+     "x": 600,
+     "y": 380,
+     "label": "② 세 면",
+     "cols": 1,
+     "rows": 1,
+     "cell": 90,
+     "doors": 1,
+     "sides": "nwe",
+     "dw": 90,
+     "dl": 26,
+     "fill": "blue",
+     "size": 34
     },
-    "s1": {
+    "t3": {
+     "kind": "tiles",
+     "x": 920,
+     "y": 380,
+     "label": "③ 네 면 (GAA)",
+     "cols": 1,
+     "rows": 1,
+     "cell": 90,
+     "doors": 1,
+     "sides": "nswe",
+     "dw": 90,
+     "dl": 26,
+     "fill": "blue",
+     "size": 34
+    },
+    "key": {
      "kind": "text",
-     "x": 1480,
-     "y": 270,
-     "text": "① 문이 위 한 면만",
-     "size": 40
-    },
-    "s2": {
-     "kind": "text",
-     "x": 1480,
-     "y": 360,
-     "text": "② 세 면을 감쌈",
-     "size": 40
-    },
-    "s3": {
-     "kind": "text",
-     "x": 1480,
-     "y": 450,
-     "text": "③ 네 면을 다 감쌈",
-     "size": 44,
-     "color": "red"
-    },
-    "gaa": {
-     "kind": "card",
-     "x": 960,
-     "y": 660,
-     "label": "게이트 올 어라운드",
-     "value": "문이 통로를 사방에서 감싸는 트랜지스터",
-     "icon": "shield",
-     "w": 900
+     "x": 600,
+     "y": 190,
+     "text": "파랑 = 전기가 흐르는 통로 · 빨강 = 문(게이트)",
+     "size": 30,
+     "color": "muted"
     },
     "leak": {
      "kind": "text",
-     "x": 960,
-     "y": 885,
+     "x": 600,
+     "y": 650,
      "text": "꽉 쥘수록 작아도 전기가 덜 샌다",
-     "size": 42
+     "size": 38
     },
     "bp": {
-     "kind": "card",
-     "x": 500,
-     "y": 380,
-     "label": "뒷면 전력",
-     "value": "전기선을 칩 뒷면으로",
-     "icon": "plug",
-     "w": 480
-    },
-    "sig": {
-     "kind": "text",
-     "x": 500,
-     "y": 610,
-     "text": "앞면 = 신호선만 → 더 촘촘",
-     "size": 40
+     "kind": "tiles",
+     "x": 1490,
+     "y": 330,
+     "label": "앞면 신호선 · 트랜지스터 · 뒷면 전력",
+     "cols": 1,
+     "rows": 3,
+     "cw": 300,
+     "ch": 46,
+     "gap": 8,
+     "fills": [
+      [
+       1,
+       "white"
+      ],
+      [
+       1,
+       "gold"
+      ],
+      [
+       1,
+       "red"
+      ]
+     ],
+     "size": 30
     },
     "cf": {
-     "kind": "card",
-     "x": 1400,
-     "y": 380,
-     "label": "위아래로 포개기",
-     "value": "같은 넓이에 원리상 2배",
-     "icon": "layers",
-     "w": 560
-    },
-    "lab": {
-     "kind": "text",
-     "x": 1400,
-     "y": 610,
-     "text": "아직 연구 단계",
-     "size": 42,
-     "color": "red"
+     "kind": "tiles",
+     "x": 1490,
+     "y": 690,
+     "label": "위아래로 포개기 · 원리상 ×2 (연구 단계)",
+     "cols": 1,
+     "rows": 2,
+     "cw": 160,
+     "ch": 60,
+     "gap": 8,
+     "fill": "gold",
+     "size": 30
     }
    },
    "beats": [
     {
      "say": "칩 속 트랜지스터는 전기가 흐르는 통로와 그 흐름을 막고 여는 문으로 되어 있습니다. 문이 통로를 위에서만 누르던 것이, 세 면을 감싸게 됐고, 이제는 네 면을 다 감쌉니다. 게이트 올 어라운드라고 합니다. 문이 꽉 쥘수록 작게 만들어도 전기가 덜 샙니다.",
      "do": [
-      "ch",
-      "gt",
-      "s1",
-      "s2",
-      "s3",
-      "gaa",
+      "t1",
+      "key",
+      {
+       "doors": "t1",
+       "t": "위에서만"
+      },
+      "t2",
+      {
+       "doors": "t2"
+      },
+      "t3",
+      {
+       "doors": "t3"
+      },
       "leak"
      ],
      "at": {
-      "ch": "통로와",
-      "gt": "문으로",
-      "s1": "위에서만",
-      "s2": "세 면을",
-      "s3": "네 면을",
-      "gaa": "게이트 올",
-      "leak": "꽉 쥘수록"
+      "t1": "통로와",
+      "t2": "세 면",
+      "t3": "네 면",
+      "leak": "꽉"
      }
     },
     {
      "say": "다음은 전기를 넣는 선을 칩 뒷면으로 돌리는 것입니다. 앞면에는 신호선만 남아 더 촘촘하게 그릴 수 있습니다. 그다음은 트랜지스터를 위아래로 포개는 것인데, 같은 넓이에 원리상 두 배를 넣을 수 있습니다. 이건 아직 연구 단계입니다.",
      "do": [
-      {
-       "hide": "ch"
-      },
-      {
-       "hide": "gt"
-      },
-      {
-       "hide": "s1"
-      },
-      {
-       "hide": "s2"
-      },
-      {
-       "hide": "s3"
-      },
-      {
-       "hide": "gaa"
-      },
-      {
-       "hide": "leak"
-      },
       "bp",
-      "sig",
-      "cf",
-      "lab"
+      "cf"
      ],
      "at": {
-      "ch": "다음은",
-      "gt": "다음은",
-      "s1": "다음은",
-      "s2": "다음은",
-      "s3": "다음은",
-      "gaa": "다음은",
-      "leak": "다음은",
       "bp": "뒷면으로",
-      "sig": "신호선만",
-      "cf": "위아래로",
-      "lab": "연구 단계"
+      "cf": "포개는"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "용어(게이트 올 어라운드·뒷면 전력)의 뜻을 문·통로 그림으로 먼저",
+    "why": "용어(게이트 올 어라운드·뒷면 전력)의 뜻을 문·통로 그림으로 먼저 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "같은 기계로 더 많이 찍는 세 가지 길을 안다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -3031,81 +3339,109 @@
    "title": "하이NA — 한 번에 더 가늘게",
    "label": "하이NA 값 ≈ 일반 EUV 의 약 2배 (드와케시 인텔 편) · 인텔 14A 하이NA 는 고객별 선택 사항",
    "els": {
-    "hn": {
-     "kind": "card",
-     "x": 560,
-     "y": 320,
-     "label": "하이NA",
-     "value": "ASML 의 새 EUV · 한 번에 더 가는 선",
-     "icon": "sun",
-     "w": 700
-    },
-    "pr": {
-     "kind": "text",
-     "x": 1400,
-     "y": 320,
-     "text": "값 ≈ 일반 EUV × 2",
-     "size": 46,
-     "color": "red"
-    },
     "two": {
-     "kind": "card",
-     "x": 560,
-     "y": 645,
-     "label": "일반 EUV",
-     "value": "두 번 찍기",
-     "icon": "repeat",
-     "w": 460
+     "kind": "tiles",
+     "x": 400,
+     "y": 360,
+     "label": "일반 EUV: 두 번 찍기",
+     "cols": 2,
+     "rows": 1,
+     "cell": 110,
+     "gap": 14,
+     "size": 34
     },
     "one": {
-     "kind": "card",
-     "x": 1360,
-     "y": 645,
-     "label": "하이NA",
-     "value": "한 번에",
-     "icon": "check",
-     "w": 460
+     "kind": "tiles",
+     "x": 960,
+     "y": 360,
+     "label": "하이NA: 한 번",
+     "cols": 1,
+     "rows": 1,
+     "cell": 110,
+     "fill": "navy",
+     "size": 34
+    },
+    "p1": {
+     "kind": "tiles",
+     "x": 400,
+     "y": 700,
+     "label": "일반 EUV 값",
+     "cols": 1,
+     "rows": 1,
+     "cell": 60,
+     "fill": "gray",
+     "size": 30
+    },
+    "p2": {
+     "kind": "tiles",
+     "x": 960,
+     "y": 700,
+     "label": "하이NA 값 ≈ ×2",
+     "cols": 2,
+     "rows": 1,
+     "cell": 60,
+     "gap": 8,
+     "fill": "gray",
+     "size": 30
     },
     "time": {
      "kind": "text",
-     "x": 960,
-     "y": 848,
+     "x": 1520,
+     "y": 360,
      "text": "기계를 몇 번 거치나 = 생산량",
-     "size": 40
+     "size": 38,
+     "color": "red"
     },
     "i14": {
      "kind": "text",
-     "x": 960,
-     "y": 900,
-     "text": "인텔 14A: 하이NA 는 고객마다 선택 — 복잡함도 늚",
-     "size": 34
+     "x": 1520,
+     "y": 560,
+     "text": "인텔 14A: 하이NA 는 고객마다 선택",
+     "size": 30
+    },
+    "cx": {
+     "kind": "text",
+     "x": 1520,
+     "y": 630,
+     "text": "복잡함도 함께 는다",
+     "size": 30,
+     "color": "muted"
     }
    },
    "beats": [
     {
      "say": "하이NA 는 ASML 의 새 EUV 장비로, 한 번에 더 가는 선을 찍습니다. 대신 값은 일반 EUV 의 약 두 배입니다. 두 번 찍던 것을 한 번에 찍으면 기계 시간을 아낍니다. 기계가 모자란 시대에는, 기계를 몇 번 거치느냐가 곧 생산량입니다. 다만 인텔도 다음 공정인 14A 에서 하이NA 를 고객마다 정하는 선택 사항으로 남겨 두었습니다. 복잡함도 함께 늘기 때문입니다.",
      "do": [
-      "hn",
-      "pr",
-      "two",
       "one",
+      "p1",
+      "p2",
+      "two",
+      {
+       "paint": "two",
+       "from": 1,
+       "n": 1,
+       "color": "dim",
+       "t": "한 번에"
+      },
       "time",
-      "i14"
+      "i14",
+      "cx"
      ],
      "at": {
-      "hn": "는",
-      "pr": "두 배입니다",
+      "one": "하이NA 는",
+      "p1": "값은",
+      "p2": "두 배",
       "two": "두 번",
-      "one": "한 번에 찍으면",
       "time": "몇 번",
-      "i14": "공정인"
+      "i14": "14A",
+      "cx": "복잡함"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "발언 뒤 설명 — 두 번 찍기 vs 한 번 찍기를 나란히",
+    "why": "발언 뒤 설명 — 두 번 찍기 vs 한 번 찍기를 나란히 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "기계가 모자랄 때 '몇 번 거치나'가 생산량이라는 것과 그 대가(값·복잡함)를 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -3189,74 +3525,79 @@
    "title": "쌓을수록 뜨거워진다",
    "label": "크리스 오스(인텔) 설명을 바탕으로 한 개념도",
    "els": {
-    "l1": {
-     "kind": "card",
-     "x": 640,
-     "y": 290,
-     "label": "위 칩 층",
-     "icon": "arrow-up-right",
-     "w": 460
-    },
-    "l2": {
-     "kind": "card",
-     "x": 640,
-     "y": 530,
-     "label": "가운데 층",
-     "value": "열이 갇힘",
-     "icon": "flame",
-     "w": 460
-    },
-    "l3": {
-     "kind": "card",
-     "x": 640,
-     "y": 770,
-     "label": "아래 칩 층",
-     "icon": "arrow-down-right",
-     "w": 460
+    "stack": {
+     "kind": "tiles",
+     "x": 560,
+     "y": 420,
+     "label": "층층이 쌓은 칩",
+     "cols": 1,
+     "rows": 3,
+     "cw": 460,
+     "ch": 90,
+     "gap": 10,
+     "doors": 3,
+     "sides": "ns",
+     "door_color": "red"
     },
     "out": {
      "kind": "text",
-     "x": 1380,
-     "y": 530,
+     "x": 560,
+     "y": 830,
      "text": "열은 위아래 끝으로만 빠져나간다",
-     "size": 42,
-     "color": "red"
+     "size": 36
     },
-    "fut": {
+    "f1": {
      "kind": "text",
-     "x": 1380,
-     "y": 700,
-     "text": "칩의 미래 = 촘촘히 찍기 + 열 빼내기",
+     "x": 1430,
+     "y": 400,
+     "text": "칩의 미래 =",
      "size": 44
+    },
+    "f2": {
+     "kind": "text",
+     "x": 1430,
+     "y": 480,
+     "text": "촘촘히 찍기 + 열 빼내기",
+     "size": 44,
+     "color": "red"
     }
    },
    "beats": [
     {
      "say": "칩을 층층이 쌓으면 가운데 층의 열은 빠져나갈 길이 좁아집니다. 그래서 칩의 미래는 얼마나 촘촘히 찍느냐만이 아니라, 쌓은 칩의 열을 얼마나 빼내느냐에도 달려 있습니다.",
      "do": [
-      "l1",
-      "l3",
-      "l2",
+      "stack",
       {
-       "hi": "l2",
-       "t": "좁아집니다"
+       "doors": "stack",
+       "t": "가운데"
+      },
+      {
+       "paint": "stack",
+       "from": 1,
+       "n": 1,
+       "color": "red"
+      },
+      {
+       "jam": "stack",
+       "color": "red",
+       "n": 6,
+       "t": "빠져나갈"
       },
       "out",
-      "fut"
+      "f1",
+      "f2"
      ],
      "at": {
-      "l1": "층층이",
-      "l3": "층층이",
-      "l2": "가운데 층",
-      "out": "빠져나갈",
-      "fut": "칩의 미래"
+      "stack": "층층이",
+      "out": "좁아집니다",
+      "f1": "칩의 미래"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "발언 뒤 설명 — 쌓은 층의 가운데가 갇히는 그림",
+    "why": "발언 뒤 설명 — 쌓은 층의 가운데가 갇히는 그림 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "쌓기의 대가가 열이라는 것을 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -3392,38 +3733,96 @@
    "label": "딜런 파텔 (Dwarkesh 팟캐스트 2026.08.25)",
    "els": {
     "e2": {
-     "kind": "card",
-     "x": 560,
-     "y": 400,
-     "label": "장비",
-     "value": "×2 (인텔 CTO)",
-     "icon": "factory",
-     "w": 520
+     "kind": "tiles",
+     "x": 380,
+     "y": 380,
+     "label": "EUV 장비 ×2",
+     "cols": 2,
+     "rows": 1,
+     "cell": 90,
+     "gap": 12,
+     "fills": [
+      [
+       1,
+       "gold"
+      ]
+     ],
+     "fill": "dim",
+     "size": 34
     },
     "m27": {
-     "kind": "card",
-     "x": 1360,
-     "y": 400,
-     "label": "메모리 새 공장",
-     "value": "2027 말",
-     "icon": "memory-stick",
-     "w": 520
+     "kind": "tiles",
+     "x": 900,
+     "y": 380,
+     "label": "메모리 새 공장 — 2027년 말",
+     "cols": 3,
+     "rows": 2,
+     "cell": 50,
+     "gap": 8,
+     "fill": "dim",
+     "size": 34
     },
     "but": {
      "kind": "text",
-     "x": 960,
-     "y": 620,
+     "x": 1460,
+     "y": 380,
      "text": "그런데 — 딜런 자신도",
-     "size": 56,
+     "size": 40,
      "color": "red"
     },
     "whip": {
+     "kind": "brush",
+     "pts": [
+      [
+       260,
+       700
+      ],
+      [
+       420,
+       690
+      ],
+      [
+       560,
+       715
+      ],
+      [
+       700,
+       665
+      ],
+      [
+       860,
+       745
+      ],
+      [
+       1020,
+       630
+      ],
+      [
+       1200,
+       780
+      ],
+      [
+       1380,
+       610
+      ],
+      [
+       1560,
+       790
+      ],
+      [
+       1700,
+       610
+      ]
+     ],
+     "width": 16,
+     "dur": 1.4
+    },
+    "wt": {
      "kind": "text",
      "x": 960,
-     "y": 760,
+     "y": 870,
      "text": "\"결국 자본주의가 늘린다, 다만 채찍처럼 늦다\"",
-     "size": 44,
-     "pen": true
+     "size": 36
     }
    },
    "beats": [
@@ -3431,12 +3830,25 @@
      "say": "여기까지 보면 딜런 쪽이 맞아 보입니다. 장비는 2배, 메모리 공장은 2027년 말. 그런데 딜런 자신도 8월에, 결국은 자본주의가 이 공급을 늘린다고 인정했습니다. 다만 채찍처럼 늦다고요.",
      "do": [
       "e2",
+      {
+       "paint": "e2",
+       "from": 1,
+       "n": 1,
+       "color": "gold",
+       "t": "2배"
+      },
       "m27",
+      {
+       "paint": "m27",
+       "color": "gold",
+       "t": "2027년"
+      },
       "but",
-      "whip"
+      "whip",
+      "wt"
      ],
      "at": {
-      "e2": "딜런 쪽이",
+      "e2": "장비는",
       "m27": "메모리 공장은",
       "but": "그런데",
       "whip": "채찍처럼"
@@ -3446,7 +3858,7 @@
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "뒤집기의 의문 — 앞의 요약 두 칸 아래 '그런데'",
+    "why": "뒤집기의 의문 — 앞의 요약 두 칸 아래 '그런데' · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "지금까지의 그림이 흔들릴 차례라는 것을 안다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -3674,96 +4086,153 @@
    "title": "두 사람이 정말 갈리는 곳",
    "label": "이 채널의 해석(가설) — 채찍 비유는 딜런 파텔(2026.08)",
    "els": {
-    "top": {
-     "kind": "text",
-     "x": 960,
-     "y": 172,
-     "text": "이 사실은 두 사람 모두에게 맞다",
-     "size": 38
+    "axis": {
+     "kind": "dashed",
+     "pts": [
+      [
+       220,
+       560
+      ],
+      [
+       980,
+       560
+      ]
+     ]
     },
-    "same": {
+    "sup": {
+     "kind": "dashed",
+     "pts": [
+      [
+       240,
+       540
+      ],
+      [
+       960,
+       400
+      ]
+     ]
+    },
+    "supl": {
      "kind": "text",
-     "x": 960,
-     "y": 172,
-     "text": "업계가 몰려든다 — 둘 다 같음",
-     "size": 38
+     "x": 1040,
+     "y": 380,
+     "text": "천장 (공급)",
+     "size": 32
+    },
+    "dem": {
+     "kind": "brush",
+     "pts": [
+      [
+       240,
+       540
+      ],
+      [
+       960,
+       230
+      ]
+     ],
+     "width": 16
+    },
+    "deml": {
+     "kind": "text",
+     "x": 1040,
+     "y": 220,
+     "text": "수요",
+     "size": 34,
+     "color": "red"
     },
     "jh": {
      "kind": "card",
-     "x": 560,
-     "y": 365,
+     "x": 1500,
+     "y": 270,
      "label": "수요 신호가 ASML 까지 닿음",
-     "value": "젠슨 황",
-     "icon": "zap",
-     "w": 640
+     "w": 560,
+     "size": 30,
+     "h": 110,
+     "icon_px": 40
     },
     "dp": {
      "kind": "card",
-     "x": 1360,
-     "y": 365,
+     "x": 1500,
+     "y": 420,
      "label": "늘려도 2027·28 모자람",
-     "value": "딜런 파텔",
-     "icon": "factory",
-     "w": 640
+     "w": 560,
+     "size": 30,
+     "h": 110,
+     "icon_px": 40
     },
     "ceil": {
      "kind": "text",
-     "x": 960,
-     "y": 555,
+     "x": 600,
+     "y": 640,
      "text": "천장이 오르는 속도 < 수요가 크는 속도",
-     "size": 42,
+     "size": 36,
      "color": "red"
     },
-    "speed": {
+    "same": {
+     "kind": "text",
+     "x": 1500,
+     "y": 540,
+     "text": "업계가 몰려든다 — 둘 다 같음",
+     "size": 32
+    },
+    "core": {
      "kind": "text",
      "x": 960,
-     "y": 555,
-     "text": "→ 같은 방향, 다른 속도",
-     "size": 44,
+     "y": 160,
+     "text": "갈리는 곳 = 몰려든 돈이 맨 끝에 닿는 시간 (가설)",
+     "size": 34,
      "color": "red"
     },
     "w1": {
      "kind": "card",
-     "x": 220,
-     "y": 730,
+     "x": 260,
+     "y": 810,
      "label": "AI 회사 돈",
-     "value": "손잡이",
-     "icon": "banknote",
-     "w": 280
+     "w": 250,
+     "h": 110,
+     "icon_px": 40,
+     "size": 32
     },
     "w2": {
      "kind": "card",
-     "x": 560,
-     "y": 730,
+     "x": 610,
+     "y": 810,
      "label": "엔비디아·TSMC",
-     "value": "포장 2년",
-     "icon": "cpu",
-     "w": 300
+     "w": 250,
+     "h": 110,
+     "icon_px": 40,
+     "size": 32
     },
     "w3": {
      "kind": "card",
-     "x": 920,
-     "y": 730,
+     "x": 960,
+     "y": 810,
      "label": "ASML",
-     "icon": "factory",
-     "w": 240
+     "w": 250,
+     "h": 110,
+     "icon_px": 40,
+     "size": 32
     },
     "w4": {
      "kind": "card",
-     "x": 1260,
-     "y": 730,
+     "x": 1310,
+     "y": 810,
      "label": "자이스 거울",
-     "icon": "layers",
-     "w": 280
+     "w": 250,
+     "h": 110,
+     "icon_px": 40,
+     "size": 32
     },
     "w5": {
      "kind": "card",
-     "x": 1640,
-     "y": 730,
+     "x": 1660,
+     "y": 810,
      "label": "숙련공",
-     "value": "끝 — 몇 년",
-     "icon": "users",
-     "w": 280
+     "w": 250,
+     "h": 110,
+     "icon_px": 40,
+     "size": 32
     },
     "x1": {
      "kind": "arrow",
@@ -3784,53 +4253,47 @@
      "kind": "arrow",
      "from": "w4",
      "to": "w5"
-    },
-    "core": {
-     "kind": "text",
-     "x": 960,
-     "y": 912,
-     "text": "갈리는 곳 = 돈이 맨 끝에 닿는 시간 (가설)",
-     "size": 34,
-     "color": "red"
     }
    },
    "beats": [
     {
      "say": "이 사실은 두 사람 모두에게 맞습니다. 젠슨 황 말대로 수요 신호는 ASML 까지 닿았고, ASML 은 딜런의 예상보다 빨리 늘리려 합니다. 하지만 딜런 말대로 그렇게 늘려도 2027년과 2028년은 모자랍니다. 천장이 올라가는 속도보다 수요가 더 빨리 크고 있다는 뜻입니다.",
      "do": [
-      "top",
+      "axis",
       "jh",
+      "sup",
+      "supl",
       "dp",
+      "dem",
+      "deml",
       "ceil"
      ],
      "at": {
-      "top": "이 사실은",
-      "jh": "젠슨 황 말대로",
+      "axis": "이 사실은",
+      "jh": "젠슨 황",
+      "sup": "빨리 늘리려",
       "dp": "딜런 말대로",
+      "dem": "수요가 더",
       "ceil": "천장이"
      }
     },
     {
      "say": "그러니 두 사람은 업계가 몰려든다는 데는 같습니다. 갈리는 곳은 속도입니다. 젠슨 황은 어떤 병목도 2~3년이면 풀린다고 하고, 딜런은 2028~29년부터 EUV 가 가장 큰 병목이 된다고 합니다. 이 영상은 그 차이가 몰려든 돈이 공급망 맨 끝, 거울을 다듬는 숙련공에게 닿기까지 걸리는 시간에서 나온다고 봅니다. 포장은 손잡이에 가깝고, EUV 거울은 끝이 훨씬 멀다는 게 이 영상의 가설입니다.",
      "do": [
-      {
-       "hide": "top",
-       "t": "몰려든다는"
-      },
       "same",
       {
-       "hide": "ceil",
+       "swap": "ceil",
+       "text": "→ 같은 방향, 다른 속도",
        "t": "속도입니다"
       },
-      "speed",
       {
        "swap": "jh",
-       "text": "어떤 병목도 2~3년",
+       "text": "젠슨 황: 어떤 병목도 2~3년",
        "t": "젠슨 황은"
       },
       {
        "swap": "dp",
-       "text": "2028~29년부터 EUV",
+       "text": "딜런: 2028~29년부터 EUV",
        "t": "딜런은"
       },
       "w1",
@@ -3854,26 +4317,18 @@
      ],
      "at": {
       "same": "몰려든다는",
-      "speed": "속도입니다",
+      "w1": "몰려든 돈이",
+      "core": "이 영상은",
+      "ceil": "속도입니다",
       "jh": "젠슨 황은",
-      "dp": "딜런은",
-      "w1": "몰려든 돈",
-      "x1": "공급망",
-      "w2": "공급망",
-      "x2": "맨 끝",
-      "w3": "맨 끝",
-      "x3": "거울을",
-      "w4": "거울을",
-      "x4": "숙련공",
-      "w5": "숙련공",
-      "core": "시간에서"
+      "dp": "딜런은"
      }
     }
    ],
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "뒤집기의 끝 — 두 판단을 하나의 축(돈이 끝에 닿는 시간) 위에 놓음",
+    "why": "뒤집기의 끝 — 두 판단을 하나의 축(돈이 끝에 닿는 시간) 위에 놓음 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "두 사람이 '속도'에서 갈리고, 그 속도가 채찍 끝까지의 거리라는 가설을 본다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -3890,7 +4345,21 @@
     ]
    },
    "id": 40,
-   "chapter": 0
+   "chapter": 0,
+   "flow": {
+    "path": [
+     "w1",
+     "w2",
+     "w3",
+     "w4",
+     "w5"
+    ],
+    "cue": "맨 끝",
+    "tokens": [
+     "coin"
+    ],
+    "lap": 6.0
+   }
   },
   {
    "type": "motionboard",
@@ -3900,70 +4369,148 @@
     "q": {
      "kind": "text",
      "x": 960,
-     "y": 205,
+     "y": 300,
      "text": "AI 칩은 언제까지 모자랄까",
-     "size": 50
+     "size": 56,
+     "color": "red"
     },
     "a": {
      "kind": "text",
      "x": 960,
-     "y": 215,
+     "y": 200,
      "text": "몰려들어도, 돈이 맨 끝에 닿을 때까지는 모자란다",
-     "size": 46,
+     "size": 40
+    },
+    "axis": {
+     "kind": "dashed",
+     "pts": [
+      [
+       260,
+       660
+      ],
+      [
+       1700,
+       660
+      ]
+     ]
+    },
+    "y0": {
+     "kind": "text",
+     "x": 260,
+     "y": 700,
+     "text": "2026",
+     "size": 30,
+     "color": "muted"
+    },
+    "y1": {
+     "kind": "text",
+     "x": 620,
+     "y": 700,
+     "text": "2027",
+     "size": 30,
+     "color": "muted"
+    },
+    "y2": {
+     "kind": "text",
+     "x": 980,
+     "y": 700,
+     "text": "2028",
+     "size": 30,
+     "color": "muted"
+    },
+    "y3": {
+     "kind": "text",
+     "x": 1340,
+     "y": 700,
+     "text": "2029",
+     "size": 30,
+     "color": "muted"
+    },
+    "y4": {
+     "kind": "text",
+     "x": 1700,
+     "y": 700,
+     "text": "2030",
+     "size": 30,
+     "color": "muted"
+    },
+    "mem": {
+     "kind": "brush",
+     "pts": [
+      [
+       260,
+       520
+      ],
+      [
+       980,
+       520
+      ]
+     ],
+     "width": 30
+    },
+    "meml": {
+     "kind": "text",
+     "x": 620,
+     "y": 460,
+     "text": "지금: 메모리 (~2027말–2028)",
+     "size": 34
+    },
+    "euv": {
+     "kind": "brush",
+     "pts": [
+      [
+       908,
+       600
+      ],
+      [
+       1700,
+       600
+      ]
+     ],
+     "width": 30,
+     "dur": 1.0
+    },
+    "euvl": {
+     "kind": "text",
+     "x": 1304,
+     "y": 545,
+     "text": "다음: EUV 장비",
+     "size": 34,
      "color": "red"
-    },
-    "m": {
-     "kind": "card",
-     "x": 560,
-     "y": 420,
-     "label": "지금: 메모리",
-     "value": "새 공장 2027 말~28",
-     "icon": "memory-stick",
-     "w": 560
-    },
-    "e": {
-     "kind": "card",
-     "x": 1360,
-     "y": 420,
-     "label": "다음: EUV 장비",
-     "value": "2027·28 수요 못 맞춤 (ASML)",
-     "icon": "factory",
-     "w": 620
-    },
-    "r": {
-     "kind": "arrow",
-     "from": "m",
-     "to": "e"
     },
     "k1": {
      "kind": "card",
      "x": 560,
-     "y": 730,
+     "y": 820,
      "label": "열쇠 ① 메모리 3사 새 공장",
-     "icon": "key",
-     "w": 620
+     "w": 560,
+     "h": 100,
+     "icon_px": 36,
+     "size": 30
     },
     "k2": {
      "kind": "card",
      "x": 1360,
-     "y": 730,
+     "y": 820,
      "label": "열쇠 ② ASML·자이스 증설",
-     "icon": "key",
-     "w": 620
+     "w": 560,
+     "h": 100,
+     "icon_px": 36,
+     "size": 30
     },
     "tsi": {
      "kind": "text",
      "x": 960,
-     "y": 902,
+     "y": 380,
      "text": "그사이 TSMC·인텔: 같은 기계로 더 많이",
-     "size": 38
+     "size": 34
     },
     "jh": {
      "kind": "text",
      "x": 960,
-     "y": 902,
+     "y": 380,
      "text": "젠슨 황: 수요보다 빨리 늘리면 포장처럼 조용히 사라질 수도",
-     "size": 36
+     "size": 32
     }
    },
    "beats": [
@@ -3971,7 +4518,10 @@
      "say": "처음 질문으로 돌아가겠습니다.",
      "do": [
       "q"
-     ]
+     ],
+     "at": {
+      "q": "처음"
+     }
     },
     {
      "say": "AI 칩은 언제까지 모자랄까.",
@@ -3980,7 +4530,8 @@
        "hi": "q"
       }
      ],
-     "hold": "질문 한 줄을 곱씹게 둠"
+     "hold": "질문 한 줄을 곱씹게 둠",
+     "at": {}
     },
     {
      "say": "이 영상의 가설은 이렇습니다. AI 수요가 지금처럼 커진다면, 지금 가장 좁은 칸은 메모리이고 새 공장이 서는 2027년 말~2028년까지 이어집니다. ASML 본인 말로 2027년과 2028년엔 장비 공급이 수요를 다 맞추지 못하고, 이 칸은 몰려든 돈이 거울 공장까지 닿을 때까지 마지막 칸으로 남을 것으로 봅니다.",
@@ -3989,16 +4540,22 @@
        "hide": "q"
       },
       "a",
-      "m",
-      "r",
-      "e"
+      "axis",
+      "y0",
+      "y1",
+      "y2",
+      "y3",
+      "y4",
+      "mem",
+      "meml",
+      "euv",
+      "euvl"
      ],
      "at": {
-      "q": "가설은",
       "a": "가설은",
-      "m": "메모리이고",
-      "r": "이어집니다",
-      "e": "장비 공급이"
+      "axis": "지금",
+      "mem": "메모리이고",
+      "euv": "ASML 본인"
      }
     },
     {
@@ -4009,9 +4566,9 @@
       "tsi"
      ],
      "at": {
-      "k1": "지금은",
-      "k2": "그다음은",
-      "tsi": "그사이"
+      "k1": "SK하이닉스",
+      "k2": "ASML 과",
+      "tsi": "TSMC 와"
      }
     },
     {
@@ -4023,7 +4580,6 @@
       "jh"
      ],
      "at": {
-      "tsi": "다만",
       "jh": "젠슨 황은"
      }
     }
@@ -4031,7 +4587,7 @@
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "닫기 — 처음 질문에 조건으로 한 줄 답 → 누가 푸나 → 반대 조건",
+    "why": "닫기 — 처음 질문에 조건으로 한 줄 답 → 누가 푸나 → 반대 조건 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "답(가설)과 그 조건, 푸는 열쇠 두 곳을 들고 간다",
     "refs": [
      "manual/templates/market-analysis.md#6"
@@ -4108,44 +4664,55 @@
    "title": "볼 신호 하나 — ASML 발표문",
    "label": "다음 확인: ASML 2026년 4분기 실적 (2027년 1월 하순 예정·날짜 미공지) · 갈래는 이 영상의 가설",
    "els": {
-    "head": {
-     "kind": "text",
-     "x": 960,
-     "y": 230,
-     "text": "ASML 발표문에서 볼 곳 두 군데",
-     "size": 48
+    "doc": {
+     "kind": "card",
+     "x": 290,
+     "y": 470,
+     "label": "ASML 발표문",
+     "icon": "file-text",
+     "w": 260
     },
     "c1": {
-     "kind": "card",
-     "x": 560,
-     "y": 420,
-     "label": "① 2028 증설",
-     "value": "30% 초과로 확정되나?",
-     "icon": "search",
-     "w": 600
+     "kind": "tiles",
+     "x": 1000,
+     "y": 300,
+     "label": "2028 증설: 30% 넘게 확정?",
+     "cols": 13,
+     "rows": 1,
+     "cell": 32,
+     "gap": 6,
+     "fills": [
+      [
+       10,
+       "gold"
+      ]
+     ],
+     "fill": "dim",
+     "size": 32
     },
     "c2": {
      "kind": "card",
-     "x": 1360,
-     "y": 420,
-     "label": "② '수요 못 맞춤' 문장",
-     "value": "사라지나? 남나?",
-     "icon": "search",
-     "w": 600
+     "x": 1000,
+     "y": 560,
+     "label": "'수요를 다 맞추지 못한다' 문장",
+     "w": 560,
+     "size": 30
     },
     "g1": {
      "kind": "text",
-     "x": 860,
-     "y": 760,
+     "x": 1620,
+     "y": 470,
      "text": "사라지면 → 젠슨 황 쪽",
-     "size": 46
+     "size": 34,
+     "color": "green"
     },
     "g2": {
      "kind": "text",
-     "x": 1560,
-     "y": 760,
-     "text": "늘리고도 남으면 → 딜런 쪽",
-     "size": 46
+     "x": 1620,
+     "y": 700,
+     "text": "남아 있으면 → 딜런 쪽",
+     "size": 34,
+     "color": "red"
     },
     "a1": {
      "kind": "arrow",
@@ -4162,21 +4729,30 @@
     {
      "say": "어느 쪽이 맞는지 먼저 알려 줄 것은 ASML 발표문 하나입니다. 볼 곳은 두 군데입니다. 2028년 증설이 30%를 넘는다고 확정되는지, 그리고 '수요를 다 맞추지 못한다'는 문장이 발표문에서 사라지는지. 그 문장이 사라지면 젠슨 황이, 증설을 늘리고도 남아 있으면 딜런이 맞습니다.",
      "do": [
-      "head",
+      "doc",
       "c1",
+      {
+       "paint": "c1",
+       "from": 10,
+       "n": 3,
+       "color": "blue",
+       "t": "30%를"
+      },
       "c2",
+      {
+       "dim": "c2",
+       "t": "사라지는지"
+      },
       "a1",
       "g1",
       "a2",
       "g2"
      ],
      "at": {
-      "head": "어느 쪽이",
-      "c1": "군데입니다",
-      "c2": "수요를 다",
-      "a1": "사라지면",
+      "doc": "ASML 발표문",
+      "c1": "2028년",
+      "c2": "수요를",
       "g1": "젠슨 황이",
-      "a2": "남아 있으면",
       "g2": "딜런이"
      }
     }
@@ -4184,7 +4760,7 @@
    "decide": {
     "situation": "explain",
     "pick": "motionboard",
-    "why": "닫기의 신호 — 답을 먼저 알려 줄 문서 하나와 두 갈래",
+    "why": "닫기의 신호 — 답을 먼저 알려 줄 문서 하나와 두 갈래 · 12-07 사용자: 카드 말고 그래픽으로 크기·구조를 보이게(tiles 칸·문, 붓 막대)",
     "intent": "다음에 무엇을 보면 되는지 들고 간다",
     "refs": [
      "manual/templates/market-analysis.md#6"
