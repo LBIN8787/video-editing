@@ -264,7 +264,16 @@ def scorecard(path: Path) -> dict:
     add("ends-with-answer", "MUST", tail_ck <= 1,
         "끝(끝 화면 앞)이 체크리스트 여러 장이 아니다 — 처음 질문에 답 한 줄, 볼 것은 판가름에 쓰는 것만 한 장",
         f"끝 화면 앞 연속 체크리스트 {tail_ck}장", "11-29 결에 두지 않는 것: 체크리스트 여러 장")
-    # 6) 글자 카드뿐인 판 — 아이콘 카드 = PPT (12-04 측정)
+    # 6) 설명 판이 글자 카드뿐 — 두 번째 지적이라 MUST (12-04 '그래픽과 카드를 같이', 12-07 칩 병목 편
+    #    '설명카드만 있고 그래픽 설명이 없어서 이해하기 힘든 부분이 많아' — 22판 거의 모두 카드·글자·화살표, 3D 0)
+    #    판마다 그래픽(카드·글자·화살표 아닌 요소, 박자 motion, 또는 3D·차트 장면으로 교체)이 있거나,
+    #    정말 글자판이어야 하면(정리·질문 한 줄) 장면에 cards_only: "이유".
+    no_gfx = [str(s.get("id")) for s in sc_ if s.get("type") == "motionboard"
+              and str(s.get("id")) in m["card_only_boards"] and not s.get("cards_only")]
+    add("explain-has-graphic", "MUST", not no_gfx,
+        "설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: \"이유\"",
+        f"글자 카드뿐인 판 {len(no_gfx)}장 {no_gfx[:8]}",
+        "12-04 그래픽과 카드를 같이 / 12-07 설명카드만 있고 그래픽 설명이 없다")
     if base.get("card_only_share") is not None and m["card_only_share"] is not None:
         add("card-only-regress", "참고", m["card_only_share"] <= max(base["card_only_share"] * 1.5, 0.34),
             "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
