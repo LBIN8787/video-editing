@@ -66,7 +66,7 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 
 ## 7. 올리기
 1. 점검을 통과하면 확인을 묻지 않고 `yt-publish <프로젝트> --at none --privacy private` → 링크 알림(사용자가 휴대폰으로 초안 확인) → **D3**.
-2. 통과하면 `YTFLOW_TTS` 없이 ElevenLabs 로 다시 렌더 → `preflight` 다시 → 박자가 바뀌었으니 **전체** 3초 검수 → 설명란 챕터를 `hybrid_timeline.json` 으로 다시 계산 → 무료 판 기록은 `youtube_publish_<판>_<id>.json` 으로 옮김.
+2. 통과하면 **먼저 읽는 법 확인** — 무료 렌더 로그의 '읽는 법 확인' 목록(대본의 영어 약어)에서 단어로 읽는 말(ASIC 에이직, SRAM 에스램…)을 `channels/<id>/channel.yaml` 의 `tts.pronounce` 에 더합니다(자막은 원래 표기, 목소리에만 적용 · 12-05 끊어 읽기 재녹음). 그다음 `YTFLOW_TTS` 없이 ElevenLabs 로 다시 렌더 → `preflight` 다시 → 박자가 바뀌었으니 **전체** 3초 검수 → 설명란 챕터를 `hybrid_timeline.json` 으로 다시 계산 → 무료 판 기록은 `youtube_publish_<판>_<id>.json` 으로 옮김.
 3. `yt-pack` 설명란(챕터·출처·면책·`[원본]`), 아동용 아님, 합성 콘텐츠 아니요, 재생목록. 해외용: 기본·음성 언어 ko, 영어 자막 트랙, 제목·설명 `localizations.en`('가설' = hypothesis, 단정 수위 유지).
 4. 제목 후보·썸네일 A/B/C(한 사람 + 따옴표 주장) **D4** 통과 → 공개·예약은 사용자가 말할 때 `--update-meta --at`.
 5. 썸네일 테스트 및 비교는 API 로 안 됨 → 사용자 Chrome 으로 Studio(채널 전환, 일회성 인증은 사람).
