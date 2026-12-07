@@ -46,9 +46,11 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 | **이해 — 어떻게 작동하나** | `motionboard`(대사의 동사를 연기하는 사물) | `els{이름:{kind: person·card·img·text·arrow·brush·ban·dashed, x, y, w, icon, label, value, color}}` + 박자 `do`·`at{이름:"낱말"}` |
 | 이해 — 돈·주문·위험의 흐름 | `mechanism`(loop·tank·timeline·bars·decay·switch·survive) | `kind`·`cues` |
 | 이해 — 구조·공간·내부·연결 | **`cutaway3d`**(3D 세트, §4) | `set`·`titles`·`labels`·박자 `shot`·`at` |
+| 이해 — 숫자가 얼마만큼인가 | `motionboard` 의 사물을 개수·크기로(아이콘 n개, `brush` 막대), `mechanism` `bars`, `studio3d` `stack` | 숫자는 그림의 이름표(`value`), 말하는 순간 자라거나 늘어남 |
 | **한눈에 보기 — 여러 항목** | `checklist`(줄은 대본에 맞춰 하나씩, 그림 하나 `pics`), `compare`, `bars`, `versus`(맞서는 두 결론) | 정리 판은 `"skin": "dark-doc"`, 줄마다 `t`(그 낱말을 말할 때 나타남) |
 | **마디** | `chapter`(사진 장 표지 `look/bg: photo`, `bg_src` = 그 장 첫 발언 클립), `outro`(`title`·`sub` 만) | |
 
+- **카드는 설명이 아닙니다.** 시청자는 비전공자 — 이해 박자는 그래픽(사물·구조·크기)이 먼저, 카드는 구석의 쉬운 뜻 하나(정보 이해가 목적, 12-07). 카드·글자·화살표만인 `motionboard` 는 `guards` `explain-has-graphic` 이 실패시킵니다(정리·질문 한 줄이면 `cards_only: "이유"`).
 - 장면마다 `decide{situation, pick, why, intent, over[{id, why_not}]}` 를 씁니다(`python -m ytflow decide`, G5 MUST). 같은 종류를 다시 쓰면 `differs` 에 '이번엔 왜'.
 - 말하는 순간 화면이 바뀌게 — 박자마다 `do`·`at`·`upto`·`shot` 중 하나. 이유 없이 두 문장 넘게 같은 화면이면 `guards` 가 실패시킵니다.
 - 위 표에 없는 `type`(`kinetic`·`bignum`·`quote`·`newsdesk`·`noir*`·`story`·`illust` 등)은 다른 채널·옛 실험용입니다. 시장 편에 쓰려면 장면표에 이유를 적고 사용자에게 먼저 보입니다.
