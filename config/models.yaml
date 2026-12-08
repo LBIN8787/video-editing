@@ -4,14 +4,18 @@
 # (앞 말: "fable5.2가 sonnet5.5랑 opus5.5를 오케스트레이션 했으면 해 물론 모델이 새로 나오면 이도 재 설정하고")
 #
 # 티어는 제공사와 상관없이 셋 — 일은 티어에 맡기고(tasks), 티어마다 어느 모델인지는 제공사별 표(providers)에서 바꿉니다.
-#   judge   판단: 무엇을 만들지·어느 쪽이 맞는지·통과인지 정하는 일, 일 나누기(지휘), 사용자에게 올리는 결정 정리, **원고·대본 쓰기**(대본이 1순위)
-#   complex 복잡한 일: 길고 여러 조건을 함께 지켜야 하는 제작 — 대본 근거 검수표·구성요소 대조표(쓴 모델과 다른 눈으로), 레퍼런스 분석, 장면표·연출 설계, 영상 검수 대조
+#   judge   판단: 무엇을 만들지·어느 쪽이 맞는지·통과인지 정하는 일, 일 나누기(지휘), 사용자에게 올리는 결정 정리, 레퍼런스 분석(benchmark·style_rules)
+#   complex 복잡한 일(2026-12-08 부터 Sonnet): 결정이 난 뒤 정해진 기획안대로 쓰기·고치기(원고·대본·쇼츠 대본). ※ 근거 검수표·구성요소 대조표는 이 티어가 아님 — senior·fable 에이전트가 함(.claude/agents/*.md 의 model 로, 이 표와 무관)
 #   simple  간단한 일: 범위가 분명한 실무 — 자료 수집·요약·목록 뽑기·옮겨 적기·렌더·캡처·자막
 # 2026-11-22 사용자: "그냥 opus로 세션진행하고 fable은 중요할때만 호출하게 해보세요" → judge 도 Opus. Fable 은 .claude/agents/fable.md 로 중요한 판단에만.
 # 쓰는 곳: ytflow/llm.py (claude-cli·api → anthropic, codex-cli → openai) · .claude/agents/{senior,worker}.md
 # 새 모델이 나오면: providers 의 이름만 바꾸고 checked 날짜를 고친다 (정기 검토가 30일마다 묻는다).
 # 2026-11-27 사용자: "판단이 필요한 부분이 아니라 단순 작업은 소넷이 판단이 필요하면 작업은 opus 종합적인 검수가 필요한 부분은 페이블이 계층적으로 판단의 중요성에 따라서 이를 나누어줘"
-#   → 세 층: simple(Sonnet, 판단 없는 단순 작업) · judge/complex(Opus, 판단이 필요한 작업) · review(Fable, D2·D4 직전 종합 검수 — .claude/agents/fable.md)
+#   → 세 층: simple(Sonnet, 판단 없는 단순 작업) · judge/complex(당시 Opus, 판단이 필요한 작업 — complex 는 2026-12-08 부터 Sonnet, 아래 참고) · review(Fable, D2·D4 직전 종합 검수 — .claude/agents/fable.md)
+# 2026-12-08 사용자(모델 배정 명시): 실제 제작·실행(결정이 난 뒤의 복잡한 일, 정해진 기획안에 맞춰 쓰기, 수정) = Sonnet 5.5 ·
+#   결정 = Opus · 독립 검수 = Fable 5.2. 티어 이름(judge·complex·simple·review)과 tasks 의 키는 그대로 두고 complex 티어의 모델만
+#   Opus → Sonnet 으로 바꾸고, 정해진 주제로 쓰는 원고·대본·고치기를 judge → complex 로 옮김. 고르는 단계(주제·소스·쇼츠 소재·제목 문구)는 judge(Opus) 그대로.
+#   openai(Codex) 칸은 손대지 않음. 근거 검수표·구성요소 대조표(독립 검수)는 이 표의 단계가 아니라 .claude/agents/senior.md·fable.md 쪽 — 여기서 바꾸지 않음.
 checked: '2026-11-27'
 tiers:
   judge:   {label: 판단, effort: high}
@@ -21,7 +25,7 @@ tiers:
 providers:
   anthropic:
     judge:   {model: claude-opus-5-5, cli: opus}   # 2026-11-22 사용자: "오푸스로 바꿔주세요" (Fable 소모량 감당이 어려움) — 여유가 생기면 claude-fable-5-2 / fable 로
-    complex: {model: claude-opus-5-5, cli: opus}
+    complex: {model: claude-sonnet-5-5, cli: sonnet}   # 2026-12-08 사용자: 결정이 난 뒤의 복잡한 제작·실행·수정은 Sonnet (이전 Opus)
     simple:  {model: claude-sonnet-5-5, cli: sonnet}
     review:  {model: claude-fable-5-2, cli: fable}
   openai:    # Codex — 비워 두면 Codex 기본 모델. 티어에 맞는 모델 이름을 사용자가 정해 채움
@@ -39,12 +43,14 @@ tasks:
   scout: judge             # 소스가 강한 주제·형식 판단
   shorts_pick: judge       # 쇼츠 소재 고름
   package: judge           # 제목·썸네일 문구 고름 (무엇이 눌릴지 판단)
-  article: judge           # 원고 — 대본이 1순위 (2026-11-22 사용자: "대본쓰기의 경우 매우 중요한데")
-  script: judge            # 대본 — 가장 중요한 일이라 판단 티어가 직접 씀. 근거 검수표는 complex 가 따로(쓴 쪽과 검수하는 쪽을 나눔)
-  script_fix: judge        # 대본 고치기
-  shorts_script: judge
-  benchmark: complex       # 레퍼런스 대본 규칙 분석
-  style_rules: complex     # 레퍼런스 장면 시트 분석
+  # 2026-12-08: 주제·기획이 D1 에서 정해진 뒤 그 기획안대로 쓰는 일이라 실행 = complex(Sonnet). 되돌리려면 judge 로
+  article: complex         # 원고 (이전 judge — 2026-11-22 사용자: "대본쓰기의 경우 매우 중요한데")
+  script: complex          # 대본 (이전 judge). 근거 검수표는 senior·Fable 이 따로(쓴 쪽과 검수하는 쪽을 나눔)
+  script_fix: complex      # 대본 고치기 = 수정 (이전 judge)
+  shorts_script: complex   # (이전 judge)
+  # 2026-12-08 독립 검수(Fable): 레퍼런스에서 어떤 규칙을 뽑을지는 실질 판단이라 judge (실행 아님)
+  benchmark: judge         # 레퍼런스 대본 규칙 분석 (이전 complex)
+  style_rules: judge       # 레퍼런스 장면 시트 분석 (이전 complex)
   research: simple         # 자료 수집 (근거 검수는 따로 — 13 §4-1)
   articles: simple         # 기사 목록 옮겨 적기
   shorts_facts: simple

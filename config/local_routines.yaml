@@ -14,9 +14,11 @@ jobs:
     time: "08:00"               # 전날 미국 장 마감 뒤 실적·어닝콜까지 보려고 08:00 시작
     prompt: config/local_routines/market-daily.md
     steps:
-      - {name: collect, prompt: config/local_routines/market-daily.md,     timeout_min: 120}   # 일요일은 주간 종합 영상까지 만들고 ROUTINE_STOP
+      # 2026-12-08 사용자: 실제 제작·실행은 Sonnet 5.5 (collect·make 에 model 명시), 결정(judge)은 Opus, 독립 검수(review)는 Fable — judge·review 두 줄은 그대로.
+      # 주의: collect 는 혼합 단계 — 일요일 주간 종합 영상(주제·대본·렌더·ROUTINE_STOP)과 평일 주제 쌓기·DEEP_SCAN 후보 고르기가 한 단계라 전부 Sonnet 으로 돎. 판단 분리는 아직 안 함
+      - {name: collect, prompt: config/local_routines/market-daily.md,     model: claude-sonnet-5-5, timeout_min: 120}   # 일요일은 주간 종합 영상까지 만들고 ROUTINE_STOP
       - {name: judge,   prompt: config/local_routines/deep-watch-judge.md,  model: claude-opus-5-5, timeout_min: 40}
-      - {name: make,    prompt: config/local_routines/deep-watch-make.md,   timeout_min: 200}
+      - {name: make,    prompt: config/local_routines/deep-watch-make.md,   model: claude-sonnet-5-5, timeout_min: 200}
       - {name: review,  prompt: config/local_routines/deep-watch-review.md, model: claude-fable-5-2, timeout_min: 90}
   curiosity:
     title: "한겹 더 보면 — 호기심 채널 진행"
@@ -40,5 +42,5 @@ jobs:
     queue: inbox/deep-watch/queue   # 일감(*.json)이 없으면 에이전트를 띄우지 않고 로그 한 줄로 끝. 있으면 가장 오래된 것 → DEEP_WATCH.json
     wait_for: [market-daily]    # 아침 작업이 도는 동안은 건너뜀 (PC·목소리 크레딧을 나눠 쓰지 않음) — 일감은 다음 차례로
     steps:
-      - {name: make,   prompt: config/local_routines/deep-watch-make.md,   timeout_min: 200}
+      - {name: make,   prompt: config/local_routines/deep-watch-make.md,   model: claude-sonnet-5-5, timeout_min: 200}   # 2026-12-08 사용자: 제작 실행 = Sonnet
       - {name: review, prompt: config/local_routines/deep-watch-review.md, model: claude-fable-5-2, timeout_min: 90}
