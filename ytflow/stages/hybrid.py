@@ -1409,8 +1409,11 @@ def timing(sc: dict, durs: dict) -> tuple[list, float]:
         tb = (t - gap + 0.35) if bt else 0.0
         sc["_bite_at"] = round(tb, 2)
         return bt, math.ceil((tb + sc["_bite"]["dur"] + 0.45) * FPS - 1e-6) / FPS
+    if not bt:   # 대사 없는 장면(말 없는 끝 화면 등)은 읽을 시간만큼 — 없으면 0.6초 만에 지나감 (2026-12-07)
+        return bt, math.ceil(float(sc.get("dur", 4.0)) * FPS - 1e-6) / FPS
     # 30fps 프레임 격자에 맞춤: 장면 영상 길이 = 음성 길이 (안 맞추면 장면마다 0.01~0.03초씩 밀려 끝에서 0.6초 어긋남)
-    return bt, math.ceil((t - gap + TAIL) * FPS - 1e-6) / FPS
+    # min_dur: 대사가 한 문장뿐인 정리 판(체크리스트·versus)은 읽을 시간만큼 무음으로 더 둠 (2026-12-07)
+    return bt, math.ceil(max(t - gap + TAIL, float(sc.get("min_dur", 0))) * FPS - 1e-6) / FPS
 
 
 # ---------------------------------------------------------------- 장면 렌더
@@ -1891,9 +1894,13 @@ def make(project: Project, workers: int = 3, fast: bool = False) -> Path:
             inputs += ["-i", str(wav)]
             filt.append(f"[{k + 1}:a]adelay={int(t0 * 1000)}|{int(t0 * 1000)}[d{k}]")  # 0번 입력은 무음 바탕(anullsrc) → 박자 음성은 k+1번
         mix = "".join(f"[d{k}]" for k in range(len(parts)))
-        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
-                        *inputs, "-filter_complex", ";".join(filt) + f";[0:a]{mix}amix=inputs={len(parts) + 1}:normalize=0:duration=first[a]",
-                        "-map", "[a]", "-t", f"{dur:.3f}", str(sa)], check=True)
+        if not parts:   # 대사 없는 장면(예: 말 없는 끝 화면) — 무음만 (빈 필터 앞 ';' 로 ffmpeg 가 실패하던 것, 2026-12-07)
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+                            "-t", f"{dur:.3f}", str(sa)], check=True)
+        else:
+            subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-t", f"{dur:.3f}", "-i", "anullsrc=r=48000:cl=stereo",
+                            *inputs, "-filter_complex", ";".join(filt) + f";[0:a]{mix}amix=inputs={len(parts) + 1}:normalize=0:duration=first[a]",
+                            "-map", "[a]", "-t", f"{dur:.3f}", str(sa)], check=True)
         alist.append(f"file '{sa.resolve()}'")
         t_acc += dur
     (work / "v.txt").write_text("\n".join(vlist), encoding="utf-8")
