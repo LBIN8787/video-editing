@@ -170,7 +170,7 @@ def run(project: Project) -> None:
     if sync:  # Google Drive for desktop 동기화 폴더로 복사 (토큰 불필요, 드라이브 앱이 올림)
         import shutil
         from pathlib import Path
-        dst = Path(sync).expanduser() / _cfg()["folder_names"][cid]
+        dst = Path(sync).expanduser() / _cfg()["folder_names"].get(cid, cid)
         dst.mkdir(parents=True, exist_ok=True)
         for path, name, _ in files:
             shutil.copy2(path, dst / name)
