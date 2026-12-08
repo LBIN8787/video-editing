@@ -43,3 +43,7 @@
 - 2026-12-08 · dram-price (D램 계약가·현물가) · ⚠️ 번스타인 12/7 '낸드 6개월·D램 12개월 안 값 정점, 2028 정상화', 마이크론 목표가 1,300→760달러·하이닉스 270만→160만 원(의견 유지) (보도 여러 곳 http://www.opinionnews.co.kr/news/articleView.html?idxno=148040, 보고서 원문 유료) — '갈라진 시장'의 범용 쪽이 먼저 꺾이는 그림을 가리킴. 1차 가격 숫자(TrendForce·계약가) 새로 나온 것은 없음 — 우리 영상 정정 후보 없음(메모리 편은 정점 논쟁을 양쪽으로 다룸)
 - 2026-12-08 · nvda-ceo · ✅(로이터 등) 하원 테터 녹취 공개 12/7 — 메가스피드 판매 금지 목록을 미 정부에 안 알림, 유출 인지 "I don't think I know that even today" · ⚠️ 황 복귀 결정 주주 소송 — 지배구조 쪽 위험 확대, 과거 숫자 정정 아님(정정 후보 없음)
 - 2026-12-08 · fed-1210 · ⚠️ 뉴욕 연은 11월 1년 기대 인플레 3.49%(10월 3.91%) — '인상' 전제가 더 약해지는 쪽. 결과는 12/10 새벽(한국)
+
+- 2026-12-09 · fed-1210 · ✅ 뉴욕 연은 11월 1년 기대물가 3.5%(−0.4%p)로 12/08 보도의 표기 정리. BLS 생산성 +4.9%, 단위노동비용 −2.0%(전분기 대비 연율)이나 비용은 전년 대비 +1.8%. 단기 물가 압력 완화 단서. 결정 대기. (https://www.newyorkfed.org/newsevents/news/research/2026/20261207) (https://www.bls.gov/news.release/prod2.htm)
+- 2026-12-09 · sec-probe / nvda-ceo · ✅ 미 법무부가 별도 형사 사건 대체 기소장 공개. 집행 위험을 보는 단서. SEC 조사·엔비디아 10-Q 새 결론은 확인 전. 기존 영상 정정 후보 없음. (https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china) (https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm)
+- 2026-12-09 · 맞춤 칩·네트워크 (#26, 이어 뻗기 #16) · ✅ 브로드컴 콜 12/10 07:00 KST. AI 고객·마진 및 네트워크 매출의 새 값은 발표 대기. (https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026)
