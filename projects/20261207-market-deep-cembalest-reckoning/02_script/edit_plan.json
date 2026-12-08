@@ -6,7 +6,7 @@
   {
    "scene": 1,
    "type": "bite",
-   "chapter": null,
+   "chapter": 0,
    "situation": "said",
    "inset3d": false,
    "situation_name": "누가 말했다",
@@ -46,7 +46,7 @@
   {
    "scene": 2,
    "type": "bite",
-   "chapter": null,
+   "chapter": 0,
    "situation": null,
    "inset3d": false,
    "situation_name": null,
@@ -62,8 +62,8 @@
   },
   {
    "scene": 3,
-   "type": "versus",
-   "chapter": null,
+   "type": "motionboard",
+   "chapter": 0,
    "situation": "question",
    "inset3d": false,
    "situation_name": "질문·명제 한 줄을 던진다",
@@ -118,7 +118,7 @@
   {
    "scene": 4,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 1,
    "situation": "question",
    "inset3d": false,
    "situation_name": "질문·명제 한 줄을 던진다",
@@ -153,7 +153,7 @@
   {
    "scene": 5,
    "type": "bite",
-   "chapter": null,
+   "chapter": 1,
    "situation": "said",
    "inset3d": false,
    "situation_name": "누가 말했다",
@@ -195,28 +195,19 @@
   },
   {
    "scene": 6,
-   "type": "zoomshot",
-   "chapter": null,
+   "type": "bars",
+   "chapter": 1,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
    "origin": "override",
    "also": [
-    "structure",
-    "open-scene"
+    "open-scene",
+    "timeline"
    ],
    "beats": [
     {
-     "say": "그가 이달 낸 JP모건 보고서 'AI 트래커'에 그 근거가 있습니다. 미국 역사의 큰 설비투자 붐을, 해마다 경제 규모의 몇 퍼센트를 썼는지로 나란히 놓은 표입니다.",
-     "situations": [
-      "structure"
-     ],
-     "hits": [
-      "설비"
-     ]
-    },
-    {
-     "say": "1870년부터 1890년까지 철도를 깔 때, 미국은 해마다 GDP의 2.24%를 썼습니다.",
+     "say": "근거는 그의 JP모건 보고서 'AI 트래커'에 있는 표입니다. 미국의 큰 설비투자 붐을 GDP 대비로 놓았습니다. 운하, 그리고 1870년부터 1890년까지 철도를 깔 때, 미국은 해마다 GDP의 2.24%를 썼습니다.",
      "situations": [
       "metric",
       "open-scene"
@@ -226,64 +217,12 @@
      ]
     },
     {
-     "say": "닷컴 시절 광섬유를 깔 때는 1.1%.",
+     "say": "전기, 고속도로, 그리고 닷컴 시절 광섬유는 1.1%. 지금의 AI 구축은 3.63%로 가장 깁니다.",
      "situations": [
       "metric"
      ],
      "hits": [
       "1.1%"
-     ]
-    },
-    {
-     "say": "그리고 지금의 AI 구축이 3.63%입니다.",
-     "situations": [
-      "metric"
-     ],
-     "hits": [
-      "3.63%"
-     ]
-    }
-   ],
-   "recommended_scenes": [
-    "bignum",
-    "chart",
-    "bars"
-   ],
-   "type_fits": false,
-   "techniques": [
-    {
-     "id": "count-up",
-     "status": "have"
-    },
-    {
-     "id": "scramble",
-     "status": "candidate"
-    }
-   ],
-   "blocked": [],
-   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
-   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
-  },
-  {
-   "scene": 7,
-   "type": "bars",
-   "chapter": null,
-   "situation": "timeline",
-   "inset3d": false,
-   "situation_name": "시간 순서",
-   "origin": "main",
-   "also": [
-    "explain",
-    "open-scene"
-   ],
-   "beats": [
-    {
-     "say": "막대로 세우면 차이가 보입니다. 운하, 철도, 전기, 고속도로, 광섬유. 그리고 AI는 맨 끝에서 가장 깁니다.",
-     "situations": [
-      "explain"
-     ],
-     "hits": [
-      "차이"
      ]
     },
     {
@@ -308,28 +247,29 @@
     }
    ],
    "recommended_scenes": [
-    "timeline",
-    "checklist"
+    "bignum",
+    "chart",
+    "bars"
    ],
-   "type_fits": false,
+   "type_fits": true,
    "techniques": [
     {
-     "id": "stagger",
+     "id": "count-up",
      "status": "have"
     },
     {
-     "id": "motion-path",
-     "status": "partial"
+     "id": "scramble",
+     "status": "candidate"
     }
    ],
    "blocked": [],
-   "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)"
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 8,
-   "type": "bars",
-   "chapter": null,
+   "scene": 7,
+   "type": "motionboard",
+   "chapter": 1,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -375,7 +315,7 @@
     "chart",
     "bars"
    ],
-   "type_fits": true,
+   "type_fits": false,
    "techniques": [
     {
      "id": "count-up",
@@ -391,9 +331,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 9,
-   "type": "bars",
-   "chapter": null,
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
    "situation": "open-scene",
    "inset3d": false,
    "situation_name": "장면을 연다 (사람·장소·날짜)",
@@ -448,9 +388,9 @@
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
   },
   {
-   "scene": 10,
-   "type": "zoomshot",
-   "chapter": null,
+   "scene": 9,
+   "type": "motionboard",
+   "chapter": 1,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -461,7 +401,12 @@
    ],
    "beats": [
     {
-     "say": "그가 하나 더 묻는 건, 지금 AI에 돈을 내는 쪽이 누구냐입니다. 보고서는 이렇게 묻습니다. AI 사용료는 오래갈까?",
+     "say": "그가 하나 더 묻는 건, 지금 AI에 돈을 내는 쪽이 누구냐입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "보고서는 이렇게 묻습니다. AI 사용료는 오래갈까?",
      "situations": [
       "question"
      ],
@@ -470,7 +415,7 @@
      ]
     },
     {
-     "say": "AI에 가장 많이 쓰는 상위 1% 기업 가운데 약 80%는 벤처캐피털, 그러니까 벤처 투자를 받은 스타트업입니다.",
+     "say": "AI에 가장 많이 쓰는 상위 1% 기업 가운데 약 80%는 벤처 투자를 받은 스타트업입니다.",
      "situations": [
       "metric"
      ],
@@ -511,9 +456,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 11,
+   "scene": 10,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 2,
    "situation": "timeline",
    "inset3d": false,
    "situation_name": "시간 순서",
@@ -550,9 +495,9 @@
    "why": "한 줄기 이야기를 시간 순서로 (README §2-3)"
   },
   {
-   "scene": 12,
+   "scene": 11,
    "type": "bite",
-   "chapter": null,
+   "chapter": 2,
    "situation": "question",
    "inset3d": false,
    "situation_name": "질문·명제 한 줄을 던진다",
@@ -585,9 +530,9 @@
    "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
   },
   {
-   "scene": 13,
+   "scene": 12,
    "type": "zoomshot",
-   "chapter": null,
+   "chapter": 2,
    "situation": "open-scene",
    "inset3d": false,
    "situation_name": "장면을 연다 (사람·장소·날짜)",
@@ -636,9 +581,9 @@
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
   },
   {
-   "scene": 14,
-   "type": "bars",
-   "chapter": null,
+   "scene": 13,
+   "type": "motionboard",
+   "chapter": 2,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -648,7 +593,7 @@
    ],
    "beats": [
     {
-     "say": "막대로 보면 이렇습니다. 그 전 10년은 해마다 600억 달러가 안 됐습니다.",
+     "say": "길이로 보면 이렇습니다. 그 전 10년은 해마다 600억 달러가 안 됐습니다.",
      "situations": [
       "metric"
      ],
@@ -672,7 +617,7 @@
     "chart",
     "bars"
    ],
-   "type_fits": true,
+   "type_fits": false,
    "techniques": [
     {
      "id": "count-up",
@@ -688,9 +633,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 15,
-   "type": "zoomshot",
-   "chapter": null,
+   "scene": 14,
+   "type": "motionboard",
+   "chapter": 2,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -737,9 +682,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 16,
+   "scene": 15,
    "type": "motionboard",
-   "chapter": null,
+   "chapter": 2,
    "situation": "cause",
    "inset3d": false,
    "situation_name": "원인 → 결과를 잇는다",
@@ -793,9 +738,9 @@
    "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
   },
   {
-   "scene": 17,
+   "scene": 16,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 3,
    "situation": "open-scene",
    "inset3d": false,
    "situation_name": "장면을 연다 (사람·장소·날짜)",
@@ -834,9 +779,9 @@
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
   },
   {
-   "scene": 18,
+   "scene": 17,
    "type": "bite",
-   "chapter": null,
+   "chapter": 3,
    "situation": "compare",
    "inset3d": false,
    "situation_name": "둘을 비교한다",
@@ -874,9 +819,9 @@
    "why": "같은 틀에 나란히"
   },
   {
-   "scene": 19,
+   "scene": 18,
    "type": "zoomshot",
-   "chapter": null,
+   "chapter": 3,
    "situation": "compare",
    "inset3d": false,
    "situation_name": "둘을 비교한다",
@@ -925,9 +870,9 @@
    "why": "같은 틀에 나란히"
   },
   {
-   "scene": 20,
-   "type": "bars",
-   "chapter": null,
+   "scene": 19,
+   "type": "motionboard",
+   "chapter": 3,
    "situation": "compare",
    "inset3d": false,
    "situation_name": "둘을 비교한다",
@@ -964,7 +909,7 @@
     "bars",
     "compare"
    ],
-   "type_fits": true,
+   "type_fits": false,
    "techniques": [
     {
      "id": "split-screen",
@@ -980,9 +925,9 @@
    "why": "같은 틀에 나란히"
   },
   {
-   "scene": 21,
+   "scene": 20,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 4,
    "situation": "said",
    "inset3d": false,
    "situation_name": "누가 말했다",
@@ -1023,9 +968,9 @@
    "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
   },
   {
-   "scene": 22,
+   "scene": 21,
    "type": "bite",
-   "chapter": null,
+   "chapter": 4,
    "situation": null,
    "inset3d": false,
    "situation_name": null,
@@ -1040,9 +985,9 @@
    ]
   },
   {
-   "scene": 23,
-   "type": "bars",
-   "chapter": null,
+   "scene": 22,
+   "type": "motionboard",
+   "chapter": 4,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -1074,7 +1019,7 @@
     "chart",
     "bars"
    ],
-   "type_fits": true,
+   "type_fits": false,
    "techniques": [
     {
      "id": "count-up",
@@ -1090,9 +1035,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 24,
-   "type": "checklist",
-   "chapter": null,
+   "scene": 23,
+   "type": "motionboard",
+   "chapter": 4,
    "situation": "open-scene",
    "inset3d": false,
    "situation_name": "장면을 연다 (사람·장소·날짜)",
@@ -1141,9 +1086,9 @@
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
   },
   {
-   "scene": 25,
+   "scene": 24,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 5,
    "situation": "media",
    "inset3d": false,
    "situation_name": "보도·매체가 어떻게 다뤘나",
@@ -1184,9 +1129,9 @@
    "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
   },
   {
-   "scene": 26,
+   "scene": 25,
    "type": "bite",
-   "chapter": null,
+   "chapter": 5,
    "situation": null,
    "inset3d": false,
    "situation_name": null,
@@ -1201,9 +1146,9 @@
    ]
   },
   {
-   "scene": 27,
+   "scene": 26,
    "type": "motionboard",
-   "chapter": null,
+   "chapter": 5,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -1264,9 +1209,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 28,
-   "type": "bars",
-   "chapter": null,
+   "scene": 27,
+   "type": "motionboard",
+   "chapter": 5,
    "situation": "open-scene",
    "inset3d": false,
    "situation_name": "장면을 연다 (사람·장소·날짜)",
@@ -1321,9 +1266,9 @@
    "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
   },
   {
-   "scene": 29,
+   "scene": 28,
    "type": "chapter",
-   "chapter": null,
+   "chapter": 6,
    "situation": "said",
    "inset3d": false,
    "situation_name": "누가 말했다",
@@ -1361,9 +1306,9 @@
    "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
   },
   {
-   "scene": 30,
+   "scene": 29,
    "type": "bite",
-   "chapter": null,
+   "chapter": 6,
    "situation": null,
    "inset3d": false,
    "situation_name": null,
@@ -1378,9 +1323,9 @@
    ]
   },
   {
-   "scene": 31,
+   "scene": 30,
    "type": "versus",
-   "chapter": null,
+   "chapter": 6,
    "situation": "call-bite",
    "inset3d": false,
    "situation_name": "어닝콜·기자회견 발언",
@@ -1433,9 +1378,9 @@
    "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
   },
   {
-   "scene": 32,
+   "scene": 31,
    "type": "checklist",
-   "chapter": null,
+   "chapter": 6,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -1490,9 +1435,9 @@
    "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
   },
   {
-   "scene": 33,
+   "scene": 32,
    "type": "outro",
-   "chapter": null,
+   "chapter": 6,
    "situation": "metric",
    "inset3d": false,
    "situation_name": "숫자·지표가 움직였다",
@@ -1544,14 +1489,14 @@
   }
  ],
  "coverage": 0.88,
- "fit": 0.41,
+ "fit": 0.32,
  "counts": {
   "metric": 9,
   "open-scene": 5,
   "said": 4,
   "question": 3,
   "compare": 3,
-  "timeline": 2,
+  "timeline": 1,
   "cause": 1,
   "media": 1,
   "call-bite": 1

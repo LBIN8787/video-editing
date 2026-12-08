@@ -1,8 +1,8 @@
 {
  "project": "20261207-market-deep-cembalest-reckoning",
- "manual_version": "190",
- "checked": "2026-12-07T21:40:08",
- "pass": false,
+ "manual_version": "191",
+ "checked": "2026-12-08T10:54:28",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -453,13 +453,6 @@
    "detail": "[]"
   },
   {
-   "gate": "G6",
-   "level": "참고",
-   "item": "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §2-4)",
-   "ok": true,
-   "detail": "18.8분"
-  },
-  {
    "gate": "G5",
    "level": "SHOULD",
    "item": "배경: 한 가지 바탕으로 고정하지 않음 — 장면이 하는 일이 바뀌면 바탕도 바뀜 (05 §0-2)",
@@ -470,15 +463,15 @@
    "gate": "G5",
    "level": "참고",
    "item": "배경: 같은 바탕이 이어지는 구간",
-   "ok": false,
-   "detail": "['grid']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "gate": "G5",
    "level": "참고",
    "item": "반복 피로: 글씨·도형뿐인 장면이 이어지는 구간 — 자료·지도·그림으로 보여 줄 수 있는지 다시 볼 곳 (05 §0-3)",
-   "ok": true,
-   "detail": "최장 2연속 (장면 28)"
+   "ok": false,
+   "detail": "최장 3연속 (장면 9)"
   },
   {
    "gate": "G5",
@@ -491,8 +484,8 @@
    "gate": "G5",
    "level": "참고",
    "item": "반복 피로: 볼거리(자료·지도·그림)가 있는 장면의 몫",
-   "ok": true,
-   "detail": "19/26"
+   "ok": false,
+   "detail": "11/25"
   },
   {
    "gate": "G5",
@@ -534,7 +527,7 @@
    "level": "SHOULD",
    "item": "v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음",
    "ok": true,
-   "detail": "표지 [] · 가장 많은 출처 ('', 0)"
+   "detail": "표지 ['c_rail', 'c_opm', 'c_dotcom', 'g_themes2', 'c_reckon2', 'g_resil'] · 가장 많은 출처 ('The Diary Of A CEO 공식 채널 (YouTube) · 2026.12.03 공개(현지)', 4)"
   },
   {
    "gate": "G5",
@@ -548,7 +541,7 @@
    "level": "참고",
    "item": "같은 장면 type 이 이어지는 구간 — 하는 일이 바뀌었는데 화면이 같지 않나",
    "ok": false,
-   "detail": "['bars']"
+   "detail": "['motionboard', 'motionboard']"
   },
   {
    "gate": "G5",
@@ -576,7 +569,7 @@
    "level": "참고",
    "item": "스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속",
    "ok": false,
-   "detail": "source-cut 0.47 · 겹침 0 · 최장 연속 3"
+   "detail": "explain-stage 0.49 · 겹침 0 · 최장 연속 3"
   },
   {
    "gate": "G5",
@@ -621,90 +614,6 @@
    "detail": "python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md"
   },
   {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "final.mp4",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)",
-   "ok": true,
-   "detail": "{}"
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa)",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa)",
-   "ok": true,
-   "detail": "[]"
-  },
-  {
-   "gate": "G6",
-   "level": "참고",
-   "item": "무대 화면: 한꺼번에 보이는 것·글자·멈춘 박자 (한 화면 한 생각인지 눈으로, 04 §0-5)",
-   "ok": true,
-   "detail": "{}"
-  },
-  {
-   "gate": "G6",
-   "level": "MUST",
-   "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
-   "ok": true,
-   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_minus_audio_s': 0.003}"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "납품 점검(음량 등)",
-   "ok": false,
-   "detail": "None"
-  },
-  {
-   "gate": "G6",
-   "level": "참고",
-   "item": "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
-   "ok": true,
-   "detail": "변화 16.5/분 · 정지 0.45"
-  },
-  {
-   "gate": "G6",
-   "level": "SHOULD",
-   "item": "최종 목소리 ElevenLabs",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "MUST",
-   "item": "제목 후보 3개 + 이유",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "MUST",
-   "item": "썸네일 A/B/C + 점검 ok",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "gate": "G7",
-   "level": "참고",
-   "item": "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)",
-   "ok": false,
-   "detail": "JP모건의 'AI 대정산' 경고, 알고 "
-  },
-  {
    "gate": "G4",
    "level": "MUST",
    "item": "성적표: 장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
@@ -715,8 +624,8 @@
    "gate": "G4",
    "level": "참고",
    "item": "성적표: 원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님)",
-   "ok": true,
-   "detail": "이 편 42% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)"
+   "ok": false,
+   "detail": "이 편 17% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)"
   },
   {
    "gate": "G4",
@@ -730,7 +639,7 @@
    "level": "MUST",
    "item": "성적표: 체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: \"이유\"",
    "ok": true,
-   "detail": "그림 없는 체크리스트 [] · 항목 8 그림 2 · 종류 ['lamps']"
+   "detail": "그림 없는 체크리스트 [] · 항목 4 그림 1 · 종류 ['lamps']"
   },
   {
    "gate": "G4",
@@ -759,20 +668,6 @@
    "item": "성적표: 설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
    "ok": true,
    "detail": "이 편 0% ([]) · 통과 편 45%"
-  },
-  {
-   "gate": "G8",
-   "level": "MUST",
-   "item": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-   "ok": false,
-   "detail": ""
-  },
-  {
-   "gate": "G8",
-   "level": "MUST",
-   "item": "episodes.md 기록",
-   "ok": true,
-   "detail": "ch-market-daily"
   }
  ]
 }
