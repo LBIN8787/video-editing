@@ -207,6 +207,36 @@ def measure(path: Path) -> dict:
     }
 
 
+DENSE_NUMS, DENSE_TERMS, CLUSTER_CLUSTER, CLUSTER_MAX = 7, 4, 3, 3
+_NUM_RE = re.compile(r"\d[\d,\.]*")
+_TERM_RE = re.compile(r"[A-Za-z][A-Za-z0-9\-]{1,}")
+
+
+def _density(scenes: list, glossary=()) -> dict:
+    """설명 장면 내레이션의 문장별 숫자·영문 용어 밀도 (원본 발언 bite·장 표지·끝 화면은 제외)."""
+    many_nums, many_terms, cluster, seen = [], [], [], set()
+    jt = (_load(ROOT / "data" / "jargon.json") or {}).get("terms") or []
+    gl_txt, narr = " ".join((g.get("term", "") + " " + g.get("plain", "")) if isinstance(g, dict) else str(g) for g in glossary), ""
+    for sc in scenes:
+        if sc.get("type") in ("bite", "chapter", "outro"):
+            continue
+        say = " ".join(b.get("say", "") for b in sc.get("beats", []))
+        narr += " " + say
+        for a, z in _sentences(say):
+            t = say[a:z].strip()
+            nn = len(_NUM_RE.findall(t))
+            terms = {x.lower() for x in _TERM_RE.findall(t)}
+            tag = f"장면 {sc.get('id')} '{t[:38]}…' (숫자 {nn}·용어 {len(terms)})"
+            if nn > DENSE_NUMS:
+                many_nums.append(tag)
+            if len(terms) >= DENSE_TERMS:
+                many_terms.append(tag)
+            if len(terms) >= CLUSTER_CLUSTER:
+                cluster.append(tag)
+    return {"many_nums": many_nums, "many_terms": many_terms, "cluster": cluster,
+            "unglossed": sorted(j for j in jt if j in narr and j not in gl_txt)}
+
+
 def baseline(names: list[str]) -> dict:
     ms = [measure(ROOT / "projects" / n) for n in names if (ROOT / "projects" / n / "02_script" / "hybrid.json").exists()]
     out = {}
@@ -278,6 +308,22 @@ def scorecard(path: Path) -> dict:
         add("card-only-regress", "참고", m["card_only_share"] <= max(base["card_only_share"] * 1.5, 0.34),
             "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
             f"이 편 {m['card_only_share']:.0%} ({m['card_only_boards'][:6]}) · 통과 편 {base['card_only_share']:.0%}")
+    # 7) 쏟아내기 금지 — 숫자·전문용어가 한 문장에 몰리면 배경지식 없는 시청자는 따라가지 못함 (2026-12-09 사용자: "가장 흔한 AI 영상이
+    #    주르르륵 정보 아무거나 뱉는 건데 … 이해시키는 그래픽으로", 연결 지도 편 "숫자랑 전문용어 와바바박"). glossary '있음'만 보던 G4 를 보완.
+    #    기준값은 사용자 통과 편(chip-bottleneck: 한 문장 숫자 최대 6·용어 3개 문장 2곳)을 재서 그 근처로.
+    dense = _density(sc_, (json.loads((path / '02_script' / 'hybrid.json').read_text(encoding='utf-8'))).get('glossary') or [])
+    add("sentence-numbers", "MUST", not dense["many_nums"],
+        f"한 문장에 숫자 {DENSE_NUMS}개 넘게 쏟지 않는다 — 숫자는 하나씩 그림(칸·막대·비교)으로 보이며 나눠 말하기, 나머지는 줄이기",
+        dense["many_nums"][:4], "12-09 숫자·전문용어 와바바박 / 쏟아내기만")
+    add("sentence-terms", "MUST", not dense["many_terms"],
+        f"한 문장에 영문 용어·약어를 {DENSE_TERMS}개 이상 쏟지 않는다 — 뜻 먼저 한 문장, 용어는 하나씩",
+        dense["many_terms"][:4], "12-09 숫자·전문용어 와바바박")
+    add("term-clusters", "MUST", len(dense["cluster"]) <= CLUSTER_MAX,
+        f"용어 {CLUSTER_CLUSTER}개 이상 든 문장이 편 전체에서 {CLUSTER_MAX}곳 이하 — 넘치면 시청자에게 쏟아내는 대본: 문장을 나누고 뜻 먼저, 그림으로",
+        f"{len(dense['cluster'])}곳 {dense['cluster'][:4]}", "12-09 이해시키는 그래픽으로 설명")
+    add("jargon-unexplained", "참고", not dense["unglossed"],
+        "data/jargon.json 의 어려운 말이 glossary 에 없이 나옴 — 처음 나올 때 뜻 먼저(glossary 또는 바로 뒤 문장)",
+        dense["unglossed"][:8], "")
     return {"measure": m, "baseline": base, "bite_baseline": bb, "rows": rows,
             "must_fail": [r["id"] for r in rows if r["level"] == "MUST" and not r["ok"]]}
 

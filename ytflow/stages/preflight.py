@@ -185,6 +185,10 @@ def run(project: Project, looked: bool = False) -> dict:
     # 9. 엔진이 만든 그대로인가 (DESIGN.md §1 — 다른 AI 가 엔진 밖에서 그린 화면이 채널 디자인과 달랐음, 2026-12-05)
     C["engine_render"] = engine_made(project)
 
+    # 9-1. 디자인 잠금 (2026-12-09): 시장 편은 가장 최근 사용자 통과 편의 디자인 — 장 표지 사진·인물 썸네일·기본 장면 종류
+    from . import designlock as _dl
+    C["design_lock"] = _dl.preflight_check(project.path)
+
     # 6. 사람 눈
     sheet = frames_sheet(project)
     C["looked"] = {"pass": bool(looked), "sheet": str(sheet.relative_to(project.path)).replace("\\", "/"),

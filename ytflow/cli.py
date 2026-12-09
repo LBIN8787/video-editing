@@ -324,6 +324,8 @@ def main(argv: list[str] | None = None) -> None:
     sub.add_parser("topics", help="주제 레포(topics/<brand>) 목록 — 메인에서 물려받고 바꾸고 더한 상황")
     mg = sub.add_parser("manual-graph", help="매뉴얼 지식 그래프 → manual/graph.json (검토→버전→절·게이트·규칙·검사 코드), --html 로 보기 전용 페이지")
     mg.add_argument("--html", default=None); mg.add_argument("--artifact", default=None, help="공유 페이지(Artifact)로 올릴 HTML")
+    dlk = sub.add_parser("design-lock", help="디자인 잠금: 기준 편(사용자 통과 중 가장 최근)과 이 프로젝트의 잠금 점검 (ytflow/stages/designlock.py)")
+    dlk.add_argument("project", nargs="?", default=None)
     fb = sub.add_parser("feedback", help="사용자가 한 말을 원문 그대로 기록 (영상 검토 밖의 방향·뜻 바로잡기 포함) → manual/feedback.yaml + 그래프 갱신")
     fb.add_argument("quote"); fb.add_argument("--kind", default="direction", choices=["direction", "clarify", "tool", "review"])
     fb.add_argument("--project", default=""); fb.add_argument("--about", default="", help="바로잡는 의도 ID (intent:xxxx)")
@@ -641,6 +643,9 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "manual-graph":
         from .stages import manualgraph
         manualgraph.write(a.html, a.artifact)
+    elif a.cmd == "design-lock":
+        from .stages import designlock
+        designlock.main(a.project)
     elif a.cmd == "feedback":
         from .stages import manualgraph
         from .stages import governance as gv

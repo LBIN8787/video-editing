@@ -3,6 +3,16 @@
 > **어떤 AI(Claude·Codex·그 밖)가 만들어도 같은 화면이 나오게** 하는 한 장입니다. 무엇을·왜는 `manual/README.md`, 시장 구성은 `manual/templates/market-analysis.md`, 만드는 방법은 `skills/`. 이 문서는 **어떻게 보이나**만 다룹니다.
 > 계기(2026-12-05): Codex 가 크리도 편을 고치며 엔진을 거치지 않고 PIL·맑은 고딕·임의 색·자체 three.js HTML 로 완성본 위에 그림을 덧대 — 사용자 "첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요", "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요".
 
+## 0. 디자인은 고정 — 선택지는 사용자가 스타일을 바꾸자고 한 때만 (2026-12-09)
+
+사용자: "디자인 선택지 많게 하지말고 일단은 고정해줘 나중에 그 선택지들은 내가 다른 선택지를 고르고 싶을 때 영상스타일 바꾸고 싶을 때만 사용햐" · "왜 자꾸 사건파일 이딴거쓰죠? 장면 넘어갈때마다 사용하는 기본 디자인 있잖아요 그걸로 고정하세요" · "매 영상 다르게 나오는데 썸네일부터 시작해서 영상 전부다 템플릿 디자인 고정시키세여" · "왜 예전영상이나 이상한영상 멋대로 기준삼는데 최신 기준으로 해야할거아냐 내가 통과시킨것만".
+
+- **시장 채널 새 편의 기본값은 잠금**입니다. 고정 틀 = **사용자가 가장 최근에 통과시킨 시장 편**(§5 — 자동으로 정해짐) + 시작 틀 `manual/templates/market-analysis.hybrid.json`: 장면 종류는 기준 편·§3 표 안에서만, 장 표지는 전부 사진(`look: photo` + `bg_src`), 썸네일은 한 사람 사진 + 그 사람의 주장 한 줄(`02_script/make_thumbs.py`).
+- 어기면(코르크판 `board`·`chalk`·`dash`·`window`·`tint` 장 표지, `versus`·`board`·`punch`·`trend`·`composite` 썸네일, 표 밖 장면 종류, 시작 틀 안 씀) `check` G5·G6 **MUST 실패 → `hybrid` 렌더·`preflight`·`yt-publish` 가 멈춥니다**(`ytflow/stages/designlock.py`, `python -m ytflow design-lock [프로젝트]`).
+- **자료가 없으면 멈춥니다.** 인터뷰 클립·인물 사진이 없어 사진 장 표지·인물 썸네일을 못 채우면 다른 디자인으로 메우지 않고 `REPORT.md`·보고에 '자료 부족: 사용자 PC 에서 clip-fetch 필요'를 남기고 임시 화면을 둡니다(사이트 접근 차단 우회 금지).
+- **푸는 법 — 사용자가 스타일을 바꾸고 싶다고 말한 때만**, 그 원문을 적어 `edit.yaml` 에 `design_override: {style: "<고를 선택지>", user_said: "<사용자 원문 한 줄>", date: "YYYY-MM-DD"}`. 셋이 다 있어야 풀리고, 에이전트가 스스로 쓰지 않습니다. 풀려도 `checklist.md`·`preflight.json` 에 '잠금 해제됨 + 원문'이 남습니다. 디자인을 바꾸고 싶다는 에이전트 판단은 `python -m ytflow manual-propose "내용"` 으로 제안만.
+- 선택지 코드(`identity.py` 의 board·chalk 등)는 지우지 않고 '잠금 해제 시에만' 쓰입니다.
+
 ## 1. 철칙 — 화면은 엔진으로만
 
 1. **영상 화면은 `02_script/hybrid.json` → `python -m ytflow hybrid <프로젝트>` 로만 만듭니다.** 디자인(색·글꼴·자막·배치·움직임)은 전부 엔진 안에 있고, hybrid.json 에는 **무엇을 보여 줄지**만 씁니다.
@@ -87,18 +97,21 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 
 ## 5. 기준이 되는 편 (그대로 따라 쓰는 견본)
 
+**고정 기준 = 사용자가 가장 최근 통과시킨 시장 편 — 자동으로 정해집니다**(손으로 적지 않음). `designlock.latest_passed()` 가 `manual/reviews.md` 통과 행 · `proposals/manual/*.md` 의 `kind: review` 통과 · 프로젝트 `state.json` `reviewed` 에서 날짜가 가장 늦은 시장 편을 찾고, 기각된 편은 뺍니다. 지금 값은 `python -m ytflow design-lock` 로 봅니다(2026-12-09 현재 `20261206-market-deep-chip-bottleneck`, 12-08 통과). 아래 표는 그 밖에 장면 사용법을 볼 견본입니다.
+
 | 편 | 왜 견본인가 |
 |---|---|
-| `projects/20261201-market-deep-asic/02_script/hybrid.json` | 가장 최근 사용자 통과(12-02). bite 8 · motionboard 10 · chapter 5 · checklist 3(dark-doc) · compare · bars · versus · outro |
+| **자동 기준 편** (`design-lock` 이 알려 줌) | 장면 종류·장 표지 사진·썸네일 방식의 기준. 2026-12-09 기준 chip-bottleneck: bite 11 · motionboard 22 · chapter 5(전부 사진) · zoomshot 2 · checklist · bars · versus · outro, 썸네일 `make_thumbs.py`(한 사람 + 주장) |
+| `projects/20261201-market-deep-asic/02_script/hybrid.json` | 통과(12-02). bite 8 · motionboard 10 · chapter 5 · checklist 3(dark-doc) · compare · bars · versus · outro |
 | `projects/20261126-market-deep-dc-funding/02_script/hybrid.json` | 통과(v145), 바탕 톤의 기준 편 — zoomshot·motionboard·bars·checklist |
 | `projects/20261203-market-deep-copper-to-light/02_script/hybrid.json` | 3D(`cutaway3d`) 쓰는 법 |
 | **쓰지 말 것:** `20261130-market-deep-dale-fed-bounce` | 기각 편 |
 
-**새 편은 `manual/templates/market-analysis.hybrid.json`(시작 틀)을 복사해 시작합니다.** 장면 종류마다 통과 편의 실제 한 장면이 들어 있습니다 — 필드 모양을 지어내지 말고 이 틀과 견본을 따릅니다.
+**새 편은 `manual/templates/market-analysis.hybrid.json`(시작 틀)을 복사해 시작합니다**(안 쓰면 `check` 가 막음 — §0). 장면 종류마다 통과 편의 실제 한 장면이 들어 있습니다 — 필드 모양을 지어내지 말고 이 틀과 견본을 따릅니다.
 
 ## 6. 썸네일
 
-엔진 밖(PIL)이 허용되는 유일한 그림입니다. 바로 앞 통과 편의 `02_script/make_thumbs.py`(예: `projects/20261201-market-deep-asic/02_script/make_thumbs.py`)를 바탕으로 사진·문구만 바꿉니다.
+엔진 밖(PIL)이 허용되는 유일한 그림입니다. 가장 최근 사용자 통과 편(`design-lock` 이 알려 줌)의 `02_script/make_thumbs.py`(예: `projects/20261201-market-deep-asic/02_script/make_thumbs.py`)를 바탕으로 사진·문구만 바꿉니다.
 - 글꼴 **Noto Sans KR Black**, 외곽선 없음, 2층 왼쪽 정렬. 색 금색 `(246,196,38)` · 진홍 `(228,62,52)` · 흰색 `(250,250,250)` · 회색 `(200,202,210)`.
 - **한 사람 사진 + 그 사람의 주장 한 줄**(따옴표), 핵심 용어 그대로, 은유 대신 주어 + 주장. 분할·흑백·빨간 띠 쓰지 않음. A/B/C 는 서로 다르게, 앞 편과 다른 사진.
 
@@ -112,4 +125,4 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 
 - 이 저장소의 규칙은 `AGENTS.md` → `manual/README.md` → **이 문서** → `skills/`(Codex 는 `.agents/skills/`, `python scripts/sync_skills.py` 로 맞춤) 순서로 읽습니다.
 - LLM 판단은 `llm.backend: codex-cli` 로 바꿔도 **렌더는 같은 엔진**입니다. 엔진 명령이 실패하면 우회 그림을 만들지 말고 오류를 고치거나 사용자에게 알립니다.
-- 디자인을 바꾸자는 판단이 들면 바꾸지 말고 제안만 합니다(`python -m ytflow manual-propose "내용"`). 디자인 변경은 사용자가 정하고, 정해지면 이 문서와 엔진을 함께 고칩니다.
+- 디자인을 바꾸자는 판단이 들면 바꾸지 말고 제안만 합니다(`python -m ytflow manual-propose "내용"`). 선택지는 사용자가 스타일 변경을 말한 때만, 그 원문을 `edit.yaml design_override` 에 적고 씁니다(§0). 디자인 변경은 사용자가 정하고, 정해지면 이 문서와 엔진을 함께 고칩니다.

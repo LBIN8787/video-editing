@@ -595,6 +595,15 @@ def run(path: Path, upto: str = "G8") -> Report:
         epi = config.CHANNELS_DIR / ch / "episodes.md"
         R.add("G8", "MUST", "episodes.md 기록", epi.exists() and path.name in epi.read_text(encoding="utf-8"), ch)
 
+    # 디자인 잠금 (2026-12-09): 시장 편은 사용자가 가장 최근 통과시킨 편의 디자인으로 고정 — 해제는 edit.yaml design_override(사용자 원문)
+    if last >= 4 and (scr / "hybrid.json").exists():
+        try:
+            from . import designlock as _dl
+            _dl.apply_to_report(R, path, brand, "G7" if last >= 6 else "G5")
+        except Exception as e_:  # noqa: BLE001 — 잠금 점검이 깨져도 통과시키지 않음
+            if brand == "market":
+                R.add("G5", "MUST", "디자인 잠금 점검 실행", False, str(e_)[:120])
+
     return R
 
 
