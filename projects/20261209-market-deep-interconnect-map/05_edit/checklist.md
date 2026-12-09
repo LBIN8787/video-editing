@@ -1,6 +1,6 @@
 # 체크리스트 — 20261209-market-deep-interconnect-map
 
-매뉴얼 v191 · 2026-12-09T15:31:20 · **MUST 실패 4개**
+매뉴얼 v191 · 2026-12-09T15:35:40 · **MUST 실패 1개**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -101,8 +101,8 @@
 | G6 | SHOULD | 납품 점검(음량 등) | ⚠️ | None |
 | G6 | 참고 | 움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5) | ℹ️ | 변화 5.9/분 · 정지 0.68 |
 | G6 | SHOULD | 최종 목소리 ElevenLabs | ✅ |  |
-| G7 | MUST | 제목 후보 3개 + 이유 | ❌ |  |
-| G7 | MUST | 썸네일 A/B/C + 점검 ok | ❌ |  |
+| G7 | MUST | 제목 후보 3개 + 이유 | ✅ |  |
+| G7 | MUST | 썸네일 A/B/C + 점검 ok | ✅ |  |
 | G7 | 참고 | 제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게) | ℹ️ | AI 칩의 진짜 병목은 '연결' — 엔비 |
 | G4 | MUST | 성적표: 장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: "이유" | ✅ | [] |
 | G4 | 참고 | 성적표: 원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님) | ℹ️ | 이 편 0% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharm |
@@ -113,7 +113,7 @@
 | G4 | MUST | 성적표: 설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: "이유" | ✅ | 글자 카드뿐인 판 0장 [] |
 | G4 | 참고 | 성적표: 설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로 | ✅ | 이 편 38% (['2', '10', '19']) · 통과 편 45% |
 | G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ❌ |  |
-| G8 | MUST | episodes.md 기록 | ❌ | ch-market-daily |
+| G8 | MUST | episodes.md 기록 | ✅ | ch-market-daily |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사는 manual/README.md §3·§9 와 skills/video-pitfalls 를 확인하세요.
