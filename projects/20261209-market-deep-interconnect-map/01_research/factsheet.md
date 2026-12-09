@@ -57,3 +57,82 @@
 2. 아리스타·시스코·마벨·아스테라·크레도 IR 원문으로 🔶 숫자 확인
 3. 마벨–루멘텀 합병 발표 원문(마벨 IR) 확인 — 영상에서는 '보도됨'으로
 4. 엔비디아 경영 상황 최신 확인
+
+---
+## 출처 주소 (원문·1차 자료)
+1. 엔비디아 3분기 FY27 보도자료: https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/default.aspx
+2. 엔비디아 네트워킹 210억 달러(크레스 발언): https://www.nextplatform.com/compute/2026-11-18/nvidia-breaks-revenue-and-profit-records-and-will-keep-doing-it/5310669
+3. 시스코 1분기 FY27: https://investor.cisco.com/news/news-details/2026/CISCO-REPORTS-FIRST-QUARTER-EARNINGS/default.aspx
+4. 브로드컴 3분기 FY26 보도자료: https://www.broadcom.com/company/news/financial-releases/64671
+5. 아리스타 3분기: https://www.morningstar.com/news/business-wire/20261103862513/arista-networks-inc-reports-third-quarter-2026-financial-results · https://siliconangle.com/2026/11/04/aristas-record-quarter-shows-the-network-has-become-central-to-ai/
+6. 마벨–루멘텀 발표: https://investor.marvell.com/news-events/press-releases/detail/1040/marvell-and-lumentum-to-combine-creating-a-category-leader-in-ai-connectivity · 마벨 3분기: https://futurumgroup.com/insights/marvell-q3-fy-2027-optical-demand-lifts-fy28-outlook-past-22b/
+7. 아스테라 3분기: https://www.financialcontent.com/article/gnwcq-2026-11-3-astera-labs-reports-third-quarter-2026-financial-results
+8. 엔비디아 루멘텀·코히런트: https://nvidianews.nvidia.com/news/nvidia-announces-strategic-partnership-with-lumentum-to-develop-state-of-the-art-optics-technology
+9. UALink 1.0: https://www.businesswire.com/news/home/20250408050548/en/UALink-Consortium-Releases-the-Ultra-Accelerator-Link-200G-1.0-Specification · ESUN: https://www.opencompute.org/news/introducing-esun-advancing-ethernet-for-scale-up-ai-infrastructure-at-ocp/
+10. Tomahawk Ultra: https://www.theregister.com/2025/07/15/broadcom_ethernet_scale_up/ · 분석: https://www.nextplatform.com/connect/2026/08/31/in-the-long-run-nvidia-nvswitch-is-the-infiniband-of-scale-up-ai-networks/5293474
+11. 독립 사실확인: 02_script/factcheck.md (2026-12-09)
+
+## 해석
+- [1] 컴퓨트 성능은 GPU 개수가 아니라 GPU 들이 얼마나 하나처럼 말하느냐에 달렸다 → 연결이 층별로 팔리는 시장 (근거: 1·2·3).
+- [2] 가장 큰 싸움은 랙 안 규격: 지금 대량 출하는 NVLink 뿐, 이더넷 진영은 첫 출하가 시작됐지만 규모는 2027~28 (근거: 4·5·9·10).
+- [3] 규격이 누가 이기든 신호를 살리는 부품·광은 필요 → 규격 싸움과 별개로 매출 (근거: 6·7·8).
+
+## 자료 지도
+| 날짜 | 종류 | 자료 | 핵심 | 의미 |
+|---|---|---|---|---|
+| 2025-07-15 | 발언 | 브로드컴 Del Vecchio, The Register [10] | "UALink 는 자리를 잡지 못할 것", Tomahawk Ultra 출시 | 이더넷으로 랙 안까지 가겠다는 선언 |
+| 2025-10-13 | 보고서 | OCP ESUN 출범 [9] | 메타·MS·브로드컴·엔비디아 등 12곳 | 랙 안 이더넷 표준화 |
+| 2026-03-02 | 행동 | 엔비디아 → 루멘텀·코히런트 각 20억 달러 [8] | 광 레이저 공급 확보 | 광이 병목이라는 행동 |
+| 2026-04-07 | 보고서 | UALink 2.0 규격 [9] | 개방 규격 갱신, 제품은 2027 | 규격은 나왔으나 제품 전 |
+| 2026-09-02 | 보고서 | 브로드컴 3분기 [4] | AI 반도체 167억, Tomahawk Ultra 배치 시작 | 이더넷 첫 출하 |
+| 2026-11-03 | 발언 | 아리스타 울랄 [5] | ESUN 시범 2027·양산 2028, AI 네트워킹 두 배 | 랙 안 이더넷의 시간표 |
+| 2026-11-12 | 보고서 | 시스코 [3] | 하이퍼스케일러 AI 90억 전망 | 장비 회사의 AI 편입 |
+| 2026-11-17 | 보고서·발언 | 엔비디아 [1][2] | 네트워킹 210억 달러 이상 | 연결이 가장 큰 사업 중 하나 |
+| 2026-12-01 | 보고서 | 마벨 [6] | 랙 안 광 연 10억 달러 런레이트 목표 | 광이 랙 안으로 들어온다는 회사 전망 |
+
+## 직접 계산 (💬)
+- 엔비디아 네트워킹 210억 ÷ 시스코 전체 185.2억 = 약 1.13배 (같은 분기, 사업 하나 vs 회사 전체) [2][3]
+- 아리스타 AI 네트워킹 35억 → 70억 = 2.0배 [5]
+- 아스테라 매출 5.849억 ÷ 전년 동기(5.849 ÷ 2.54 = 약 2.30억) = 2.54배 [7]
+
+## 틀리는 경우
+- 이더넷이 2027년 상반기에 NVLink 수준의 지연·안정성으로 대량 출하되면 → '랙 안은 NVLink 가 쥔다'는 이 영상의 결론이 틀림.
+- 구리 케이블이 2028년 이후에도 랙 안 주류로 남으면 → 광 부품 매출 목표(마벨 10억 달러)가 늦어짐.
+- 소수 고객(xAI 등) 주문이 줄면 크레도·아스테라 매출 성장이 꺾임.
+
+## 신호
+- 브로드컴 4분기 FY26 실적 (2026-12-09 ET 장 마감 후): AI 반도체 217억 달러 전망 달성 여부, Tomahawk Ultra 물량 [4]
+- 아리스타 ESUN 랙 시범 시작 (2027) [5]
+- 네이티브 UALink 스위치 첫 출하 (2027, 아스테라 1Q 콜) [7]
+- CPO 광 스위치 물량 (엔비디아 Spectrum-X 포토닉스 출하) [8]
+
+## 파급 경로
+- AI 칩 수요 증가 → 칩 사이 연결 대역폭 수요 증가 → 스위치·리타이머·광 부품 매출 증가 → 규격 선택(NVLink vs 이더넷)이 부품 공급사의 수혜 범위를 정함.
+
+## 주의할 점
+- 엔비디아 네트워킹의 인피니밴드·이더넷 세부는 Next Platform 추정이며 회사 공시가 아님.
+- 아리스타·시스코·마벨·아스테라·크레도 숫자는 기사·분석 기준(IR 원문 일부 미확인).
+- 이 영상은 투자 권유가 아니며 특정 기업의 주가를 전망하지 않음.
+
+## 매체 프레임
+| 매체 | 날짜 | 제목·강조점 | 빠진 것 | 입장 |
+|---|---|---|---|---|
+| SiliconANGLE (해외, 분석가 칼럼) | 2026-11-04 | 아리스타 기록 분기, 네트워크가 AI 중심으로 | ESUN 제품은 2027~28 이라는 시간차를 크게 다루지 않음 | 낙관 |
+| The Next Platform (해외) | 2026-08-31 | NVSwitch 는 스케일업의 인피니밴드 — 이더넷이 시간이 가며 깎지만 점유율은 몇 %p | 이더넷 진영의 출하 일정 세부 | 중립(엔비디아 우위 단기 유지) |
+| Futurum (해외) | 2026-12-02 | 마벨: 광 수요가 FY28 전망을 220억 달러 이상으로 | 합병 이후 고객 쏠림 위험 | 낙관 |
+| Zacks·Benzinga (해외) | 2026-12-01 | 크레도 호실적에도 주가 하락 | 고객 쏠림 원인 설명 부족 | 중립~우려 |
+
+## 인사이트
+| 누가 | 어디서 | 날짜(ET) | 원문 | 입장 | 근거 | 주소 |
+|---|---|---|---|---|---|---|
+| 제이시리 울랄 (아리스타 CEO) | 3분기 실적 콜 | 2026-11-03 | "shifting from a compute-centric vertical stack to a holistic network-centric approach" · "it's going to be ESUN" | 랙 안도 결국 이더넷(ESUN) | ESUN 랙 시범 2027·양산 2028, AI 네트워킹 두 배 | https://siliconangle.com/2026/11/04/aristas-record-quarter-shows-the-network-has-become-central-to-ai/ |
+| 척 로빈스 (시스코 CEO) | 1분기 FY27 | 2026-11-12 | "We are in the very early stages of a multi-year networking supercycle." | 네트워킹 슈퍼사이클 초입 | 하이퍼스케일러 AI 매출 전망 90억 달러 | https://futurumgroup.com/insights/cisco-q1-fy-2027-silicon-one-wins-expand-ai-networking-reach/ |
+| 페테 델 베키오 (브로드컴 Tomahawk 제품 라인 매니저) | The Register | 2025-07-15 | "we just don't think UALink is going to go anywhere" | UALink 보다 이더넷 | 랙 안·밖을 한 기술로 | https://www.theregister.com/2025/07/15/broadcom_ethernet_scale_up/ |
+| 티모시 프리켓 모건 (Next Platform) | 분석 | 2026-08-31 | "…erode NVLink's lead… a few points down through 2027" | 단기 NVLink 우위 | 점유율 추정 | https://www.nextplatform.com/connect/2026/08/31/in-the-long-run-nvidia-nvswitch-is-the-infiniband-of-scale-up-ai-networks/5293474 |
+
+## 영상 소스
+| 누가 | 공식 채널·주소 | 쓸 문장 | 권리 | 상태 |
+|---|---|---|---|---|
+| 브로드컴 보도자료(원문 화면) | https://www.broadcom.com/company/news/financial-releases/64671 | AI 반도체 매출 167억·217억 | official | 확보(캡처, src_avgo) |
+| 아리스타 울랄 | 아리스타 IR 3분기 콜 | network-centric · ESUN | broadcast | 없음: 클라우드는 봇 확인 우회 금지, PC clip-fetch 필요 — 영상은 인용·숫자 장면으로 |
+| 시스코 로빈스 | 시스코 IR 1분기 콜 | multi-year networking supercycle | broadcast | 없음: 같은 이유 |
