@@ -645,7 +645,7 @@ def s_board(D, sc: dict, bt: list, dur: float):
     """자유 무대: 인물·소품 카드·글자·붓 선·화살표·금지 표시를 놓고, 박자마다 보이기·옮기기·강조·흐리게.
 
     els: {이름: {kind: person|card|img|text|arrow|brush|ban|dashed|tiles, x, y, ...}}
-      tiles = 칸 사물(넓이·둘레·개수·층, DESIGN.md §3-1): cols·rows·cell(cw·ch)·doors·sides·round·shape·fills
+      tiles = 칸 사물(넓이·둘레·개수·층, styles/hybrid/scenes): cols·rows·cell(cw·ch)·doors·sides·round·shape·fills
     beats[].do: ["이름", {"move": "이름", "to": [x, y]}, {"hi": "이름"}, {"dim": "이름"}, {"hide": "이름"}, {"swap": "이름", "text": "새 글자"},
                  tiles 만: {"doors": "이름"}, {"paint": "이름", "from": i, "n": k, "color": c}, {"jam": "이름", "n": 점}, {"bridge": "이름", "to": "이름2"}]
     beats[].at: {"이름": "대사 속 단어"} — 그 단어를 말할 때
