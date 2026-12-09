@@ -182,7 +182,7 @@ def article(project: Project) -> None:
     imported = project.dir("source") / "input.md"
     pcfg = config.load("pipeline")
     user = (f"# 채널 분야\n{pcfg.get('channel_niche', '')}\n\n# 주제\n{json.dumps(topic, ensure_ascii=False)}\n\n"
-            f"# 형식 규칙\n{rules}\n\n{_inventory_block(project)}# 분량\n정해진 길이 없음 — 이 형식·채널 대본 공식의 구성요소를 모두 채우고, 자료·인사이트의 양이 길이를 정함. 늘리려고 반복하지 않고 깊이를 줄이지 않음 (manual/README §2-4)\n\n# 팩트시트\n{fact}")
+            f"# 형식 규칙\n{rules}\n\n{_inventory_block(project)}# 분량\n정해진 길이 없음 — 이 형식·채널 대본 공식의 구성요소를 모두 채우고, 자료·인사이트의 양이 길이를 정함. 늘리려고 반복하지 않고 깊이를 줄이지 않음 (manual/README §4-6)\n\n# 팩트시트\n{fact}")
     if imported.exists():
         user += "\n\n# 가져온 조사 글 (구성 참고용, 숫자는 팩트시트 기준)\n" + imported.read_text(encoding="utf-8")
     md = llm.text(config.prompt("article"), user, task="article")
@@ -273,7 +273,7 @@ def script(project: Project) -> None:
     art_block = (f"# 원고 (이 글을 장면 대본으로 옮깁니다: 문단 순서를 지키고, 문장은 거의 그대로 내레이션으로)\n"
                  f"{art.read_text(encoding='utf-8')}\n\n") if art.exists() else ""
     user = (f"# 스타일 프로필\n{_style_block()}\n\n# 주제\n{json.dumps(topic, ensure_ascii=False)}\n\n{art_block}{_inventory_block(project)}"
-            f"# 팩트시트\n{fact}\n\n# 인용 가능한 기사 (screenshot 장면의 source.url 로만 사용)\n{arts}\n\n# 분량\n정해진 길이 없음 — 이 형식·채널 대본 공식의 구성요소를 모두 채우고, 자료·인사이트의 양이 길이를 정함. 늘리려고 반복하지 않고 깊이를 줄이지 않음 (manual/README §2-4)")
+            f"# 팩트시트\n{fact}\n\n# 인용 가능한 기사 (screenshot 장면의 source.url 로만 사용)\n{arts}\n\n# 분량\n정해진 길이 없음 — 이 형식·채널 대본 공식의 구성요소를 모두 채우고, 자료·인사이트의 양이 길이를 정함. 늘리려고 반복하지 않고 깊이를 줄이지 않음 (manual/README §4-6)")
     ref = config.load("pipeline").get("edit", {}).get("style_ref")
     addendum = config.STYLES_DIR / ref / "script.md" if ref else None
     if addendum and addendum.exists():  # 편집 스타일별 대본 규칙 (styles/<id>/script.md)

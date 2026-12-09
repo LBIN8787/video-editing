@@ -9,5 +9,20 @@
 # v184 (2026-12-04): 매뉴얼을 README 한 장으로 압축하며 v183까지의 모순 90건을 닫음 — 결론은 manual/README.md §10 표,
 # 옛 장부는 git show origin/manual/v183:manual/contradictions.yaml
 last_sweep: '2026-12-04'
-last_commit: 4e291c77f6d281cd112e808059738b49879b8377
-items: []
+last_commit: 048a4565d5c42f2484ec779a3d6b0831a6ab42db
+items:
+- id: c-20261209-market-angle
+  found: '2026-12-09'
+  topic: 시장 주제의 미래 각도
+  a:
+    file: manual/README.md
+    line: §6-5
+    text: 미래는 … 앞으로 무엇이 중요해지나 → 풀 구조 → 그 길목의 기술·기업(매출이 커질 곳을 근거로) (12-07)
+  b:
+    file: manual/templates/market-analysis.md
+    line: §2-1
+    text: 소재별 각도 — 기술·산업은 구조→길목, 시장·거시·정책은 돈의 흐름→조건. 기술 영상의 길목 기업 틀을 가져다 쓰지 않음
+  current: unknown
+  why: README 는 길목 틀을 시장 주제 전체에 적고, 템플릿(4e940ec5, 사용자 원문 날짜 없음)은 기술 소재로만 좁힘. README 가 권위는 위지만 템플릿이 더 새로움
+  fix: 템플릿이 맞으면 README §6-5 를 "소재별 각도(기술은 구조→길목, 시장·거시는 돈의 흐름→조건)"로 맞춤
+  status: open
