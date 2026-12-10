@@ -1,10 +1,10 @@
 {
  "project": "20261210-market-deep-chambers-nasdaq-floor",
  "final": {
-  "size": 2621488,
-  "mtime": 1796906460
+  "size": 85674587,
+  "mtime": 1796907849
  },
- "at": "2026-12-10T21:41:00",
+ "at": "2026-12-10T22:10:50",
  "checks": {
   "overlap": {
    "pass": true,
@@ -12,10 +12,17 @@
    "file": "05_edit/overlap_qa.json"
   },
   "subtitle_sync": {
-   "pass": true,
-   "p95": 0.08,
-   "worst_line": 0.36,
-   "worst": []
+   "pass": false,
+   "p95": 0.09,
+   "worst_line": 1.57,
+   "worst": [
+    {
+     "sub": 30.24,
+     "spoken": 31.81,
+     "off": -1.57,
+     "text": "AI 데이터센터를 짓는 초대형 기업들,"
+    }
+   ]
   },
   "av_sync": {
    "pass": true,
@@ -50,7 +57,7 @@
    "note": ""
   },
   "looked": {
-   "pass": false,
+   "pass": true,
    "sheet": "05_edit/preflight_frames.jpg",
    "note": "프레임 모음을 직접 보고 겹침·잘림·화면 숫자=자막 숫자를 확인한 뒤 --looked 로 다시"
   }

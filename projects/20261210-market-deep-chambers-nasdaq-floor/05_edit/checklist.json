@@ -1,7 +1,7 @@
 {
  "project": "20261210-market-deep-chambers-nasdaq-floor",
  "manual_version": "191",
- "checked": "2026-12-10T21:45:28",
+ "checked": "2026-12-10T22:13:08",
  "pass": false,
  "rows": [
   {
@@ -428,8 +428,8 @@
    "gate": "G6",
    "level": "SHOULD",
    "item": "심층·분석 제목·썸네일에 날짜·'심층' 없음 — 브리핑에만 (manual/09 §7)",
-   "ok": false,
-   "detail": "['체임버스 \"개입이 오니까 V자 바닥\" — 그런데 12월 9일 연준은 올렸', '체임버스 \"개입이 오니까 V자 바닥\" — 그런데 12월 9일 연준은 올렸', '나스닥 -20%면 당국이 막아 줄까 — 연준이 12월 9일 한 말과 이자']"
+   "ok": true,
+   "detail": "[]"
   },
   {
    "gate": "G4",
@@ -541,7 +541,7 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 530초"
+   "detail": "최장 532초"
   },
   {
    "gate": "G5",
@@ -646,7 +646,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.08, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
+   "detail": "{'within_0_5s': 0.987, 'p95_abs_offset': 0.09, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.067}"
   },
   {
    "gate": "G6",
@@ -687,8 +687,8 @@
    "gate": "G7",
    "level": "참고",
    "item": "제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게)",
-   "ok": true,
-   "detail": "체임버스 \"개입이 오니까 V자 바닥\" —"
+   "ok": false,
+   "detail": "체임버스 \"개입이 올 테니 V자 바닥\" "
   },
   {
    "gate": "G4",

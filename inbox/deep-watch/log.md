@@ -181,3 +181,4 @@
 | 제작 시작 | 20261210-market-deep-broadcom-ai-2028 | (PC)
 | 제작 보류 | 20261210-market-deep-broadcom-ai-2028 | (PC) 기승전결 3차 고침 — 브랜치 hold/… 에 보존
 | 제작 시작 | 20261210-market-deep-chambers-nasdaq-floor | (PC)
+2026-12-10 22:16 | 비공개 올림 | 20261210-market-deep-chambers-nasdaq-floor | 3단계 Fable 검수 통과(2판) — https://youtu.be/C3nhXOrezCA (비공개·예약 없음, 초안 목소리 edge, 9:08). 고침: #8 막대 단위 천 삭제 · 설명란 워시 원본 주소(_R5bWNkOOVY) · #7·#1 앞말을 원문 문맥대로 · #10 -4% 넘게 · #19 이름 줄 · 제목 1·3·썸네일 A·C 글자 · 결론 챕터. 다시 연 1차 출처: 연준 12/9 성명·AP 11/25·12/8 마감. preflight 는 G0(매뉴얼 반영 대기 2건, 저장소 공통)·G8·자막 한 줄(#2, edge 쉼 1.3초)로 실패 — 이유 적고 올림. 남은 것: #18 화살표 하나·#20 카드 글씨·#14 막대 색, manual-bump (PC Fable)

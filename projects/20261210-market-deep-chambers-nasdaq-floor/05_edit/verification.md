@@ -12,3 +12,7 @@
 - 12/9 이후 시장 마감·저신용 가산금리 숫자는 확인하지 못해 영상에 쓰지 않음.
 - 영어 자막 트랙(`subs_en.srt`·`youtube_en.json`)은 만들지 않음.
 - 읽는 법 확인 목록(AI, AP)은 단어로 읽는 약어가 아니라 `tts.pronounce` 에 더하지 않음(AI·AP 는 글자로 읽음).
+
+## 판 2 (3단계 Fable 검수, 2026-12-10)
+- 직접 본 것·안 본 것은 02_script/fable_review.md 첫 절. 목소리는 여전히 edge 초안(ko-KR-InJoonNeural).
+- 영어 자막·영어 제목·설명(`subs_en.srt`·`youtube_en.json`)을 만들고 전문을 읽음 — 숫자·날짜·조건부 표현이 한국어판과 같음.
