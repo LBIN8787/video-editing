@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-10T18:56:35",
- "source_hash": "2b8b5a422111",
+ "generated": "2026-12-10T19:01:21",
+ "source_hash": "d4b10e174f27",
  "audit": {
   "date": "2026-12-09T13:20",
   "counts": {
@@ -210,14 +210,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 459,
+  "intents": 460,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 422,
+  "feedback": 423,
   "topics": 4,
   "episodes": 77,
   "main_situations": 18,
@@ -23660,6 +23660,34 @@
    "annotated": false
   },
   {
+   "id": "intent:51864887",
+   "kind": "intent",
+   "quote": "엔비디아 편이랑 연준 편은 비공개로 둘 생각이에요 사실 주제 자체가 별로 바람직하지 못하다고 봅니다 그래서 이 내용이 무엇으로 연결되는지 무슨 인사이트를 주느냐로 이어지지 않고 그냥 사전을 나열했다 정도로만 느껴집니다 딱히 근거랑 이어지지도 않구요",
+   "label": "엔비디아 편이랑 연준 편은 비공개로 둘 생각이에요 사실 주제 자체가 별로 바람직하지 못하다고 봅니다 그래서 ",
+   "versions": [],
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "ref": "fb:423",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:51864887"
+   ],
+   "themes": [
+    "variety"
+   ],
+   "ann_key": "intent:51864887",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:d36d2897",
    "kind": "intent",
    "quote": "젠슨황편에서 그래픽 같은 걸 잘 안 쓰는 것 같은데 설명이나 서술이 필요한 부분은 그래픽 좀 자주 써주세요 분명히 제가 그래픽이 필요한 상황에선 그래픽 좀 써달라고 요청한 것 같은데요",
@@ -41617,6 +41645,36 @@
    "repo_label": "메인(공통)",
    "intent": "intent:d36d2897",
    "tier_key": "fb:d36d2897",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:423",
+   "kind": "feedback",
+   "date": "2026-12-10",
+   "quote": "엔비디아 편이랑 연준 편은 비공개로 둘 생각이에요 사실 주제 자체가 별로 바람직하지 못하다고 봅니다 그래서 이 내용이 무엇으로 연결되는지 무슨 인사이트를 주느냐로 이어지지 않고 그냥 사전을 나열했다 정도로만 느껴집니다 딱히 근거랑 이어지지도 않구요",
+   "label": "엔비디아 편이랑 연준 편은 비공개로 둘 생각이에요 사실 주제 자체가 별로 바람직하지 못하다고 봅니다 그래서 ",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "variety"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:51864887",
+   "tier_key": "fb:51864887",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -89844,6 +89902,16 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:51864887",
+   "t": "fb:423",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:51864887",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
    "s": "intent:ec72a994",
    "t": "fb:216",
    "kind": "quoted_in"
@@ -99951,6 +100019,16 @@
   {
    "s": "fb:422",
    "t": "intent:d36d2897",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:423",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "fb:423",
+   "t": "intent:51864887",
    "kind": "quoted_as"
   }
  ]
