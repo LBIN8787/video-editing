@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-10T17:23:14",
- "source_hash": "d7b856611d14",
+ "generated": "2026-12-10T18:56:35",
+ "source_hash": "2b8b5a422111",
  "audit": {
   "date": "2026-12-09T13:20",
   "counts": {
@@ -210,16 +210,16 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 458,
+  "intents": 459,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 421,
+  "feedback": 422,
   "topics": 4,
-  "episodes": 76,
+  "episodes": 77,
   "main_situations": 18,
   "tiers": {
    "principle": 8,
@@ -23660,6 +23660,32 @@
    "annotated": false
   },
   {
+   "id": "intent:d36d2897",
+   "kind": "intent",
+   "quote": "젠슨황편에서 그래픽 같은 걸 잘 안 쓰는 것 같은데 설명이나 서술이 필요한 부분은 그래픽 좀 자주 써주세요 분명히 제가 그래픽이 필요한 상황에선 그래픽 좀 써달라고 요청한 것 같은데요",
+   "label": "젠슨황편에서 그래픽 같은 걸 잘 안 쓰는 것 같은데 설명이나 서술이 필요한 부분은 그래픽 좀 자주 써주세요 ",
+   "versions": [],
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "ref": "fb:422",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:d36d2897"
+   ],
+   "themes": [],
+   "ann_key": "intent:d36d2897",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:ee166e12",
    "kind": "intent",
    "quote": "인터뷰나 발언이 툭툭 끊겨서 집중도를 좀 하락시켜요 (캐빈워시 영상 — 영상이 아니라 앞으로 시장영상 제작 매뉴얼에 반영)",
@@ -41563,6 +41589,34 @@
    "repo_label": "메인(공통)",
    "intent": "intent:ee166e12",
    "tier_key": "fb:ee166e12",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:422",
+   "kind": "feedback",
+   "date": "2026-12-10",
+   "quote": "젠슨황편에서 그래픽 같은 걸 잘 안 쓰는 것 같은데 설명이나 서술이 필요한 부분은 그래픽 좀 자주 써주세요 분명히 제가 그래픽이 필요한 상황에선 그래픽 좀 써달라고 요청한 것 같은데요",
+   "label": "젠슨황편에서 그래픽 같은 걸 잘 안 쓰는 것 같은데 설명이나 서술이 필요한 부분은 그래픽 좀 자주 써주세요 ",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:d36d2897",
+   "tier_key": "fb:d36d2897",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -67601,6 +67655,310 @@
      ]
     },
     {
+     "project": "20261210-market-deep-nvidia-10q-vs-oath",
+     "scenes": 26,
+     "coverage": 0.96,
+     "fit": 0.28,
+     "rows": [
+      {
+       "s": 1,
+       "type": "bite",
+       "sit": "next-week",
+       "fit": false,
+       "rec": [
+        "timeline",
+        "checklist"
+       ],
+       "say": "미국 시간 12월 3일 아침, 한국 시간으로는 4일 자정, 상원 은행위원회. 선서하고 증인석에 앉은 젠슨 황은, 모두 진술에서 이렇게 말했습니다."
+      },
+      {
+       "s": 2,
+       "type": "bite",
+       "sit": "explain-market",
+       "fit": false,
+       "rec": [
+        "motionboard",
+        "spread",
+        "share"
+       ],
+       "say": "같은 날, 싱가포르와 말레이시아의 클라우드를 빌려 쓰는 중국 고객이 제재 명단 기업이 아닌지 확인하는 체계가 있느냐는 물음에는, 이렇게 답했습니다."
+      },
+      {
+       "s": 3,
+       "type": "motionboard",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "지난 11월 24일, 저희는 젠슨 황의 복귀를 다루며, 복귀로 되돌린 건 사임 할인뿐이고 조사는 그대로 남았다고 정리했습니다."
+      },
+      {
+       "s": 4,
+       "type": "chapter",
+       "sit": "question",
+       "fit": true,
+       "rec": [
+        "card_type",
+        "chapter"
+       ],
+       "say": "먼저, 장부가 황 쪽에 실어 주는 것입니다. 이사회는 무엇을 근거로 황을 다시 불렀을까요."
+      },
+      {
+       "s": 5,
+       "type": "zoomshot",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "엔비디아는 분기 보고서에 복직의 이유를 직접 적었습니다. 11월 22일, 이사회는 황과 여러 차례 논의한 끝에 그의 솔직함과 이끌 능력에 만족한다며 복직시켰습니다"
+      },
+      {
+       "s": 6,
+       "type": "motionboard",
+       "sit": "say-vs-do",
+       "fit": false,
+       "rec": [
+        "versus",
+        "bite",
+        "compare"
+       ],
+       "say": "복직에는 조건이 붙었습니다. 10-Q 와 같은 날 낸 수시 공시 8-K 에 따르면 황의 기본급은 연 1달러로 내려가고, 2028 회계연도가 끝날 때까지 현금 성과"
+      },
+      {
+       "s": 7,
+       "type": "chapter",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "다음은 같은 장부가 스스로 열어 둔 쪽입니다. 먼저 말과 날짜를 맞대어 보겠습니다."
+      },
+      {
+       "s": 8,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "엘리자베스 워런 의원은 메가스피드가 엔비디아의 가장 큰 고객 가운데 하나라고 했고, 황이 블룸버그 인터뷰에서 밀수의 증거는 없다고 한 말을 들며 물었습니다. 그 "
+      },
+      {
+       "s": 9,
+       "type": "bite",
+       "sit": "open-scene",
+       "fit": false,
+       "rec": [
+        "kb",
+        "footage",
+        "stage"
+       ],
+       "say": "피트 리케츠 의원은 엔비디아가 메가스피드를 판매 금지한 2025년 6월을 짚었습니다. 그 전에 빼돌림 의심을 알고 있었느냐는 물음입니다."
+      },
+      {
+       "s": 10,
+       "type": "checklist",
+       "sit": "said",
+       "fit": false,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "날짜 순으로 놓아 보겠습니다. 2025년 5월, 황은 빼돌림의 증거는 없다고 공개적으로 말했습니다."
+      },
+      {
+       "s": 11,
+       "type": "zoomshot",
+       "sit": "open-scene",
+       "fit": false,
+       "rec": [
+        "kb",
+        "footage",
+        "stage"
+       ],
+       "say": "10-Q 법적 절차 항목의 문장입니다. 2025년 12월, 캘리포니아 북부 연방 검찰청이 엔비디아에 메가스피드와 관련 기관·개인에 대한 정보를 요구하는 대배심 소"
+      },
+      {
+       "s": 12,
+       "type": "zoomshot",
+       "sit": "structure",
+       "fit": false,
+       "rec": [
+        "cutaway3d",
+        "mechanism",
+        "motionboard"
+       ],
+       "say": "그리고 같은 장부는 조사의 범위를 이렇게 적었습니다. 증권거래위원회, 법무부, 상무부, 그리고 여러 주 정부가 조사하고 있다고."
+      },
+      {
+       "s": 13,
+       "type": "chapter",
+       "sit": "say-vs-do",
+       "fit": true,
+       "rec": [
+        "versus",
+        "bite",
+        "compare"
+       ],
+       "say": "세 번째는 장부가 가장 직접적으로 쓴 문장입니다. 회사의 공시 통제, 곧 알려야 할 일을 제때 모아 알리는 회사 안 절차가 효과적이지 않았다는 것입니다."
+      },
+      {
+       "s": 14,
+       "type": "zoomshot",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "Item 4, 통제 항목입니다. 황과 최고재무책임자는 회사의 공시 통제가 효과적이지 않았다고 결론 냈습니다. 선서 바로 다음 날 낸 지연 보고서에서 이미 알린 중"
+      },
+      {
+       "s": 15,
+       "type": "motionboard",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "쉽게 말하면, 이 약점은 칩이 어디로 갔느냐가 아니라, 경영진이 누구와 어떤 관계인지가 재무와 공시를 맡은 사람들에게 닿지 않았다는 이야기입니다. 이사회가 조사하"
+      },
+      {
+       "s": 16,
+       "type": "chapter",
+       "sit": "point",
+       "fit": true,
+       "rec": [
+        "zoomshot"
+       ],
+       "say": "그런데 여기서 구분할 것이 있습니다. 장부가 문제 삼은 약점은, 황의 선서가 답한 물음과 같은 물음이 아닙니다. 그럼 선서가 답한 쪽에 대해서는, 장부가 뭐라고 "
+      },
+      {
+       "s": 17,
+       "type": "bite",
+       "sit": "structure",
+       "fit": false,
+       "rec": [
+        "cutaway3d",
+        "mechanism",
+        "motionboard"
+       ],
+       "say": "선서한 말을 한 번 더 듣겠습니다. 매코믹 의원이 블룸버그가 상하이 데이터센터에서 찾아낸 블랙웰 칩을 들며, 6개월 전엔 왜 그렇게 확신했느냐고 물었습니다. 황의"
+      },
+      {
+       "s": 18,
+       "type": "zoomshot",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "수출 통제 위험 요인의 한 대목입니다. 엔비디아는 판매한 뒤에는 제품을 물리적으로 통제하지 못하기 때문에, 고객과 파트너의 준법 프로그램에 기댈 수밖에 없다고 적"
+      },
+      {
+       "s": 19,
+       "type": "zoomshot",
+       "sit": "explain-market",
+       "fit": false,
+       "rec": [
+        "motionboard",
+        "spread",
+        "share"
+       ],
+       "say": "그런데 같은 장부에 이런 문장이 있습니다. 엔비디아는 대만으로 간 통제 대상 제품 납품 가운데, 한 고객이 관련된 건을 직접 검토하고 있다고 적었습니다."
+      },
+      {
+       "s": 20,
+       "type": "versus",
+       "sit": "say-vs-do",
+       "fit": true,
+       "rec": [
+        "versus",
+        "bite",
+        "compare"
+       ],
+       "say": "정리하면 이렇습니다. 황이 선서로 답한 물음은 빼돌린다고 믿은 고객에게 팔았느냐였습니다. 이 물음에 장부는 맞다, 틀리다를 적지 않았고, 판 뒤에는 추적이 어렵다"
+      },
+      {
+       "s": 21,
+       "type": "chapter",
+       "sit": "timeline",
+       "fit": true,
+       "rec": [
+        "timeline",
+        "checklist"
+       ],
+       "say": "처음 질문으로 돌아가겠습니다. 선서한 말을 장부는 어디까지 받쳐 주나, 그리고 조사 위험은 줄었나."
+      },
+      {
+       "s": 22,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "앞에서 말한 그 물음, 누가 언제 무엇을 알았느냐를 의원들은 청문회 막바지에 기록으로 요구했습니다. 피트 리케츠 의원의 마지막 발언입니다."
+      },
+      {
+       "s": 23,
+       "type": "motionboard",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "저희의 답은 이렇습니다. 장부는 황이 선서한 믿음을 맞다고도, 거짓이라고도 하지 않습니다."
+      },
+      {
+       "s": 24,
+       "type": "motionboard",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 이사회 독립 조사가 황의 위법 없음으로 끝나고, 대만 납품 건도 위반이 아니라고 나오면, 조사 위험은 이 영상의 정"
+      },
+      {
+       "s": 25,
+       "type": "checklist",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "다음 기록은 날짜가 있는 둘과, 없는 둘입니다. 10-Q 는 12월 10일, 황이 하원 정보위원회에서 다시 증언한다고 예고했습니다."
+      },
+      {
+       "s": 26,
+       "type": "outro",
+       "sit": "point",
+       "fit": false,
+       "rec": [
+        "zoomshot"
+       ],
+       "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 엿새 뒤 엔비디아의 장부는, 그 말이 맞다고도 거짓이라고도 하지 않았습니다."
+      }
+     ]
+    },
+    {
      "project": "20261210-market-deep-warsh-hike-2027",
      "scenes": 30,
      "coverage": 0.83,
@@ -67973,7 +68331,7 @@
     "새벽",
     "아침"
    ],
-   "count": 56,
+   "count": 58,
    "fit": 8,
    "examples": [
     {
@@ -68025,8 +68383,8 @@
     "일까요",
     "을까요"
    ],
-   "count": 130,
-   "fit": 83,
+   "count": 131,
+   "fit": 84,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -68079,8 +68437,8 @@
     "답했",
     "라고 했"
    ],
-   "count": 63,
-   "fit": 45,
+   "count": 66,
+   "fit": 47,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -68133,7 +68491,7 @@
     "파급",
     "결과"
    ],
-   "count": 40,
+   "count": 45,
    "fit": 7,
    "examples": [
     {
@@ -68405,8 +68763,8 @@
     "처음",
     "마침내"
    ],
-   "count": 12,
-   "fit": 4,
+   "count": 13,
+   "fit": 5,
    "examples": [
     {
      "project": "20261115-market-deep",
@@ -68603,8 +68961,8 @@
     "이 대목",
     "이 문장"
    ],
-   "count": 25,
-   "fit": 0,
+   "count": 27,
+   "fit": 1,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -68768,7 +69126,7 @@
     "들어 있",
     "이어져"
    ],
-   "count": 66,
+   "count": 68,
    "fit": 27,
    "examples": [
     {
@@ -68825,7 +69183,7 @@
     "유통 물량",
     "오버행"
    ],
-   "count": 18,
+   "count": 20,
    "fit": 3,
    "examples": [
     {
@@ -68879,8 +69237,8 @@
     "발행",
     "자사주"
    ],
-   "count": 28,
-   "fit": 6,
+   "count": 31,
+   "fit": 8,
    "examples": [
     {
      "project": "20261113-market-daily",
@@ -68934,7 +69292,7 @@
     "여파",
     "연준"
    ],
-   "count": 84,
+   "count": 86,
    "fit": 22,
    "examples": [
     {
@@ -68988,7 +69346,7 @@
     "분기",
     "EPS"
    ],
-   "count": 178,
+   "count": 179,
    "fit": 46,
    "examples": [
     {
@@ -69091,7 +69449,7 @@
     "일정",
     "한국 시간"
    ],
-   "count": 9,
+   "count": 10,
    "fit": 1,
    "examples": [
     {
@@ -85006,6 +85364,314 @@
    ]
   },
   {
+   "id": "ep:20261210-market-deep-nvidia-10q-vs-oath",
+   "kind": "episode",
+   "topic": "market",
+   "label": "20261210-market-deep-nvidia-10q-vs-oath",
+   "project": "20261210-market-deep-nvidia-10q-vs-oath",
+   "scenes": 26,
+   "coverage": 0.96,
+   "fit": 0.28,
+   "rows": [
+    {
+     "s": 1,
+     "type": "bite",
+     "sit": "next-week",
+     "fit": false,
+     "rec": [
+      "timeline",
+      "checklist"
+     ],
+     "say": "미국 시간 12월 3일 아침, 한국 시간으로는 4일 자정, 상원 은행위원회. 선서하고 증인석에 앉은 젠슨 황은, 모두 진술에서 이렇게 말했습니다."
+    },
+    {
+     "s": 2,
+     "type": "bite",
+     "sit": "explain-market",
+     "fit": false,
+     "rec": [
+      "motionboard",
+      "spread",
+      "share"
+     ],
+     "say": "같은 날, 싱가포르와 말레이시아의 클라우드를 빌려 쓰는 중국 고객이 제재 명단 기업이 아닌지 확인하는 체계가 있느냐는 물음에는, 이렇게 답했습니다."
+    },
+    {
+     "s": 3,
+     "type": "motionboard",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "지난 11월 24일, 저희는 젠슨 황의 복귀를 다루며, 복귀로 되돌린 건 사임 할인뿐이고 조사는 그대로 남았다고 정리했습니다."
+    },
+    {
+     "s": 4,
+     "type": "chapter",
+     "sit": "question",
+     "fit": true,
+     "rec": [
+      "card_type",
+      "chapter"
+     ],
+     "say": "먼저, 장부가 황 쪽에 실어 주는 것입니다. 이사회는 무엇을 근거로 황을 다시 불렀을까요."
+    },
+    {
+     "s": 5,
+     "type": "zoomshot",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "엔비디아는 분기 보고서에 복직의 이유를 직접 적었습니다. 11월 22일, 이사회는 황과 여러 차례 논의한 끝에 그의 솔직함과 이끌 능력에 만족한다며 복직시켰습니다"
+    },
+    {
+     "s": 6,
+     "type": "motionboard",
+     "sit": "say-vs-do",
+     "fit": false,
+     "rec": [
+      "versus",
+      "bite",
+      "compare"
+     ],
+     "say": "복직에는 조건이 붙었습니다. 10-Q 와 같은 날 낸 수시 공시 8-K 에 따르면 황의 기본급은 연 1달러로 내려가고, 2028 회계연도가 끝날 때까지 현금 성과"
+    },
+    {
+     "s": 7,
+     "type": "chapter",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "다음은 같은 장부가 스스로 열어 둔 쪽입니다. 먼저 말과 날짜를 맞대어 보겠습니다."
+    },
+    {
+     "s": 8,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "엘리자베스 워런 의원은 메가스피드가 엔비디아의 가장 큰 고객 가운데 하나라고 했고, 황이 블룸버그 인터뷰에서 밀수의 증거는 없다고 한 말을 들며 물었습니다. 그 "
+    },
+    {
+     "s": 9,
+     "type": "bite",
+     "sit": "open-scene",
+     "fit": false,
+     "rec": [
+      "kb",
+      "footage",
+      "stage"
+     ],
+     "say": "피트 리케츠 의원은 엔비디아가 메가스피드를 판매 금지한 2025년 6월을 짚었습니다. 그 전에 빼돌림 의심을 알고 있었느냐는 물음입니다."
+    },
+    {
+     "s": 10,
+     "type": "checklist",
+     "sit": "said",
+     "fit": false,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "날짜 순으로 놓아 보겠습니다. 2025년 5월, 황은 빼돌림의 증거는 없다고 공개적으로 말했습니다."
+    },
+    {
+     "s": 11,
+     "type": "zoomshot",
+     "sit": "open-scene",
+     "fit": false,
+     "rec": [
+      "kb",
+      "footage",
+      "stage"
+     ],
+     "say": "10-Q 법적 절차 항목의 문장입니다. 2025년 12월, 캘리포니아 북부 연방 검찰청이 엔비디아에 메가스피드와 관련 기관·개인에 대한 정보를 요구하는 대배심 소"
+    },
+    {
+     "s": 12,
+     "type": "zoomshot",
+     "sit": "structure",
+     "fit": false,
+     "rec": [
+      "cutaway3d",
+      "mechanism",
+      "motionboard"
+     ],
+     "say": "그리고 같은 장부는 조사의 범위를 이렇게 적었습니다. 증권거래위원회, 법무부, 상무부, 그리고 여러 주 정부가 조사하고 있다고."
+    },
+    {
+     "s": 13,
+     "type": "chapter",
+     "sit": "say-vs-do",
+     "fit": true,
+     "rec": [
+      "versus",
+      "bite",
+      "compare"
+     ],
+     "say": "세 번째는 장부가 가장 직접적으로 쓴 문장입니다. 회사의 공시 통제, 곧 알려야 할 일을 제때 모아 알리는 회사 안 절차가 효과적이지 않았다는 것입니다."
+    },
+    {
+     "s": 14,
+     "type": "zoomshot",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "Item 4, 통제 항목입니다. 황과 최고재무책임자는 회사의 공시 통제가 효과적이지 않았다고 결론 냈습니다. 선서 바로 다음 날 낸 지연 보고서에서 이미 알린 중"
+    },
+    {
+     "s": 15,
+     "type": "motionboard",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "쉽게 말하면, 이 약점은 칩이 어디로 갔느냐가 아니라, 경영진이 누구와 어떤 관계인지가 재무와 공시를 맡은 사람들에게 닿지 않았다는 이야기입니다. 이사회가 조사하"
+    },
+    {
+     "s": 16,
+     "type": "chapter",
+     "sit": "point",
+     "fit": true,
+     "rec": [
+      "zoomshot"
+     ],
+     "say": "그런데 여기서 구분할 것이 있습니다. 장부가 문제 삼은 약점은, 황의 선서가 답한 물음과 같은 물음이 아닙니다. 그럼 선서가 답한 쪽에 대해서는, 장부가 뭐라고 "
+    },
+    {
+     "s": 17,
+     "type": "bite",
+     "sit": "structure",
+     "fit": false,
+     "rec": [
+      "cutaway3d",
+      "mechanism",
+      "motionboard"
+     ],
+     "say": "선서한 말을 한 번 더 듣겠습니다. 매코믹 의원이 블룸버그가 상하이 데이터센터에서 찾아낸 블랙웰 칩을 들며, 6개월 전엔 왜 그렇게 확신했느냐고 물었습니다. 황의"
+    },
+    {
+     "s": 18,
+     "type": "zoomshot",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "수출 통제 위험 요인의 한 대목입니다. 엔비디아는 판매한 뒤에는 제품을 물리적으로 통제하지 못하기 때문에, 고객과 파트너의 준법 프로그램에 기댈 수밖에 없다고 적"
+    },
+    {
+     "s": 19,
+     "type": "zoomshot",
+     "sit": "explain-market",
+     "fit": false,
+     "rec": [
+      "motionboard",
+      "spread",
+      "share"
+     ],
+     "say": "그런데 같은 장부에 이런 문장이 있습니다. 엔비디아는 대만으로 간 통제 대상 제품 납품 가운데, 한 고객이 관련된 건을 직접 검토하고 있다고 적었습니다."
+    },
+    {
+     "s": 20,
+     "type": "versus",
+     "sit": "say-vs-do",
+     "fit": true,
+     "rec": [
+      "versus",
+      "bite",
+      "compare"
+     ],
+     "say": "정리하면 이렇습니다. 황이 선서로 답한 물음은 빼돌린다고 믿은 고객에게 팔았느냐였습니다. 이 물음에 장부는 맞다, 틀리다를 적지 않았고, 판 뒤에는 추적이 어렵다"
+    },
+    {
+     "s": 21,
+     "type": "chapter",
+     "sit": "timeline",
+     "fit": true,
+     "rec": [
+      "timeline",
+      "checklist"
+     ],
+     "say": "처음 질문으로 돌아가겠습니다. 선서한 말을 장부는 어디까지 받쳐 주나, 그리고 조사 위험은 줄었나."
+    },
+    {
+     "s": 22,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "앞에서 말한 그 물음, 누가 언제 무엇을 알았느냐를 의원들은 청문회 막바지에 기록으로 요구했습니다. 피트 리케츠 의원의 마지막 발언입니다."
+    },
+    {
+     "s": 23,
+     "type": "motionboard",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "저희의 답은 이렇습니다. 장부는 황이 선서한 믿음을 맞다고도, 거짓이라고도 하지 않습니다."
+    },
+    {
+     "s": 24,
+     "type": "motionboard",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 이사회 독립 조사가 황의 위법 없음으로 끝나고, 대만 납품 건도 위반이 아니라고 나오면, 조사 위험은 이 영상의 정"
+    },
+    {
+     "s": 25,
+     "type": "checklist",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "다음 기록은 날짜가 있는 둘과, 없는 둘입니다. 10-Q 는 12월 10일, 황이 하원 정보위원회에서 다시 증언한다고 예고했습니다."
+    },
+    {
+     "s": 26,
+     "type": "outro",
+     "sit": "point",
+     "fit": false,
+     "rec": [
+      "zoomshot"
+     ],
+     "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 엿새 뒤 엔비디아의 장부는, 그 말이 맞다고도 거짓이라고도 하지 않았습니다."
+    }
+   ]
+  },
+  {
    "id": "ep:20261210-market-deep-warsh-hike-2027",
    "kind": "episode",
    "topic": "market",
@@ -89878,6 +90544,11 @@
    "kind": "about"
   },
   {
+   "s": "intent:d36d2897",
+   "t": "fb:422",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:98a46673",
    "t": "ver:21",
    "kind": "interpreted_in"
@@ -93685,6 +94356,11 @@
   {
    "s": "topic:market",
    "t": "ep:20261206-market-deep-pqc-joint-statement",
+   "kind": "episode"
+  },
+  {
+   "s": "topic:market",
+   "t": "ep:20261210-market-deep-nvidia-10q-vs-oath",
    "kind": "episode"
   },
   {
@@ -99270,6 +99946,11 @@
   {
    "s": "fb:421",
    "t": "intent:ee166e12",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:422",
+   "t": "intent:d36d2897",
    "kind": "quoted_as"
   }
  ]
