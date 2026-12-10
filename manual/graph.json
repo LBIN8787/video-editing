@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-10T19:15:08",
- "source_hash": "b2eea7b11ec8",
+ "generated": "2026-12-10T19:48:35",
+ "source_hash": "6c80c26ce54d",
  "audit": {
   "date": "2026-12-09T13:20",
   "counts": {
@@ -210,14 +210,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 465,
+  "intents": 466,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 427,
+  "feedback": 428,
   "topics": 4,
   "episodes": 77,
   "main_situations": 18,
@@ -23824,6 +23824,35 @@
    "annotated": false
   },
   {
+   "id": "intent:792b3aa3",
+   "kind": "intent",
+   "quote": "비공개한 그 크리도랑 마벨의 컨퍼런스콜 이야기도 전 아쉬운점이 머피의 ua link관련 발언으로 인하여 아스테라랩스 등이 그날 타격을 입고 주가가 크게 하락을 했다던가 이게 무언가랑 연관이 있다는 등 심층적으로 정말 전설적인 투자자의 분석이라기엔 그냥 있는 정보 읊기 느낌에 일반 개인투자자들이 듣고 이해하기에도 별로 이해가 잘되지도 않는 이도저도 아닌 것 같았어요",
+   "label": "비공개한 그 크리도랑 마벨의 컨퍼런스콜 이야기도 전 아쉬운점이 머피의 ua link관련 발언으로 인하여 아스",
+   "versions": [],
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "ref": "fb:428",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:792b3aa3"
+   ],
+   "themes": [
+    "variety",
+    "depth"
+   ],
+   "ann_key": "intent:792b3aa3",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:a8c9d4f1",
    "kind": "intent",
    "quote": "그리고 영상이 공개된 영상만 통과판정합니다 나머지는 보류거나 주제가 맞지 않음 입니다",
@@ -41980,6 +42009,37 @@
    "repo_label": "메인(공통)",
    "intent": "intent:a8c9d4f1",
    "tier_key": "fb:a8c9d4f1",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:428",
+   "kind": "feedback",
+   "date": "2026-12-10",
+   "quote": "비공개한 그 크리도랑 마벨의 컨퍼런스콜 이야기도 전 아쉬운점이 머피의 ua link관련 발언으로 인하여 아스테라랩스 등이 그날 타격을 입고 주가가 크게 하락을 했다던가 이게 무언가랑 연관이 있다는 등 심층적으로 정말 전설적인 투자자의 분석이라기엔 그냥 있는 정보 읊기 느낌에 일반 개인투자자들이 듣고 이해하기에도 별로 이해가 잘되지도 않는 이도저도 아닌 것 같았어요",
+   "label": "비공개한 그 크리도랑 마벨의 컨퍼런스콜 이야기도 전 아쉬운점이 머피의 ua link관련 발언으로 인하여 아스",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "variety",
+    "depth"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:792b3aa3",
+   "tier_key": "fb:792b3aa3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -89742,6 +89802,21 @@
    "kind": "about"
   },
   {
+   "s": "intent:792b3aa3",
+   "t": "fb:428",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:792b3aa3",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "intent:792b3aa3",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
    "s": "intent:ca4b9263",
    "t": "ver:99",
    "kind": "interpreted_in"
@@ -100414,6 +100489,21 @@
   {
    "s": "fb:427",
    "t": "intent:a8c9d4f1",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:428",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "fb:428",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "fb:428",
+   "t": "intent:792b3aa3",
    "kind": "quoted_as"
   }
  ]
