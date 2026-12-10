@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-11T00:44:43",
- "source_hash": "12f49c49814f",
+ "generated": "2026-12-11T00:50:09",
+ "source_hash": "88997c37b227",
  "audit": {
   "date": "2026-12-10T13:21",
   "counts": {
@@ -232,14 +232,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 467,
+  "intents": 470,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 429,
+  "feedback": 432,
   "topics": 4,
   "episodes": 78,
   "main_situations": 18,
@@ -23979,6 +23979,60 @@
    "annotated": false
   },
   {
+   "id": "intent:3be781ef",
+   "kind": "intent",
+   "quote": "그니까 뭘 설명하려는건지 이해하기도 전에 템포가 너무 빨라요 지금 따라가기가 너무 힘들어요",
+   "label": "그니까 뭘 설명하려는건지 이해하기도 전에 템포가 너무 빨라요 지금 따라가기가 너무 힘들어요",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:430",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:3be781ef"
+   ],
+   "themes": [],
+   "ann_key": "intent:3be781ef",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:4aaaf511",
+   "kind": "intent",
+   "quote": "영상 템포도 너무 빨라요 전환이 이 사람이 뭐라 주장하는지 지금 발언이 뭔지 인식하기도 전에 자꾸 다음으로 설명으로 넘어가요 뭘 설명하는지 알고 넘어가야 하는데 그냥 봤지? 설명한다 이 느낌입니다 (그리고 사족 붙이지 않게 반영)",
+   "label": "영상 템포도 너무 빨라요 전환이 이 사람이 뭐라 주장하는지 지금 발언이 뭔지 인식하기도 전에 자꾸 다음으로 ",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:432",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:4aaaf511"
+   ],
+   "themes": [
+    "motion"
+   ],
+   "ann_key": "intent:4aaaf511",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:8704111e",
    "kind": "intent",
    "quote": "체임버스 영상 보면서 느끼는건데 좀 발언을 길게 넣어주세요 지금은 너무 짧은거같어요",
@@ -23997,6 +24051,32 @@
    ],
    "themes": [],
    "ann_key": "intent:8704111e",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:e7bbf364",
+   "kind": "intent",
+   "quote": "전설적인 투자자가 일반 투자자들이 보라고 편집으로 만들었다기엔 이 조건에 부합하지 않는거같아요",
+   "label": "전설적인 투자자가 일반 투자자들이 보라고 편집으로 만들었다기엔 이 조건에 부합하지 않는거같아요",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:431",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:e7bbf364"
+   ],
+   "themes": [],
+   "ann_key": "intent:e7bbf364",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -42125,6 +42205,92 @@
    "tier_note": "",
    "tier_fixed": false,
    "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:430",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "그니까 뭘 설명하려는건지 이해하기도 전에 템포가 너무 빨라요 지금 따라가기가 너무 힘들어요",
+   "label": "그니까 뭘 설명하려는건지 이해하기도 전에 템포가 너무 빨라요 지금 따라가기가 너무 힘들어요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:3be781ef",
+   "tier_key": "fb:3be781ef",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:431",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "전설적인 투자자가 일반 투자자들이 보라고 편집으로 만들었다기엔 이 조건에 부합하지 않는거같아요",
+   "label": "전설적인 투자자가 일반 투자자들이 보라고 편집으로 만들었다기엔 이 조건에 부합하지 않는거같아요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:e7bbf364",
+   "tier_key": "fb:e7bbf364",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:432",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "영상 템포도 너무 빨라요 전환이 이 사람이 뭐라 주장하는지 지금 발언이 뭔지 인식하기도 전에 자꾸 다음으로 설명으로 넘어가요 뭘 설명하는지 알고 넘어가야 하는데 그냥 봤지? 설명한다 이 느낌입니다 (그리고 사족 붙이지 않게 반영)",
+   "label": "영상 템포도 너무 빨라요 전환이 이 사람이 뭐라 주장하는지 지금 발언이 뭔지 인식하기도 전에 자꾸 다음으로 ",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "motion"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:4aaaf511",
+   "tier_key": "fb:4aaaf511",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
   },
   {
    "id": "layer:main",
@@ -91156,6 +91322,16 @@
    "kind": "about"
   },
   {
+   "s": "intent:4aaaf511",
+   "t": "fb:432",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:4aaaf511",
+   "t": "theme:motion",
+   "kind": "about"
+  },
+  {
    "s": "intent:45296941",
    "t": "fb:120",
    "kind": "quoted_in"
@@ -92951,6 +93127,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:e7bbf364",
+   "t": "fb:431",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:7efa00c0",
    "t": "ver:16",
    "kind": "interpreted_in"
@@ -93138,6 +93319,11 @@
   {
    "s": "intent:5ce0f89f",
    "t": "fb:315",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:3be781ef",
+   "t": "fb:430",
    "kind": "quoted_in"
   },
   {
@@ -101108,6 +101294,26 @@
   {
    "s": "fb:429",
    "t": "intent:8704111e",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:430",
+   "t": "intent:3be781ef",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:431",
+   "t": "intent:e7bbf364",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:432",
+   "t": "theme:motion",
+   "kind": "about"
+  },
+  {
+   "s": "fb:432",
+   "t": "intent:4aaaf511",
    "kind": "quoted_as"
   }
  ]
