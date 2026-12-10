@@ -1,6 +1,6 @@
 # ch-ai-guide — (가칭) AI 더 잘 쓰기 (롱폼)
 
-브랜드: **ai** (욕망: AI 를 더 잘 알고 더 잘 다루고 싶다). 제작 절차는 [`manual/02-ai.md`](../../manual/02-ai.md), 검사는 [`manual/06-checklist.md`](../../manual/06-checklist.md).
+브랜드: **ai** (욕망: AI 를 더 잘 알고 더 잘 다루고 싶다). 제작 기준은 [`manual/README.md`](../../manual/README.md)(AI 는 공통 규칙만), 검사는 `python -m ytflow check`.
 쇼츠 라인은 [`ch-ai-shorts`](../ch-ai-shorts/README.md).
 
 ```bash
