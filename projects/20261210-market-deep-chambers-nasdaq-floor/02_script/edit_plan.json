@@ -1,0 +1,1042 @@
+{
+ "project": "20261210-market-deep-chambers-nasdaq-floor",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "2026년 미국 추수감사절에 올라온 방송입니다. 투자 분석가 클렘 체임버스는 나스닥이 크게 흔들린 직후, 바닥이 어떤 모양일지 이렇게 말했습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2026년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 2,
+   "type": "bite",
+   "chapter": 0,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "같은 방송에서 그는 정반대 쪽 말도 했습니다. 초대형 AI 투자 기업들이 돈줄을 쥐는 문제를 말하던 중입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 3,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "한 사람이 한 방송에서, 한쪽으로는 바닥이 V자일 거라 하고 다른 쪽으로는 100곳만 산다고 합니다. 모순처럼 들립니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "이 영상의 질문은 하나입니다. 지금 나스닥이 흔들릴 때, 당국이 막아 줄 것을 믿어도 되는가.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "먼저 우리의 답부터 말씀드리겠습니다. 가설입니다. 두 말은 모순이 아니라 한 갈림길의 두 가지입니다. 당국이 돈줄을 채우면 V자, 안 채우면 신용 경색입니다. 그리고 12월 9일 연준 의장은 채워 주겠다는 말을 하지 않았고, 오히려 약한 쪽 신용이 비싸졌다고 말했습니다. 다만 그 말이 ",
+     "situations": [
+      "hub-event",
+      "said"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "먼저, 체임버스가 이 두 말을 어떻게 한 줄로 잇는지부터 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 5,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그의 사슬은 줄 서기입니다. 돈을 빌리는 줄 맨 앞에는 AI 데이터센터를 짓는 초대형 기업들이 서 있다고 합니다. 그 줄 이야기의 끝은 이렇습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [
+    "structure",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "돈을 빌리는 줄이라고 생각하면 쉽습니다. 맨 앞에는 AI 데이터센터에 큰돈을 쏟는 초대형 기업들이 서 있고, 뒤에는 보통 기업들이 서 있습니다. 빌릴 수 있는 돈이 한정돼 있다면, 앞줄이 먼저 가져가는 만큼 뒷줄의 몫이 줄어듭니다.",
+     "situations": [
+      "point",
+      "structure"
+     ],
+     "hits": [
+      "이 줄"
+     ]
+    },
+    {
+     "say": "그래서 체임버스의 두 말은 한 문장입니다. 당국이 돈을 더 채우면 뒷줄도 받아서 V자 바닥이 나오고, 채우지 않으면 뒷줄이 질식합니다. 100곳만 산다는 숫자는 그의 어림이고, 근거는 방송에서 나오지 않았습니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  },
+  {
+   "scene": 7,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "그가 말한 최악의 경우에는 숫자도 있습니다. 나스닥이 여기서 얼마나 더 갈 수 있느냐는 물음에 이렇게 답했습니다.",
+     "situations": [
+      "said",
+      "point"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 8,
+   "type": "bars",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "그가 말한 14,000을 지금 자리와 나란히 놓겠습니다. 방송 전날인 11월 25일 나스닥 마감은 약 23,586이었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "12월 8일 마감은 24,026입니다. 방송 전날부터 12월 8일까지 지수는 그의 바닥 쪽으로 가지 않았고 오히려 약 2% 올랐습니다. 14,000에 닿으려면 여기서 약 42% 더 내려가야 합니다. 그런데 이 영상이 보려는 것은 지수가 아니라 돈줄입니다.",
+     "situations": [
+      "metric",
+      "point"
+     ],
+     "hits": [
+      "2%",
+      "올랐",
+      "지수"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 9,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그가 V자 바닥을 말한 바탕에는, 방송 전날 오후의 급반등을 개입으로 읽은 것이 있습니다. 그 하루를 확인해 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 10,
+   "type": "compare",
+   "chapter": 2,
+   "situation": "media",
+   "inset3d": false,
+   "situation_name": "보도·매체가 어떻게 다뤘나",
+   "origin": "main",
+   "also": [
+    "hub-event",
+    "change"
+   ],
+   "beats": [
+    {
+     "say": "체임버스는 11월 25일 오후를 이렇게 읽었습니다. 죽어 가던 시장이 갑자기 돌아섰다는 것입니다.",
+     "situations": [
+      "change"
+     ],
+     "hits": [
+      "돌아섰"
+     ]
+    },
+    {
+     "say": "그리고 당국이 돈을 푼 것처럼 보였다고 했습니다. 그날 마감을 다룬 로이터 보도는 저가 매수 세력이 들어와 낙폭을 줄였다고 썼고, 우리가 확인한 로이터와 AP 기사에는 연준이 돈을 풀었다는 내용이 없었습니다.",
+     "situations": [
+      "media",
+      "hub-event"
+     ],
+     "hits": [
+      "보도",
+      "기사",
+      "로이터"
+     ]
+    },
+    {
+     "say": "체임버스 본인도 아닐 수도 있다고 덧붙였습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "AP 기사는 AI 주식의 후퇴가 누그러져 회복했다고 썼습니다. 두 기사에는 개입이라는 말이 없고, 방송에만 있습니다.",
+     "situations": [
+      "media"
+     ],
+     "hits": [
+      "기사"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "newspapers",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "매체 판단을 단정",
+   "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
+  },
+  {
+   "scene": 11,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그 뒤 12월 9일, 당국은 말과 행동으로 답했습니다. 연준 성명과 의장 기자회견입니다.",
+     "situations": [
+      "hub-event",
+      "said"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 12,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "route"
+   ],
+   "beats": [
+    {
+     "say": "12월 9일 연준은 12 대 0, 만장일치로 금리를 올려 4에서 4와 4분의 1퍼센트로 만들었습니다.",
+     "situations": [
+      "hub-event",
+      "route"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "성명에는 은행 시스템의 충분한 지급준비금을 유지하는 정책을 계속한다는 문장도 있습니다. 이것이 체임버스가 말한 돈을 채우는 일인지는 방송에서 특정되지 않아 알 수 없습니다. 확실한 것은 방향이 인상이라는 것입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 13,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "기자회견 모두 발언에서 의장 케빈 워시는 9월 인상 이후 무엇이 변했는지를 이렇게 짚었습니다.",
+     "situations": [
+      "said",
+      "timeline"
+     ],
+     "hits": [
+      "발언"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 14,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "explain",
+   "inset3d": false,
+   "situation_name": "상황을 쉽게 풀어 준다 (원리·구조·누가 무엇을 누구에게)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "가산금리가 낯선 말일 수 있습니다. 신용이 좋은 회사는 기준 금리에 조금만 얹어 돈을 빌리고, 신용이 약한 회사는 더 큰 이자 차이를 얹어 냅니다. 그 차이가 가산금리입니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "차이"
+     ]
+    },
+    {
+     "say": "의장 말로는 9월 인상 뒤 장기 국채 금리는 거의 그대로인데, 신용이 가장 낮은 쪽의 이 차이는 상당히 커졌습니다. 약한 쪽 신용이 비싸졌다는 뜻입니다. 얼마나 커졌는지 숫자는 우리가 확인하지 못했습니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "차이"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "글·숫자 카드만으로 설명, 'PPT 도형' 같은 평면 도식",
+   "why": "2026-11-20 사용자: \"쉽게 설명해야 하는 부분이다 상황설명이 필요하다 = 모션그래픽 을 주로 사용\" — 설명 무대(styles/explain-stage), 12 §0-1"
+  },
+  {
+   "scene": 15,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "질의응답에서 의장은 집값 질문에 답하다가, 조임이 어디에 닿고 있는지를 이렇게 말했습니다.",
+     "situations": [
+      "call-bite",
+      "said"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 16,
+   "type": "bite",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "한 기자는 부의 효과 때문에 주가 하락이 필요한 조정이냐고 물었습니다. 의장은 주식시장이 무관하다고 말하고 싶지는 않다면서도, 이렇게 답했습니다.",
+     "situations": [
+      "metric",
+      "said"
+     ],
+     "hits": [
+      "하락",
+      "주가"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 17,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "여기서 확인된 사실이 앞의 그림을 흔듭니다. 두 사람이 같은 현상을 보고 있었다는 것입니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "여기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  },
+  {
+   "scene": 18,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "cause",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "신용이 약한 쪽의 돈이 비싸졌다. 이것은 연준 의장이 직접 확인한 사실입니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "그런데 이 사실을 읽는 눈이 둘입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "체임버스의 틀로 읽으면 이것은 앞줄이 돈을 가져간 흔적이고, 당국이 채우지 않으면 번질 불의 첫 불씨입니다. 워시의 말로 읽으면 의도한 조임이 신용이 낮은 쪽에 도착한 것이고, 전체 금융여건은 조여졌다고 하기 어렵다는 확인입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "여기서부터는 우리 가설입니다. 둘이 갈리는 곳은 하나입니다. 이 비싸짐이 약한 쪽에서 멈추느냐, 우량한 쪽까지 번지느냐입니다.",
+     "situations": [
+      "cause",
+      "point"
+     ],
+     "hits": [
+      "번지"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 19,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "틀리는 경우도 적어 두겠습니다. 첫째, 폭락 앞에서 당국의 말과 행동이 달라질 수 있습니다. 의장의 12월 9일 말은 지금까지의 말일 뿐입니다. 둘째, 성명의 지급준비금 문구가 체임버스가 말한 공급이라면 V자 가지에 더 가깝습니다. 방송에서 특정되지 않아 우리는 확인하지 못했습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "셋째, 앞줄까지 돈줄이 막히면 반토막 가지가 열립니다. 지금까지 확인된 신호는 약한 쪽에서만 나왔습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 20,
+   "type": "versus",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "두 사람의 말을 나란히 놓겠습니다. 체임버스는 개입이 와서 V자 바닥이 나온다고 했고, 워시는 금융여건을 조여야 하고 첫 번째로 보는 것은 주식시장이 아니라고 했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    },
+    {
+     "say": "가설로 보면 개입의 문턱은 나스닥의 하락 폭이 아니라 신용에 있을 가능성이 큽니다. 나스닥이 20% 빠졌다는 이유만으로 당국이 막아 줄 것이라는 기대는, 12월 9일 의장의 말로는 근거가 약합니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "20%",
+      "하락"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 21,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "next-week",
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "볼 것은 셋입니다. 첫째, 신용이 낮은 회사채의 이자 차이입니다. 의장이 상당히 올랐다고 한 바로 그것이 더 벌어지는지, 줄어드는지를 보면 됩니다.",
+     "situations": [
+      "metric",
+      "explain"
+     ],
+     "hits": [
+      "올랐"
+     ]
+    },
+    {
+     "say": "둘째, 그 비싸짐이 신용이 좋은 쪽으로 번지는지입니다. 번지면 체임버스의 뒷줄 가지에 가깝고, 낮은 쪽에서 멈추면 의도한 조임입니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    },
+    {
+     "say": "셋째, 1월 26~27일 연준 회의의 말입니다. 한국 시간으로는 1월 28일 새벽에 나옵니다.",
+     "situations": [
+      "hub-event",
+      "next-week"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "신용 스트레스를 이유로 말이 바뀌면 당국이 움직인다는 신호이고, 그대로면 조임이 이어진다는 신호입니다.",
+     "situations": [
+      "change"
+     ],
+     "hits": [
+      "바뀌"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로",
+   "card_gap": {
+    "because": [
+     "explain",
+     "cause",
+     "change"
+    ],
+    "scenes": [
+     "motionboard",
+     "spread",
+     "share",
+     "afterline",
+     "map_causal"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 22,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "metric",
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 나스닥이 흔들릴 때 당국이 막아 줄 것을 믿어도 되는가. 우리의 가설은, 지금까지 확인된 말과 행동으로는 그 근거가 약하다는 것입니다. 12월 9일 의장은 조여야 한다고 했고 주식이 첫 번째 눈은 아니라고 했습니다.",
+     "situations": [
+      "said",
+      "timeline"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    },
+    {
+     "say": "체임버스의 두 말은 한 갈림길입니다. 지금까지 확인된 신호는 약한 쪽 신용이 비싸졌다는 것이고, 나스닥 반토막을 가리키는 신호는 아직 없습니다. 코스피와 반도체를 가진 분께는, 나스닥 하락 폭이 아니라 이 이자 차이가 번지는지가 기준입니다. 다음 확인은 1월 26~27일 연준 회의입니다",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  }
+ ],
+ "coverage": 0.82,
+ "fit": 0.39,
+ "counts": {
+  "hub-event": 6,
+  "metric": 3,
+  "point": 2,
+  "said": 2,
+  "open-scene": 1,
+  "structure": 1,
+  "media": 1,
+  "explain": 1,
+  "call-bite": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 1
+}
