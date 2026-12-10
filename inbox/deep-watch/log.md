@@ -180,3 +180,4 @@
 2026-12-10 18:30 | 일감 올림 | broadcom-ai-2028 · chambers-nasdaq-floor | 사용자 요청(컨퍼런스콜·방송 인터뷰·투자자 인사이트) PC 세션이 직접 큐에 넣음
 | 제작 시작 | 20261210-market-deep-broadcom-ai-2028 | (PC)
 | 제작 보류 | 20261210-market-deep-broadcom-ai-2028 | (PC) 기승전결 3차 고침 — 브랜치 hold/… 에 보존
+| 제작 시작 | 20261210-market-deep-chambers-nasdaq-floor | (PC)
