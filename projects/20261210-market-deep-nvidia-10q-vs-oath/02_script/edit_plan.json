@@ -1,0 +1,1360 @@
+{
+ "project": "20261210-market-deep-nvidia-10q-vs-oath",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "12월 3일 아침, 미국 상원 은행위원회. 선서하고 단독 증인으로 앉은 젠슨 황은, 모두 진술에서 이렇게 말했습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "아침"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 2,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "explain-market",
+   "inset3d": false,
+   "situation_name": "시장 구조를 쉽게 풀어 준다",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "같은 날, 싱가포르와 말레이시아의 클라우드를 빌려 쓰는 중국 고객이 제재 명단 기업이 아닌지 확인하는 체계가 있느냐는 물음에는, 이렇게 답했습니다.",
+     "situations": [
+      "explain-market",
+      "said"
+     ],
+     "hits": [
+      "제재"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "용어 풀이를 글 카드로만",
+   "why": "2026-11-20 사용자 — 주식 채널도 상황 설명이 필요하면 모션그래픽(설명 무대). 흐름은 자료로 질문 → 설명 무대로 원리 → 자료로 확인 (docs/31)"
+  },
+  {
+   "scene": 3,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "earnings",
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "지난 11월 24일, 저희는 젠슨 황의 복귀를 다루며, 복귀로 되돌린 건 사임 할인뿐이고 조사는 그대로 남았다고 정리했습니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "사임"
+     ]
+    },
+    {
+     "say": "그 뒤 황은 선서했고, 엿새 뒤인 12월 9일, 엔비디아는 분기 보고서 10-Q 를 냈습니다.",
+     "situations": [
+      "earnings",
+      "timeline"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 하나입니다. 황이 선서한 말을, 엔비디아가 직접 낸 장부는 어디까지 받쳐 주는가.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    },
+    {
+     "say": "그리고 황이 돌아온 지금, 조사 위험은 줄었는가.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "결론부터 말씀드리면, 장부가 받쳐 주는 건 복직의 근거 둘이고, 장부가 스스로 열어 둔 건 정부 조사와 통제 약점, 대만 납품 한 건의 검토입니다. 선서가 맞다는 문장도, 거짓이라는 문장도 장부에는 없습니다. 하나씩 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "먼저, 장부가 받쳐 주는 쪽입니다. 이사회는 무엇을 근거로 황을 다시 불렀을까요.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 5,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "earnings",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "엔비디아는 분기 보고서에 복직의 이유를 직접 적었습니다. 11월 22일, 이사회는 황과 여러 차례 논의한 끝에 그의 솔직함과 이끌 능력에 만족한다며 복직시켰습니다. 11월 11일 사임을 받아들일 때 든 이유도 같은 단어, 관계를 두고 한 솔직하지 못함이었습니다.",
+     "situations": [
+      "hub-event",
+      "earnings"
+     ],
+     "hits": [
+      "사임"
+     ]
+    },
+    {
+     "say": "또 하나의 근거는 백악관입니다. 이사회는 법률 대리인을 통해, 백악관 고위 직원에게서 보증을 받았다고 적었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "미국 정부는 황이 어떤 법을 어겼다는 증거가 없고, 복직해도 국가안보 우려가 없을 거라는 내용입니다. 다만 이건 이사회가 전해 들은 보증입니다. 그리고 증거가 없다고 한 대상은 황 개인이고, 메가스피드나 다른 고객, 회사 전체에 대한 말은 이 문장에 없습니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "이 문장"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "복직에는 조건이 붙었습니다. 같은 날 낸 8-K 에 따르면 황의 기본급은 연 1달러로 내려가고, 2028 회계연도가 끝날 때까지 현금 성과급을 받지 않으며, 그 보상 결정에서 새 주식도 받지 않습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "사임하면서 반납한 미확정 주식은 사임일 주가로 약 1억 8,900만 달러였습니다. 회사가 복직의 값을 이렇게 치르게 했다는 뜻이지, 조사 위험이 줄었다는 뜻은 아닙니다.",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "사임"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 7,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "다음은 같은 장부가 스스로 열어 둔 쪽입니다. 먼저 말과 날짜를 맞대어 보겠습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 8,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "media",
+   "inset3d": false,
+   "situation_name": "보도·매체가 어떻게 다뤘나",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "엘리자베스 워런 의원은 황이 블룸버그 인터뷰에서 밀수의 증거는 없다고 한 말을 들며, 메가스피드에 칩을 몇 개 팔았고 그중 몇 개가 중국에 깔렸느냐고 물었습니다. 황의 답입니다.",
+     "situations": [
+      "media"
+     ],
+     "hits": [
+      "블룸버그"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "newspapers",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "매체 판단을 단정",
+   "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
+  },
+  {
+   "scene": 9,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "피트 리케츠 의원은 엔비디아가 메가스피드를 판매 금지한 2025년 6월 이전에, 빼돌림 의심을 알고 있었느냐고 물었습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2025년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 10,
+   "type": "checklist",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "hub-event",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "날짜 순으로 놓아 보겠습니다. 2025년 5월, 황은 빼돌림의 증거는 없다고 공개적으로 말했습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2025년"
+     ]
+    },
+    {
+     "say": "6월에 엔비디아는 메가스피드를 판매 금지했습니다. 그런데 황은 청문회에서, 그 전에 의심을 알았다고 믿는다고 답했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "답했"
+     ]
+    },
+    {
+     "say": "그리고 같은 해 12월, 연방 검찰이 엔비디아에 메가스피드 관련 대배심 소환장을 보냈습니다. 소환장은 자료를 요구하는 절차이지 위법의 판단은 아니지만, '증거 없다'는 말과 같은 해 안에 있었다는 점은 날짜가 보여 줍니다.",
+     "situations": [
+      "explain"
+     ],
+     "hits": [
+      "차이"
+     ]
+    },
+    {
+     "say": "올해 11월에는 이사회가 독립 조사를 시작했고, 황이 사임했다가 복직했습니다. 그리고 12월 3일 선서, 엿새 뒤가 이 보고서입니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "사임"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)",
+   "card_gap": {
+    "because": [
+     "explain"
+    ],
+    "scenes": [
+     "motionboard",
+     "spread",
+     "share",
+     "afterline"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 11,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "10-Q 법적 절차 항목의 문장입니다. 2025년 12월, 캘리포니아 북부 연방 검찰청이 엔비디아에 메가스피드와 관련 기관·개인에 대한 정보를 요구하는 대배심 소환장을 보냈다고 적었습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2025년"
+     ]
+    },
+    {
+     "say": "엔비디아는 문서와 정보를 정부에 냈고, 후속 요청에도 협조하고 있다고 덧붙였습니다. 협조는 회사의 태도이고, 조사의 결과는 아닙니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "결과"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 12,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "say-vs-do"
+   ],
+   "beats": [
+    {
+     "say": "그리고 같은 장부는 조사의 범위를 이렇게 적었습니다. 증권거래위원회, 법무부, 상무부, 그리고 여러 주 정부가 조사하고 있다고.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "대상에는 메가스피드와 다른 고객, 수출 통제 준수에 더해, 황의 관계와 결정과 행동, 그리고 회사의 내부 통제와 이사회의 결정, 공시가 들어 있습니다. 복직의 근거로 든 '증거 없다'는 전언과 나란히 놓아야 할 문장입니다.",
+     "situations": [
+      "structure",
+      "say-vs-do"
+     ],
+     "hits": [
+      "내부",
+      "들어 있"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 13,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "say-vs-do",
+   "inset3d": false,
+   "situation_name": "말과 행동을 맞댄다",
+   "origin": "add",
+   "also": [],
+   "beats": [
+    {
+     "say": "세 번째는 장부가 가장 직접적으로 쓴 문장입니다. 회사의 공시 통제가 효과적이지 않았다는 것입니다.",
+     "situations": [
+      "say-vs-do"
+     ],
+     "hits": [
+      "공시"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bite",
+    "compare"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "한쪽만 크게",
+   "why": "v26 자료를 엮어 — 말(발언)과 행동(공시·거래)을 나란히"
+  },
+  {
+   "scene": 14,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "say-vs-do",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "Item 4, 통제 항목입니다. 황과 최고재무책임자는 회사의 공시 통제가 효과적이지 않았다고 결론 냈습니다. 선서 바로 다음 날 낸 지연 보고서에서 이미 알린 중대한 약점 때문입니다.",
+     "situations": [
+      "say-vs-do",
+      "cause"
+     ],
+     "hits": [
+      "공시"
+     ]
+    },
+    {
+     "say": "약점의 첫째는, 고위 경영진이 올바른 기조를 세우지 못했고, 이해 상충이 될 수 있는 관계를 규정대로 보고하지 않았다는 것입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "둘째는 내부 제보 핫라인입니다. 이전 신고의 결과가 필요한 사람에게 올라가지 않았고, 언제 올려야 하는지 정한 규정도 없었다고 적었습니다.",
+     "situations": [
+      "cause",
+      "structure"
+     ],
+     "hits": [
+      "결과"
+     ]
+    },
+    {
+     "say": "그래서 회사는 1월 말에 마감한 지난 회계연도 연차 보고서의 통제 평가와, 그에 대한 감사인 PwC 의 보고서를 더는 믿어서는 안 된다고 밝혔습니다.",
+     "situations": [
+      "said",
+      "cause"
+     ],
+     "hits": [
+      "밝혔"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 15,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "say-vs-do",
+    "hub-event"
+   ],
+   "beats": [
+    {
+     "say": "쉽게 말하면, 이 약점은 칩이 어디로 갔느냐의 이야기가 아닙니다. 회사 안에서 누가 누구와 어떤 관계인지가 재무와 공시를 맡은 사람들에게 닿지 않았다는 이야기이고, 이사회가 사임을 받아들일 때 든 솔직하지 못함과 같은 줄기입니다.",
+     "situations": [
+      "say-vs-do",
+      "hub-event"
+     ],
+     "hits": [
+      "공시"
+     ]
+    },
+    {
+     "say": "회사는 이 약점이 이전 재무제표의 오류로 이어지지는 않았다고 적었습니다. 이번 분기 숫자도 공정하게 표시됐다고 했습니다.",
+     "situations": [
+      "cause",
+      "earnings"
+     ],
+     "hits": [
+      "이어지",
+      "로 이어"
+     ]
+    },
+    {
+     "say": "대신 최고준법책임자를 새로 두고 제보 절차를 보강하겠다고 했습니다. 하지만 이 조치가 충분하지 않을 수 있고, 조사가 끝나지 않아 다른 약점이 더 나올 수 있다는 문장도 함께 적었습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 16,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 여기서 구분할 것이 있습니다. 장부가 문제 삼은 약점은, 황의 선서가 답한 물음과 같은 물음이 아닙니다. 그럼 선서가 답한 쪽에 대해서는, 장부가 뭐라고 쓸까요.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "여기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  },
+  {
+   "scene": 17,
+   "type": "bite",
+   "chapter": 4,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "선서한 말을 한 번 더 듣겠습니다. 매코믹 의원이 블룸버그가 상하이 데이터센터에서 찾아낸 블랙웰 칩을 들며, 6개월 전엔 왜 그렇게 확신했느냐고 물었습니다. 황의 답입니다.",
+     "situations": [
+      "structure",
+      "question"
+     ],
+     "hits": [
+      "랙",
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 18,
+   "type": "zoomshot",
+   "chapter": 4,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "route",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "수출 통제 위험 요인의 한 대목입니다. 엔비디아는 판매한 뒤에는 제품을 물리적으로 통제하지 못하기 때문에, 고객과 파트너의 준법 프로그램에 기댈 수밖에 없다고 적었습니다.",
+     "situations": [
+      "cause",
+      "route"
+     ],
+     "hits": [
+      "때문"
+     ]
+    },
+    {
+     "say": "그리고 회사와 고객의 준법 조치가 빼돌림과 다른 위반을 모두 막거나 찾아내지는 못할 수 있다고 적었습니다. 황이 청문회에서 한 말, 최종 사용자를 아는 체계는 없다와 같은 이야기입니다. 이 대목에서 선서와 장부는 부딪히지 않습니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "이 대목"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 19,
+   "type": "zoomshot",
+   "chapter": 4,
+   "situation": "explain-market",
+   "inset3d": false,
+   "situation_name": "시장 구조를 쉽게 풀어 준다",
+   "origin": "add",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그런데 같은 장부에 이런 문장이 있습니다. 엔비디아는 대만으로 간 통제 대상 제품 납품 가운데, 한 고객이 관련된 건을 직접 검토하고 있다고 적었습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "위반이었다면 스스로 신고하겠다고, 그러면 벌금과 제재를 받을 수 있다고 했습니다.",
+     "situations": [
+      "explain-market"
+     ],
+     "hits": [
+      "제재"
+     ]
+    },
+    {
+     "say": "그 가능성은 합리적으로 있고 중대할 수 있지만, 초기라서 금액은 추정할 수 없다고 했습니다. 어느 고객인지는 적혀 있지 않습니다. 메가스피드와 같은 건인지, 청문회 질문과 이어지는지는 장부만으로는 알 수 없습니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "이어지"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "용어 풀이를 글 카드로만",
+   "why": "2026-11-20 사용자 — 주식 채널도 상황 설명이 필요하면 모션그래픽(설명 무대). 흐름은 자료로 질문 → 설명 무대로 원리 → 자료로 확인 (docs/31)"
+  },
+  {
+   "scene": 20,
+   "type": "versus",
+   "chapter": 4,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "conclusion",
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "정리하면 이렇습니다. 청문회에서 의원들이 겨눈 것은 황이 빼돌림을 알고 팔았느냐, 곧 믿음이었습니다. 장부가 스스로 문제 삼은 것은 다른 줄기, 관계를 규정대로 말했느냐와 그 말이 회사 안에서 올라갔느냐입니다.",
+     "situations": [
+      "said",
+      "conclusion"
+     ],
+     "hits": [
+      "말했"
+     ]
+    },
+    {
+     "say": "수출 쪽은 선서와 장부가 같은 말을 하고 대만 납품 한 건이 열려 있으며, 통제 쪽은 장부가 스스로 틀렸다고 적었습니다. 그렇다면 황이 돌아온 지금, 조사 위험은 줄었을까요.",
+     "situations": [
+      "question",
+      "route"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 21,
+   "type": "chapter",
+   "chapter": 5,
+   "situation": "timeline",
+   "inset3d": false,
+   "situation_name": "시간 순서",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 선서한 말을 장부는 어디까지 받쳐 주나, 그리고 조사 위험은 줄었나.",
+     "situations": [
+      "timeline"
+     ],
+     "hits": [
+      "처음"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "timeline",
+    "checklist"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "stagger",
+     "status": "have"
+    },
+    {
+     "id": "motion-path",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "연도만 나열",
+   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)"
+  },
+  {
+   "scene": 22,
+   "type": "bite",
+   "chapter": 5,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "의원들은 청문회 막바지에, 말 대신 기록을 요구했습니다. 피트 리케츠 의원의 마지막 발언입니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "발언"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 23,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "저희의 답은 이렇습니다. 장부는 황의 선서를 거짓이라고도, 사실이라고도 하지 않습니다. 장부가 받쳐 주는 것은 복직의 근거 둘, 이사회의 판단과 법을 어겼다는 증거가 없다는 전언입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "장부가 스스로 열어 둔 것은 더 많습니다. 정부 기관 넷의 조사, 대배심 소환장, 통제 약점과 지난 연차 보고서 평가의 철회, 그리고 대만 납품 한 건의 검토입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그래서 황이 돌아왔다는 사실이, 조사 위험이 줄었다는 근거가 되지는 않습니다. 복직은 이사회가 정한 일이고, 조사는 정부가 정합니다.",
+     "situations": [
+      "cause",
+      "point"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임"
+  },
+  {
+   "scene": 24,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "compare",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 이사회 독립 조사가 황의 위법 없음으로 끝나고, 대만 납품 건도 위반이 아니라고 나오면, 조사 위험은 이 영상의 정리보다 빨리 줄어들 수 있습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "반대로 대배심과 증권거래위원회 조사가 회사나 다른 임원 쪽으로 번지면, 황의 복직과 상관없이 위험이 커집니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "번지"
+     ]
+    },
+    {
+     "say": "엔비디아를 직접 가진 분이라면, 황이 돌아왔다는 소식을 불확실성이 끝났다는 신호로 읽기 전에, 이어서 볼 날짜 둘과 다음 분기 보고서의 조사 범위와 통제 문구가 어떻게 바뀌는지를 보시면 됩니다.",
+     "situations": [
+      "earnings",
+      "change"
+     ],
+     "hits": [
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 25,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "다음 기록은 날짜가 있는 둘과, 없는 둘입니다. 10-Q 는 12월 10일, 황이 하원 정보위원회에서 다시 증언한다고 예고했습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "17일에는 러트닉 상무장관 청문회가 있고, 상원 은행위원회는 그가 나오지 않으면 소환장을 내기로 의결했습니다. 상무부 쪽 기록이 나올 자리입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "날짜가 없는 신호도 둘입니다. 이사회 독립 조사의 결과, 그리고 대만 납품 건이 위반으로 판명돼 자진 신고로 이어지는지입니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "이어지",
+      "결과",
+      "로 이어"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임",
+   "card_gap": {
+    "because": [
+     "cause"
+    ],
+    "scenes": [
+     "map_causal",
+     "analogy"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 26,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "젠슨 황은 선서하고, 빼돌린다고 믿은 고객에게는 팔지 않았다고 했습니다. 엿새 뒤 엔비디아의 장부는, 그 말이 맞다고도 거짓이라고도 하지 않았습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "받쳐 주는 건 복직의 근거 둘이고, 열어 둔 건 조사와 통제, 그리고 대만 납품 한 건입니다. 황이 돌아온 것과 조사 위험이 줄어든 것은, 별개의 이야기입니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "이 줄"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  }
+ ],
+ "coverage": 0.96,
+ "fit": 0.2,
+ "counts": {
+  "cause": 5,
+  "open-scene": 3,
+  "hub-event": 3,
+  "said": 3,
+  "explain-market": 2,
+  "structure": 2,
+  "point": 2,
+  "question": 1,
+  "media": 1,
+  "say-vs-do": 1,
+  "timeline": 1,
+  "earnings": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 2
+}
