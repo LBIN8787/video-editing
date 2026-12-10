@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-11T00:50:09",
- "source_hash": "88997c37b227",
+ "generated": "2026-12-11T00:50:51",
+ "source_hash": "f01170de15b1",
  "audit": {
   "date": "2026-12-10T13:21",
   "counts": {
@@ -221,12 +221,12 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 191,
-  "versions": 191,
+  "manual_version": 192,
+  "versions": 192,
   "reviews": 69,
   "rejects": 38,
   "passes": 31,
-  "pending": 2,
+  "pending": 0,
   "rules": 0,
   "checks": 93,
   "sections": 10,
@@ -252,10 +252,7 @@
   "overfit": 0,
   "principle_bans": 8
  },
- "pending": [
-  "[2026-12-10 · 20261210-market-deep-nvidia-10q-vs-oath 기각] 주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠",
-  "[2026-12-10 · 20261210-market-deep-warsh-hike-2027 기각] 주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠"
- ],
+ "pending": [],
  "status_labels": {
   "aligned": "정렬됨",
   "over": "과잉 해석",
@@ -7588,6 +7585,29 @@
    }
   },
   {
+   "id": "ver:192",
+   "kind": "version",
+   "v": 192,
+   "date": "2026-12-11",
+   "label": "v192",
+   "summary": "시장 분석 매뉴얼 정리 — 개인투자자·투자자 시험·거부권, 발언 길게·끊지 않기, 그래픽, 컨퍼런스콜 인과, 템포(발언 직후 주장 한 줄), 사족 제거 (엔비디아·워시 기각 반영)",
+   "applied": [
+    {
+     "date": "2026-12-10",
+     "project": "20261210-market-deep-nvidia-10q-vs-oath",
+     "reason": "주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠"
+    },
+    {
+     "date": "2026-12-10",
+     "project": "20261210-market-deep-warsh-hike-2027",
+     "reason": "주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠"
+    }
+   ],
+   "themes": [
+    "depth"
+   ]
+  },
+  {
    "id": "rev:1",
    "kind": "review",
    "date": "2026-11-09",
@@ -9024,7 +9044,7 @@
    "themes": [],
    "repo": "market",
    "repo_label": "시장",
-   "status": "pending",
+   "status": "applied",
    "tier_key": "rev:1642e701",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -9047,7 +9067,7 @@
    "themes": [],
    "repo": "market",
    "repo_label": "시장",
-   "status": "pending",
+   "status": "applied",
    "tier_key": "rev:1642e701",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -23735,7 +23755,9 @@
    "kind": "intent",
    "quote": "주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠",
    "label": "주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없",
-   "versions": [],
+   "versions": [
+    192
+   ],
    "date": "2026-12-10",
    "sources": [
     {
@@ -23756,7 +23778,14 @@
    "meaning": "",
    "not_meant": [],
    "note": "",
-   "readings": [],
+   "readings": [
+    {
+     "ref": "ver:192",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    }
+   ],
    "status": "unreviewed",
    "annotated": false
   },
@@ -88497,6 +88526,18 @@
    "how": "changelog"
   },
   {
+   "s": "rev:68",
+   "t": "ver:192",
+   "kind": "applied_in",
+   "how": "changelog"
+  },
+  {
+   "s": "rev:69",
+   "t": "ver:192",
+   "kind": "applied_in",
+   "how": "changelog"
+  },
+  {
    "s": "rev:1",
    "t": "theme:variety",
    "kind": "about"
@@ -89729,6 +89770,11 @@
   {
    "s": "ver:190",
    "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "ver:192",
+   "t": "theme:depth",
    "kind": "about"
   },
   {
@@ -92795,6 +92841,11 @@
    "s": "intent:125129db",
    "t": "fb:338",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:1642e701",
+   "t": "ver:192",
+   "kind": "interpreted_in"
   },
   {
    "s": "intent:1642e701",
