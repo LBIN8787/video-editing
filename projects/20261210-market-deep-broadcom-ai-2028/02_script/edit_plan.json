@@ -1,0 +1,1468 @@
+{
+ "project": "20261210-market-deep-broadcom-ai-2028",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "call-bite"
+   ],
+   "beats": [
+    {
+     "say": "지난 9월 14일, 3분기 실적 열이틀 뒤. CNBC 매드 머니에 나온 혹 탄 브로드컴 CEO 는 2028년 숫자를 이렇게 말했습니다.",
+     "situations": [
+      "earnings",
+      "call-bite"
+     ],
+     "hits": [
+      "실적",
+      "분기"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 2,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "같은 인터뷰에서 크레이머가, AI 둔화 논쟁 속에 이 전망을 흔들 만한 일이 있었느냐고 묻자, 탄은 이렇게 답했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 3,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "그리고 12월 9일, 브로드컴은 4분기 실적을 냈습니다. 2027년 AI 매출 전망은 1,150억에서 1,250억 달러로 올랐습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "실적",
+      "분기"
+     ]
+    },
+    {
+     "say": "그런데 2028년 2,300억 달러는, 탄이 이 콜에서 직접 다시 말하지 않았습니다. 준비 발언은 '말한 대로 이어진다'가 전부였고, 다시 확인해 달라는 질문에는 답하지 않겠다고 했습니다.",
+     "situations": [
+      "call-bite",
+      "metric"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    },
+    {
+     "say": "그래서 이 영상의 질문은 하나입니다. 탄이 '보인다'고 한 2028년 2,300억 달러는 무엇 위에 서 있고, 어느 고리가 꺾이면 줄어드는가.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "결론부터 말씀드리면, 고리는 넷입니다. 고객의 계획, 데이터센터 부지, 칩 공급, 그리고 돈. 앞의 셋은 회사가 점검한다고 하는 쪽이고, 가장 약해 보이는 건 돈입니다. 두 고객이 값을 치를 수 있느냐에, 브로드컴 자신의 보증이 얹혀 있기 때문입니다. 하나씩 보겠습니다.",
+     "situations": [
+      "structure",
+      "cause"
+     ],
+     "hits": [
+      "데이터센터",
+      "칩 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "question"
+   ],
+   "beats": [
+    {
+     "say": "먼저, 이 숫자가 서 있는 땅입니다. 2,300억 달러는 어떤 고객의, 어떤 데이터센터를 가정한 숫자일까요.",
+     "situations": [
+      "metric",
+      "question"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 5,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "route"
+   ],
+   "beats": [
+    {
+     "say": "9월 3분기 콜 전사본입니다. 탄은 2028 회계연도 AI 반도체 매출 성장에 대해, '시야가 있다'고 했습니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출",
+      "분기"
+     ]
+    },
+    {
+     "say": "그 시야가 가리키는 곳이 다시 두 배, 2,300억 달러입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "그리고 이 숫자를 댈 공급은 이미 확보했다고 덧붙였습니다. 다만 '시야가 있다'가 고객이 계약한 주문이라는 뜻인지는, 콜에서 따로 설명하지 않았습니다.",
+     "situations": [
+      "route",
+      "point"
+     ],
+     "hits": [
+      "에서 따로 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 6,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "탄이 3분기 콜에서 밝힌 고객의 계획입니다. 앤트로픽은 올해 1기가와트, 내년에 5기가와트, 2028년에는 거기에 10기가와트를 더 깐다는 계획입니다. 1기가와트는 대형 원전 한 기가 내는 전기 정도입니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "오픈AI 는 2028년 5기가와트 이상, 메타는 2028년까지 3기가와트가 '보인다'고 했습니다. 모두 회사가 밝힌 계획이고, 고객이 계약한 물량인지는 확인되지 않았습니다.",
+     "situations": [
+      "open-scene",
+      "timeline"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 7,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "question",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "12월 9일 콜입니다. 모건스탠리의 조지프 무어가 물었습니다. 정치 위험도 있고, 자금 위험도 있고, 부지 위험도 있는데,",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "어떻게 이 전망을 그렇게 멀리까지 내놓느냐고. 왜 그렇게 오래 간다고 보느냐고.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "왜 "
+     ]
+    },
+    {
+     "say": "탄은 2027년 부지는 대부분 확정됐다고 답한 뒤, 2028년을 이렇게 말했습니다. 부지는 약 40곳이고, 40곳이 모두 서지는 않을 걸로 본다고.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    },
+    {
+     "say": "판단으로는 대략 60%가 선다고.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "60%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "40곳을 그림으로 놓아 보겠습니다. 칸 하나가 데이터센터 부지 한 곳입니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "데이터센터"
+     ]
+    },
+    {
+     "say": "탄의 말대로라면 이 가운데 약 60%, 스물네 곳 안팎이 2028년에 선다는 가정입니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "60%"
+     ]
+    },
+    {
+     "say": "이건 매출이 60%라는 말이 아닙니다. 부지 수와 매출이 그대로 비례한다는 설명은 콜에 없었습니다. 다만 2,300억 달러가 '모든 부지가 선다'가 아니라 '대략 60%가 선다'를 깔고 센 숫자라는 것은, 탄 본인의 말에서 나옵니다.",
+     "situations": [
+      "metric",
+      "earnings"
+     ],
+     "hits": [
+      "60%",
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 9,
+   "type": "zoomshot",
+   "chapter": 1,
+   "situation": "explain-market",
+   "inset3d": false,
+   "situation_name": "시장 구조를 쉽게 풀어 준다",
+   "origin": "add",
+   "also": [
+    "call-bite",
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "이 숫자가 어떻게 정해졌는지는, BNP파리바 칼 애커먼의 질문에 대한 답에 있습니다. 2028년 전망이 이미 자금이 확정된 사업들로 뒷받침되느냐, 40곳이 다 서려면 직접 금융을 늘리느냐는 물음이었습니다. 탄은 이렇게 답했습니다. 공급망과 고객의 배치 능력, 부지가 단계마다 어디까지 왔",
+     "situations": [
+      "explain-market",
+      "call-bite"
+     ],
+     "hits": [
+      "공급망"
+     ]
+    },
+    {
+     "say": "그 판단에서 깎아, 더 현실적이고 달성할 수 있는 수준으로 낮춘다고. 그러니 2,300억 달러는 모든 부지가 서는 그림이 아니라, 이미 깎인 그림이라고 읽을 수 있습니다. 다만 이 말이 2,300억에 그대로 적용되는지는, 콜이 따로 이어 말하지 않았습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "실적"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "motionboard",
+    "spread",
+    "share",
+    "afterline"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "motionboard",
+     "status": "have"
+    },
+    {
+     "id": "spread",
+     "status": "have"
+    },
+    {
+     "id": "share",
+     "status": "have"
+    },
+    {
+     "id": "afterline",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "용어 풀이를 글 카드로만",
+   "why": "2026-11-20 사용자 — 주식 채널도 상황 설명이 필요하면 모션그래픽(설명 무대). 흐름은 자료로 질문 → 설명 무대로 원리 → 자료로 확인 (docs/31)"
+  },
+  {
+   "scene": 10,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그다음 고리는 돈입니다. 칩을 사고 데이터센터를 짓는 값을 누가 치를까요. 탄은 9월 CNBC 에서 이 이야기를 직접 했습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 11,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "크레이머가 오픈AI 나 앤트로픽이 상장하지 않으면 돈을 못 받을까 걱정되지 않느냐고 묻자, 탄은 고객 여섯 곳을 이야기하며 이렇게 말했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 12,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그래서 돈은 누가 대느냐. 크레이머가 아폴로나 블랙스톤 같은 곳이 빌려주지 않겠느냐고 하자, 탄은 이렇게 답했습니다.",
+     "situations": [
+      "said",
+      "cause"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 13,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "media",
+   "inset3d": false,
+   "situation_name": "보도·매체가 어떻게 다뤘나",
+   "origin": "main",
+   "also": [
+    "explain"
+   ],
+   "beats": [
+    {
+     "say": "6월 블룸버그 테크에서는 진행자가, 앤트로픽의 자금 조달 구조와, 수요가 안 따라줄 때 어떻게 막느냐고 물었습니다. 탄은 이 거래를 이렇게 불렀습니다.",
+     "situations": [
+      "media",
+      "explain"
+     ],
+     "hits": [
+      "블룸버그"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "newspapers",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "매체 판단을 단정",
+   "why": "매체 프레임의 차이 자체가 이야기 (03 §0-2)"
+  },
+  {
+   "scene": 14,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [],
+   "beats": [
+    {
+     "say": "12월 콜에서 BofA 의 비벡 아리아는 이렇게 물었습니다. 두 프런티어 랩의 지출이 토큰 가격이나 매출이 흔들릴 때 얼마나 민감하냐고. 탄은 질문을 거꾸로 답하겠다며 시작했습니다. 우리가 떠받쳐 주는 고객은 두 곳뿐이고,",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "그것도 신중하게, 일부를 떠받치는 방식으로만 한다고.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그리고 이렇게 덧붙였습니다. 이들이 커지면서, 우리가 주는 버팀목에서 독립하길 기대한다고. 9월에는 금융 파트너가 있다고 했는데, 12월에는 브로드컴 자신이 버팀목이라는 표현이 나왔습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 15,
+   "type": "zoomshot",
+   "chapter": 2,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그 버팀목의 정체는 재무 책임자 에이미 투에너가 설명했습니다. 브로드컴은 대출을 해 주는 쪽도, 빚을 지는 쪽도 아니고, 두 고객에 대한 잔존가치 보증을 서 줬다고 했습니다. 고객이 빌린 컴퓨터 설비의 나중 가치가 약속 밑으로 떨어지면, 그 차액을 메워 주겠다는 약속입니다. 지금까지 맺",
+     "situations": [
+      "metric",
+      "said"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "2027 회계연도 말에는 약 500억 달러가 될 전망이라고 했습니다.",
+     "situations": [
+      "metric",
+      "said"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 16,
+   "type": "bars",
+   "chapter": 2,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "이 보증을 크기로 놓아 보겠습니다. 15억 달러가, 한 해 뒤 약 500억 달러가 됩니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "500억은 지난 회계연도 잉여현금흐름 453억보다 크고, 분기 말 현금 286억의 1.7배쯤입니다. 기준 날짜가 달라 정확한 비교는 아니고, 크기를 가늠하는 눈금입니다.",
+     "situations": [
+      "compare",
+      "earnings"
+     ],
+     "hits": [
+      "보다 ",
+      "비교"
+     ]
+    },
+    {
+     "say": "회사는 이 보증이 발동될 가능성은 낮고 발동돼도 금액은 아주 작을 걸로 본다고 했습니다. 보증은 5년 임대 기간 동안 줄어들고, 고객의 재무 상태와 설비 가치가 그 앞을 몇 겹으로 막고 있다고도 했습니다. 맞는 말일 수 있습니다. 다만 그 말이 틀릴 경우의 크기가 이 막대입니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "설비"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 17,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "여기서 확인된 사실이 하나 있습니다. 2027년 숫자는 올랐는데, 2028년 숫자는 그대로라는 것입니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "올랐"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 18,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "9월에는 해마다 두 배였습니다. 올해 580억 달러에서 2027년 1,150억, 다시 2028년 2,300억. 두 번 다 정확히 두 배라서 '다시 두 배'라는 말이 붙었습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "그런데 12월에 2027년 전망이 1,250억 달러로 올랐습니다. 2028년은 '말한 대로'라고 하면, 1,250억에서 2,300억은 두 배가 아니라 약 1.84배입니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "올랐",
+      "억 달러"
+     ]
+    },
+    {
+     "say": "2028년 숫자를 그대로 두면 '다시 두 배'라는 말이 맞지 않게 됩니다. 이건 저희의 계산이고, 탄이 숫자를 거둬들였다는 뜻은 아닙니다.",
+     "situations": [
+      "open-scene",
+      "point"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 19,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "4분기 콜의 준비 발언입니다. 2027 회계연도 AI 전망을 1,250억 달러로 올린다고 했습니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "분기"
+     ]
+    },
+    {
+     "say": "2028년에 대해서는, 이 강한 흐름이 앞서 제시한 것에 맞춰 이어질 것으로 본다는 한 문장이 전부였습니다. 숫자는 없습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    },
+    {
+     "say": "같은 발언에서 2028년 부지는 '충분히 많다'고 했습니다. 충분하다는 말이 모두 쓴다는 뜻은 아니라는 건, 앞서 본 40곳과 60%가 보여 줍니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "60%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 20,
+   "type": "zoomshot",
+   "chapter": 3,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "그러면 그 '말한 대로'가 2,300억 달러와 기가와트 숫자를 그대로 다시 확인한다는 뜻이냐고, TD 카우언의 조슈아 부찰터가 물었습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "탄의 답입니다. 그 질문에는 답하지 않겠습니다. 할 말은 여러 방식으로 했습니다. 몇 번을 더 말해야 합니까.",
+     "situations": [
+      "call-bite"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    },
+    {
+     "say": "철회는 아닙니다. 하지만 숫자를 다시 말한 것도 아닙니다. 이 콜에서 2,300억 달러라는 숫자는 질문에만 나오고, 탄의 입에서는 나오지 않았습니다. 확인되는 건 거기까지입니다.",
+     "situations": [
+      "call-bite",
+      "metric"
+     ],
+     "hits": [
+      "질문에"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 21,
+   "type": "versus",
+   "chapter": 3,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "call-bite",
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그러면 두 쪽은 어디서 갈릴까요. 탄은 수요가 아주 강하고 오래 간다고 말합니다. 콜에서 물은 쪽도 수요가 없다고 하지 않습니다. 정치와 자금, 부지의 위험이 있는데도 그렇게 멀리까지 확신하느냐고 물었고, 토큰 가격이나 매출이 꺾이면 두 고객이 어떻게 하느냐고 물었습니다.",
+     "situations": [
+      "earnings",
+      "said"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "가설로 보면, 둘이 갈리는 고리는 수요가 아니라 돈입니다. 수요가 커도, 그 수요를 값으로 바꿔 줄 두 고객의 지급 능력이 약하면 숫자는 줄어듭니다. 탄은 금융 파트너와 앞으로의 성장으로 이 고리를 막고, 물은 쪽은 그 고리가 얼마나 질기냐를 묻습니다. 두 쪽 모두 자기 자리가 있습니다",
+     "situations": [
+      "call-bite"
+     ],
+     "hits": [
+      "애널리스트"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 22,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 2,300억 달러는 무엇 위에 서 있고, 어느 고리가 꺾이면 줄어드는가.",
+     "situations": [
+      "metric",
+      "timeline"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 23,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "earnings",
+    "route"
+   ],
+   "beats": [
+    {
+     "say": "저희의 답은 이렇습니다. 2,300억 달러는 '보이는 선'이지, 계약된 매출로 확인된 숫자가 아닙니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "그 선은 네 고리 위에 있습니다. 고객의 계획은 회사가 발표한 것이고, 부지는 40곳 중 약 60%만 선다고 이미 깎은 숫자, 공급은 확보했다고 합니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "60%"
+     ]
+    },
+    {
+     "say": "가장 약해 보이는 고리는 돈입니다. 오픈AI 와 앤트로픽은 탄 본인의 말로 현금 흐름이 약하고, 그 일부를 브로드컴의 보증이 받칩니다. 이 보증이 15억 달러에서 약 500억 달러로 커집니다.",
+     "situations": [
+      "metric",
+      "route"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "그래서 숫자가 꺾이는 곳은 수요가 아니라 돈입니다. 두 고객이 스스로 설 때까지, 브로드컴은 숫자를 받치는 쪽이면서 그 숫자의 위험을 나눠 지는 쪽이기도 합니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 24,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 오픈AI 와 앤트로픽이 상장이나 자금 조달로 보증 없이 스스로 서면, 가장 약한 고리가 풀려 숫자는 더 단단해집니다. 탄이 기대하는 '버팀목에서의 독립'입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "반대로 두 고객의 지출이 토큰 가격이나 매출 둔화로 꺾이거나 보증이 발동하면, 수요가 있어도 숫자는 줄어듭니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "브로드컴을 가진 분이라면 2,300억이라는 숫자보다, 다음 보고서의 AI 매출과 보증 노출이 어떻게 달라지는지를 보시면 됩니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "한국 투자자에게 닿는 길은 메모리입니다. 재무 책임자는 맞춤 칩 한 개에 들어가는 메모리가 늘어 총마진이 약 71%로 내려간다고 했고, 2027·2028년 물량을 위한 웨이퍼와 메모리를 선지급으로 확보한다고 했습니다. 어느 회사 메모리인지는 말하지 않았습니다. 그러니 한국 메모리 회사에",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "71%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)"
+  },
+  {
+   "scene": 25,
+   "type": "checklist",
+   "chapter": 4,
+   "situation": "earnings",
+   "inset3d": false,
+   "situation_name": "실적·가이던스",
+   "origin": "add",
+   "also": [
+    "metric",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "다음 기록은 날짜가 있는 둘과, 없는 둘입니다. 브로드컴은 2027년 3월 3일 미국 장 마감 후 1분기 실적을 낸다고 했습니다. 거기서 AI 매출이 전망한 260억 달러에 닿는지 먼저 봅니다.",
+     "situations": [
+      "earnings",
+      "metric"
+     ],
+     "hits": [
+      "매출",
+      "실적",
+      "분기"
+     ]
+    },
+    {
+     "say": "같은 보고서에서 보증 노출이 15억 달러에서 얼마나 늘었는지도 봅니다. 500억으로 가는 길이 가파른지 완만한지가 그 안에서 보입니다.",
+     "situations": [
+      "metric",
+      "structure"
+     ],
+     "hits": [
+      "억 달러"
+     ]
+    },
+    {
+     "say": "날짜가 없는 신호도 둘입니다. 오픈AI 와 앤트로픽이 보증 없이 서는 소식, 그리고 회사가 2028년 숫자를 다시 말하는 때입니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bars",
+    "versus",
+    "bignum"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 표를 통째로",
+   "why": "숫자마다 비교 기준(compare_to) 과 함께 (규칙: 쉬운 대본)",
+   "card_gap": {
+    "because": [
+     "structure"
+    ],
+    "scenes": [
+     "cutaway3d",
+     "mechanism",
+     "motionboard"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 26,
+   "type": "outro",
+   "chapter": 4,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "say-vs-do",
+    "earnings"
+   ],
+   "beats": [
+    {
+     "say": "혹 탄은 2028년 AI 매출 2,300억 달러가 보인다고 했고, 12월 콜에서도 그 흐름이 이어진다고 했지만, 숫자를 다시 말하지는 않았습니다.",
+     "situations": [
+      "say-vs-do",
+      "earnings"
+     ],
+     "hits": [
+      "했지만"
+     ]
+    },
+    {
+     "say": "그 숫자는 40곳 가운데 약 60%가 선다는 가정 위에 있고, 가장 약한 고리는 두 고객의 돈입니다. 그 일부를 브로드컴의 보증이 받치고, 보증은 15억에서 약 500억 달러로 커집니다. 보인다는 건 시야이지 주문서가 아니고, 그 시야가 얼마나 단단한지는 3월 3일 보고서가 먼저 알려 ",
+     "situations": [
+      "metric",
+      "route"
+     ],
+     "hits": [
+      "60%",
+      "억 달러"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  }
+ ],
+ "coverage": 1.0,
+ "fit": 0.38,
+ "counts": {
+  "metric": 11,
+  "earnings": 6,
+  "said": 3,
+  "open-scene": 1,
+  "explain-market": 1,
+  "structure": 1,
+  "media": 1,
+  "compare": 1,
+  "call-bite": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 1
+}
