@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-10T19:01:21",
- "source_hash": "d4b10e174f27",
+ "generated": "2026-12-10T19:05:10",
+ "source_hash": "8a79dfadca41",
  "audit": {
   "date": "2026-12-09T13:20",
   "counts": {
@@ -210,14 +210,14 @@
   "sections": 10,
   "must": 0,
   "auto": 0,
-  "intents": 460,
+  "intents": 461,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 85,
   "terms": 128,
   "bans": 13,
-  "feedback": 423,
+  "feedback": 424,
   "topics": 4,
   "episodes": 77,
   "main_situations": 18,
@@ -23660,6 +23660,35 @@
    "annotated": false
   },
   {
+   "id": "intent:1ab35970",
+   "kind": "intent",
+   "quote": "즉 주장이나 인사이트라기보다는 그냥 정보나열로만 느껴져요 무언가로 정보가 연결되지도 않고 결론도 없다 이겁니다 막말로 연준이 금리를 인상했고 내년 아마 0.5% 더 올릴 것으로 예상됨 엔비디아가 10-q를 냈다 사실 이런 느낌이거든요 이것만 들으면 이미 정보전달이 끝난 느낌이에요 당신이 투자자라고 생각하고 투자자에게 유익한 내용을 영상으로 제작해야 하는데 투자자로써 이 영상을 볼 이유가 있는가 이걸 먼저 제작하기 전에 항상 점검해주세요 선정할 때 투자자라고 생각하고 주제선정부터 대본까지 한번 검수해야 할 것 같습니다",
+   "label": "즉 주장이나 인사이트라기보다는 그냥 정보나열로만 느껴져요 무언가로 정보가 연결되지도 않고 결론도 없다 이겁니",
+   "versions": [],
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "ref": "fb:424",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:1ab35970"
+   ],
+   "themes": [
+    "variety",
+    "script"
+   ],
+   "ann_key": "intent:1ab35970",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:51864887",
    "kind": "intent",
    "quote": "엔비디아 편이랑 연준 편은 비공개로 둘 생각이에요 사실 주제 자체가 별로 바람직하지 못하다고 봅니다 그래서 이 내용이 무엇으로 연결되는지 무슨 인사이트를 주느냐로 이어지지 않고 그냥 사전을 나열했다 정도로만 느껴집니다 딱히 근거랑 이어지지도 않구요",
@@ -41675,6 +41704,37 @@
    "repo_label": "메인(공통)",
    "intent": "intent:51864887",
    "tier_key": "fb:51864887",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:424",
+   "kind": "feedback",
+   "date": "2026-12-10",
+   "quote": "즉 주장이나 인사이트라기보다는 그냥 정보나열로만 느껴져요 무언가로 정보가 연결되지도 않고 결론도 없다 이겁니다 막말로 연준이 금리를 인상했고 내년 아마 0.5% 더 올릴 것으로 예상됨 엔비디아가 10-q를 냈다 사실 이런 느낌이거든요 이것만 들으면 이미 정보전달이 끝난 느낌이에요 당신이 투자자라고 생각하고 투자자에게 유익한 내용을 영상으로 제작해야 하는데 투자자로써 이 영상을 볼 이유가 있는가 이걸 먼저 제작하기 전에 항상 점검해주세요 선정할 때 투자자라고 생각하고 주제선정부터 대본까지 한번 검수해야 할 것 같습니다",
+   "label": "즉 주장이나 인사이트라기보다는 그냥 정보나열로만 느껴져요 무언가로 정보가 연결되지도 않고 결론도 없다 이겁니",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "variety",
+    "script"
+   ],
+   "scope": "",
+   "repo": "main",
+   "repo_label": "메인(공통)",
+   "intent": "intent:1ab35970",
+   "tier_key": "fb:1ab35970",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -89232,6 +89292,21 @@
    "kind": "about"
   },
   {
+   "s": "intent:1ab35970",
+   "t": "fb:424",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:1ab35970",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "intent:1ab35970",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
    "s": "intent:42d6cc90",
    "t": "fb:362",
    "kind": "quoted_in"
@@ -100029,6 +100104,21 @@
   {
    "s": "fb:423",
    "t": "intent:51864887",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:424",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "fb:424",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "fb:424",
+   "t": "intent:1ab35970",
    "kind": "quoted_as"
   }
  ]
