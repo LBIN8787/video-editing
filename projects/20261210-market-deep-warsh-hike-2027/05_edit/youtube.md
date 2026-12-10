@@ -23,8 +23,6 @@
 - https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20261209.pdf
 - https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm
 - https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
-- https://www.fidelity.com/news/article/us-economy/202612091414RTRSNEWSCOMBINED_KBN3XE2IN-OUSBS_1
-- https://www.bls.gov/news.release/empsit.nr0.htm
 
 🎬 원본 영상 (짧은 인용)
 ① 케빈 워시 — 연준(Federal Reserve) 공식 유튜브 채널 · FOMC 기자회견 2026.12.09 (현지) · 미 연방정부 저작물 · 「FOMC Press Conference, December 9, 2026」 · 공개 2026-12-09 (현지) https://www.youtube.com/watch?v=_R5bWNkOOVY&t=1478

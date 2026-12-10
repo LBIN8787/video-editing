@@ -1,23 +1,18 @@
 {
- "status": "failed",
- "exit_code": 1,
- "error": {
-  "kind": "verification",
-  "message": "1 of 12 youtube checks failed: loudness",
-  "code": "VERIFICATION_FAILED",
-  "retryable": false
- },
+ "status": "completed",
+ "output": null,
+ "dry_run": false,
  "commands": [
   "'C:\\Users\\s9907\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffmpeg.EXE' -hide_banner -nostdin -i 'projects\\20261210-market-deep-warsh-hike-2027\\05_edit\\final.mp4' -vn -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null -"
  ],
- "output": null,
- "dry_run": false,
+ "verified": false,
+ "verification": [],
  "platform": "youtube",
  "checks": [
   {
    "check": "duration",
    "status": "PASS",
-   "value": "797.30s",
+   "value": "797.40s",
    "expected": "<= 43200s",
    "fix": "decide with the user: cut.py keeps quality but drops content; fit.py --duration speeds up (audio pitch-preserved, motion faster)",
    "reason": "",
@@ -80,7 +75,7 @@
   {
    "check": "file size",
    "status": "PASS",
-   "value": "132.5 MB",
+   "value": "137.5 MB",
    "expected": "<= 262144 MB",
    "fix": "export.py --crf 24 or lower resolution",
    "reason": "",
@@ -106,11 +101,11 @@
   },
   {
    "check": "loudness",
-   "status": "FAIL",
-   "value": "-18.5 LUFS",
+   "status": "PASS",
+   "value": "-14.1 LUFS",
    "expected": "-14 ± 2 LUFS",
    "fix": "loudness.py -I -14 for speech or music; leave ambience/near-silence (<= -40 LUFS) alone and say so",
-   "reason": "the platform will auto-normalise it to its own target anyway, which can pump or duck the mix in ways you did not choose",
+   "reason": "",
    "kind": "judgement"
   },
   {
@@ -123,8 +118,8 @@
    "kind": "judgement"
   }
  ],
- "failed": 1,
+ "failed": 0,
  "warnings": 1,
- "ok": false,
- "_exit": 1
+ "ok": true,
+ "_exit": 0
 }

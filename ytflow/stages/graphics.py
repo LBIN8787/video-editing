@@ -129,11 +129,14 @@ def _duel(D, sc, bt, data, render):
 
 
 def _pictogram(D, sc, bt, data):
-    """아이콘 줄: 값마다 같은 크기 아이콘을 늘어놓는다(최대값 = 20개). 강조 줄은 강조색."""
+    """아이콘 줄: 값마다 같은 크기 아이콘을 늘어놓는다. 강조 줄은 강조색.
+    값이 모두 20 이하 정수면 아이콘 하나 = 1 (8명이면 8개 — '점 하나가 한 명'이라고 말하는 화면이 두 배로 그려지던 것, 2026-12-10).
+    그보다 크거나 소수면 최대값을 20개로 맞춘 비율."""
     from .hybrid import FT, fit
     _head(D, sc, data["title"])
     items = data["items"]
     top = max(i["value"] for i in items) or 1
+    exact = top <= 20 and all(float(i["value"]) == int(i["value"]) and i["value"] >= 0 for i in items)
     n_rows = len(items)
     y0 = 330 if n_rows <= 2 else 280
     step = min(230, 520 // max(n_rows, 1))
@@ -142,7 +145,7 @@ def _pictogram(D, sc, bt, data):
     out = []
     for r, it in enumerate(items):
         y = y0 + r * step
-        n = max(1, round(20 * it["value"] / top))
+        n = int(it["value"]) if exact else max(1, round(20 * it["value"] / top))
         col = D.red if r == data["emph"] else D.ink
         D.text(330, y, it["label"], FT("box"), fit(FT("box"), it["label"], 42, 300).size, D.ink, at=t1 + 0.1 + r * 0.9, anchor="rm")
         for k in range(n):

@@ -16,6 +16,7 @@
 """
 from __future__ import annotations
 
+import re
 import json
 import subprocess
 from pathlib import Path
@@ -185,7 +186,7 @@ def s_bite(D, sc: dict, bt: list, dur: float):
             os.link(b["video"], a / name)
         except OSError:
             _sh.copy(b["video"], a / name)
-    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", "0.2", "-i", b["video"], "-frames:v", "1", "-q:v", "3", str(a / still)], check=True)
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{float(sc.get('still_at', 0.2)):.2f}", "-i", b["video"], "-frames:v", "1", "-q:v", "3", str(a / still)], check=True)
     tb = sc["_bite_at"]
     bd = b["dur"]
     i = D._id()
@@ -214,8 +215,17 @@ def s_bite(D, sc: dict, bt: list, dur: float):
     D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""), dark=True)
     if sc.get("show_lower", True):
         D.lower_top = sc.get("lower_top")   # 원본 방송 자막 띠와 겹칠 때 위로 (예: 560)
-        D.lower(sc.get("who", ""), sc.get("role", ""), tb + 0.4, dark=True)
+        _n0 = len(D.items)
+        D.lower(sc.get("who", ""), sc.get("role", ""), tb + float(sc.get("lower_at", 0.4)), dark=True)
         D.lower_top = None
+        # 원본이 기자석·객석 컷으로 넘어간 동안은 이름표를 내린다 — 이름표가 다른 사람 얼굴 옆에 남으면 그 사람을 발언자로 읽음 (2026-12-10)
+        # "lower_hide": [[시작, 끝], ...] (발언 영상 기준 초) · "lower_at": 이름표가 뜨는 때 · "still_at": 앞 내레이션 동안 멈춰 둘 프레임(발언자가 보이는 때)
+        _m = re.search(r'id="([^"]+)"', D.items[_n0]) if len(D.items) > _n0 else None
+        for h0, h1 in (sc.get("lower_hide") or []):
+            if _m:
+                D.js.append(f'tl.to("#{_m.group(1)}",{{opacity:0,duration:0.15}},{tb + float(h0):.2f});')
+                if float(h1) < bd - 0.2:
+                    D.js.append(f'tl.to("#{_m.group(1)}",{{opacity:1,duration:0.2}},{tb + float(h1):.2f});')
     if sc.get("show_en_html", False):   # 옛 방식: 화면 위 작은 원문 줄. 2026-11-26 부터 원문은 번역 자막과 한 상자에 짝지어 (hybrid.bite_pairs)
         for s in b["segs"]:
             parts = _en_chunks(s.get("en", ""))
