@@ -1,0 +1,1458 @@
+{
+ "project": "20261211-market-deep-selloff-two-hikes",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "12월 10일, 연준이 금리를 올린 바로 다음 날입니다. 백악관 국가경제위원회의 케빈 해싯 위원장이 블룸버그 방송에서 11월 물가를 놓고 이렇게 말했습니다.",
+     "situations": [
+      "hub-event",
+      "said"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 2,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "하루 앞서, 금리를 올린 쪽의 말은 달랐습니다. 12월 9일 기자회견에서 케빈 워시 연준 의장은 같은 물가를 이렇게 말했습니다.",
+     "situations": [
+      "hub-event",
+      "said"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 3,
+   "type": "motionboard",
+   "chapter": 0,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "hub-event",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "12월 10일 미국 증시에서 나스닥은 3.0%, 반도체 지수는 4.7% 빠졌습니다. 연준은 내년에 두 번 더 올리겠다는 그림을 내놓은 직후입니다.",
+     "situations": [
+      "metric",
+      "hub-event"
+     ],
+     "hits": [
+      "3.0%",
+      "지수"
+     ]
+    },
+    {
+     "say": "이 영상의 질문은 하나입니다. 그 두 번은 어떤 숫자가 나오면 사라지는가.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "먼저 답부터 말씀드리겠습니다. 해싯의 조건은 이번 달 같은 숫자가 두세 번 더 나오는 것이고, 이번 달 근원 물가는 0.2%였습니다. 이 0.2% 안팎이 석 달 이어지면 해싯 말대로 두 번이 줄 수 있고, 0.3% 근처로 돌아가면 워시 말대로 갑니다. 첫 시험은 1월 13일에 나오는 1",
+     "situations": [
+      "metric",
+      "cause"
+     ],
+     "hits": [
+      "0.2%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 4,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "먼저 해싯이 이 숫자를 어떻게 읽는지부터 보겠습니다. 그날 무슨 일이 있었는지 짚고 시작하겠습니다.",
+     "situations": [
+      "open-scene",
+      "point"
+     ],
+     "hits": [
+      "그날"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 5,
+   "type": "bars",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "그날 마감입니다. S&P500은 2.9%, 나스닥은 3.0%, 다우는 3.1% 빠졌고, 반도체 지수는 4.7% 빠졌습니다. 매체들은 끈질긴 물가와 금리 인상 우려를 이유로 들었습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "2.9%",
+      "지수"
+     ]
+    },
+    {
+     "say": "같은 날 엔비디아가 후원하는 엔스케일이 데이터센터 건설을 멈췄다는 소식도 겹쳤습니다. 물가와 금리, AI 자금 사정이 한 날에 겹친 것입니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 6,
+   "type": "compare",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "open-scene",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "그날 아침 나온 11월 CPI입니다. 한 달 전보다 전체 물가는 0.1% 내렸는데, 휘발유가 8.6% 내린 덕입니다.",
+     "situations": [
+      "open-scene",
+      "metric"
+     ],
+     "hits": [
+      "그날",
+      "아침"
+     ]
+    },
+    {
+     "say": "식품과 에너지를 뺀 근원 물가는 한 달에 0.2% 올랐고, 1년으로는 2.9%입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "0.2%",
+      "올랐"
+     ]
+    },
+    {
+     "say": "그런데 1년 전과 비교하면 전체 물가는 아직 3.7% 높고, 휘발유는 22.2% 높습니다. 같은 숫자를 해싯은 환상적이라 했고, 시장은 여전히 높다고 읽었습니다.",
+     "situations": [
+      "metric",
+      "compare"
+     ],
+     "hits": [
+      "3.7%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 7,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "CNBC 인터뷰입니다. 진행자가 11월 물가에도 여전히 인플레이션 문제가 있지 않느냐고 묻자, 해싯은 이렇게 답했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [],
+   "beats": [
+    {
+     "say": "해싯의 논리는 세 고리입니다. 첫째, 봄에 에너지 값이 뛰어 물가를 밀어 올렸습니다. 둘째, 에너지가 내려서 6개월로 보면 물가가 낮습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "셋째, 그러니 공급 충격이 끝나 가는 지금은 올릴 때가 아닙니다. 앞의 두 고리는 숫자로 확인됩니다. 2월부터 5월까지 석 달은 전체 물가가 연율로 8.2% 올랐고, 5월에서 11월까지 6개월은 1.94%로, 해싯의 숫자가 맞습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "8.2%",
+      "올랐"
+     ]
+    },
+    {
+     "say": "세 번째 고리는 에너지가 다시 오르지 않아야 서는 말입니다. 그리고 두 번째 고리의 6개월이라는 창에는 살펴볼 것이 있습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 9,
+   "type": "bars",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "route"
+   ],
+   "beats": [
+    {
+     "say": "같은 11월 숫자를 끝점에 두고, 시작점만 옮겨 보겠습니다. 5월에서 시작하면 해싯의 1.9%입니다. 5월은 봄 급등이 끝난 정점이고, 바로 다음 달 6월에 물가가 0.4% 내려서 그 하락이 창 안에 들어옵니다.",
+     "situations": [
+      "metric",
+      "route"
+     ],
+     "hits": [
+      "1.9%",
+      "하락",
+      "급등"
+     ]
+    },
+    {
+     "say": "한 달만 늦춰 6월에서 시작하면 3.4%입니다. 지난 3개월은 3.7%, 12개월도 3.7%입니다. 해싯의 숫자가 틀린 것이 아니라, 3개월에서 12개월까지 어떤 창을 잡아도 6개월이 가장 낮게 나오는 자리라는 뜻입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "3.4%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 10,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "6개월이라는 창에는 약점이 있습니다. 해싯도 같은 인터뷰에서, 전체 물가와 근원 물가 가운데 무엇을 봐야 하는지 스스로 기준을 밝혔습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "밝혔"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 11,
+   "type": "bars",
+   "chapter": 1,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "hub-event"
+   ],
+   "beats": [
+    {
+     "say": "해싯이 든 기준을 그대로 적용해 보겠습니다. 에너지를 뺀 근원 물가입니다. 6월에는 거의 오르지 않았고, 7월 0.2%, 8월부터 10월까지는 석 달 내내 0.3%, 11월은 0.2%입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "0.2%"
+     ]
+    },
+    {
+     "say": "연율로 옮기면 최근 6개월이 2.8%, 3개월이 3.6%입니다. 에너지를 빼도 연준 목표 2%를 웃돌고, 이번 달 0.2%는 0.3%대 행진에서 한 칸 내려온 숫자입니다. 그러니 해싯이 말한 이번 달 같은 숫자의 정체는 전체 물가 마이너스 0.1%가 아니라 근원 0.2%입니다.",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 12,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그럼 올리는 쪽은 어떤 숫자를 보는가. 해싯의 인터뷰 하루 전에, 워시 의장이 이미 기준을 말했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 13,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "12월 9일 기자회견, 인상을 설명하는 첫머리입니다. 의장이 정책을 움직이는 기준을 이렇게 밝혔습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "밝혔"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 14,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "방금 한 말은 이렇습니다. 숫자 하나가 내려가는 것으로는 부족하고, 기저 물가가 분명히, 충분한 속도로 내려와야 한다는 뜻입니다. 이 문장을 풀어 보겠습니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "이 문장"
+     ]
+    },
+    {
+     "say": "기저 물가는 에너지처럼 널뛰는 것을 뺀 근원입니다. 분명히는 몇몇 품목이 아니라 오른 품목의 폭이 넓게 줄었느냐입니다. 충분한 속도는 한 달에 몇 퍼센트씩, 몇 달 이어지느냐입니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "이어지"
+     ]
+    },
+    {
+     "say": "의장은 이 기준을 숫자로 바꿔 말하지 않았습니다. 이 풀이는 우리의 가설입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  },
+  {
+   "scene": 15,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "같은 기자회견에서 의장은 물가를 평균 뒤에서 어떻게 보는지, 그리고 6개월짜리 지표를 어떻게 보는지도 밝혔습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "밝혔"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 16,
+   "type": "compare",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "두 사람의 기준을 나란히 놓겠습니다. 해싯은 에너지가 내린 전체 물가를 봅니다. 워시는 근원과 오른 품목의 폭을 봅니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "기간도 다릅니다. 해싯은 최근 6개월로 보고, 워시는 하루 먼저, 6개월 개선에는 큰 의미를 두지 않겠다고 했습니다. 지표가 달라 직접 맞붙은 것은 아니지만, 짧은 창을 어떻게 받아들이느냐가 갈립니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "멈추는 조건은 해싯이 이런 달이 두세 번, 워시가 분명히 충분한 속도로입니다. 앞 조건은 숫자를 말했고, 뒤 조건은 숫자를 말하지 않았습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 17,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "그럼 시장과 전문가들은 내년 인상을 몇 번으로 보고 있을까요.",
+     "situations": [
+      "question"
+     ],
+     "hits": [
+      "을까요"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 18,
+   "type": "bars",
+   "chapter": 3,
+   "situation": "ratio",
+   "inset3d": false,
+   "situation_name": "비율·규모를 느끼게 한다",
+   "origin": "main",
+   "also": [
+    "hub-event",
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "12월 10일 전후 전망입니다. 보도 기준으로 HSBC는 이전의 인상 없음에서 돌아서 3월에 한 번, 바클레이스는 1월과 3월 두 번을 봅니다.",
+     "situations": [
+      "media"
+     ],
+     "hits": [
+      "보도"
+     ]
+    },
+    {
+     "say": "연준 점도표 중간값은 두 번이고, 18명 중 8명은 세 번을 그렸습니다. 모건스탠리는 다음 세 번의 회의마다 올린다고 봅니다.",
+     "situations": [
+      "ratio",
+      "hub-event"
+     ],
+     "hits": [
+      "명 중",
+      "중 8"
+     ]
+    },
+    {
+     "say": "선물시장은 그날 늦은 오후 내년 11월까지 48bp, 곧 두 번에 조금 못 미치는 인상을 반영했습니다. 해싯은 횟수가 아니라 조건을 말했기 때문에 이 줄에 넣지 않았습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "그날"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "people",
+    "isotype",
+    "parking"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "stagger",
+     "status": "have"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "퍼센트 글자만",
+   "why": "비율을 사람·물건 수로"
+  },
+  {
+   "scene": 19,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "hub-event",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "그날 가격은 이렇게 움직였습니다. 지표가 나오기 전 선물은 내년 11월까지 50bp를 반영하고 있었습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "그날"
+     ]
+    },
+    {
+     "say": "지표 직후에는 58bp로 올랐고, 1월 인상 확률도 76%에서 80%로 올랐습니다. 시장은 처음엔 물가가 더 나쁘다고 읽은 것입니다.",
+     "situations": [
+      "metric",
+      "route"
+     ],
+     "hits": [
+      "76%",
+      "올랐"
+     ]
+    },
+    {
+     "say": "그런데 늦은 오후에는 48bp, 1월 확률 74%로 내려왔습니다. 연준 점도표 중간값 두 번, 50bp와 거의 같은 자리입니다. 앞 편이 남긴 질문, 점도표의 두 번과 선물 가격의 차이는 이날 거의 좁혀졌습니다.",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "시장은 해싯 쪽으로 반 걸음 갔다가 연준 쪽으로 돌아온 셈입니다. 이것은 우리의 해석입니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 20,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "point",
+   "inset3d": false,
+   "situation_name": "화면의 한 곳을 가리킨다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "해싯의 말대로라면 두 번이 줄어드는 데는 조건이 있습니다. 이번 달 같은 숫자가 두세 번이어야 합니다. 그 두세 번이 언제 채워지는지 날짜를 세어 보겠습니다.",
+     "situations": [
+      "point"
+     ],
+     "hits": [
+      "이 줄"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "zoomshot"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "줌 3번 이상",
+   "why": "가리키는 곳만 표시"
+  },
+  {
+   "scene": 21,
+   "type": "bite",
+   "chapter": 4,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "블룸버그 진행자가, 연준이 내년에 두 번 더 올리는 것이 실수라는 말이냐고 물었습니다. 해싯의 답입니다.",
+     "situations": [
+      "hub-event",
+      "media"
+     ],
+     "hits": [
+      "연준"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 22,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "hub-event",
+   "inset3d": false,
+   "situation_name": "시장을 흔든 사건과 파급",
+   "origin": "add",
+   "also": [
+    "said",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "이번 달 같은 숫자가 한 번 더 나올 수 있는 날은 1월 13일, 12월 CPI입니다. 1월 27일 연준 결정 전에 볼 수 있는 물가 지표는 이것 하나뿐입니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "두 번째, 세 번째 숫자는 2월 11일과 3월 10일에 나오고, 연준은 3월 17일에 다음 결정과 새 점도표를 내놓습니다.",
+     "situations": [
+      "hub-event"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "그러니 해싯이 말한 두세 달은 3월 회의 직전에야 채워집니다. 우리의 가설로는 그의 조건이 닿는 곳은 1월 인상보다 두 번째 인상입니다. 전 세인트루이스 연은 총재 불러드도 1월 결정은 박빙이라고 했습니다.",
+     "situations": [
+      "said",
+      "compare"
+     ],
+     "hits": [
+      "라고 했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "kb",
+    "chart"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "사건을 따로 떼어 나열",
+   "why": "v28 사건이 중심축 — 회사→업종→금융·연준→한국으로 뻗는 경로"
+  },
+  {
+   "scene": 23,
+   "type": "bars",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그럼 이번 달 같은 숫자는 얼마나 되는 걸까요. 근원 물가가 한 달에 0.2% 오르면 1년으로는 2.4%입니다. 0.3%면 3.7%입니다. 연 2%는 한 달에 0.17% 정도입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "0.2%"
+     ]
+    },
+    {
+     "say": "6월부터 11월까지 여섯 달 가운데 석 달이 0.3%였습니다. 0.2%가 석 달 이어지면 해싯의 조건에 가깝고, 0.3%가 하나라도 섞이면 워시가 말한 충분한 속도와 멀어집니다. 이 기준은 CPI 산수이고, 우리의 가설입니다.",
+     "situations": [
+      "metric",
+      "cause"
+     ],
+     "hits": [
+      "0.3%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 24,
+   "type": "versus",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "그래서 두 조건을 나란히 놓겠습니다. 해싯은 이번 달 같은 숫자가 두세 번이면 두 번 인상은 크게 줄어든다고 했습니다. 워시는 기저 물가가 분명히, 충분한 속도로 내려온다는 확신이 있어야 한다고 했습니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    },
+    {
+     "say": "갈리는 고리는 하나입니다. 이번 달 근원 0.2%를 방향이 바뀐 신호로 보느냐, 0.3%대 행진 중의 한 달로 보느냐입니다. 이 답은 숫자가 나와야 알 수 있습니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "0.2%"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 25,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "next-week",
+   "inset3d": false,
+   "situation_name": "다음 주 볼 일정",
+   "origin": "add",
+   "also": [
+    "hub-event",
+    "metric"
+   ],
+   "beats": [
+    {
+     "say": "볼 것은 넷입니다. 첫째, 1월 13일 12월 CPI입니다. 근원이 이번 달처럼 0.2% 안팎인지, 0.3% 근처로 돌아가는지 보면 됩니다. 한국 시간으로는 밤 10시 30분입니다.",
+     "situations": [
+      "next-week",
+      "metric"
+     ],
+     "hits": [
+      "한국 시간"
+     ]
+    },
+    {
+     "say": "둘째, 1월 27일 연준 결정입니다. 1월 인상 확률은 12월 10일 늦은 오후 기준 74%였습니다. 결과는 한국 시간 1월 28일 새벽에 나옵니다.",
+     "situations": [
+      "hub-event",
+      "next-week"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "셋째, 2월 11일과 3월 10일의 CPI입니다. 이번 달 같은 숫자가 석 달 채워지는지가 해싯의 조건이 닿는 날입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "넷째, 3월 17일 새 점도표입니다. 내년 말 점에서 세 번 쪽 8명이 늘었는지 줄었는지가 답을 알려 줍니다.",
+     "situations": [],
+     "hits": []
+    }
+   ],
+   "recommended_scenes": [
+    "timeline",
+    "checklist"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "stagger",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "일정 나열만",
+   "why": "v29 일정마다 왜 중요·볼 숫자·결과별 해석"
+  },
+  {
+   "scene": 26,
+   "type": "checklist",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "hub-event",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "틀리는 경우도 적어 두겠습니다. 첫째, 휘발유가 다시 오르면 해싯의 조건이 무너집니다. 이번 달 전체 물가가 내린 데는 휘발유 8.6% 하락의 몫이 컸고, 해싯 스스로 든 되돌아올 위험이 현실이 되면 전체 물가도 다시 오릅니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "8.6%",
+      "하락"
+     ]
+    },
+    {
+     "say": "둘째, 월 0.2%와 0.3%는 CPI 산수입니다. 연준이 보는 PCE로 그대로 옮길 수 없습니다.",
+     "situations": [
+      "hub-event",
+      "metric"
+     ],
+     "hits": [
+      "연준"
+     ]
+    },
+    {
+     "say": "셋째, 그날 급락이 금리 때문이라고 단정할 수 없습니다. AI 데이터센터 자금 소식이 같은 날 겹쳤습니다.",
+     "situations": [
+      "metric",
+      "open-scene"
+     ],
+     "hits": [
+      "급락"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 27,
+   "type": "motionboard",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "structure",
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "한국 투자자에게는 순서가 있습니다. 12월 10일 미국에서 반도체 지수가 4.7% 빠졌고, 12월 11일 한국 시장은 개장 직후 SK하이닉스가 7%, 삼성전자가 5% 안팎 내렸다고 CNBC가 전했습니다. 장중 숫자입니다.",
+     "situations": [
+      "metric"
+     ],
+     "hits": [
+      "4.7%",
+      "지수"
+     ]
+    },
+    {
+     "say": "그날 겹친 AI 데이터센터 자금 소식은 두 회사의 메모리 수요와 이어져 있다는 것이 우리 가설입니다. 금리 인상 횟수는 그 자금의 비용에 닿습니다. 그래서 볼 날짜는 1월 13일, 1월 27일, 3월 10일, 3월 17일 넷입니다.",
+     "situations": [
+      "structure",
+      "open-scene"
+     ],
+     "hits": [
+      "이어져",
+      "데이터센터"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  },
+  {
+   "scene": 28,
+   "type": "outro",
+   "chapter": 5,
+   "situation": "metric",
+   "inset3d": false,
+   "situation_name": "숫자·지표가 움직였다",
+   "origin": "override",
+   "also": [
+    "timeline",
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 내년 인상 두 번은 어떤 숫자가 나오면 사라지는가. 우리의 계산으로는 근원 물가가 한 달에 0.2% 안팎으로 석 달 이어질 때입니다. 0.3% 근처로 돌아가면 워시 말대로 갑니다.",
+     "situations": [
+      "metric",
+      "timeline"
+     ],
+     "hits": [
+      "0.2%"
+     ]
+    },
+    {
+     "say": "첫 시험은 1월 13일 12월 CPI이고, 석 달이 차는 날은 3월 10일입니다. 해싯의 조건은 첫 번째보다 두 번째 인상에 닿는다는 것이 우리의 가설입니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bignum",
+    "chart",
+    "bars"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "count-up",
+     "status": "have"
+    },
+    {
+     "id": "scramble",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "손그림 가짜 그래프, 말한 숫자가 화면에 없는 것",
+   "why": "말한 숫자는 그 박자에 카드로 생김(motion count) — 확대 대신 숫자가 바뀜 (09 §6)"
+  }
+ ],
+ "coverage": 1.0,
+ "fit": 0.46,
+ "counts": {
+  "metric": 12,
+  "said": 6,
+  "hub-event": 4,
+  "point": 2,
+  "open-scene": 1,
+  "question": 1,
+  "ratio": 1,
+  "next-week": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 0
+}
