@@ -58,5 +58,5 @@ YouTube 는 클라우드 서버의 영상 받기·재생을 막습니다. 우회
 
 ## 처음 설계 (기록)
 
-처음(2026-11 초)에는 식스시그마를 기준 채널, AI비즈PT를 보조로 삼아 `benchmark` 로 대본 규칙(`data/style_profile.json`)을 뽑는 구조였습니다.
-지금은 매뉴얼과 채널별 기준이 그 역할을 하고, 벤치마킹 기록은 `docs/01-benchmark.md`·`docs/03-benchmark-result.md` 에 남아 있습니다. 로제타는 채널을 특정하지 못해 제외했습니다.
+ `benchmark` 로 대본 규칙(`data/style_profile.json`)을 뽑는 구조였습니다.
+지금은 매뉴얼과 채널별 기준이 그 역할을 하고, 벤치마킹 기록은 `docs/01-benchmark.md`·`docs/03-benchmark-result.md` 에 남아 있습니다. 
