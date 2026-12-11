@@ -283,7 +283,7 @@ add({"type": "motionboard", "title": "'분명히, 충분한 속도로'를 숫자
          "bk": {"kind": "brush", "pts": [[200, 760], [1720, 760]], "width": 12}},
      "beats": [
          {"say": "앞서 한 말은, 숫자 하나가 내려가는 것으로는 부족하고 기저 물가가 분명히, 충분한 속도로 내려와야 한다는 뜻입니다. 이 문장을 풀어 보겠습니다.",
-          "do": ["s"], "at": {"s": "방금"}},
+          "do": ["s"], "at": {"s": "앞서"}},
          {"say": "풀면, 기저 물가는 에너지처럼 널뛰는 것을 뺀 근원입니다. 분명히는 몇몇 품목이 아니라 오른 품목의 폭이 넓게 줄었느냐입니다. 충분한 속도는 한 달에 몇 퍼센트씩, 몇 달 이어지느냐입니다.",
           "do": ["k1", "k2", "k3", "bk"], "at": {"k1": "기저 물가는", "k2": "분명히는", "k3": "충분한 속도는", "bk": "몇 달"}},
          {"say": "의장은 이 기준을 숫자로 바꿔 말하지 않았습니다.", "do": ["hyp"], "at": {"hyp": "숫자로"}}],
@@ -298,7 +298,7 @@ bite("w_breadth", "W", [
     ("That", 335.5, "That is still well above the 32 percent level in the two decades that preceded the pandemic and its aftermath.",
      "팬데믹 이전 20년 동안은 32%였으니 여전히 훨씬 높습니다."),
     ("Now,", 343.4, "Now, the six-month measure has shown a bit of improvement, as did the measure I just referenced, but I wouldn't take too much from that.",
-     "6개월 지표는 조금 나아졌고 방금 말한 지표도 그랬지만, 거기서 너무 많은 것을 읽지는 않겠습니다."),
+     "6개월 지표는 조금 나아졌고 앞서 말한 지표도 그랬지만, 거기서 너무 많은 것을 읽지는 않겠습니다."),
     ("It's", 351.2, "It's still telling us largely the same story.", "여전히 대체로 같은 이야기를 하고 있습니다.")], 353.5,
     "같은 기자회견에서 의장은 물가를 평균 뒤에서 어떻게 보는지, 그리고 6개월짜리 지표를 어떻게 보는지도 밝혔습니다.",
     "입장: 3% 넘게 오른 품목이 절반 넘고, 6개월 개선에는 큰 의미를 두지 않는다",
