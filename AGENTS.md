@@ -17,7 +17,7 @@ Claude Code, Codex 등 어떤 코딩 에이전트든 이 파일과 `manual/READM
 | **화면 디자인 (색·글꼴·자막·장면 종류·3D)** | `DESIGN.md` | 고정. **화면은 엔진(`python -m ytflow hybrid`)으로만 그림** — PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, `preflight` 가 막음 |
 | 일하는 순서 | `skills/` (video-make · video-script · video-edit · channel-run · market-analysis-video · **video-pitfalls**) | 절차와 명령 |
 | 조사 기록 | `docs/` | **효력 없음.** 근거·배경으로만 읽음 |
-| 옛 매뉴얼 (v183까지, 19개 문서) | 브랜치 `manual/v183` | 효력 없음. 코드·스타일 문서의 옛 절 번호(`09 §6` 등)는 옛 근거를 가리킬 뿐 |
+| 옛 매뉴얼 | 브랜치 `manual/v183` | 효력 없음. 코드·스타일 문서의 옛 절 번호(`manual/README.md` 등)는 옛 근거를 가리킬 뿐 |
 
 **작업 시작 전:** `git fetch origin` → 뒤처졌으면 `git merge origin/main`(안 하면 `check`·`hybrid`·`preflight` 가 멈춤) → `manual/README.md` → `DESIGN.md` → 렌더 전 `skills/video-pitfalls`.
 스킬은 `skills/` 가 원본입니다. `.claude/skills/`(Claude Code)와 `.agents/skills/`(Codex)는 `python scripts/sync_skills.py` 로 만든 복사본이므로 **원본만 고치고 동기화**합니다.

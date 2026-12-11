@@ -6,7 +6,7 @@
 **무엇:** 가운데 질문 원(그 편의 질문, 예 "누가?")에서 박자마다 사건·인물 가지가 하나씩 늘어남, 지금 말하는 가지만 빨강, 위쪽 날짜 눈금
 
 **예시 (움직임):** [연출 예시 목록](https://claude.ai/artifact/SPHyXdpGmcdPwMQu7cpMdP) 의 `hubweb` 칸 ▶ — 실제 렌더 영상 · 세 컷 그림은 Drive `ytflow/looks/scenes/hubweb.jpg`, 영상 `ytflow/looks/scenes/clips/hubweb.mp4`
-  - 예시와 실제의 차이: 예시는 가상의 회사·인물 (docs/57 §4)
+  - 예시와 실제의 차이: 예시는 가상의 회사·인물 (docs)
 
 ## 화면 구성·움직임 원리
 

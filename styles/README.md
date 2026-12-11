@@ -1,7 +1,7 @@
 # 편집 스타일 라이브러리
 
 > **지금 고르는 법 (2026-11-20):** 영상마다 상황에 맞춰 고릅니다 — 스타일 등록부·추천 `python -m ytflow recipes` · `style-pick <프로젝트>` (`styles/recipes/`), 박자별 장면 `edit-plan <프로젝트>`, 화풍 `looks` · `look <프로젝트>` (`styles/looks.yaml`), 구성요소 조합 `look <프로젝트> --set 카테고리=스타일` (`styles/components.yaml`), 눈으로 보는 목록은 `skills/looks-gallery`.
-> 새 시각효과는 **목록 + 움직이는 예시 + 제작 명세**를 함께 둡니다 (manual/12 §0-1, v66). 아래 계열 표는 폴더 스타일의 길잡이입니다.
+> 새 시각효과는 **목록 + 움직이는 예시 + 제작 명세**를 함께 둡니다 (v66). 아래 계열 표는 폴더 스타일의 길잡이입니다.
 
 스타일 하나는 폴더 하나입니다. 어떤 에이전트(Claude Code, Codex)든 같은 파일을 읽고 같은 결과를 냅니다.
 
@@ -32,7 +32,7 @@
 | `moneycrew` | 머니크루 | flat | reviewed | 산업·공급망·실적 해설 (평면 인포그래픽 모션, 차트) |
 | `explain-stage` | 설명 무대 | hybrid 장면 `afterline`·`spread`·`share`·`motionboard` (`explain.py`) | demo | 상황 설명 박자 — 시장 채널 상황 설명 기본 |
 | `news-desk` | 뉴스 데스크 카드 | hybrid 장면 `newsdesk` | — | 한 소식 = 한 장 (주간 정리·매일 소식 2~3개) |
-| `story-board` | 이야기 그림판 | hybrid 장면 `story` | demo | 호기심 — 이야기 자리, 여러 장소·인물을 한 장으로 (04 §0-7) |
+| `story-board` | 이야기 그림판 | hybrid 장면 `story` | demo | 호기심 — 이야기 자리, 여러 장소·인물을 한 장으로 |
 | `illustrated` | 손그림 삽화 | hybrid 장면 `illust` | — | 재구성 삽화 (자료가 없을 때, 그림은 `art-gen`·사람) |
 | `anim-stage` | 애니메이션 무대 | hybrid 장면 `stage` | — | 한 화면 한 생각 — 자료가 없는 구간의 인물 행동 |
 | `motion-metaphor` | 움직이는 비유 | hybrid 장면 `metaphor` | — | 사용자가 고를 때만 (매뉴얼 기준 아님) |

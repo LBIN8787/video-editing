@@ -3,7 +3,7 @@
 채널은 욕망 하나 = 브랜드 하나(`brands.yaml`)이고, 아래 폴더는 그 브랜드 아래의 제작 라인입니다. 라인 폴더에는 그 채널의 **설정(channel.yaml)·운영 안내(README.md)·에피소드 기록(episodes.md)** 이 있습니다.
 영상 한 편의 작업 파일은 `projects/<날짜>-<채널>-<주제>/` 에 쌓이고, 완성되면 `episodes.md` 에 한 줄이 자동으로 추가됩니다.
 
-## 네 브랜드 (욕망 하나 = 채널 하나) — `brands.yaml`, `../manual/README.md` §1
+## 네 브랜드 (욕망 하나 = 채널 하나) — `brands.yaml`, `../manual/README.md` 
 | 브랜드 | 욕망 | 제작 라인 |
 |---|---|---|
 | **ai** — AI 더 잘 쓰기 | AI 를 더 잘 알고 다루고 싶다 | `ch-ai-guide`(롱폼) · `ch-ai-shorts` |
@@ -11,7 +11,7 @@
 | **curiosity** — 몰랐던 이유 | 현대인의 행동과 일상이 궁금하다 | `ch-knowledge` |
 | **issues** — 이슈의 구조 | 세상이 어떻게 돌아가는지 알고 싶다 | `ch-issues` (시사·역사 심층, 시사 빠른 정리) · `ch-issues-daily` |
 
-아래 표의 폴더는 브랜드 아래의 **제작 라인**(형식 + 기본 편집 스타일)입니다. 편집 스타일은 영상·장면마다 `../manual/README.md` §3·`../DESIGN.md` 로 다시 고릅니다.
+아래 표의 폴더는 브랜드 아래의 **제작 라인**(형식 + 기본 편집 스타일)입니다. 편집 스타일은 영상·장면마다 `../manual/README.md` ·`../DESIGN.md` 로 다시 고릅니다.
 
 | 채널 | 형식 | 편집 스타일 | 계열 | 주기 |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 | [`ch-ai-guide`](ch-ai-guide/README.md) (가칭) AI 더 잘 쓰기 | 롱폼 (트렌드 해설·따라 하기) | 하이브리드 (`hybrid`) | 원본 소스 (화면 녹화·공식 발표) | 주 1편 |
 | [`ch-ai-shorts`](ch-ai-shorts/README.md) (가칭) AI 꿀팁 1분 | 쇼츠 안내 | AI 꿀팁 쇼츠 (`shorts-aitips`) | 쇼츠 | **보류** (2026-11-20) |
 | [`ch-money-shorts`](ch-money-shorts/README.md) (가칭) 1분 경제 상식 | 쇼츠 안내 (정보형) | 쇼츠 (`shorts-aitips`, 카드·큰 글씨) | 쇼츠 | 대기열에서 주 3~5편 |
-| [`ch-knowledge`](ch-knowledge/README.md) (가칭) 몰랐던 이유 | 롱폼 이야기 (심리·현대 일상) | 하이브리드 (`hybrid`) | 삽화 이야기 + 모션그래픽 설명 + 실제 자료 증거 (04 §0-7) | 주 1편 + 몰아보기 |
+| [`ch-knowledge`](ch-knowledge/README.md) (가칭) 몰랐던 이유 | 롱폼 이야기 (심리·현대 일상) | 하이브리드 (`hybrid`) | 삽화 이야기 + 모션그래픽 설명 + 실제 자료 증거 | 주 1편 + 몰아보기 |
 | [`ch-issues`](ch-issues/README.md) 이슈의 구조 | 롱폼 시사·역사 | 하이브리드 (`hybrid`) | 기록 사진·영상, 지도·연표·비교 | 주 1~2편 |
 | `ch-issues-daily` 어제 세상 | 롱폼 매일 시사 | 하이브리드 (`hybrid`) | 기록 사진·영상, 지도·연표·비교 | 평일 매일 |
 

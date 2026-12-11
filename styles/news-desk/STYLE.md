@@ -1,5 +1,5 @@
 # 뉴스 데스크 카드 (news-desk)
-> 레퍼런스 분석·장단점: `docs/25-reference-2611.md` §1 · 장면 `newsdesk` (`ytflow/stages/newsdesk.py`) · 시험작 `projects/20261113-style-ref2`
+> 레퍼런스 분석·장단점: `docs/25-reference-2611.md` · 장면 `newsdesk` (`ytflow/stages/newsdesk.py`) · 시험작 `projects/20261113-style-ref2`
 
 **한 소식 = 한 장.** 모든 소식이 같은 틀이라 시청자가 볼 곳을 배운다.
 

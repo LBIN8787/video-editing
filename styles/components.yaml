@@ -20,7 +20,7 @@ categories:
   - key: background
     axis: 화풍
     name: 바탕
-    what: 장면 목적에 맞춰 바뀌는 뒷배경 (manual/05 §0-2·§0-6) — 정지한 한 장
+    what: 장면 목적에 맞춰 바뀌는 뒷배경 — 정지한 한 장
     source:
       list:
         film: {name: 필름 알갱이, look: 팩 기본 바탕에 옅은 필름 입자, fits: 대부분의 장면 (기본), media: bg/film.jpg, impl: backdrop.py}
@@ -115,7 +115,7 @@ categories:
     what: 장면 하나 위에 층을 하나 더 얹기 (directions.apply_layers)
     source:
       list:
-        photo: {name: 액자 사진, look: 장면 한쪽에 자료 사진 액자, fits: 글씨·도형뿐인 장면이 길 때 (시장 §6), media: scenes/layer-photo.mp4, impl: directions.py}
+        photo: {name: 액자 사진, look: 장면 한쪽에 자료 사진 액자, fits: 글씨·도형뿐인 장면이 길 때 (시장), media: scenes/layer-photo.mp4, impl: directions.py}
         locator: {name: 위치 미니 지도, look: 구석의 작은 지도에 위치 점, fits: 나라·도시가 나올 때, media: scenes/layer-locator.mp4, impl: directions.py}
         stamp: {name: 타자기 날짜 도장, look: 날짜·장소가 타자기로 찍힘, fits: 자료 화면의 시점·장소, media: scenes/layer-stamp.mp4, impl: directions.py}
         mark: {name: 표시 (동그라미·밑줄·화살표), look: 손그림 표시가 그려짐, fits: 화면의 한 곳을 가리킬 때, media: scenes/layer-mark.mp4, impl: directions.py}
@@ -137,7 +137,7 @@ categories:
   - key: beat
     axis: 구성
     name: 말에 맞춰 생기는 사물 (박자 motion)
-    what: 내레이션이 그 낱말을 말하는 순간 화면에 생기는 것 (motion2.py, 시장 §6 v27)
+    what: 내레이션이 그 낱말을 말하는 순간 화면에 생기는 것 (motion2.py, 시장 v27)
     source:
       list:
         count: {name: 숫자 세기, look: 말한 숫자가 굴러 올라감, fits: 화면에 없는 숫자를 말할 때, media: scenes/motion-count.mp4}

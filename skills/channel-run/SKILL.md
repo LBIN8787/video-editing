@@ -7,7 +7,7 @@ description: 운영 채널(channels/<id>) 규칙으로 이번 회차 영상을 �
 
 ## 0. 시작 전에 (매번)
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
-2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 채널 상태는 §1.
+2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 채널 상태는.
 3. 시장이면 `manual/templates/market-analysis.md` 와 `skills/market-analysis-video` 를 따릅니다.
 4. 렌더 전에 `skills/video-pitfalls` 를 훑습니다.
 
@@ -34,6 +34,6 @@ python -m ytflow make --channel <id> --from-text <조사글.md>   # 붙여 넣�
 
 ## 4. 끝난 뒤
 - `python -m ytflow check <프로젝트>` MUST 실패 0 → `preflight <프로젝트> --looked` → **D3**.
-- 제목 후보·썸네일 A/B/C 를 휴대폰 크기로 보여 주고 **D4** (README) → `yt-pack` → `yt-publish <프로젝트> --at none --privacy private`. 예약은 사용자가 말할 때 `--update-meta --at` (§9-1).
+- 제목 후보·썸네일 A/B/C 를 휴대폰 크기로 보여 주고 **D4** (README) → `yt-pack` → `yt-publish <프로젝트> --at none --privacy private`. 예약은 사용자가 말할 때 `--update-meta --at`.
 - 영상 보관: `python -m ytflow upload <프로젝트>` (Google Drive 기본).
 - `channels/<id>/episodes.md` 의 상태 칸을 '업로드 YYYY-MM-DD'로 고칩니다. `REPORT.md` 의 남은 일을 알리고, 기획 문서만 커밋합니다.

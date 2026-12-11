@@ -20,7 +20,7 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 | `01_research/factsheet.md` | 줄마다 ✅확인 ⚠️재확인 💬해석 💭인사이트 + 출처 주소 + **ET·KST** · `## 해석`(근거 번호) · `## 인사이트` 표(누가·어디서·날짜·원문·입장·근거·주소) · `## 영상 소스` 표(누가·공식 채널·주소·쓸 문장·권리·상태, 없으면 '없음: 이유') |
 | `02_script/intent.md` | 영상 전체의 질문 · 고리 목록 · 열기/쌓기/뒤집기/닫기가 어느 장면인지 |
 | `02_script/hybrid.json` | `core_message`·`question`·`logic`·`glossary`, 사람의 판단 장면은 `"insight": true` |
-| `02_script/script_review.md` | 근거 검수 표 · 만약에 검수 표 · 주장 해부 표(§4) |
+| `02_script/script_review.md` | 근거 검수 표 · 만약에 검수 표 · 주장 해부 표 |
 | `02_script/shotlist_kst.md` | 장면마다 하는 일(근거·설명·정리) · 왜 이 화면 · 버린 대안 |
 
 ## 2. 원본 발언 받기·자르기

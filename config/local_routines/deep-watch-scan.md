@@ -10,8 +10,8 @@
 1. `python -m ytflow radar` → `inbox/radar/<오늘>.md` (원본형·사건형·국내 해설 경쟁). 오늘 결과가 2시간 안이면 다시 돌리지 않고 읽습니다. 봇 확인이 뜨면 우회하지 않고 그 사람을 건너뜁니다.
 2. **지난 72시간 안에** 공개된 거물(투자 대가·CEO·당국자, `config/ceo_watch.yaml` + `config/radar.yaml` extra) 인터뷰·팟캐스트·연설·주주 서한·13F.
 3. 큰 날: 레이더의 사건형 판단(반도체·나스닥·S&P·코스피·코스닥 마지막 거래일 ±3%) — 있으면 그날 이름 있는 사람들의 공개 발언 단서(보도 제목)를 5~10개.
-4-0. **쌓임 (2026-11-25, manual/09 §0-00):** `inbox/research/deep-topics.md` 의 `## 쌓인 단서` 에서 주제(#)마다 쌓인 날 수를 세어, 3일 안팎 쌓였고 아직 만들지 않은 주제를 `쌓임형` 후보로 올립니다(무엇: 쌓인 날짜들과 한 줄씩).
-4. 그 밖의 단서: 오늘·어제 `projects/<날짜>-market-daily/01_research/daily_brief.md` ④ 심층 후보·⑥-1 CEO 소식, `inbox/research/deep-topics.md`·`source-backlog.md`, `inbox/newsletters/<오늘·어제>.md`, `inbox/save/`, `inbox/signals/log.md`, **`inbox/research/branches.md`(이어 뻗기 장부, manual/09 §3-0-5 — 상태 '후보'·'조사 중'은 `이어뻗기형` 후보: 지난 편의 그 사람 발언 + 다른 축으로 풀 고리 + 1차 출처)**, **`inbox/viewer-questions/ledger.md`(시청자 질문 장부, manual/09 §3-0-4) — 상태가 '확인 전'·'주제로 올림'인 질문은 `질문형` 후보이거나, 같은 주제 후보의 '주 시청자 니즈'(여는 질문) 칸에 씁니다.**
+4-0. **쌓임 (2026-11-25):** `inbox/research/deep-topics.md` 의 `## 쌓인 단서` 에서 주제(#)마다 쌓인 날 수를 세어, 3일 안팎 쌓였고 아직 만들지 않은 주제를 `쌓임형` 후보로 올립니다(무엇: 쌓인 날짜들과 한 줄씩).
+4. 그 밖의 단서: 오늘·어제 `projects/<날짜>-market-daily/01_research/daily_brief.md` ④ 심층 후보·⑥-1 CEO 소식, `inbox/research/deep-topics.md`·`source-backlog.md`, `inbox/newsletters/<오늘·어제>.md`, `inbox/save/`, `inbox/signals/log.md`, **`inbox/research/branches.md`(이어 뻗기 장부, — 상태 '후보'·'조사 중'은 `이어뻗기형` 후보: 지난 편의 그 사람 발언 + 다른 축으로 풀 고리 + 1차 출처)**, **`inbox/viewer-questions/ledger.md`(시청자 질문 장부) — 상태가 '확인 전'·'주제로 올림'인 질문은 `질문형` 후보이거나, 같은 주제 후보의 '주 시청자 니즈'(여는 질문) 칸에 씁니다.**
 4-1. **휴대폰 알림 소재 (2026-11-29, docs/80):** `inbox/newsletters/<오늘·어제>.json` 에서 `source` 가 `save`·`newsalert`·`xalert`·`ytalert`·`memo` 인 행을 따로 봅니다. 사용자가 찾아다니지 않아도 휴대폰에 온 알림이 자동으로 쌓인 것입니다.
    - `xalert`(CEO·투자자·기관 본인 계정) → 사람의 말이므로 `원본형` 단서. 레이더(1번)의 같은 사람과 맞대어, 원문 게시물·인터뷰를 1차 출처로 찾습니다.
    - `ytalert`(공식 채널 새 영상) → 원본 영상 후보(인터뷰 먼저·길게). 영상 주소는 채널에서 찾아 붙입니다.

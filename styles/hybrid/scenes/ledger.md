@@ -6,7 +6,7 @@
 **무엇:** 맞서는 두 편을 왼쪽·오른쪽 열에 한 줄씩 적어 감, 지금 줄만 빨간 막대, 지운 줄은 빨간 줄로 긋고 마지막에 판정 한 줄
 
 **예시 (움직임):** [연출 예시 목록](https://claude.ai/artifact/SPHyXdpGmcdPwMQu7cpMdP) 의 `ledger` 칸 ▶ — 실제 렌더 영상 · 세 컷 그림은 Drive `ytflow/looks/scenes/ledger.jpg`, 영상 `ytflow/looks/scenes/clips/ledger.mp4`
-  - 예시와 실제의 차이: 예시는 가상의 회사·인물 (docs/57 §4)
+  - 예시와 실제의 차이: 예시는 가상의 회사·인물 (docs)
 
 ## 화면 구성·움직임 원리
 

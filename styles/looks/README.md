@@ -20,11 +20,11 @@
 (참고: `newsprint` 는 '사용 가능' 단계 — 11/20 심층의 `checklist` 가 이 스킨: [checklist.mp4](https://drive.google.com/file/d/1WB0v-x5RTestBbb7_GtmIbfVX0XSvXyf/view))
 
 ## 2. 삽화 화풍 — 원화를 그려 층으로 움직임 (`look.illust`)
-켜는 법: `look --set illust=<id>` → `art-gen`/`looks --draw` 가 `styles/looks.yaml` 의 `prompt` 로 원화를 그림(PC: Codex 구독·Gemini, 클라우드는 주문서). 움직임은 공통 순서(`docs/44`): 원화 → 층 분리 → 장면 HTML → 렌더 → 정지 화면 묶음 확인. 한 편 안에서 인물·색을 유지(05 §0-8). 삽화는 실사·모션그래픽으로 어려운 박자에만(04 §0-8).
+켜는 법: `look --set illust=<id>` → `art-gen`/`looks --draw` 가 `styles/looks.yaml` 의 `prompt` 로 원화를 그림(PC: Codex 구독·Gemini, 클라우드는 주문서). 움직임은 공통 순서(`docs/44`): 원화 → 층 분리 → 장면 HTML → 렌더 → 정지 화면 묶음 확인. 한 편 안에서 인물·색을 유지. 삽화는 실사·모션그래픽으로 어려운 박자에만.
 
 | id | 이름 | 언제 | 피할 때 | 준비물 |
 |---|---|---|---|---|
-| `casual-cel` | 캐주얼 셀 애니메이션 | 일상·기억·회상, 인물의 감정 | 정밀한 수치·기계 구조 | 원화 + 인물 자세 몇 장(움직임은 자세 바꾸기·층 이동, docs/45 §3) |
+| `casual-cel` | 캐주얼 셀 애니메이션 | 일상·기억·회상, 인물의 감정 | 정밀한 수치·기계 구조 | 원화 + 인물 자세 몇 장(움직임은 자세 바꾸기·층 이동, docs) |
 | `editorial-ink` | 시사 지면 삽화 | 기관·도시·산업, 실제 장소 | 감정 코미디 | 장소 원화(실제 장소와 다르면 '재구성 삽화' 표시) |
 | `mint-flat` | 민트 플랫 제품 일러스트 | 앱·결제·권한 같은 제품 설명 (AI) | 역사·감정 | 손·기기 원화, 화면 부분은 실제 캡처로 바꿔 끼울 수 있게 |
 | `doc-collage` | 실제 자료 콜라주 | 증거·인용·날짜 | 이야기 몰입 구간 | 그리지 않음 — 원문·사진 캡처(출처·라이선스) 위에 형광펜·표시 (`hand-annotate`·`zoomshot`) |

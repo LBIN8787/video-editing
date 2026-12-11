@@ -1,6 +1,6 @@
 # styles/lab — 시각 연구소
 
-필요한 3D·모션그래픽을 레퍼런스로 개발하고, 사용자가 통과시킨 것만 쌓는 곳. 절차·기준은 옛 `manual/15-visual-lab.md`(브랜치 manual/v183) — 지금 화면 기준은 [`DESIGN.md`](../../DESIGN.md).
+필요한 3D·모션그래픽을 레퍼런스로 개발하고, 사용자가 통과시킨 것만 쌓는 곳. 절차·기준은 옛 `manual/README.md`(브랜치 manual/v183) — 지금 화면 기준은 [`DESIGN.md`](../../DESIGN.md).
 
 | 파일 | 무엇 |
 |---|---|

@@ -10,11 +10,11 @@ description: 사용자 PC 의 ego lite 브라우저(로그인된 사용자 브�
 영상 파일을 내려받지 않습니다. 사용자가 브라우저로 보는 것과 같이 **재생 화면을 보고 캡처**만 합니다.
 
 ## 0. 지킬 것
-- **캡처·분석 결과는 Google Drive 에** (2026-11-15~, `docs/09-storage.md` §0): `%YTFLOW_DRIVE%\refs\<영상ID>\` (예: `G:\내 드라이브\ytflow\refs\EV8NmofeWPk\`). `YTFLOW_DRIVE` 가 없으면 만들지 말고 사용자에게 Drive 경로를 묻습니다.
+- **캡처·분석 결과는 Google Drive 에** (2026-11-15~, `docs/09-storage.md`): `%YTFLOW_DRIVE%\refs\<영상ID>\` (예: `G:\내 드라이브\ytflow\refs\EV8NmofeWPk\`). `YTFLOW_DRIVE` 가 없으면 만들지 말고 사용자에게 Drive 경로를 묻습니다.
 - 가상환경·모델처럼 동기화하면 깨지는 것은 Drive 밖, 저장소 옆 기존 위치에 둡니다(D·C 에 새 폴더를 만들지 않음): 가상환경 `..\reavenv`, 모델 `REA_VIDEO_MODELS=..\rea-models`.
 - **ego lite 는 사용자 로그인 상태를 씁니다.** youtube.com 영상 페이지만 엽니다. 다른 사이트, 댓글 작성·구독·좋아요·설정 변경은 하지 않습니다.
 - 다운로드 도구(yt-dlp 등)에 브라우저 쿠키를 넘기지 않습니다. 광고는 끝날 때까지 기다리고 건너뛰기 버튼만 누릅니다.
-- 큰 캡처·클립(이미지·mp4)은 Drive 에만 두고 커밋하지 않습니다. 작은 분석 문서(md/json)와 소스·검수·파일 목록(Drive 경로·장 수)은 Git 에 커밋할 수 있습니다 (`docs/09-storage.md` §0-0).
+- 큰 캡처·클립(이미지·mp4)은 Drive 에만 두고 커밋하지 않습니다. 작은 분석 문서(md/json)와 소스·검수·파일 목록(Drive 경로·장 수)은 Git 에 커밋할 수 있습니다 (`docs/09-storage.md`).
 - 레퍼런스의 캐릭터·대사·로고는 복제하지 않습니다. 움직임의 **구조와 기법**만 기록합니다.
 
 ## 1. 준비 (처음 한 번)
