@@ -102,6 +102,13 @@ def worktree(job: str) -> tuple[Path, str]:
         git(ROOT, "worktree", "add", "-f", "--detach", str(wt), "origin/main")
     git(wt, "fetch", "origin", "main")
     git(wt, "checkout", "-f", "-B", branch, "origin/main")   # 늘 원격 main 그대로에서 시작 (지난 실행의 미푸시 커밋은 버림)
+    # 2026-12-11: 정말 최신 main 인지 확인 — 원격 최신 커밋과 다르거나 확인 못 하면 멈춤 (PC 매뉴얼이 v34 였음)
+    head = git(wt, "rev-parse", "HEAD").strip()
+    rem = (git(wt, "ls-remote", "origin", "main").split() or [""])[0]
+    if not rem or rem != head:
+        raise RuntimeError(f"최신 main 이 아님(HEAD {head[:8]} · 원격 {rem[:8] or '확인 못 함'}) — 이번 차례는 멈춤. 네트워크·권한 확인 후 다시")
+    ver = (wt / "manual" / "VERSION").read_text(encoding="utf-8").strip() if (wt / "manual" / "VERSION").exists() else "?"
+    print(f"[routine] 최신 main 확인 — 매뉴얼 v{ver} ({head[:8]})")
     git(wt, "clean", "-fd", "-e", "projects/*/0[0-9]_*", check=False)   # 추적 안 되는 기획 찌꺼기만, 미디어(무시 파일)는 남김
     (wt / "LOCAL_RESULT.md").unlink(missing_ok=True)
     for f in ("ROUTINE_STOP", "DEEP_SCAN.md", "DEEP_WATCH.json"):   # 지난 차례의 단계 사이 쪽지

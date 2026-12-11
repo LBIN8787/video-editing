@@ -1,6 +1,13 @@
 '이어 읽는 시장' 심층(분석) 영상의 **소재 감시 — 2단계: 제작**입니다. 1단계(판단, Opus)가 "만든다"고 정한 소재로 한 편을 만듭니다. **유튜브에는 올리지 않습니다** — 3단계(검수, Fable)가 확인하고 올립니다.
 
 
+## 0-0. 시작할 때 · 사용자 승인 지점 (2026-12-11 사용자: "정기 루틴이 D1·D2 승인 없이 렌더·업로드하지 않게")
+1. **가장 먼저 `python scripts/fresh_check.py --strict`.** 실패하면 아무것도 만들지 않고 `ROUTINE_STOP`, `LOCAL_RESULT.md` 첫 줄 `심층 제작: 멈춤 — 최신 main 아님`.
+2. **D1·D2 를 스스로 승인하지 않습니다.** `python -m ytflow user-ok` 는 사용자가 한 말을 `--quote` 로 옮길 수 있을 때만(사용자가 쓴 승인) 쓰고 만들어 쓰지 않습니다.
+   - **D1(주제):** 일감이 사용자가 정한 주제가 아니면 질문·각도·자료(최신 자료 날짜 포함)를 `inbox/decisions/<날짜>-<project>-D1.md` 카드로 쓰고 멈춥니다(`ROUTINE_STOP`, 보고 첫 줄 `D1 승인 대기`). `01_research/approvals.json` 에 D1 이 있을 때만 이어 갑니다.
+   - **D2(대본):** 팩트시트·대본·팩트체크까지 쓰고 **렌더 전에** `inbox/decisions/<날짜>-<project>-D2.md` 에 ① 원본 발언 구간 목록(누가·언제·어디서·첫 구절·길이) ② 발언 시간과 설명 시간 ③ 새 자료와 옛 발언이 달라진 점(어긋나면 대본 전에 알림)을 적고 멈춥니다. D2 기록이 없으면 `gate.check_before_render` 가 렌더를 막으니 우회하지 않습니다.
+3. 렌더 전 검사 MUST(`bite-share-low`·`hypothesis-wording`·`no-speech-cap`·`latest-axis`)에 걸리면 검사를 끄지 말고 대본·자료를 고칩니다. waiver 는 사용자 승인 문구가 있을 때만.
+
 ## 0. 준비
 - **가장 먼저 `manual/templates/market-analysis.md` 를 읽습니다 (2026-12-03 사용자: "왜 매번 영상이 이랬다 저랬다 오락가락하죠?").** 특히 §0 되풀이 목록 — 한 번 지적된 것이 다시 나오지 않게, 줄마다 이 편에서 어떻게 지켰는지 `02_script/shotlist_kst.md` 맨 위에 체크합니다. 화면 모양(§1 잠금 표)·3D(§2)·원리 먼저(§2-1)는 이 템플릿이 기준이고, 아래 본보기·최근 편보다 앞섭니다.
 - **클라우드 일감이면 (2026-11-26 사용자: "클라우드에서 탐색해주세요 영상 제작만 로컬에서"):** `DEEP_WATCH.json` 에 `queue_file` 이 있으면 클라우드 판단(Opus)이 올린 일감입니다. 맨 먼저 그 파일을 `inbox/deep-watch/done/` 으로 `git mv` 하고 `status: taken`·`taken_at` 을 적어, `inbox/deep-watch/log.md` 에 `| 제작 시작 | <project> | (PC)` 한 줄과 함께 커밋해 main 에 push 합니다(다음 차례가 같은 일감을 다시 집지 않게). 같은 프로젝트가 이미 main 에 있거나, `deadline` 이 지나 지금 만들면 늦은 편이 되면(사건형 큰 날+72시간·원본형 공개+12일 넘음) 만들지 않고 done 파일에 `status: expired` 와 이유, log 한 줄 → `ROUTINE_STOP`, `LOCAL_RESULT.md` 첫 줄 `심층 제작: 지남 — <project> <이유>`. 클라우드에서 원문을 못 연 표시('원문 미확인')는 여기서 원본으로 확인합니다 — 확인이 안 되면 문서형 심층(§1)으로.

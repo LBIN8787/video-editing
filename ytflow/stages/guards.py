@@ -19,6 +19,8 @@ import re
 import statistics
 from pathlib import Path
 
+from . import standing
+
 ROOT = Path(__file__).resolve().parents[2]
 
 # 설명 장면 — 말이 계속되는 동안 화면이 바뀌어야 하는 장면 (말할 때 바뀜, 12-04 '슬라이드쇼' 지적)
@@ -122,7 +124,11 @@ def measure(path: Path) -> dict:
         t = tl_by.get(i + 1)
         if t:
             return float(t.get("dur") or 0)
-        return sum(len(b.get("say", "")) for b in sc.get("beats", [])) / 7.0   # 타임라인 없을 때 어림 (글자/초)
+        d = sum(len(b.get("say", "")) for b in sc.get("beats", [])) / 7.0   # 타임라인 없을 때 어림 (글자/초)
+        if sc.get("type") == "bite":   # 원본 발언 구간 길이도 더함 (12-11: 렌더 전 어림이 발언을 빼서 비중이 6% 로 나왔음)
+            segs = (_load(path / "02_script" / "cuts.json") or {}).get(str(sc.get("id"))) or []
+            d += sum(max(0.0, float(x.get("end", 0)) - float(x.get("start", 0))) for x in segs if isinstance(x, dict))
+        return d
 
     total = sum(dur(i, s) for i, s in enumerate(scenes)) or 1.0
     bite_s = sum(dur(i, s) for i, s in enumerate(scenes) if s.get("type") == "bite")
@@ -195,6 +201,7 @@ def measure(path: Path) -> dict:
     return {
         "project": path.name, "timeline": have_tl, "total_s": round(total, 1),
         "bite_share": round(bite_s / total, 3), "bite_s": round(bite_s, 1),
+        "bite_durs": {s.get("id"): round(dur(i, s), 1) for i, s in enumerate(scenes) if s.get("type") == "bite"},
         "chapters": len(chapters), "chapters_open_bite": ch_open_bite, "chapters_no_bite": ch_no_bite,
         "explain_static_share": round(static_s / explain_s, 3) if explain_s else 0.0,
         "static_beats": static, "longest_static": [round(longest[0], 1), longest[1]],
@@ -415,6 +422,16 @@ def scorecard(path: Path) -> dict:
     # 8) 판단은 '가설'이라고만 — 저희·이 채널의 해석·우리 가설 금지 (11-21·11-22·12-01)
     spec_ = _load(path / "02_script" / "hybrid.json") or {}
     ours = our_interpretation(spec_)
+    # 발언 구간 시간 상한이 자료표·대본에 남아 있으면 멈춤 (12-10 폐지, 12-11 재지적 — 코드·자료표에 20초가 남아 있었음)
+    _cap = standing.time_caps(path)
+    add("no-speech-cap", "MUST", not _cap, "자료표·대본에 발언 구간 시간 상한(N초 이내)이 없다 — 생각이 끝나는 자리까지",
+        f"{len(_cap)}곳 {_cap[:4]}", "12-10 발언 길게 (20초 폐지) / 12-11 재지적")
+    # 같은 인물·회사의 더 새로운 자료가 있으면 그것이 축 (12-11 '제발 옛날 보다는 최신내용')
+    _spec = _load(path / "02_script" / "hybrid.json") or {}
+    _ok, _why = standing.latest_axis(path, _spec, m.get("bite_durs") or {})
+    add("latest-axis", "MUST", _ok or bool(_spec.get("latest_waiver")),
+        "같은 인물·회사의 더 새로운 자료(실적 콜·공시·새 인터뷰)가 있으면 그것이 축이다 — 옛 발언은 새 자료와 맞대어 볼 때만 (latest_waiver: \"사용자 승인 문구\")",
+        _why, "11-23 → 12-07 → 12-11 '제발 옛날 보다는 최신내용'")
     add("hypothesis-wording", "MUST", not ours, "판단을 밝힐 때는 '가설'이라고만 — '저희·이 채널의 해석·우리 가설' 쓰지 않음",
         f"{len(ours)}곳 {ours[:5]}", "11-21 이 채널의 의견 없애기 / 11-22 이채널해석→가설 / 12-01 이 채널→가설")
     # 9) VS 장면 고정 (12-11)

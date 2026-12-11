@@ -48,7 +48,8 @@ def ensure_fresh(what: str) -> None:
 
 def check_before_render(project_path: Path, skip_reason: str = "") -> None:
     """hybrid 렌더 전 check --upto G5. MUST 실패면 SystemExit."""
-    from . import checklist
+    from . import checklist, standing
+    standing.require_d2(project_path, "렌더")   # 12-11: D2 사용자 승인 기록 없이 렌더하지 않음
     R = checklist.run(project_path, "G5")
     checklist.write(project_path, R)
     bad = R.must_fail()
