@@ -228,6 +228,11 @@ def cmd_run(p: Project, a) -> None:
     print("\n✅ 전체 완료:", p.path)
 
 
+# 최신 main 이 아니면 멈추는 명령 (제작·포장·업로드). 읽기·기록 명령은 제외
+FRESH_CMDS = {"make", "run", "stage", "rebuild", "hybrid", "check", "preflight", "thumbnail", "upload", "yt-publish", "yt-pack", "cut",
+              "voice-import", "clip-order", "clip-fetch", "sync-qa", "review-packet", "daily", "short", "hookshort", "presenter"}
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="ytflow", description="벤치마킹 기반 유튜브 제작 자동화")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -280,6 +285,8 @@ def main(argv: list[str] | None = None) -> None:
     rv = sub.add_parser("review", help="사용자 검토 기록: --pass 면 매뉴얼 그대로, --reject \"이유\" 면 기준 변경 대기로")
     rv.add_argument("project"); rv.add_argument("--pass", dest="passed", action="store_true")
     rv.add_argument("--reject", default=""); rv.add_argument("--note", default="")
+    uo = sub.add_parser("user-ok", help="사용자 승인 기록(D1~D4) — 사용자가 한 말을 --quote 로 그대로. 에이전트·루틴이 스스로 승인하지 않음 (standing.py)")
+    uo.add_argument("project"); uo.add_argument("gate", choices=["D1", "D2", "D3", "D4"]); uo.add_argument("--quote", required=True)
     so = sub.add_parser("short", help="세로 쇼츠 (Claude 판, HyperFrames): 02_script/short.json → 05_edit/final.mp4")
     so.add_argument("project")
     lk = sub.add_parser("looks", help="화풍 목록 — 모션그래픽·삽화·실사 색보정 (styles/looks.yaml, 영상마다 고름)")
@@ -467,6 +474,9 @@ def main(argv: list[str] | None = None) -> None:
     st.add_argument("project")
 
     a = ap.parse_args(argv)
+    if a.cmd in FRESH_CMDS:   # 12-11: 낡은 폴더에서 시작하면(PC 매뉴얼 v34) 어느 단계든 멈춤 — 렌더·검사 말고도
+        from .stages import gate as _gate
+        _gate.ensure_fresh(a.cmd)
     if a.cmd == "benchmark":
         benchmark.run(with_video=a.video, skip_llm=a.no_llm)
     elif a.cmd == "new":
@@ -556,6 +566,9 @@ def main(argv: list[str] | None = None) -> None:
             checklist.review(Project.open(a.project).path, a.passed, a.reject or a.note)
             from .stages import manualgraph
             manualgraph.write()
+    elif a.cmd == "user-ok":
+        from .stages import standing
+        print("[user-ok] 기록 →", standing.record_approval(Project.open(a.project).path, a.gate, a.quote))
     elif a.cmd == "short":
         from .stages import shorts_hf
         shorts_hf.make(Project.open(a.project))

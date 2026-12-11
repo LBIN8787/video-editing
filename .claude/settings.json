@@ -20,6 +20,10 @@
           },
           {
             "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 scripts/fresh_check.py 2>&1 | head -4 || true"
+          },
+          {
+            "type": "command",
             "command": "cd \"$CLAUDE_PROJECT_DIR\" && python3 scripts/pc_tasks.py 2>/dev/null || true"
           }
         ]
