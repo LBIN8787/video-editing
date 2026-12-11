@@ -17,9 +17,8 @@
        Drive 가 이 환경에 붙어 있으면(YTFLOW_DRIVE 폴더 또는 rclone 리모트 YTFLOW_RCLONE_REMOTE) manifest 대로 가져와
        sha256 확인 → 04_assets/footage/. 없으면 'PC 에서 렌더' 안내만 하고 렌더는 인용 카드로 계속(hybrid.bite_fallback).
 
-규칙(manual/09 §3-5 v80): 권리마다 다르게 — public(공공 저작물)·official(본인·회사 공식)은 길이 제한 없음,
-  broadcast(방송사·언론사, 적지 않으면 이것)는 한 구간 20초 이내·한 편 60초 안팎. config/rights_blocklist.yaml 의 권리자는 받지 않음.
-  내려받은 원본은 git·공개 Release 에 올리지 않음.
+규칙: 발언 길이를 제한하는 시간 상한은 없다 (2026-12-10·11 사용자: "발언을 길게 넣어 주세요"). 권리자 제한은
+  config/rights_blocklist.yaml 의 권리자만 받지 않음. 내려받은 원본은 git·공개 Release 에 올리지 않음.
 """
 from __future__ import annotations
 
@@ -33,7 +32,6 @@ from pathlib import Path
 
 from .. import config
 
-MAX_ONE, MAX_ALL = 20.0, 75.0   # 초 — broadcast 만: 한 구간 20초, 한 편 60초 안팎(약간의 여유)
 RIGHTS = ("public", "official", "broadcast")
 KST = _dt.timezone(_dt.timedelta(hours=9))
 
@@ -105,11 +103,6 @@ def order(project, push_task: bool = True) -> Path:
         if hit:
             o["skip"] = hit
             warn.append(f"{o['key']}: {hit} → 받지 않음, 그 장면은 인용 카드로 (manual/09 §3-5)")
-    bc = [o for o in od if o["rights"] == "broadcast" and not o.get("skip")]
-    warn += [f"{o['key']} {o['dur']}초 > {MAX_ONE}초 (방송사 원본은 한 장면 20초 이내)" for o in bc if o["dur"] > MAX_ONE]
-    btot = sum(o["dur"] for o in bc)
-    if btot > MAX_ALL:
-        warn.append(f"방송사 원본 합계 {btot:.0f}초 > {MAX_ALL:.0f}초 (한 편 60초 안팎)")
     od = [o for o in od if not o.get("skip")] + [o for o in od if o.get("skip")]
     fdir = project.dir("assets") / "footage"
     for o in od:

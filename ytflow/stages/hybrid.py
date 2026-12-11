@@ -348,28 +348,10 @@ def s_versus(D: HDoc, sc: dict, bt: list, dur: float):
     D.chapter_tag(sc.get("_chnum", ""), sc.get("_chtitle", ""))
     L, R = sc["left"], sc["right"]
     t0 = bt[0][0]
-    # even: 두 의견을 같은 무게로(같은 색) — 결의 의견 정리에서 한쪽만 강조색이면 채널이 손을 드는 것처럼 보임 (19 §1-1, 2026-11-30)
-    rcol = D.ink if sc.get("even") else accent_text(D)
-    if sc.get("timed"):   # 2026-12-01 사용자: "마지막 vs부분이 너무 정적이에요" — 말하는 순간에 맞춰 하나씩
-        return _versus_timed(D, sc, bt, L, R, rcol)
-    for x, it, col, at in ((W * 0.28, L, D.ink, t0 + 0.2), (W * 0.72, R, rcol, t0 + 1.4)):
-        D.icon(it["icon"], x, 300, 120, col, at=at)
-        D.text(x, 520, it["value"], FT("value"), min(150 if getattr(D, "calm", False) else 210, fit(FT("value"), it["value"], 210, 620).size), col, at=at + 0.2, counter=True)   # 긴 값(12만 2,000주)이 'vs'·화면 끝에 닿지 않게
-        D.text(x, 680, it["label"], FT("label"), 40, "#5a5f6a", at=at + 0.4)
-    # 가운데 말: 같은 종류끼리 맞붙일 때만 'vs'. 말과 시장(발언 ↔ 가격)처럼 종류가 다르면 '그런데',
-    # 같은 사건을 두 사람이 다르게 읽은 것이면 비움 (2026-11-22 사용자: "vs가 들어갈 자리가 아니지 않나요?")
-    mid = sc.get("mid", "vs")
-    if mid:
-        # 'vs' 는 두 값 사이, 긴 말('그런데')은 값에 닿지 않게 아이콘 줄(위쪽 빈자리)에
-        D.text(W / 2, 520 if mid == "vs" else 300, mid, FT("note"), 90 if mid == "vs" else 60, D.muted, at=t0 + 1.2)
-    if len(bt) > 1:
-        t1 = bt[1][0]
-        if not sc.get("even"):   # 오른쪽 동그라미는 '주장 vs 근거'일 때만 — 같은 무게의 두 의견이면 생략
-            D.circle(W * 0.72, 520, 210, 130, at=t1 + 0.3)
-        q = sc["beats"][1].get("question", "")
-        if q:
-            D.text(W / 2, 830, q, FT("title"), 64, D.ink, at=t1 + 1.0)
-            D.sfx.append(("pop", t1 + 1.0))
+    # VS 는 한 가지로 고정 (2026-12-11 사용자: "애초에 이미지도 없고 한쪽은 색도 대비되게 이전처럼 하라고", "한쪽만 이미지잇고 색도 똑같잖아
+    # 매번 연출달라지고 영상 구성 또 달라지기만 해봐"): 왼쪽 잉크색 · 오른쪽 대비되는 강조색, 바탕은 두 사람 사진 반씩(bg_split),
+    # 말하는 순간에 맞춰 하나씩 나타남(2026-12-01 "마지막 vs부분이 너무 정적이에요"). 같은 색으로 만드는 'even' 옵션(2026-11-30)은 없앴다.
+    return _versus_timed(D, sc, bt, L, R, accent_text(D))
 
 
 SUMMARY_TYPES = {"versus", "compare", "bars", "checklist", "share"}
@@ -1289,6 +1271,14 @@ def voice(project: Project, spec: dict) -> dict:
         cfg = {**cfg, **ch_tts, "elevenlabs": {**(cfg.get("elevenlabs") or {}), **(ch_tts.get("elevenlabs") or {})}}
     if spec.get("tts_rate"):   # v24: 영상마다 말 빠르기 (다큐 내레이션은 차분하게, README §2-3·§2-4)
         cfg["rate"] = spec["tts_rate"]
+    if cfg.get("backend") == "elevenlabs":   # 초안은 무료 더빙, ElevenLabs 는 사용자가 통과시킨 뒤에만 (2026-11-26·12-05 사용자)
+        try:
+            _st = json.loads((project.path / "state.json").read_text(encoding="utf-8"))
+        except Exception:
+            _st = {}
+        if (_st.get("reviewed") or {}).get("result") != "pass":
+            print("[hybrid] 사용자 통과 전이라 ElevenLabs 를 쓰지 않고 무료 목소리(edge)로 만듭니다 — python -m ytflow review <프로젝트> --pass 뒤에 ElevenLabs")
+            cfg = {**cfg, "backend": "edge"}
     el = cfg.get("backend") == "elevenlabs"
     tag = f"\n#voice={(cfg.get('elevenlabs') or {}).get('voice_id', '')}" if el else (f"\n#rate={cfg['rate']}" if spec.get("tts_rate") else "")   # 목소리·빠르기를 바꾸면 박자 음성을 다시 만듦
     # 2026-12-05 사용자: 'ASIC'·'SRAM' 을 '에이 에스 아이 씨'처럼 한 글자씩 끊어 읽음 → 목소리에 보내는 글자만 읽는 법으로 바꿈(자막은 원래 표기).
@@ -1468,6 +1458,9 @@ def build_scene(project: Project, spec: dict, sc: dict, bt: list, dur: float, wo
     if still is not None and still.exists():   # 같은 키라도 사진을 바꾸면 바탕도 새로 (파일 크기로 구분)
         tag += f"_{still.stat().st_size % 100000}"
     bg_name = f"bg_{D.skin['id']}_{kind}{tag}_b3.jpg"   # _b3: 바탕 밝기 규칙 판 (바꾸면 올림) — b3: 밝은 팩 사진 바탕을 옅게
+    if sc["type"] == "versus":   # VS 는 두 사람 사진 반씩이 기본 (2026-12-11 사용자) — 사진 두 장이 없으면 여기서 멈춤
+        from . import guards as _vg
+        sc["bg_split"] = _vg.versus_photos(sc, project.path)
     if sc.get("bg_split"):   # 2026-12-01 사용자: 설명하다 vs 로 넘어갈 때 '다른 타입의 장'처럼 형식이 바뀌게 — 두 사람 얼굴을 반씩 깐 바탕
         bg_name = "bg_split_" + "_".join(Path(x).stem for x in sc["bg_split"]) + "_s2.jpg"
     # 2026-12-01 사용자: "vs나 중간중간 그래프나 요약정리나 그런건 아주 살짝 설명과 다르게 … 유형이 다르다 인식 가능하게" —

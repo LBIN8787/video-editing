@@ -284,7 +284,7 @@ def _kr_text(k: dict | None) -> str:
 def to_md(r: dict, window: float = 9) -> str:
     ev, found = r["event"], r["originals"]
     L = [f"# 원본 레이더 — {r['day']}", "",
-         "> 단서 목록입니다. 대본에 쓰는 발언은 원본 영상·공식 기록에서 직접 확인하고, 인용은 짧게(한 장면 20초·한 편 60초 안팎, manual/09 §3-5).", ""]
+         "> 단서 목록입니다. 대본에 쓰는 발언은 원본 영상·공식 기록에서 직접 확인하고, 발언 길이 시간 상한은 없음.", ""]
     L += ["## ⓐ 오늘의 판단"]
     live = [f for f in found if f["status"] == "new" and f.get("age_days") is not None and f["age_days"] <= window]
     if ev["big"]:

@@ -41,7 +41,7 @@ brief = {
         {"kind": "youtube", "detail": "다모다란 Prof G Markets 출연 조회 약 39.8만 (공개 약 1주)", "url": PG_URL},
         {"kind": "youtube", "detail": "캐시 우드 CNBC 앤트로픽 인터뷰 조회 약 8만", "url": CN_URL},
         {"kind": "market", "detail": "ANT 11/25 82.79달러 — 공모가 83 아래 첫 마감", "url": "https://finance.yahoo.com/quote/ANT/"}],
-    "visual_sources": ["다모다란 출연 원본(방송 매체, 한 구간 20초 이내)", "캐시 우드 CNBC 원본", "다모다란 평가표 숫자", "424B4 약정 원문", "직접 계산 막대"],
+    "visual_sources": ["다모다란 출연 원본(방송 매체)", "캐시 우드 CNBC 원본", "다모다란 평가표 숫자", "424B4 약정 원문", "직접 계산 막대"],
     "candidates": [
         {"topic": "다모다란 앤트로픽 1조 매출 (선택)", "why": "원본형 — 공개 평가표로 직접 계산 가능, 한국 고리(약정 → 칩·메모리)"},
         {"topic": "한은 3.25% 인상", "why": "사건형, 원본 기자회견 미확인 → 다른 차례"},

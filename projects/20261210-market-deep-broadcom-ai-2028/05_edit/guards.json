@@ -1,10 +1,10 @@
 {
   "measure": {
     "project": "20261210-market-deep-broadcom-ai-2028",
-    "timeline": false,
-    "total_s": 820.0,
-    "bite_share": 0.063,
-    "bite_s": 52.0,
+    "timeline": true,
+    "total_s": 1049.0,
+    "bite_share": 0.187,
+    "bite_s": 196.5,
     "chapters": 4,
     "chapters_open_bite": 1,
     "chapters_no_bite": [],
@@ -15,20 +15,21 @@
       ""
     ],
     "checklists": 1,
-    "checklist_rows": 2,
+    "checklist_rows": 5,
     "checklist_pics": 1,
-    "checklist_pic_share": 0.5,
+    "checklist_pic_share": 0.2,
     "checklists_no_pic": [],
     "pic_kinds": [
       "pins"
     ],
-    "boards": 5,
+    "boards": 6,
     "card_only_boards": [
       "3",
-      "23",
-      "24"
+      "22",
+      "24",
+      "25"
     ],
-    "card_only_share": 0.6,
+    "card_only_share": 0.667,
     "motion_beats": 0
   },
   "baseline": {
@@ -66,12 +67,12 @@
       "feedback": "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중"
     },
     {
-      "id": "bite-share-regress",
-      "level": "참고",
+      "id": "bite-share-low",
+      "level": "MUST",
       "ok": false,
-      "rule": "원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님)",
-      "detail": "이 편 6% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)",
-      "feedback": ""
+      "rule": "원본 발언 비중이 발언 중심 기준 편보다 크게 낮지 않다 — 발언은 길게, 설명은 짧게",
+      "detail": "이 편 19% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-sharma-ko)",
+      "feedback": "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게"
     },
     {
       "id": "explain-beat-changes",
@@ -86,7 +87,7 @@
       "level": "MUST",
       "ok": true,
       "rule": "체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: \"이유\"",
-      "detail": "그림 없는 체크리스트 [] · 항목 2 그림 1 · 종류 ['pins']",
+      "detail": "그림 없는 체크리스트 [] · 항목 5 그림 1 · 종류 ['pins']",
       "feedback": "12-04 애니메이션 효과 들쭉날쭉"
     },
     {
@@ -118,9 +119,56 @@
       "level": "참고",
       "ok": true,
       "rule": "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
-      "detail": "이 편 60% (['3', '23', '24']) · 통과 편 45%",
+      "detail": "이 편 67% (['3', '22', '24', '25']) · 통과 편 45%",
       "feedback": ""
+    },
+    {
+      "id": "material-needs-no-source",
+      "level": "MUST",
+      "ok": false,
+      "rule": "자료·사진·확대 녹취록 화면(zoomshot·quote·newspapers·people)은 발언 원본을 못 찾았을 때만 — 장면에 no_source: \"못 찾은 이유\"",
+      "detail": "이유 없는 자료 장면 7장 ['#5:zoomshot', '#7:zoomshot', '#9:zoomshot', '#14:zoomshot', '#15:zoomshot', '#19:zoomshot', '#20:zoomshot']",
+      "feedback": "12-01 자료사진보다 발언, 발언이 없을 시 자료사진"
+    },
+    {
+      "id": "hypothesis-wording",
+      "level": "MUST",
+      "ok": false,
+      "rule": "판단을 밝힐 때는 '가설'이라고만 — '저희·이 채널의 해석·우리 가설' 쓰지 않음",
+      "detail": "5곳 [\"scenes[2].label: '이 채널의 해석'\", \"scenes[2].beats[5].say: '저희'\", \"scenes[23].label: '이 채널의 해석'\", \"scenes[24].label: '이 채널의 해석'\", \"core_message: '이 채널의 해석'\"]",
+      "feedback": "11-21 이 채널의 의견 없애기 / 11-22 이채널해석→가설 / 12-01 이 채널→가설"
+    },
+    {
+      "id": "versus-fixed",
+      "level": "MUST",
+      "ok": false,
+      "rule": "VS 는 이전 방식 하나로 — 두 사람 사진 반씩·오른쪽 대비 강조색·이름 있는 두 사람·짧은 한 줄·말할 때 나타남",
+      "detail": [
+        "#21 'even'(같은 색) 옵션 — 오른쪽은 대비되는 강조색으로 고정, 옵션 없음",
+        "versus #21 에 두 사람 사진이 없음 — bg_split 또는 left.photo·right.photo (2026-12-11 사용자: VS 는 두 사람 사진 반씩)",
+        "#21 left.who(이름 있는 사람)이 없음 — 이름 있는 두 사람의 판단을 하나씩 맞댐",
+        "#21 right.who(이름 있는 사람)이 없음 — 이름 있는 두 사람의 판단을 하나씩 맞댐",
+        "#21 말하는 순간에 맞춰 나타나게 beats[].at 에 left·right 낱말 (12-01 '맞대기는 정적이지 않게')"
+      ],
+      "feedback": "12-11 이전처럼 고정 / 11-22 vs 자리 / 12-01 정적이지 않게"
+    },
+    {
+      "id": "structure-same-as-passed",
+      "level": "MUST",
+      "ok": false,
+      "rule": "영상 구성(장면 종류·장 순서)이 직전 통과 편(20261122-market-deep-memory-insight)과 같다 — 바꾸려면 structure_change: \"이유\"",
+      "detail": [
+        "기준 편에 없는 장면 종류: ['versus', 'zoomshot']",
+        "종류가 처음 나오는 차례가 기준 편과 다름: 이 편 ['bite', 'motionboard', 'chapter', 'bars', 'checklist', 'outro'] · 기준 ['bite', 'checklist', 'chapter', 'motionboard', 'bars', 'outro']"
+      ],
+      "feedback": "12-11 매번 영상 구성이 달라지기만 해봐"
     }
   ],
-  "must_fail": []
+  "must_fail": [
+    "bite-share-low",
+    "material-needs-no-source",
+    "hypothesis-wording",
+    "versus-fixed",
+    "structure-same-as-passed"
+  ]
 }

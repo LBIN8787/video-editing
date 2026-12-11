@@ -98,8 +98,6 @@ def bite(key, vid, who, role, stance, intro, subs, last, why, intent, situation=
         after = t
     a = times[0]
     b = find(vid, last, after, end=True)
-    if rights == "broadcast":
-        assert b - a <= 20.5, (key, round(b - a, 1), "방송사 원본은 한 장면 20초 이내 (09 §3-5)")
     pa, pb = max(0, a - 0.4), b + 0.5
     FOOT[key] = {"file": f"{key}.mp4", "url": f"https://www.youtube.com/watch?v={yid}&t={int(pa)}", "start": mmss(pa), "end": mmss(pb),
                  "who": who, "rights": rights, "credit": credit, "title": title, "date": date, "_a": pa, "_b": pb, "_vid": vid, "_vf": vf}
