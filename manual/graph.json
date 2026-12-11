@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-11T00:50:51",
- "source_hash": "f01170de15b1",
+ "generated": "2026-12-11T15:15:49",
+ "source_hash": "381e8f5dde37",
  "audit": {
   "date": "2026-12-10T13:21",
   "counts": {
@@ -221,36 +221,36 @@
   "fixed": []
  },
  "stats": {
-  "manual_version": 192,
-  "versions": 192,
+  "manual_version": 195,
+  "versions": 195,
   "reviews": 69,
   "rejects": 38,
   "passes": 31,
   "pending": 0,
   "rules": 0,
   "checks": 93,
-  "sections": 10,
+  "sections": 4,
   "must": 0,
   "auto": 0,
-  "intents": 470,
+  "intents": 477,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
-  "code": 85,
+  "code": 86,
   "terms": 128,
-  "bans": 13,
-  "feedback": 432,
+  "bans": 10,
+  "feedback": 439,
   "topics": 4,
-  "episodes": 78,
+  "episodes": 80,
   "main_situations": 18,
   "tiers": {
-   "principle": 8,
-   "standard": 4,
-   "style": 1,
+   "principle": 0,
+   "standard": 8,
+   "style": 2,
    "trial": 0
   },
-  "overfit": 0,
-  "principle_bans": 8
+  "overfit": 1,
+  "principle_bans": 0
  },
  "pending": [],
  "status_labels": {
@@ -264,162 +264,14 @@
  "conflicts": [],
  "bans": [
   {
-   "section": "sec:README§2",
-   "text": "대본이 언제나 1순위이고, D2 전에는 그림·음성·렌더를 하지 않습니다. 최종 승인은 사용자만 합니다.",
+   "section": "sec:README§1",
+   "text": "연출을 고른 근거와 의도가 남아야 합니다 (추적 불가능한 슬롭 금지). — 11-24 「이것을 선택한 근거와 의도가 명확해야합니다」 · 11-24 「추적 불가능하고 일관성이 없는 단순 슬롭입니다」",
    "themes": [
-    "script"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:cbfb1ec2",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "0. 목적은 정보 전달이 아니라 정보 이해입니다. 시청자는 비전공자이고, 이미 안다고 전제하지 않습니다. 숫자·용어만 말하면 무엇을 뜻하는지 머릿속에 그려지지 않으니, 그래픽으로 이미지를 잡아 주고 그 위에서 설명합니다 — 크기는 익숙한 것과 견주고(10배 = 막대 열 개), 구조는 보이게, 변화는 움직이게. 그래픽은 장식이 아니라 인지부하를 줄이는 도구입니다(12-04·12-07 사용자).",
-   "themes": [
-    "motion",
     "intent"
    ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:d05f811e",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "1. 말하는 내용이 그 순간 화면에 생기고 바뀝니다. 슬라이드쇼처럼 넘기거나 한꺼번에 놓지 않습니다. 정적이라는 지적의 답은 카메라가 아니라 내용이 생기는 것입니다.",
-   "themes": [
-    "motion"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:727a8aa7",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "2. 화면은 박자가 하는 일로 고릅니다. 근거는 실제 자료(발언 영상 > 문서·사진), 이해는 대사의 동사를 연기하는 그래픽, 여러 항목을 한눈에 볼 때는 카드, 이야기는 삽화. 장면 종류를 고정하지 않습니다.",
-   "themes": [],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:ed97cf43",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "3. 장면마다 고른 이유를 먼저 적고 그 근거로 화면을 고릅니다. 이전 편 장면을 끼워 맞추지 않습니다.",
-   "themes": [],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:bcf84715",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "4. 강조와 장식은 아낍니다. 큰 글씨·효과는 정말 중요한 곳에만, 자막과 같은 문장을 화면에 다시 쓰지 않고, 사족(구석 꼬리표·출처 상자·메타 설명)을 붙이지 않습니다. 배경음은 사용자가 완성본을 보고 정합니다.",
-   "themes": [
-    "sound",
-    "emphasis"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:299ce44b",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "5. 스타일은 편마다 바꾸지 않고, 고칠 때는 지적받은 것만 고칩니다. 다른 개선은 제안만 합니다.",
-   "themes": [
-    "variety"
-   ],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:683f7199",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§3",
-   "text": "6. 업로드 전에 겹침·싱크·화면과 말의 일치를 검수합니다.",
-   "themes": [],
-   "absolute": true,
-   "must": false,
-   "tier_key": "ban:1d8e8e5a",
-   "tier_auto": "principle",
-   "why": "README §3 절대 하지 않는 것",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§4",
-   "text": "1. 나열하지 않고 원리와 인과로 '왜'를 이해시킵니다. 공식을 외우는 게 아니라 증명을 따라간 느낌이어야 합니다. 세부정보를 다 전하려 애쓰지 말고, 그것이 갖는 의미를 전합니다 — AI 가 쓴 대본은 숫자·이름·세부 사실을 촘촘히 담는 버릇이 있어, 다 듣고도 '그래서 뭐가 중요한데'가 남지 않습니다. 문장마다 '그래서 이게 무슨 뜻인가'에 쉬운 말로 답하고, 그 뜻을 이해시키는 데 필요 없는 숫자·세부는 뺍니다(11-20·12-01·12-07 사용자).",
-   "themes": [
-    "script"
-   ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:21761d0c",
+   "tier_key": "ban:d0e5995c",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -431,69 +283,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§5",
-   "text": "1. 모든 주장을 근거·비약·괴리·착각으로 검수하고, 팩트체크는 대본을 쓰지 않은 새 세션이 결론 숫자부터.",
-   "themes": [
-    "script"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:959b9e46",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§5",
-   "text": "3. 투자 권유를 하지 않습니다.",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:e4cb6856",
-   "tier_auto": "principle",
-   "why": "사실·법·권리·안전에 관한 말",
-   "overfit": false,
-   "single": false,
-   "tier": "principle",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "영구 원칙"
-  },
-  {
-   "section": "sec:README§5",
-   "text": "5. 아픈 사건을 조회수 입구로 쓰지 않습니다.",
-   "themes": [
-    "depth"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:a9688155",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§9",
-   "text": "배경음 | 기본 깔림 | 넣지 않고 사용자가 판단",
+   "section": "sec:README§1",
+   "text": "배경음은 넣지 않고, 완성본을 보고 사용자가 정합니다. — 11-29 「배경음은 완성본을 보고 제가 판단합니다」",
    "themes": [
     "sound"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:386d4f45",
+   "tier_key": "ban:af1a400d",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
    "overfit": false,
@@ -503,6 +300,148 @@
    "tier_note": "",
    "tier_fixed": false,
    "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "나열하지 않고 원리와 인과로 이해되게 씁니다 (공식을 외우는 게 아니라 증명을 따라가는 구조). — 11-22 「결과론적이 아니라 인과관계와 원리 구조를 바탕으로 자연스럽게 이해가 되는 방식을 선호해요」",
+   "themes": [
+    "background"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:93f33380",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": true,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "세부정보를 다 전하려 하지 않고 그 의미를 전합니다. — 12-07 「이 세부정보를 전달하려 애쓰지 말고 이것이 가지는 의미 자체를 알기쉽게 설명해서 이해시키세요」",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:fdc1d043",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "용어는 포장이고 뜻이 본질입니다. 수준은 중고등학생, 비유는 사실과 달라지게 하지 않습니다. — 12-04 「전문용어는 껍데기 포장이에요 본질은 그 안에 있는 사람들이 쉽게 이해 할 수 있는 설명이구요」 · 11-26 「중학생 고등학생도 이해할 정도로 해주세요」 · 12-03 「너무 비유한다고 사실과 조금 달라지게 말하는걸 자제해주세요」",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:4f76a819",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "말투는 '~습니다'를 유지합니다 (에요체 금지). — 11-27 「말투를 그냥 바꾸지말아주세요 너뮤 어색하네요」 · 11-27 「데요 에요 너무 싼티나요」",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:b539fa98",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "판단을 밝힐 때는 '가설'이라고만 씁니다 ('저희'·'이 채널의 해석' 금지). — 11-22 「이채널해석 이렇게 하면 이 채널이 책임진다 처럼 느껴져서 그냥 가설 이런식으로 하는게 나아보여요」 · 12-01 「이 채널이보단 가설로 정정해주세요」",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:6c0df21c",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§4",
+   "text": "초안은 무료 더빙, ElevenLabs 는 사용자가 통과시킨 뒤에만 쓰고 직접 API 로만 씁니다. 이미지 생성에는 쓰지 않습니다. — 11-26 「일레븐랩스 입히지 말고 일단 무료음성부터 시작하세요」 · 12-05 「처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?」 · 11-22 「일레븐랩스 사용시 반드시 api로 mcp로 사용하지 마세요」",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:462b3397",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§4",
+   "text": "D2(대본) 승인 전에는 렌더하지 않습니다. D2 에는 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 먼저 보이고, 사용자가 통과하면 python -m ytflow user-ok <프로젝트> D2 --quote \"사용자 말\" 로 기록합니다(정기 루틴·에이전트는 스스로 기록하지 않음, 없으면 hybrid 가 멈춤). — 12-11 「대본(D2) 단계에서 … 승인받은 뒤 렌더하세요」",
+   "themes": [
+    "script"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:cb3ee482",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§4",
+   "text": "매뉴얼은 오래되거나 상반되는 지침을 지워 헷갈리지 않게 합니다. — 11-20 「메뉴얼이 너무 과복잡하지 않도록 오래된 지침들이나 상반되는 지침 등은 지워주세요」",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:77bb8128",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
   }
  ],
  "tier_labels": {
@@ -552,8 +491,8 @@
    "kind": "doc",
    "key": "README",
    "file": "manual/README.md",
-   "label": "제작 매뉴얼 (v191)",
-   "lines": 104,
+   "label": "제작 매뉴얼 (v193)",
+   "lines": 62,
    "versions": [
     1,
     2,
@@ -602,23 +541,10 @@
     188,
     189,
     190,
-    191
+    191,
+    193
    ],
-   "last_version": 191
-  },
-  {
-   "id": "sec:README§0",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "0",
-   "level": 2,
-   "label": "지키게 하는 장치",
-   "title": "0. 지키게 하는 장치",
-   "line": 6,
-   "end": 21,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
+   "last_version": 193
   },
   {
    "id": "sec:README§1",
@@ -626,10 +552,10 @@
    "doc": "doc:README",
    "num": "1",
    "level": 2,
-   "label": "채널",
-   "title": "1. 채널",
-   "line": 22,
-   "end": 29,
+   "label": "화면 (모든 채널)",
+   "title": "1. 화면 (모든 채널)",
+   "line": 6,
+   "end": 21,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -640,13 +566,16 @@
    "doc": "doc:README",
    "num": "2",
    "level": 2,
-   "label": "한 편의 흐름",
-   "title": "2. 한 편의 흐름",
-   "line": 30,
-   "end": 34,
+   "label": "대본 (모든 채널)",
+   "title": "2. 대본 (모든 채널)",
+   "line": 22,
+   "end": 39,
    "tag_version": null,
    "versions": [],
-   "last_version": null
+   "last_version": null,
+   "terms": [
+    "term:tech-spread"
+   ]
   },
   {
    "id": "sec:README§3",
@@ -654,10 +583,10 @@
    "doc": "doc:README",
    "num": "3",
    "level": 2,
-   "label": "화면 (모든 채널)",
-   "title": "3. 화면 (모든 채널)",
-   "line": 35,
-   "end": 44,
+   "label": "제목·썸네일 (모든 채널)",
+   "title": "3. 제목·썸네일 (모든 채널)",
+   "line": 40,
+   "end": 46,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -668,85 +597,10 @@
    "doc": "doc:README",
    "num": "4",
    "level": 2,
-   "label": "대본 (모든 채널)",
-   "title": "4. 대본 (모든 채널)",
-   "line": 45,
-   "end": 53,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:README§5",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "5",
-   "level": 2,
-   "label": "원칙 (한 번만 말했어도 영구)",
-   "title": "5. 원칙 (한 번만 말했어도 영구)",
-   "line": 54,
-   "end": 63,
-   "tag_version": null,
-   "versions": [
-    38
-   ],
-   "last_version": 38,
-   "terms": [
-    "term:tech-spread"
-   ]
-  },
-  {
-   "id": "sec:README§6",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "6",
-   "level": 2,
-   "label": "시장",
-   "title": "6. 시장",
-   "line": 64,
-   "end": 73,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:README§7",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "7",
-   "level": 2,
-   "label": "제목·썸네일 (모든 채널)",
-   "title": "7. 제목·썸네일 (모든 채널)",
-   "line": 74,
-   "end": 79,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:README§8",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "8",
-   "level": 2,
-   "label": "운영 (사용자가 정한 것)",
-   "title": "8. 운영 (사용자가 정한 것)",
-   "line": 80,
-   "end": 90,
-   "tag_version": null,
-   "versions": [],
-   "last_version": null
-  },
-  {
-   "id": "sec:README§9",
-   "kind": "section",
-   "doc": "doc:README",
-   "num": "9",
-   "level": 2,
-   "label": "정리한 모순 (최신 피드백을 따름)",
-   "title": "9. 정리한 모순 (최신 피드백을 따름)",
-   "line": 91,
-   "end": 104,
+   "label": "목소리·권리·운영",
+   "title": "4. 목소리·권리·운영",
+   "line": 47,
+   "end": 62,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -2432,14 +2286,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:571",
+   "id": "check:569",
    "kind": "check",
    "gate": "gate:G6",
-   "level": "SHOULD",
-   "label": "최종 목소리 ElevenLabs",
+   "level": "MUST",
+   "label": "초안은 무료 더빙 — ElevenLabs 는 사용자가 통과시킨 뒤에만",
    "file": "ytflow/stages/checklist.py",
-   "line": 571,
-   "tier_key": "check:91c4c655",
+   "line": 569,
+   "tier_key": "check:aaadcf0d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -5001,7 +4855,7 @@
    "v": 80,
    "date": "2026-11-21",
    "label": "v80",
-   "summary": "원본 영상 인용을 출처별로: 공공 저작물·본인/회사 공식은 길이 제한 없음, 방송사·언론사는 한 장면 20초·한 편 60초 안팎 유지, 어느 경우든 해설 덧붙이기. 신고·경고 권리자는 config/rights_blocklist.yaml 로 막고 살아 있는 경고 동안 방송사 원본은 카드로 (2026-11-21 사용자)",
+   "summary": "원본 영상 인용: 신고·경고 권리자는 config/rights_blocklist.yaml 로 막고 살아 있는 경고 동안 방송사 원본은 카드로 (2026-11-21 사용자). [v193 정정: 방송사 20초·60초 상한은 폐지 — 발언 길이 시간 상한 없음]",
    "applied": [],
    "themes": [],
    "commit": {
@@ -7605,6 +7459,98 @@
    ],
    "themes": [
     "depth"
+   ],
+   "commit": {
+    "sha": "65ff723a4903da296c2cc4483afba2169d22a326",
+    "subject": "manual-bump v192: 시장 분석 매뉴얼 정리",
+    "date": "2026-12-11",
+    "other_files": []
+   }
+  },
+  {
+   "id": "ver:193",
+   "kind": "version",
+   "v": 193,
+   "date": "2026-12-11",
+   "label": "v193",
+   "summary": "매뉴얼 정리: 사용자가 직접 한 말만 규칙으로 남기고(날짜+인용), 근거 없거나 나중 말과 부딪히는 규칙은 삭제 방송사 원본 20초·60초 상한 폐지(cliplane·make.py·스킬·문서), 발언 길이 시간 상한 없음 판단은 '가설'만(저희·이 채널의 해석 금지, 렌더 전 검사 hypothesis-wording) 발언 길게·설명 짧게: 자료·사진·확대 녹취록은 발언 원본을 못 찾을 때만(no_source), 발언 비중 낮으면 MUST 실패(bite-share-low) 초안은 무료 더빙, ElevenLabs 는 사용자 통과 뒤에만(코드로 막음) VS 장면 이전 방식 고정: 두 사람 사진 반반 바탕·오른쪽 대비색·even 옵션 삭제·사진 없으면 렌더 중단(versus-fixed) 직전 통과 편과 영상 구성(장 순서·장면 종류)이 다르면 렌더 전 차단(structure-same-as-passed)",
+   "applied": [],
+   "themes": [
+    "motion",
+    "background"
+   ],
+   "commit": {
+    "sha": "55d0d39f4c64efc7bf90289ab47e747b193a4fa4",
+    "subject": "매뉴얼 v193: 사용자 말 근거 규칙만 남김, 방송사 20·60초 상한 폐지, 가설 표기·발언 비중·VS 고정·구성 고정 검사, 무료 더빙 먼저",
+    "date": "2026-12-11",
+    "other_files": [
+     ".agents/skills/edit-style-hybrid/SKILL.md",
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/skills/edit-style-hybrid/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "docs/50-clip-lane.md",
+     "docs/55-celebrity-effect.md",
+     "docs/57-osint-sixsigma-benchmark.md",
+     "docs/59-person-interview-2611.md",
+     "docs/63-source-radar.md",
+     "docs/70-insight-collection.md",
+     "docs/73-sixsigma-topic-sourcing.md",
+     "projects/20261210-market-deep-broadcom-ai-2028/05_edit/guards.json",
+     "projects/20261210-market-deep-broadcom-ai-2028/05_edit/guards.md",
+     "prompts/script_hybrid.md",
+     "prompts/script_source.md",
+     "scripts/daily_20261120/make.py",
+     "scripts/deep_20261126_eisman/make.py",
+     "scripts/deep_20261127_damodaran/make.py",
+     "scripts/deep_20261204_huang/make.py",
+     "scripts/deep_20261210_nvidia10q/make.py",
+     "skills/edit-style-hybrid/SKILL.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-script/SKILL.md",
+     "styles/source-cut/STYLE.md",
+     "ytflow/stages/checklist.py",
+     "ytflow/stages/cliplane.py",
+     "ytflow/stages/guards.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/radar.py"
+    ]
+   },
+   "terms": [
+    "term:tech-share"
+   ]
+  },
+  {
+   "id": "ver:194",
+   "kind": "version",
+   "v": 194,
+   "date": "2026-12-11",
+   "label": "v194",
+   "summary": "시장 포맷 v5: 발언 먼저·15분 이상·발언 비중 필수(runtime-min·bite-share-low), 훅 시험 3종, 현실 배경은 상황별 (docs/89)",
+   "applied": [],
+   "themes": [
+    "background"
+   ],
+   "terms": [
+    "term:tech-share"
+   ]
+  },
+  {
+   "id": "ver:195",
+   "kind": "version",
+   "v": 195,
+   "date": "2026-12-11",
+   "label": "v195",
+   "summary": "시장 포맷 v5: 발언 먼저·15분 이상·발언 비중 필수(runtime-min·bite-share-low), 훅 시험 3종, 현실 배경 상황별, 시한성 우선순위 (docs/89)",
+   "applied": [],
+   "themes": [
+    "background"
+   ],
+   "terms": [
+    "term:tech-share"
    ]
   },
   {
@@ -9134,6 +9080,17 @@
    "label": "길이·운영"
   },
   {
+   "id": "code:ytflow/cli.py:477",
+   "kind": "code",
+   "file": "ytflow/cli.py",
+   "line": 477,
+   "versions": [
+    34
+   ],
+   "label": "12-11: 낡은 폴더에서 시작하면(PC 매뉴얼 v34) 어느 단계든 멈춤 — 렌더·검사 말고도",
+   "src": "if a.cmd in FRESH_CMDS:   # 12-11: 낡은 폴더에서 시작하면(PC 매뉴얼 v34) 어느 단계든 멈춤 — 렌더·검사 말고도"
+  },
+  {
    "id": "code:ytflow/stages/backdrop.py:1",
    "kind": "code",
    "file": "ytflow/stages/backdrop.py",
@@ -9685,10 +9642,10 @@
    "src": "\"\"\"v36 인사이트 장면 표시 (2026-11-17 사용자: \"사실과 인사이트는 별개로 구분해야\") — 왼쪽 위 장 표시 아래.\"\"\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:694",
+   "id": "code:ytflow/stages/hybrid.py:676",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 694,
+   "line": 676,
    "versions": [
     18
    ],
@@ -9696,10 +9653,10 @@
    "src": "if sc.get(\"orig\"):   # v18 원문(영어) 한 줄 — 번역 아래, 카드 맨 아래 (어닝콜·발언 원본: 원문·번역 2단)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1290",
+   "id": "code:ytflow/stages/hybrid.py:1272",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1290,
+   "line": 1272,
    "versions": [
     24
    ],
@@ -9707,10 +9664,10 @@
    "src": "if spec.get(\"tts_rate\"):   # v24: 영상마다 말 빠르기 (다큐 내레이션은 차분하게, README §2-3·§2-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1403",
+   "id": "code:ytflow/stages/hybrid.py:1393",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1403,
+   "line": 1393,
    "versions": [
     24
    ],
@@ -9718,10 +9675,10 @@
    "src": "gap = sc.get(\"gap\", GAP)   # v24: 장면마다 문장 사이 쉼 (다큐 내레이션은 길게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1426",
+   "id": "code:ytflow/stages/hybrid.py:1416",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1426,
+   "line": 1416,
    "versions": [
     15
    ],
@@ -9729,10 +9686,10 @@
    "src": "from . import identity   # v15 카테고리 개성: 장 표지 모양·증거판·칠판 (brand 가 있을 때만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1437",
+   "id": "code:ytflow/stages/hybrid.py:1427",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1437,
+   "line": 1427,
    "versions": [
     27
    ],
@@ -9743,10 +9700,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1438",
+   "id": "code:ytflow/stages/hybrid.py:1428",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1438,
+   "line": 1428,
    "versions": [
     30
    ],
@@ -9757,10 +9714,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1439",
+   "id": "code:ytflow/stages/hybrid.py:1429",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1439,
+   "line": 1429,
    "versions": [
     31
    ],
@@ -9773,10 +9730,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1456",
+   "id": "code:ytflow/stages/hybrid.py:1446",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1456,
+   "line": 1446,
    "versions": [
     10
    ],
@@ -9784,10 +9741,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # v10: 장 표지는 그 장의 자료 사진을 깐 표지가 기본"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1500",
+   "id": "code:ytflow/stages/hybrid.py:1493",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1500,
+   "line": 1493,
    "versions": [
     34
    ],
@@ -9798,10 +9755,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1526",
+   "id": "code:ytflow/stages/hybrid.py:1519",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1526,
+   "line": 1519,
    "versions": [
     36
    ],
@@ -9809,10 +9766,10 @@
    "src": "if sc.get(\"insight\") and spec.get(\"opinion_tag\", False):   # v36: 사람·매체의 시각은 사실과 다르게 표시 (2026-11-21 사용자가 끄라고 한 편은 opinion_tag: false — 출처 줄로만)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1544",
+   "id": "code:ytflow/stages/hybrid.py:1537",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1544,
+   "line": 1537,
    "versions": [
     10
    ],
@@ -9820,10 +9777,10 @@
    "src": "if spec.get(\"edit_v10\", True):   # 편집 기준 v10 (기본 켬): 전환·장면 안 움직임·소리 (docs/19, manual 05 §0-4)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1773",
+   "id": "code:ytflow/stages/hybrid.py:1766",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1773,
+   "line": 1766,
    "versions": [
     16
    ],
@@ -9831,10 +9788,10 @@
    "src": "if \"brand\" not in spec:   # v16: 대본에 brand 가 없으면 프로젝트 채널(edit.yaml channel → channels/<id>/channel.yaml brand)에서"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1783",
+   "id": "code:ytflow/stages/hybrid.py:1776",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1783,
+   "line": 1776,
    "versions": [
     15
    ],
@@ -9842,10 +9799,10 @@
    "src": "if spec.get(\"brand\"):   # v15 카테고리 개성: 기본 팩을 따로 정하지 않았으면 카테고리의 기본 팩"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1803",
+   "id": "code:ytflow/stages/hybrid.py:1796",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1803,
+   "line": 1796,
    "versions": [
     36
    ],
@@ -9853,10 +9810,10 @@
    "src": "bite_fallback(project, spec)   # v36: 원본 영상이 없으면 렌더를 멈추지 않고 인용 카드로 (목소리 만들기 전에 — 번역 박자를 읽게)"
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1929",
+   "id": "code:ytflow/stages/hybrid.py:1922",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1929,
+   "line": 1922,
    "versions": [
     12
    ],
@@ -9864,10 +9821,10 @@
    "src": "bgm = spec.get(\"bgm\")   # v12: 기본은 배경음 없음 — 어울리는 곡이 확실할 때만 대본에 \"bgm\": \"<등록부 id>\""
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:1991",
+   "id": "code:ytflow/stages/hybrid.py:1984",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 1991,
+   "line": 1984,
    "versions": [
     2
    ],
@@ -9879,10 +9836,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/hybrid.py:2009",
+   "id": "code:ytflow/stages/hybrid.py:2002",
    "kind": "code",
    "file": "ytflow/stages/hybrid.py",
-   "line": 2009,
+   "line": 2002,
    "versions": [
     22
    ],
@@ -10600,7 +10557,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1773",
+     "ref": "code:ytflow/stages/hybrid.py:1766",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10709,7 +10666,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1929",
+     "ref": "code:ytflow/stages/hybrid.py:1922",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10812,7 +10769,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1991",
+     "ref": "code:ytflow/stages/hybrid.py:1984",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -10893,7 +10850,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:2009",
+     "ref": "code:ytflow/stages/hybrid.py:2002",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11251,7 +11208,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1437",
+     "ref": "code:ytflow/stages/hybrid.py:1427",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11432,7 +11389,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1500",
+     "ref": "code:ytflow/cli.py:477",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "code:ytflow/stages/hybrid.py:1493",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11493,7 +11456,7 @@
    "date": "2026-11-15",
    "sources": [
     {
-     "ref": "code:ytflow/stages/hybrid.py:1439",
+     "ref": "code:ytflow/stages/hybrid.py:1429",
      "kind": "code"
     },
     {
@@ -11549,7 +11512,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1439",
+     "ref": "code:ytflow/stages/hybrid.py:1429",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11630,7 +11593,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1437",
+     "ref": "code:ytflow/stages/hybrid.py:1427",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -11973,13 +11936,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1526",
+     "ref": "code:ytflow/stages/hybrid.py:1519",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1803",
+     "ref": "code:ytflow/stages/hybrid.py:1796",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -12076,13 +12039,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1526",
+     "ref": "code:ytflow/stages/hybrid.py:1519",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1803",
+     "ref": "code:ytflow/stages/hybrid.py:1796",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -12153,13 +12116,13 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1526",
+     "ref": "code:ytflow/stages/hybrid.py:1519",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/hybrid.py:1803",
+     "ref": "code:ytflow/stages/hybrid.py:1796",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -24062,6 +24025,60 @@
    "annotated": false
   },
   {
+   "id": "intent:64f54fa7",
+   "kind": "intent",
+   "quote": "훅실험은 3종으로 일단 하시고 4번은 상황에 맞게 사용해주세요",
+   "label": "훅실험은 3종으로 일단 하시고 4번은 상황에 맞게 사용해주세요",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:438",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:64f54fa7"
+   ],
+   "themes": [],
+   "ann_key": "intent:64f54fa7",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:673b9fcc",
+   "kind": "intent",
+   "quote": "영상 길이는 최소 15분이상으로 한다. 인터뷰 길이를 길게 넣는다. 기존 시장영상은 인터뷰가 매우 짧으며 분석이 너무 헤비하고 비 직관적이다.",
+   "label": "영상 길이는 최소 15분이상으로 한다. 인터뷰 길이를 길게 넣는다. 기존 시장영상은 인터뷰가 매우 짧으며 분",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:436",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:673b9fcc"
+   ],
+   "themes": [
+    "depth"
+   ],
+   "ann_key": "intent:673b9fcc",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:8704111e",
    "kind": "intent",
    "quote": "체임버스 영상 보면서 느끼는건데 좀 발언을 길게 넣어주세요 지금은 너무 짧은거같어요",
@@ -24088,6 +24105,112 @@
    "annotated": false
   },
   {
+   "id": "intent:b59eff20",
+   "kind": "intent",
+   "quote": "애초에 이미지도 없고 한쪽은 색도 대비되게 이전처럼 하라고",
+   "label": "애초에 이미지도 없고 한쪽은 색도 대비되게 이전처럼 하라고",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:433",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:b59eff20"
+   ],
+   "themes": [
+    "variety"
+   ],
+   "ann_key": "intent:b59eff20",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:c579dfed",
+   "kind": "intent",
+   "quote": "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요",
+   "label": "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:437",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:c579dfed"
+   ],
+   "themes": [],
+   "ann_key": "intent:c579dfed",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:d322fb98",
+   "kind": "intent",
+   "quote": "한쪽만 이미지잇고 색도 똑같잖아 매번 연출달라지고 영상 구성 또 달라지기만 해봐",
+   "label": "한쪽만 이미지잇고 색도 똑같잖아 매번 연출달라지고 영상 구성 또 달라지기만 해봐",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:434",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:d322fb98"
+   ],
+   "themes": [],
+   "ann_key": "intent:d322fb98",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:d5c7ea5d",
+   "kind": "intent",
+   "quote": "이런식으로 투자자들의 인사이트나 투자방법을 다룬 영상 이런거도 좀 다양하게 다뤗으면 해요",
+   "label": "이런식으로 투자자들의 인사이트나 투자방법을 다룬 영상 이런거도 좀 다양하게 다뤗으면 해요",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:435",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:d5c7ea5d"
+   ],
+   "themes": [],
+   "ann_key": "intent:d5c7ea5d",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
    "id": "intent:e7bbf364",
    "kind": "intent",
    "quote": "전설적인 투자자가 일반 투자자들이 보라고 편집으로 만들었다기엔 이 조건에 부합하지 않는거같아요",
@@ -24106,6 +24229,32 @@
    ],
    "themes": [],
    "ann_key": "intent:e7bbf364",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:edee9195",
+   "kind": "intent",
+   "quote": "그리고 기업들 컨퍼런스콜같은거 그런거는 실시간으로 다뤄야 하는 주제니까 바로바로 다뤄주시구요 주식시장과 관련 없는 뭐 개인 인물의 인사이트나 비전같은건 시간대가 크게 민감한거 아니니까 민감한 주제 먼저 다뤄주세요",
+   "label": "그리고 기업들 컨퍼런스콜같은거 그런거는 실시간으로 다뤄야 하는 주제니까 바로바로 다뤄주시구요 주식시장과 관련",
+   "versions": [],
+   "date": "2026-12-11",
+   "sources": [
+    {
+     "ref": "fb:439",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:edee9195"
+   ],
+   "themes": [],
+   "ann_key": "intent:edee9195",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -25020,7 +25169,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 443,
+     "line": 425,
      "src": "def s_chapter(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25068,7 +25217,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 566,
+     "line": 548,
      "src": "def s_map_causal(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25125,7 +25274,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 611,
+     "line": 593,
      "src": "def s_usmap(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25165,7 +25314,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 647,
+     "line": 629,
      "src": "def s_quote(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25212,7 +25361,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 749,
+     "line": 731,
      "src": "def s_checklist(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25259,7 +25408,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 846,
+     "line": 828,
      "src": "def s_analogy(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25303,7 +25452,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 882,
+     "line": 864,
      "src": "def s_funnel(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25341,7 +25490,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 908,
+     "line": 890,
      "src": "def s_apartments(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25381,7 +25530,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 941,
+     "line": 923,
      "src": "def s_timeline(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25431,7 +25580,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 982,
+     "line": 964,
      "src": "def s_bars(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25483,7 +25632,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1070,
+     "line": 1052,
      "src": "def s_bignum(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25530,7 +25679,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1087,
+     "line": 1069,
      "src": "def s_parking(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25570,7 +25719,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1111,
+     "line": 1093,
      "src": "def s_compare(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25615,7 +25764,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1164,
+     "line": 1146,
      "src": "def s_people(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25661,7 +25810,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1194,
+     "line": 1176,
      "src": "def s_newspapers(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25702,7 +25851,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1232,
+     "line": 1214,
      "src": "def s_shape(D: HDoc, sc: dict, bt: list, dur: float):"
     }
    ],
@@ -25988,8 +26137,8 @@
    ],
    "mentioned_in": [
     "ver:21",
-    "code:ytflow/stages/hybrid.py:1500",
-    "code:ytflow/stages/hybrid.py:2009",
+    "code:ytflow/stages/hybrid.py:1493",
+    "code:ytflow/stages/hybrid.py:2002",
     "code:ytflow/stages/stage.py:1",
     "code:ytflow/stages/thumbnail.py:182"
    ],
@@ -26080,7 +26229,7 @@
     "term:stage"
    ],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1991",
+    "code:ytflow/stages/hybrid.py:1984",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -26126,7 +26275,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:681",
     "code:ytflow/stages/directions.py:682",
-    "code:ytflow/stages/hybrid.py:1439"
+    "code:ytflow/stages/hybrid.py:1429"
    ]
   },
   {
@@ -26171,7 +26320,7 @@
     "ver:31",
     "code:ytflow/stages/directions.py:681",
     "code:ytflow/stages/directions.py:682",
-    "code:ytflow/stages/hybrid.py:1439"
+    "code:ytflow/stages/hybrid.py:1429"
    ]
   },
   {
@@ -26375,7 +26524,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1438"
+    "code:ytflow/stages/hybrid.py:1428"
    ]
   },
   {
@@ -26467,7 +26616,7 @@
    "mentioned_in": [
     "ver:21",
     "ver:34",
-    "code:ytflow/stages/hybrid.py:2009",
+    "code:ytflow/stages/hybrid.py:2002",
     "code:ytflow/stages/stage.py:1",
     "intent:b0fd8bcd",
     "fb:5"
@@ -27376,7 +27525,7 @@
    "related": [],
    "instead": [],
    "mentioned_in": [
-    "code:ytflow/stages/hybrid.py:1991",
+    "code:ytflow/stages/hybrid.py:1984",
     "code:ytflow/stages/studio3d.py:1"
    ]
   },
@@ -27789,7 +27938,7 @@
    "name": "원본 발언 컷편집 (그 사람이 직접 말하는 부분만 잘라 넣기)",
    "short": "원본 발언 컷편집",
    "cat": "style",
-   "plain": "어닝콜 경영진의 약속·답변, 연준·정부 기자회견, 청문회, CEO 인터뷰 — 내레이션이 '이렇게 말했다'고 전하는 대신 그 사람의 목소리로 3~20초",
+   "plain": "어닝콜 경영진의 약속·답변, 연준·정부 기자회견, 청문회, CEO 인터뷰 — 내레이션이 '이렇게 말했다'고 전하는 대신 그 사람의 목소리로 생각이 끝나는 자리까지(길이 상한 없음)",
    "look": "원본 발언 컷편집 (그 사람이 직접 말하는 부분만 잘라 넣기)",
    "status": "demo",
    "renderer": "hybrid",
@@ -27803,7 +27952,7 @@
    "how": "렌더러 hybrid · 장면 종류 bite · 그래픽 팩 clean-flat",
    "enable": "style-pick 이 추천하거나 hybrid.json 장면의 \"recipe\": \"source-cut\"",
    "anim": "cut",
-   "use_when": "어닝콜 경영진의 약속·답변, 연준·정부 기자회견, 청문회, CEO 인터뷰 — 내레이션이 '이렇게 말했다'고 전하는 대신 그 사람의 목소리로 3~20초",
+   "use_when": "어닝콜 경영진의 약속·답변, 연준·정부 기자회견, 청문회, CEO 인터뷰 — 내레이션이 '이렇게 말했다'고 전하는 대신 그 사람의 목소리로 생각이 끝나는 자리까지(길이 상한 없음)",
    "not_when": "라이선스가 확인 안 된 원본(뉴스 채널 화면 등) / 한 번에 25초 넘게 (요점만) / 발언 앞뒤를 잘라 뜻을 바꾸는 편집 / 사인(私人)의 발언",
    "group": "편집 스타일 (장면 묶음)",
    "label": "원본 발언 컷편집 (그 사람이 직접 말하는 부분만 잘라 넣기)",
@@ -29043,7 +29192,7 @@
    ],
    "instead": [],
    "mentioned_in": [
-    "sec:README§5",
+    "sec:README§2",
     "ver:92",
     "check:173",
     "intent:a9c58f2c",
@@ -29088,6 +29237,9 @@
    ],
    "instead": [],
    "mentioned_in": [
+    "ver:193",
+    "ver:194",
+    "ver:195",
     "intent:e74799a0",
     "fb:80"
    ]
@@ -29140,7 +29292,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1438,
+     "line": 1428,
      "src": "D.cam = spec.get(\"camera\", \"calm\") == \"beat\" and sc.get(\"type\") not in CAM_SKIP   # v30: 기본 끔 (2026-11-15 사용자: 억지 미세 움직임 필요 없음)"
     },
     {
@@ -29190,7 +29342,7 @@
     "rev:14",
     "code:ytflow/stages/edit10.py:83",
     "code:ytflow/stages/hybrid.py:147",
-    "code:ytflow/stages/hybrid.py:1437",
+    "code:ytflow/stages/hybrid.py:1427",
     "intent:ea14e9be"
    ]
   },
@@ -29214,7 +29366,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1439,
+     "line": 1429,
      "src": "# v31 확대·축소 없음 (2026-11-15 사용자: \"자꾸 화면을 확대하고 축소하고 웅웅거리는 거 쓰지 말아 주세요\"): 시장 브랜드 기본 — 장면 안 느린 확대·tilt·dolly·차트 확대·사진 밀기 끔"
     }
    ],
@@ -29245,7 +29397,7 @@
     "code:ytflow/stages/edit10.py:97",
     "code:ytflow/stages/edit10.py:98",
     "code:ytflow/stages/edit10.py:171",
-    "code:ytflow/stages/hybrid.py:1439"
+    "code:ytflow/stages/hybrid.py:1429"
    ],
    "techniques": [
     "term:tech-zoom-into"
@@ -29398,7 +29550,7 @@
    "code": [
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1533,
+     "line": 1526,
      "src": "motion2.apply(D, sc, bt, dur)"
     },
     {
@@ -29462,7 +29614,7 @@
     },
     {
      "file": "ytflow/stages/hybrid.py",
-     "line": 1961,
+     "line": 1954,
      "src": "project.write_json(\"edit\", \"motion.json\", {k: m[k] for k in (\"change_events_per_min\", \"median_change_gap_s\", \"static_ratio\", \"hard_cuts_per_min\", \"audio\") if k in m})"
     }
    ],
@@ -42320,6 +42472,206 @@
    "tier_note": "",
    "tier_fixed": false,
    "tier_label": "스타일 기본값"
+  },
+  {
+   "id": "fb:433",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "애초에 이미지도 없고 한쪽은 색도 대비되게 이전처럼 하라고",
+   "label": "애초에 이미지도 없고 한쪽은 색도 대비되게 이전처럼 하라고",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "VS 장면을 이전 방식으로 고정 (v193) — 바탕은 두 사람 사진 반씩(bg_split), 오른쪽은 대비되는 강조색, 'even' 옵션 삭제, 이름 있는 두 사람·짧은 한 줄, 같은 종류끼리만 vs(다른 종류는 '그런데') · guards versus-fixed",
+   "pending": false,
+   "themes": [
+    "variety"
+   ],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:b59eff20",
+   "tier_key": "fb:b59eff20",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:434",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "한쪽만 이미지잇고 색도 똑같잖아 매번 연출달라지고 영상 구성 또 달라지기만 해봐",
+   "label": "한쪽만 이미지잇고 색도 똑같잖아 매번 연출달라지고 영상 구성 또 달라지기만 해봐",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "영상 구성(장 순서·장면 종류)이 직전 통과 편과 달라지면 렌더 전 검사에서 막음 (v193) — guards structure-same-as-passed",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:d322fb98",
+   "tier_key": "fb:d322fb98",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:435",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "이런식으로 투자자들의 인사이트나 투자방법을 다룬 영상 이런거도 좀 다양하게 다뤗으면 해요",
+   "label": "이런식으로 투자자들의 인사이트나 투자방법을 다룬 영상 이런거도 좀 다양하게 다뤗으면 해요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "예시 채널 @whattheytalked — 주제 규칙에 한 줄 추가 (v193)",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:d5c7ea5d",
+   "tier_key": "fb:d5c7ea5d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:436",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "영상 길이는 최소 15분이상으로 한다. 인터뷰 길이를 길게 넣는다. 기존 시장영상은 인터뷰가 매우 짧으며 분석이 너무 헤비하고 비 직관적이다.",
+   "label": "영상 길이는 최소 15분이상으로 한다. 인터뷰 길이를 길게 넣는다. 기존 시장영상은 인터뷰가 매우 짧으며 분",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [
+    "depth"
+   ],
+   "scope": "",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:673b9fcc",
+   "tier_key": "fb:673b9fcc",
+   "tier_auto": "principle",
+   "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "principle",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "영구 원칙"
+  },
+  {
+   "id": "fb:437",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요",
+   "label": "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:c579dfed",
+   "tier_key": "fb:c579dfed",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:438",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "훅실험은 3종으로 일단 하시고 4번은 상황에 맞게 사용해주세요",
+   "label": "훅실험은 3종으로 일단 하시고 4번은 상황에 맞게 사용해주세요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:64f54fa7",
+   "tier_key": "fb:64f54fa7",
+   "tier_auto": "style",
+   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
+   "overfit": false,
+   "single": false,
+   "tier": "style",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "스타일 기본값"
+  },
+  {
+   "id": "fb:439",
+   "kind": "feedback",
+   "date": "2026-12-11",
+   "quote": "그리고 기업들 컨퍼런스콜같은거 그런거는 실시간으로 다뤄야 하는 주제니까 바로바로 다뤄주시구요 주식시장과 관련 없는 뭐 개인 인물의 인사이트나 비전같은건 시간대가 크게 민감한거 아니니까 민감한 주제 먼저 다뤄주세요",
+   "label": "그리고 기업들 컨퍼런스콜같은거 그런거는 실시간으로 다뤄야 하는 주제니까 바로바로 다뤄주시구요 주식시장과 관련",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:edee9195",
+   "tier_key": "fb:edee9195",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
   },
   {
    "id": "layer:main",
@@ -68349,6 +68701,335 @@
      ]
     },
     {
+     "project": "20261210-market-deep-broadcom-ai-2028",
+     "scenes": 27,
+     "coverage": 1.0,
+     "fit": 0.3,
+     "rows": [
+      {
+       "s": 1,
+       "type": "bite",
+       "sit": "call-bite",
+       "fit": true,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "브로드컴 CEO 혹 탄은 9월 CNBC 매드 머니에서 2028년 숫자를 이렇게 말했습니다."
+      },
+      {
+       "s": 2,
+       "type": "bite",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "같은 인터뷰에서 크레이머가, AI 둔화 논쟁 속에서 '앞으로 2년 3,500억 달러'라는 전망을 흔들 만한 일이 있었느냐고 묻자, 탄은 이렇게 답했습니다."
+      },
+      {
+       "s": 3,
+       "type": "motionboard",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "앞의 두 발언의 뜻은 하나입니다. 2028년 2,300억 달러는 'AI 컴퓨팅 수요가 아주 강하고 오래 간다'는 믿음 위에 놓인 숫자라는 것. 그리고 미국 시각 "
+      },
+      {
+       "s": 4,
+       "type": "chapter",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "먼저, 이 숫자가 서 있는 땅입니다. 2,300억 달러는 어떤 고객의, 어떤 데이터센터를 가정한 숫자일까요."
+      },
+      {
+       "s": 5,
+       "type": "zoomshot",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "9월 3분기 콜 전사본입니다. 탄은 2028 회계연도 AI 반도체 매출 성장에 대해, '시야가 있다'고 했습니다."
+      },
+      {
+       "s": 6,
+       "type": "motionboard",
+       "sit": "open-scene",
+       "fit": false,
+       "rec": [
+        "kb",
+        "footage",
+        "stage"
+       ],
+       "say": "탄이 3분기 콜에서 밝힌 고객의 계획입니다. 앤트로픽은 올해 1기가와트, 내년에 5기가와트, 2028년에는 거기에 10기가와트를 더 깐다는 계획입니다. 1기가와트"
+      },
+      {
+       "s": 7,
+       "type": "zoomshot",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "12월 9일 콜의 전사본입니다. 모건스탠리의 조지프 무어가 물었습니다. 정치 위험도 있고, 자금 위험도 있고, 부지 위험도 있는데,"
+      },
+      {
+       "s": 8,
+       "type": "motionboard",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "40곳을 그림으로 놓아 보겠습니다. 칸 하나가 데이터센터 부지 한 곳입니다."
+      },
+      {
+       "s": 9,
+       "type": "zoomshot",
+       "sit": "explain-market",
+       "fit": false,
+       "rec": [
+        "motionboard",
+        "spread",
+        "share"
+       ],
+       "say": "이 숫자가 어떻게 정해졌는지는, BNP파리바 칼 애커먼의 질문에 대한 답에 있습니다. 2028년 전망이 이미 자금이 확정된 사업들로 뒷받침되느냐, 40곳이 다 서"
+      },
+      {
+       "s": 10,
+       "type": "chapter",
+       "sit": "structure",
+       "fit": true,
+       "rec": [
+        "cutaway3d",
+        "mechanism",
+        "motionboard"
+       ],
+       "say": "깎는 기준에 들지 않은 곳, 바로 돈입니다. 칩을 사고 데이터센터를 짓는 값을 누가 치를까요. 탄은 9월 CNBC 에서 이 이야기를 직접 했습니다."
+      },
+      {
+       "s": 11,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "9월 당시, 크레이머가 오픈AI 나 앤트로픽이 상장하지 않으면 돈을 못 받을까 걱정되지 않느냐고 묻자, 탄은 고객 여섯 곳을 이야기하며 한 호흡으로 이렇게 답했습"
+      },
+      {
+       "s": 12,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "앞 발언의 뜻은, 두 고객의 현금이 약하다는 걸 탄 본인이 인정하고 그 구멍을 바깥 금융으로 메운다는 것입니다. 그 돈이 정말 들어오느냐는 크레이머의 물음에, 탄"
+      },
+      {
+       "s": 13,
+       "type": "bite",
+       "sit": "media",
+       "fit": false,
+       "rec": [
+        "newspapers",
+        "quote"
+       ],
+       "say": "6월 블룸버그 테크에서는 진행자가, 앤트로픽의 자금 조달 구조와, 수요가 안 따라줄 때 어떻게 막느냐고 물었습니다. 탄은 이 거래를 이렇게 불렀습니다."
+      },
+      {
+       "s": 14,
+       "type": "zoomshot",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "앞의 세 발언의 뜻은, 두 고객의 돈이 약하다는 걸 탄도 알고, 그 빈자리를 바깥 금융과 '지금까지 맞은 베팅'이라는 믿음으로 메우고 있다는 것입니다. 이제 브로"
+      },
+      {
+       "s": 15,
+       "type": "zoomshot",
+       "sit": "said",
+       "fit": false,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "그 버팀목의 정체는 재무 책임자 에이미 투에너가 설명했습니다. 브로드컴은 두 고객에게 일종의 '값 지킴 약속'을 해 줬고, 이 약속에서 브로드컴은 돈을 빌려주는 "
+      },
+      {
+       "s": 16,
+       "type": "bars",
+       "sit": "structure",
+       "fit": false,
+       "rec": [
+        "cutaway3d",
+        "mechanism",
+        "motionboard"
+       ],
+       "say": "이 보증을 크기로 놓아 보겠습니다. 15억 달러가, 한 해 뒤 약 500억 달러가 될 전망입니다. 보증은 두 고객 쪽에 설비가 깔리는 만큼 생기니, 500억은 그"
+      },
+      {
+       "s": 17,
+       "type": "chapter",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "그런데 숫자 자체는 그대로일까요. 12월 콜에서 2027년 숫자는 올랐고, 2028년 숫자는 다시 말해지지 않았습니다."
+      },
+      {
+       "s": 18,
+       "type": "bars",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "9월에는 해마다 두 배였습니다. 올해 580억 달러에서 2027년 1,150억, 다시 2028년 2,300억. 두 번 다 두 배라서 '다시 두 배'라는 말이 붙었"
+      },
+      {
+       "s": 19,
+       "type": "zoomshot",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "4분기 콜 첫머리 발표문입니다. 2027 회계연도 AI 전망을 1,250억 달러로 올린다고 했습니다."
+      },
+      {
+       "s": 20,
+       "type": "zoomshot",
+       "sit": "call-bite",
+       "fit": false,
+       "rec": [
+        "bite",
+        "quote"
+       ],
+       "say": "그러면 그 '말한 대로'가 2,300억 달러와 기가와트 숫자를 그대로 다시 확인한다는 뜻이냐고, 아니면 그 숫자가 올라간 거냐고, TD 카우언의 조슈아 부찰터가 "
+      },
+      {
+       "s": 21,
+       "type": "versus",
+       "sit": "said",
+       "fit": false,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "그러면 두 쪽은 어디서 갈릴까요. BofA 의 아리아가 2,300억 달러가 여전히 괜찮으냐고 묻자 탄은 '흐름이 강하고, 좋아 보인다'고만 답했습니다. 탄은 수요"
+      },
+      {
+       "s": 22,
+       "type": "motionboard",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "그러면 시장은 이 콜을 어떻게 읽었을까요. 콜은 미국 12월 9일 장이 끝난 뒤였고, 12월 10일 미국 장이 첫 반응이었습니다. 이날 나스닥은 3.03%, 반도"
+      },
+      {
+       "s": 23,
+       "type": "chapter",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "처음 질문으로 돌아가겠습니다. 내 주식이 기대고 있는 이 2,300억 달러는 무엇 위에 서 있고, 어느 고리가 꺾이면 줄어드는가."
+      },
+      {
+       "s": 24,
+       "type": "motionboard",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "답은, 2,300억 달러는 '보이는 선'이지 주문서가 아니라는 것입니다."
+      },
+      {
+       "s": 25,
+       "type": "motionboard",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 앤트로픽의 상장은 이미 도움이 된다고 탄이 12월 콜에서 말했습니다. 두 고객이 자금 조달로 보증 없이 스스로 서면"
+      },
+      {
+       "s": 26,
+       "type": "checklist",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "답을 먼저 알려 줄 신호는 2027년 3월 3일 미국 장 마감 후 나오는 1분기 보고서입니다. 한국 시간으로는 3월 4일 아침입니다. 회사가 보증 노출과 500억"
+      },
+      {
+       "s": 27,
+       "type": "outro",
+       "sit": "earnings",
+       "fit": false,
+       "rec": [
+        "bars",
+        "versus",
+        "bignum"
+       ],
+       "say": "혹 탄은 2028년 AI 매출 2,300억 달러가 보인다고 했고, 12월 콜에서도 그 흐름이 이어진다고 했지만, 숫자를 다시 말하지는 않았습니다."
+      }
+     ]
+    },
+    {
      "project": "20261210-market-deep-chambers-nasdaq-floor",
      "scenes": 21,
      "coverage": 0.9,
@@ -69240,6 +69921,338 @@
        "say": "처음 질문으로 돌아가겠습니다. 일자리가 약한데도 연준은 무엇을 보고 올렸나. 우리의 해석으로는, 워시가 내세운 근거는 일자리 숫자가 아니라, 사려는 힘이 만들 힘"
       }
      ]
+    },
+    {
+     "project": "20261211-market-deep-selloff-two-hikes",
+     "scenes": 28,
+     "coverage": 0.96,
+     "fit": 0.41,
+     "rows": [
+      {
+       "s": 1,
+       "type": "bite",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "12월 10일, 연준이 금리를 올린 바로 다음 날입니다. 백악관 국가경제위원회의 케빈 해싯 위원장이 블룸버그 방송에서 11월 물가 지표를 놓고 이렇게 말했습니다."
+      },
+      {
+       "s": 2,
+       "type": "bite",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "같은 인터뷰에서 진행자가 연준의 내년 두 번 인상이 실수라는 말이냐고 묻자, 해싯은 조건을 달았습니다."
+      },
+      {
+       "s": 3,
+       "type": "bite",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "하루 앞서, 금리를 올린 쪽의 말은 달랐습니다. 기자회견에서 케빈 워시 연준 의장은 물가를 이렇게 말했습니다."
+      },
+      {
+       "s": 4,
+       "type": "motionboard",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "12월 10일 미국 증시는 크게 빠졌고, 연준은 내년에도 두 번 더 올리겠다는 그림을 내놓았습니다. 반도체나 나스닥을 들고 있다면, 이 두 번이 정말 오는지가 걱"
+      },
+      {
+       "s": 5,
+       "type": "bars",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "그날 마감입니다. 반도체 지수가 4.7%로 가장 크게 빠졌고, 나스닥이 3.0% 빠졌습니다."
+      },
+      {
+       "s": 6,
+       "type": "chapter",
+       "sit": null,
+       "fit": false,
+       "rec": [],
+       "say": "해싯의 숫자는 맞지만, 6개월이라는 창은 가장 낮게 나오는 자리입니다. 그 이유를 차례로 보겠습니다."
+      },
+      {
+       "s": 7,
+       "type": "compare",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "그날 아침 나온 11월 CPI입니다."
+      },
+      {
+       "s": 8,
+       "type": "bars",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "먼저 숫자를 읽는 법입니다. 근원 물가가 한 달에 0.2% 오르면 1년으로는 2.4%, 0.3%면 3.7%입니다. 연 2%는 한 달에 0.17% 정도입니다."
+      },
+      {
+       "s": 9,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "CNBC 인터뷰입니다. 진행자가 11월 물가에도 여전히 인플레이션 문제가 있지 않느냐고 묻자, 해싯은 이렇게 답했습니다."
+      },
+      {
+       "s": 10,
+       "type": "motionboard",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "해싯의 논리는 세 고리입니다. 첫째, 봄에 에너지 값이 뛰어 물가를 밀어 올렸습니다. 둘째, 에너지가 내려서 6개월로 보면 물가가 낮습니다."
+      },
+      {
+       "s": 11,
+       "type": "bars",
+       "sit": "metric",
+       "fit": true,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "같은 11월 숫자를 끝점에 두고, 시작점만 옮겨 보겠습니다. 5월에서 시작하면 해싯의 1.9%입니다. 5월은 봄 급등이 끝난 자리이고, 6월에 물가가 0.4% 내"
+      },
+      {
+       "s": 12,
+       "type": "bite",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "해싯도 같은 인터뷰에서 연준이 왜 근원 물가를 쓰는지 인정했고, 언제 근원을 봐야 하는지 스스로 기준을 밝혔습니다."
+      },
+      {
+       "s": 13,
+       "type": "bars",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "앞서 해싯은 에너지가 되돌아갈 위험이 작다고 보니 전체 물가를 보자고 했습니다. 하지만 연준은 근원으로 셉니다. 이제 근원으로 재 보겠습니다."
+      },
+      {
+       "s": 14,
+       "type": "chapter",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "그럼 올리는 쪽은 어떤 숫자를 보는가. 해싯의 인터뷰 하루 전에, 워시 의장이 이미 기준을 말했습니다."
+      },
+      {
+       "s": 15,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "하루 앞선 기자회견, 인상을 설명하는 첫머리입니다. 의장이 정책을 움직이는 기준을 이렇게 밝혔습니다."
+      },
+      {
+       "s": 16,
+       "type": "motionboard",
+       "sit": "point",
+       "fit": false,
+       "rec": [
+        "zoomshot"
+       ],
+       "say": "앞서 한 말은, 숫자 하나가 내려가는 것으로는 부족하고 기저 물가가 분명히, 충분한 속도로 내려와야 한다는 뜻입니다. 이 문장을 풀어 보겠습니다."
+      },
+      {
+       "s": 17,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "같은 기자회견에서 의장은 물가를 평균 뒤에서 어떻게 보는지, 그리고 6개월짜리 지표를 어떻게 보는지도 밝혔습니다."
+      },
+      {
+       "s": 18,
+       "type": "compare",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "두 사람의 기준을 나란히 놓겠습니다."
+      },
+      {
+       "s": 19,
+       "type": "chapter",
+       "sit": "question",
+       "fit": true,
+       "rec": [
+        "card_type",
+        "chapter"
+       ],
+       "say": "그럼 시장과 전문가들은 내년 인상을 몇 번으로 보고 있을까요."
+      },
+      {
+       "s": 20,
+       "type": "bars",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "점도표는 연준 참가자들이 각자 연말 금리를 찍은 표입니다. 그 중간값이 두 번이고, 선물시장도 늦은 오후 두 번 근처를 반영했습니다."
+      },
+      {
+       "s": 21,
+       "type": "motionboard",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "그날 가격은 이렇게 움직였습니다. 지표가 나오기 전 선물은 내년 11월까지 50bp를 반영하고 있었습니다."
+      },
+      {
+       "s": 22,
+       "type": "chapter",
+       "sit": "point",
+       "fit": true,
+       "rec": [
+        "zoomshot"
+       ],
+       "say": "해싯의 말대로라면 시장이 매긴 두 번이 줄어드는 데는 조건이 있습니다. 11월 같은 숫자가 두세 번이어야 합니다. 그 두세 번이 언제 채워지는지 날짜를 세어 보겠"
+      },
+      {
+       "s": 23,
+       "type": "bite",
+       "sit": "said",
+       "fit": true,
+       "rec": [
+        "bite",
+        "footage",
+        "quote"
+       ],
+       "say": "그 조건이 어떤 가정 위에 서 있는지, 해싯은 이렇게 답했습니다."
+      },
+      {
+       "s": 24,
+       "type": "motionboard",
+       "sit": "hub-event",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "kb",
+        "chart"
+       ],
+       "say": "해싯이 말한 11월 같은 숫자를 연준의 셈인 근원으로 옮기면 0.2% 안팎입니다. 이런 숫자가 한 번 더 나올 수 있는 날은 1월 13일, 12월 CPI입니다. "
+      },
+      {
+       "s": 25,
+       "type": "versus",
+       "sit": "metric",
+       "fit": false,
+       "rec": [
+        "bignum",
+        "chart",
+        "bars"
+       ],
+       "say": "두 사람의 조건을 나란히 놓겠습니다."
+      },
+      {
+       "s": 26,
+       "type": "motionboard",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "틀리는 경우도 하나 적어 두겠습니다. 11월은 휘발유가 크게 내린 달이었습니다."
+      },
+      {
+       "s": 27,
+       "type": "checklist",
+       "sit": "next-week",
+       "fit": true,
+       "rec": [
+        "timeline",
+        "checklist"
+       ],
+       "say": "SK하이닉스나 삼성전자를 들고 있다면 볼 것은 넷입니다."
+      },
+      {
+       "s": 28,
+       "type": "outro",
+       "sit": "cause",
+       "fit": false,
+       "rec": [
+        "map_causal",
+        "analogy"
+       ],
+       "say": "처음 질문으로 돌아가겠습니다. 내년 인상 두 번은 어떤 숫자가 나오면 사라지는가. 12월부터 석 달, 근원 물가가 한 달에 0.2% 안팎으로 이어지면 시장이 매긴"
+      }
+     ]
     }
    ]
   },
@@ -69272,7 +70285,7 @@
     "새벽",
     "아침"
    ],
-   "count": 59,
+   "count": 60,
    "fit": 8,
    "examples": [
     {
@@ -69324,8 +70337,8 @@
     "일까요",
     "을까요"
    ],
-   "count": 131,
-   "fit": 84,
+   "count": 132,
+   "fit": 85,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -69378,8 +70391,8 @@
     "답했",
     "라고 했"
    ],
-   "count": 68,
-   "fit": 49,
+   "count": 77,
+   "fit": 56,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -69432,7 +70445,7 @@
     "파급",
     "결과"
    ],
-   "count": 46,
+   "count": 48,
    "fit": 7,
    "examples": [
     {
@@ -69543,8 +70556,8 @@
     "하락",
     "급등"
    ],
-   "count": 338,
-   "fit": 142,
+   "count": 356,
+   "fit": 149,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -69757,7 +70770,7 @@
     "헤드라인",
     "로이터"
    ],
-   "count": 28,
+   "count": 29,
    "fit": 10,
    "examples": [
     {
@@ -69902,8 +70915,8 @@
     "이 대목",
     "이 문장"
    ],
-   "count": 28,
-   "fit": 1,
+   "count": 30,
+   "fit": 2,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -70067,8 +71080,8 @@
     "들어 있",
     "이어져"
    ],
-   "count": 70,
-   "fit": 27,
+   "count": 72,
+   "fit": 28,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -70124,7 +71137,7 @@
     "유통 물량",
     "오버행"
    ],
-   "count": 20,
+   "count": 21,
    "fit": 3,
    "examples": [
     {
@@ -70233,7 +71246,7 @@
     "여파",
     "연준"
    ],
-   "count": 93,
+   "count": 102,
    "fit": 24,
    "examples": [
     {
@@ -70287,7 +71300,7 @@
     "분기",
     "EPS"
    ],
-   "count": 179,
+   "count": 184,
    "fit": 46,
    "examples": [
     {
@@ -70340,8 +71353,8 @@
     "CEO",
     "CFO"
    ],
-   "count": 61,
-   "fit": 44,
+   "count": 63,
+   "fit": 45,
    "examples": [
     {
      "project": "20261106-hybrid-데이터센터",
@@ -70390,8 +71403,8 @@
     "일정",
     "한국 시간"
    ],
-   "count": 10,
-   "fit": 1,
+   "count": 11,
+   "fit": 2,
    "examples": [
     {
      "project": "20261113-market-daily",
@@ -86305,6 +87318,339 @@
    ]
   },
   {
+   "id": "ep:20261210-market-deep-broadcom-ai-2028",
+   "kind": "episode",
+   "topic": "market",
+   "label": "20261210-market-deep-broadcom-ai-2028",
+   "project": "20261210-market-deep-broadcom-ai-2028",
+   "scenes": 27,
+   "coverage": 1.0,
+   "fit": 0.3,
+   "rows": [
+    {
+     "s": 1,
+     "type": "bite",
+     "sit": "call-bite",
+     "fit": true,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "브로드컴 CEO 혹 탄은 9월 CNBC 매드 머니에서 2028년 숫자를 이렇게 말했습니다."
+    },
+    {
+     "s": 2,
+     "type": "bite",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "같은 인터뷰에서 크레이머가, AI 둔화 논쟁 속에서 '앞으로 2년 3,500억 달러'라는 전망을 흔들 만한 일이 있었느냐고 묻자, 탄은 이렇게 답했습니다."
+    },
+    {
+     "s": 3,
+     "type": "motionboard",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "앞의 두 발언의 뜻은 하나입니다. 2028년 2,300억 달러는 'AI 컴퓨팅 수요가 아주 강하고 오래 간다'는 믿음 위에 놓인 숫자라는 것. 그리고 미국 시각 "
+    },
+    {
+     "s": 4,
+     "type": "chapter",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "먼저, 이 숫자가 서 있는 땅입니다. 2,300억 달러는 어떤 고객의, 어떤 데이터센터를 가정한 숫자일까요."
+    },
+    {
+     "s": 5,
+     "type": "zoomshot",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "9월 3분기 콜 전사본입니다. 탄은 2028 회계연도 AI 반도체 매출 성장에 대해, '시야가 있다'고 했습니다."
+    },
+    {
+     "s": 6,
+     "type": "motionboard",
+     "sit": "open-scene",
+     "fit": false,
+     "rec": [
+      "kb",
+      "footage",
+      "stage"
+     ],
+     "say": "탄이 3분기 콜에서 밝힌 고객의 계획입니다. 앤트로픽은 올해 1기가와트, 내년에 5기가와트, 2028년에는 거기에 10기가와트를 더 깐다는 계획입니다. 1기가와트"
+    },
+    {
+     "s": 7,
+     "type": "zoomshot",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "12월 9일 콜의 전사본입니다. 모건스탠리의 조지프 무어가 물었습니다. 정치 위험도 있고, 자금 위험도 있고, 부지 위험도 있는데,"
+    },
+    {
+     "s": 8,
+     "type": "motionboard",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "40곳을 그림으로 놓아 보겠습니다. 칸 하나가 데이터센터 부지 한 곳입니다."
+    },
+    {
+     "s": 9,
+     "type": "zoomshot",
+     "sit": "explain-market",
+     "fit": false,
+     "rec": [
+      "motionboard",
+      "spread",
+      "share"
+     ],
+     "say": "이 숫자가 어떻게 정해졌는지는, BNP파리바 칼 애커먼의 질문에 대한 답에 있습니다. 2028년 전망이 이미 자금이 확정된 사업들로 뒷받침되느냐, 40곳이 다 서"
+    },
+    {
+     "s": 10,
+     "type": "chapter",
+     "sit": "structure",
+     "fit": true,
+     "rec": [
+      "cutaway3d",
+      "mechanism",
+      "motionboard"
+     ],
+     "say": "깎는 기준에 들지 않은 곳, 바로 돈입니다. 칩을 사고 데이터센터를 짓는 값을 누가 치를까요. 탄은 9월 CNBC 에서 이 이야기를 직접 했습니다."
+    },
+    {
+     "s": 11,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "9월 당시, 크레이머가 오픈AI 나 앤트로픽이 상장하지 않으면 돈을 못 받을까 걱정되지 않느냐고 묻자, 탄은 고객 여섯 곳을 이야기하며 한 호흡으로 이렇게 답했습"
+    },
+    {
+     "s": 12,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "앞 발언의 뜻은, 두 고객의 현금이 약하다는 걸 탄 본인이 인정하고 그 구멍을 바깥 금융으로 메운다는 것입니다. 그 돈이 정말 들어오느냐는 크레이머의 물음에, 탄"
+    },
+    {
+     "s": 13,
+     "type": "bite",
+     "sit": "media",
+     "fit": false,
+     "rec": [
+      "newspapers",
+      "quote"
+     ],
+     "say": "6월 블룸버그 테크에서는 진행자가, 앤트로픽의 자금 조달 구조와, 수요가 안 따라줄 때 어떻게 막느냐고 물었습니다. 탄은 이 거래를 이렇게 불렀습니다."
+    },
+    {
+     "s": 14,
+     "type": "zoomshot",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "앞의 세 발언의 뜻은, 두 고객의 돈이 약하다는 걸 탄도 알고, 그 빈자리를 바깥 금융과 '지금까지 맞은 베팅'이라는 믿음으로 메우고 있다는 것입니다. 이제 브로"
+    },
+    {
+     "s": 15,
+     "type": "zoomshot",
+     "sit": "said",
+     "fit": false,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "그 버팀목의 정체는 재무 책임자 에이미 투에너가 설명했습니다. 브로드컴은 두 고객에게 일종의 '값 지킴 약속'을 해 줬고, 이 약속에서 브로드컴은 돈을 빌려주는 "
+    },
+    {
+     "s": 16,
+     "type": "bars",
+     "sit": "structure",
+     "fit": false,
+     "rec": [
+      "cutaway3d",
+      "mechanism",
+      "motionboard"
+     ],
+     "say": "이 보증을 크기로 놓아 보겠습니다. 15억 달러가, 한 해 뒤 약 500억 달러가 될 전망입니다. 보증은 두 고객 쪽에 설비가 깔리는 만큼 생기니, 500억은 그"
+    },
+    {
+     "s": 17,
+     "type": "chapter",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "그런데 숫자 자체는 그대로일까요. 12월 콜에서 2027년 숫자는 올랐고, 2028년 숫자는 다시 말해지지 않았습니다."
+    },
+    {
+     "s": 18,
+     "type": "bars",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "9월에는 해마다 두 배였습니다. 올해 580억 달러에서 2027년 1,150억, 다시 2028년 2,300억. 두 번 다 두 배라서 '다시 두 배'라는 말이 붙었"
+    },
+    {
+     "s": 19,
+     "type": "zoomshot",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "4분기 콜 첫머리 발표문입니다. 2027 회계연도 AI 전망을 1,250억 달러로 올린다고 했습니다."
+    },
+    {
+     "s": 20,
+     "type": "zoomshot",
+     "sit": "call-bite",
+     "fit": false,
+     "rec": [
+      "bite",
+      "quote"
+     ],
+     "say": "그러면 그 '말한 대로'가 2,300억 달러와 기가와트 숫자를 그대로 다시 확인한다는 뜻이냐고, 아니면 그 숫자가 올라간 거냐고, TD 카우언의 조슈아 부찰터가 "
+    },
+    {
+     "s": 21,
+     "type": "versus",
+     "sit": "said",
+     "fit": false,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "그러면 두 쪽은 어디서 갈릴까요. BofA 의 아리아가 2,300억 달러가 여전히 괜찮으냐고 묻자 탄은 '흐름이 강하고, 좋아 보인다'고만 답했습니다. 탄은 수요"
+    },
+    {
+     "s": 22,
+     "type": "motionboard",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "그러면 시장은 이 콜을 어떻게 읽었을까요. 콜은 미국 12월 9일 장이 끝난 뒤였고, 12월 10일 미국 장이 첫 반응이었습니다. 이날 나스닥은 3.03%, 반도"
+    },
+    {
+     "s": 23,
+     "type": "chapter",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "처음 질문으로 돌아가겠습니다. 내 주식이 기대고 있는 이 2,300억 달러는 무엇 위에 서 있고, 어느 고리가 꺾이면 줄어드는가."
+    },
+    {
+     "s": 24,
+     "type": "motionboard",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "답은, 2,300억 달러는 '보이는 선'이지 주문서가 아니라는 것입니다."
+    },
+    {
+     "s": 25,
+     "type": "motionboard",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 앤트로픽의 상장은 이미 도움이 된다고 탄이 12월 콜에서 말했습니다. 두 고객이 자금 조달로 보증 없이 스스로 서면"
+    },
+    {
+     "s": 26,
+     "type": "checklist",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "답을 먼저 알려 줄 신호는 2027년 3월 3일 미국 장 마감 후 나오는 1분기 보고서입니다. 한국 시간으로는 3월 4일 아침입니다. 회사가 보증 노출과 500억"
+    },
+    {
+     "s": 27,
+     "type": "outro",
+     "sit": "earnings",
+     "fit": false,
+     "rec": [
+      "bars",
+      "versus",
+      "bignum"
+     ],
+     "say": "혹 탄은 2028년 AI 매출 2,300억 달러가 보인다고 했고, 12월 콜에서도 그 흐름이 이어진다고 했지만, 숫자를 다시 말하지는 않았습니다."
+    }
+   ]
+  },
+  {
    "id": "ep:20261210-market-deep-chambers-nasdaq-floor",
    "kind": "episode",
    "topic": "market",
@@ -87208,14 +88554,345 @@
      "say": "처음 질문으로 돌아가겠습니다. 일자리가 약한데도 연준은 무엇을 보고 올렸나. 우리의 해석으로는, 워시가 내세운 근거는 일자리 숫자가 아니라, 사려는 힘이 만들 힘"
     }
    ]
+  },
+  {
+   "id": "ep:20261211-market-deep-selloff-two-hikes",
+   "kind": "episode",
+   "topic": "market",
+   "label": "20261211-market-deep-selloff-two-hikes",
+   "project": "20261211-market-deep-selloff-two-hikes",
+   "scenes": 28,
+   "coverage": 0.96,
+   "fit": 0.41,
+   "rows": [
+    {
+     "s": 1,
+     "type": "bite",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "12월 10일, 연준이 금리를 올린 바로 다음 날입니다. 백악관 국가경제위원회의 케빈 해싯 위원장이 블룸버그 방송에서 11월 물가 지표를 놓고 이렇게 말했습니다."
+    },
+    {
+     "s": 2,
+     "type": "bite",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "같은 인터뷰에서 진행자가 연준의 내년 두 번 인상이 실수라는 말이냐고 묻자, 해싯은 조건을 달았습니다."
+    },
+    {
+     "s": 3,
+     "type": "bite",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "하루 앞서, 금리를 올린 쪽의 말은 달랐습니다. 기자회견에서 케빈 워시 연준 의장은 물가를 이렇게 말했습니다."
+    },
+    {
+     "s": 4,
+     "type": "motionboard",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "12월 10일 미국 증시는 크게 빠졌고, 연준은 내년에도 두 번 더 올리겠다는 그림을 내놓았습니다. 반도체나 나스닥을 들고 있다면, 이 두 번이 정말 오는지가 걱"
+    },
+    {
+     "s": 5,
+     "type": "bars",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "그날 마감입니다. 반도체 지수가 4.7%로 가장 크게 빠졌고, 나스닥이 3.0% 빠졌습니다."
+    },
+    {
+     "s": 6,
+     "type": "chapter",
+     "sit": null,
+     "fit": false,
+     "rec": [],
+     "say": "해싯의 숫자는 맞지만, 6개월이라는 창은 가장 낮게 나오는 자리입니다. 그 이유를 차례로 보겠습니다."
+    },
+    {
+     "s": 7,
+     "type": "compare",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "그날 아침 나온 11월 CPI입니다."
+    },
+    {
+     "s": 8,
+     "type": "bars",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "먼저 숫자를 읽는 법입니다. 근원 물가가 한 달에 0.2% 오르면 1년으로는 2.4%, 0.3%면 3.7%입니다. 연 2%는 한 달에 0.17% 정도입니다."
+    },
+    {
+     "s": 9,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "CNBC 인터뷰입니다. 진행자가 11월 물가에도 여전히 인플레이션 문제가 있지 않느냐고 묻자, 해싯은 이렇게 답했습니다."
+    },
+    {
+     "s": 10,
+     "type": "motionboard",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "해싯의 논리는 세 고리입니다. 첫째, 봄에 에너지 값이 뛰어 물가를 밀어 올렸습니다. 둘째, 에너지가 내려서 6개월로 보면 물가가 낮습니다."
+    },
+    {
+     "s": 11,
+     "type": "bars",
+     "sit": "metric",
+     "fit": true,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "같은 11월 숫자를 끝점에 두고, 시작점만 옮겨 보겠습니다. 5월에서 시작하면 해싯의 1.9%입니다. 5월은 봄 급등이 끝난 자리이고, 6월에 물가가 0.4% 내"
+    },
+    {
+     "s": 12,
+     "type": "bite",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "해싯도 같은 인터뷰에서 연준이 왜 근원 물가를 쓰는지 인정했고, 언제 근원을 봐야 하는지 스스로 기준을 밝혔습니다."
+    },
+    {
+     "s": 13,
+     "type": "bars",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "앞서 해싯은 에너지가 되돌아갈 위험이 작다고 보니 전체 물가를 보자고 했습니다. 하지만 연준은 근원으로 셉니다. 이제 근원으로 재 보겠습니다."
+    },
+    {
+     "s": 14,
+     "type": "chapter",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "그럼 올리는 쪽은 어떤 숫자를 보는가. 해싯의 인터뷰 하루 전에, 워시 의장이 이미 기준을 말했습니다."
+    },
+    {
+     "s": 15,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "하루 앞선 기자회견, 인상을 설명하는 첫머리입니다. 의장이 정책을 움직이는 기준을 이렇게 밝혔습니다."
+    },
+    {
+     "s": 16,
+     "type": "motionboard",
+     "sit": "point",
+     "fit": false,
+     "rec": [
+      "zoomshot"
+     ],
+     "say": "앞서 한 말은, 숫자 하나가 내려가는 것으로는 부족하고 기저 물가가 분명히, 충분한 속도로 내려와야 한다는 뜻입니다. 이 문장을 풀어 보겠습니다."
+    },
+    {
+     "s": 17,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "같은 기자회견에서 의장은 물가를 평균 뒤에서 어떻게 보는지, 그리고 6개월짜리 지표를 어떻게 보는지도 밝혔습니다."
+    },
+    {
+     "s": 18,
+     "type": "compare",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "두 사람의 기준을 나란히 놓겠습니다."
+    },
+    {
+     "s": 19,
+     "type": "chapter",
+     "sit": "question",
+     "fit": true,
+     "rec": [
+      "card_type",
+      "chapter"
+     ],
+     "say": "그럼 시장과 전문가들은 내년 인상을 몇 번으로 보고 있을까요."
+    },
+    {
+     "s": 20,
+     "type": "bars",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "점도표는 연준 참가자들이 각자 연말 금리를 찍은 표입니다. 그 중간값이 두 번이고, 선물시장도 늦은 오후 두 번 근처를 반영했습니다."
+    },
+    {
+     "s": 21,
+     "type": "motionboard",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "그날 가격은 이렇게 움직였습니다. 지표가 나오기 전 선물은 내년 11월까지 50bp를 반영하고 있었습니다."
+    },
+    {
+     "s": 22,
+     "type": "chapter",
+     "sit": "point",
+     "fit": true,
+     "rec": [
+      "zoomshot"
+     ],
+     "say": "해싯의 말대로라면 시장이 매긴 두 번이 줄어드는 데는 조건이 있습니다. 11월 같은 숫자가 두세 번이어야 합니다. 그 두세 번이 언제 채워지는지 날짜를 세어 보겠"
+    },
+    {
+     "s": 23,
+     "type": "bite",
+     "sit": "said",
+     "fit": true,
+     "rec": [
+      "bite",
+      "footage",
+      "quote"
+     ],
+     "say": "그 조건이 어떤 가정 위에 서 있는지, 해싯은 이렇게 답했습니다."
+    },
+    {
+     "s": 24,
+     "type": "motionboard",
+     "sit": "hub-event",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "kb",
+      "chart"
+     ],
+     "say": "해싯이 말한 11월 같은 숫자를 연준의 셈인 근원으로 옮기면 0.2% 안팎입니다. 이런 숫자가 한 번 더 나올 수 있는 날은 1월 13일, 12월 CPI입니다. "
+    },
+    {
+     "s": 25,
+     "type": "versus",
+     "sit": "metric",
+     "fit": false,
+     "rec": [
+      "bignum",
+      "chart",
+      "bars"
+     ],
+     "say": "두 사람의 조건을 나란히 놓겠습니다."
+    },
+    {
+     "s": 26,
+     "type": "motionboard",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "틀리는 경우도 하나 적어 두겠습니다. 11월은 휘발유가 크게 내린 달이었습니다."
+    },
+    {
+     "s": 27,
+     "type": "checklist",
+     "sit": "next-week",
+     "fit": true,
+     "rec": [
+      "timeline",
+      "checklist"
+     ],
+     "say": "SK하이닉스나 삼성전자를 들고 있다면 볼 것은 넷입니다."
+    },
+    {
+     "s": 28,
+     "type": "outro",
+     "sit": "cause",
+     "fit": false,
+     "rec": [
+      "map_causal",
+      "analogy"
+     ],
+     "say": "처음 질문으로 돌아가겠습니다. 내년 인상 두 번은 어떤 숫자가 나오면 사라지는가. 12월부터 석 달, 근원 물가가 한 달에 0.2% 안팎으로 이어지면 시장이 매긴"
+    }
+   ]
   }
  ],
  "edges": [
-  {
-   "s": "doc:README",
-   "t": "sec:README§0",
-   "kind": "contains"
-  },
   {
    "s": "doc:README",
    "t": "sec:README§1",
@@ -87234,31 +88911,6 @@
   {
    "s": "doc:README",
    "t": "sec:README§4",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:README",
-   "t": "sec:README§5",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:README",
-   "t": "sec:README§6",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:README",
-   "t": "sec:README§7",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:README",
-   "t": "sec:README§8",
-   "kind": "contains"
-  },
-  {
-   "s": "doc:README",
-   "t": "sec:README§9",
    "kind": "contains"
   },
   {
@@ -87697,7 +89349,7 @@
    "kind": "enforces"
   },
   {
-   "s": "check:571",
+   "s": "check:569",
    "t": "gate:G6",
    "kind": "enforces"
   },
@@ -87858,18 +89510,11 @@
   },
   {
    "s": "ver:38",
-   "t": "sec:README§5",
-   "kind": "touched",
-   "via": [
-    "changelog"
-   ]
-  },
-  {
-   "s": "ver:38",
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
    ]
   },
   {
@@ -88148,6 +89793,14 @@
   },
   {
    "s": "ver:191",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:193",
    "t": "doc:README",
    "kind": "touched",
    "via": [
@@ -89778,6 +91431,31 @@
    "kind": "about"
   },
   {
+   "s": "ver:193",
+   "t": "theme:motion",
+   "kind": "about"
+  },
+  {
+   "s": "ver:193",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "ver:194",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "ver:195",
+   "t": "theme:background",
+   "kind": "about"
+  },
+  {
+   "s": "ver:34",
+   "t": "code:ytflow/cli.py:477",
+   "kind": "implemented_by"
+  },
+  {
    "s": "ver:8",
    "t": "code:ytflow/stages/backdrop.py:1",
    "kind": "implemented_by"
@@ -90024,87 +91702,87 @@
   },
   {
    "s": "ver:18",
-   "t": "code:ytflow/stages/hybrid.py:694",
+   "t": "code:ytflow/stages/hybrid.py:676",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1290",
+   "t": "code:ytflow/stages/hybrid.py:1272",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/hybrid.py:1403",
+   "t": "code:ytflow/stages/hybrid.py:1393",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1426",
+   "t": "code:ytflow/stages/hybrid.py:1416",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/hybrid.py:1437",
+   "t": "code:ytflow/stages/hybrid.py:1427",
    "kind": "implemented_by"
   },
   {
    "s": "ver:30",
-   "t": "code:ytflow/stages/hybrid.py:1438",
+   "t": "code:ytflow/stages/hybrid.py:1428",
    "kind": "implemented_by"
   },
   {
    "s": "ver:31",
-   "t": "code:ytflow/stages/hybrid.py:1439",
+   "t": "code:ytflow/stages/hybrid.py:1429",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1456",
+   "t": "code:ytflow/stages/hybrid.py:1446",
    "kind": "implemented_by"
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/stages/hybrid.py:1500",
+   "t": "code:ytflow/stages/hybrid.py:1493",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1526",
+   "t": "code:ytflow/stages/hybrid.py:1519",
    "kind": "implemented_by"
   },
   {
    "s": "ver:10",
-   "t": "code:ytflow/stages/hybrid.py:1544",
+   "t": "code:ytflow/stages/hybrid.py:1537",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/hybrid.py:1773",
+   "t": "code:ytflow/stages/hybrid.py:1766",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/hybrid.py:1783",
+   "t": "code:ytflow/stages/hybrid.py:1776",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/hybrid.py:1803",
+   "t": "code:ytflow/stages/hybrid.py:1796",
    "kind": "implemented_by"
   },
   {
    "s": "ver:12",
-   "t": "code:ytflow/stages/hybrid.py:1929",
+   "t": "code:ytflow/stages/hybrid.py:1922",
    "kind": "implemented_by"
   },
   {
    "s": "ver:2",
-   "t": "code:ytflow/stages/hybrid.py:1991",
+   "t": "code:ytflow/stages/hybrid.py:1984",
    "kind": "implemented_by"
   },
   {
    "s": "ver:22",
-   "t": "code:ytflow/stages/hybrid.py:2009",
+   "t": "code:ytflow/stages/hybrid.py:2002",
    "kind": "implemented_by"
   },
   {
@@ -91378,6 +93056,11 @@
    "kind": "about"
   },
   {
+   "s": "intent:edee9195",
+   "t": "fb:439",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:45296941",
    "t": "fb:120",
    "kind": "quoted_in"
@@ -92468,6 +94151,16 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:673b9fcc",
+   "t": "fb:436",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:673b9fcc",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
    "s": "intent:4f6397bd",
    "t": "ver:9",
    "kind": "interpreted_in"
@@ -93378,6 +95071,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:d5c7ea5d",
+   "t": "fb:435",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:f27a31f5",
    "t": "fb:23",
    "kind": "quoted_in"
@@ -93556,6 +95254,11 @@
    "s": "intent:50209c75",
    "t": "theme:script",
    "kind": "about"
+  },
+  {
+   "s": "intent:d322fb98",
+   "t": "fb:434",
+   "kind": "quoted_in"
   },
   {
    "s": "intent:a5ca9407",
@@ -93963,13 +95666,18 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:64f54fa7",
+   "t": "fb:438",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:a21b07e5",
    "t": "ver:31",
    "kind": "interpreted_in"
   },
   {
    "s": "intent:a21b07e5",
-   "t": "code:ytflow/stages/hybrid.py:1439",
+   "t": "code:ytflow/stages/hybrid.py:1429",
    "kind": "quoted_in"
   },
   {
@@ -94081,6 +95789,16 @@
    "s": "intent:5647a640",
    "t": "fb:353",
    "kind": "quoted_in"
+  },
+  {
+   "s": "intent:b59eff20",
+   "t": "fb:433",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:b59eff20",
+   "t": "theme:variety",
+   "kind": "about"
   },
   {
    "s": "intent:b138c882",
@@ -94290,6 +96008,11 @@
   {
    "s": "intent:7f5d0a7d",
    "t": "fb:419",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:c579dfed",
+   "t": "fb:437",
    "kind": "quoted_in"
   },
   {
@@ -95684,6 +97407,11 @@
   },
   {
    "s": "topic:market",
+   "t": "ep:20261210-market-deep-broadcom-ai-2028",
+   "kind": "episode"
+  },
+  {
+   "s": "topic:market",
    "t": "ep:20261210-market-deep-chambers-nasdaq-floor",
    "kind": "episode"
   },
@@ -95695,6 +97423,11 @@
   {
    "s": "topic:market",
    "t": "ep:20261210-market-deep-warsh-hike-2027",
+   "kind": "episode"
+  },
+  {
+   "s": "topic:market",
+   "t": "ep:20261211-market-deep-selloff-two-hikes",
    "kind": "episode"
   },
   {
@@ -101365,6 +103098,51 @@
   {
    "s": "fb:432",
    "t": "intent:4aaaf511",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:433",
+   "t": "theme:variety",
+   "kind": "about"
+  },
+  {
+   "s": "fb:433",
+   "t": "intent:b59eff20",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:434",
+   "t": "intent:d322fb98",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:435",
+   "t": "intent:d5c7ea5d",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:436",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "fb:436",
+   "t": "intent:673b9fcc",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:437",
+   "t": "intent:c579dfed",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:438",
+   "t": "intent:64f54fa7",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:439",
+   "t": "intent:edee9195",
    "kind": "quoted_as"
   }
  ]

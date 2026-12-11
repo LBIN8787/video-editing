@@ -43,6 +43,11 @@ BITE_BASELINE = [
 ]
 
 
+# 2026-12-11 사용자: "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요" (docs/89 §10-1·2)
+RUNTIME_MIN_S = 15 * 60      # 영상 길이 하한 — 사용자가 직접 정한 숫자 ("영상 길이는 최소 15분 이상")
+BITE_SHARE_MIN = 0.50        # 원본 발언 비중 하한 — docs/89 제안값(약 절반). 늘어난 시간은 설명이 아니라 발언 몫
+
+
 def _load(p: Path):
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -365,13 +370,16 @@ def scorecard(path: Path) -> dict:
     add("bite-each-chapter", "MUST", not m["chapters_no_bite"],
         "장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
         m["chapters_no_bite"][:6], "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중")
-    if bb.get("bite_share"):
-        # 2026-12-11 사용자: "발언은 길게, 설명은 짧게" — 발언 비중이 낮으면 렌더 전에 막는다 (참고 → MUST).
-        # 기준은 사용자가 좋다고 한 발언 중심 편의 중앙값, 그 6할 아래면 낮은 것 (숫자 목표가 아니라 '후퇴'를 막는 선)
-        add("bite-share-low", "MUST", m["bite_share"] >= bb["bite_share"] * 0.6,
-            "원본 발언 비중이 발언 중심 기준 편보다 크게 낮지 않다 — 발언은 길게, 설명은 짧게",
-            f"이 편 {m['bite_share']:.0%} · 기준 {bb['bite_share']:.0%} ({', '.join(x[9:30] for x in bb['_from'])})",
-            "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게")
+    # 2026-12-11 사용자: "영상 길이는 최소 15분 이상" · "인터뷰 길이를 길게 넣는다" · "예 필수로 하세요" (11-21 '타임기준 없음'보다 나중 말)
+    add("runtime-min", "MUST", m["total_s"] >= RUNTIME_MIN_S,
+        "영상 길이가 15분 이상이다 — 늘어난 시간은 설명이 아니라 원본 발언에서 나온다 (docs/89)",
+        f"{m['total_s'] / 60:.1f}분 (하한 15분)",
+        "12-11 영상 길이는 최소 15분 이상")
+    add("bite-share-low", "MUST", m["bite_share"] >= BITE_SHARE_MIN,
+        f"원본 발언 비중이 {BITE_SHARE_MIN:.0%} 이상이다 — 인터뷰를 길게, 설명은 간결하게",
+        f"이 편 {m['bite_share']:.0%} ({m['bite_s']:.0f}초) · 하한 {BITE_SHARE_MIN:.0%}"
+        + (f" · 참고: 이전 발언 중심 편 중앙 {bb['bite_share']:.0%}" if bb.get("bite_share") else ""),
+        "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게·인터뷰를 길게 넣는다")
     # 2) 말할 때 화면이 바뀜 — 숫자 없는 박자도 (12-04 '슬라이드쇼')
     add("explain-beat-changes", "MUST", not m["static_beats"],
         "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
