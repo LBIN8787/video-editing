@@ -198,3 +198,4 @@
 2026-12-11 10:42 | 안 만듦 | 엔스케일 부지 매각·엔비디아 브리지 금융 검토 (FT 12/10) | 이름 있는 사람의 말·'앞으로' 판단 없음(기준 -1·1), FT 원문 미확인 기업 보도, 12/9·12/10 단신과 같은 건 — deep-topics #10(순환금융·돈줄) 단서로만 (클라우드 Fable)
 2026-12-11 11:35 | 비공개 올림 | 20261210-market-deep-broadcom-ai-2028 | 3단계 Fable 검수 통과(7곳 고쳐 재렌더) → https://youtu.be/p7LaTPl9Qjs · 사용자 확인 뒤 예약(추천 12-12 07:00)
 2026-12-11 12:20 | 제작 시작 | 20261211-market-deep-selloff-two-hikes | (PC)
+2026-12-11 14:40 | D2 승인 대기 | 20261211-market-deep-selloff-two-hikes | 대본·초안 렌더(미업로드) 끝, 사용자 D1·D2 통과 전 업로드·검수 안 함 → inbox/decisions/20261211-20261211-market-deep-selloff-two-hikes-D2.md (PC)
