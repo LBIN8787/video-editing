@@ -9,7 +9,7 @@ description: 운영 채널(channels/<id>) 규칙으로 이번 회차 영상을 �
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
 2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 채널 상태는.
 3. 시장이면 `manual/templates/market-analysis.md` 와 `skills/market-analysis-video` 를 따릅니다.
-4. 렌더 전에 `skills/video-pitfalls` 를 훑습니다.
+4. 렌더 전·업로드 전에 `skills/video-done`(완료·성공 조건)으로 끝났는지 확인합니다.
 
 ## 1. 채널 고르기 (README)
 `python -m ytflow channels` 로 목록을 봅니다. 채널마다 `channels/<id>/README.md`·`channel.yaml`, 브랜드 라인은 `channels/brands.yaml`.

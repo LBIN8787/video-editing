@@ -612,7 +612,7 @@ def write(path: Path, R: Report) -> Path:
         mark = "✅" if r["ok"] else ("❌" if r["level"] == "MUST" else "ℹ️" if r["level"] == "참고" else "⚠️")
         lines.append(f"| {r['gate']} | {r['level']} | {r['item']} | {mark} | {r['detail'][:80].replace('|', '/')} |")
     lines += ["", "**참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.",
-              "사람 눈 검사는 manual/README.md §3·§9 와 skills/video-pitfalls 를 확인하세요."]
+              "사람 눈 검사는 manual/README.md §3·§9 와 skills/video-done 의 완료·성공 조건을 확인하세요."]
     (out / "checklist.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out / "checklist.md"
 

@@ -9,7 +9,7 @@ description: 팩트시트와 편집 스타일 규칙으로 장면(scene) 단위 
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
 2. **`manual/README.md` 를 처음부터 끝까지 읽습니다.** 대본은 (대본)·(원칙)를 지킵니다.
 3. 시장이면 `manual/templates/market-analysis.md` 도 읽습니다(구성·원리 먼저).
-4. 렌더 전에 `skills/video-pitfalls` 의 '대본' 줄을 훑습니다.
+4. 렌더 전에 `skills/video-done` 의 'D2 대본 통과' 조건을 확인합니다.
 
 ## 1. 쓰기 전에 (README)
 - 시청자가 어디를 모르고, 궁금해하고, 오해하는지 먼저 적습니다(댓글의 오해도 여는 질문이 됩니다).

@@ -10,7 +10,7 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 ## 0. 시작 전에 (매번)
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`. 안 하면 `check`·`hybrid`·`preflight` 가 멈춥니다.
 2. 매뉴얼 두 장과 `DESIGN.md` 를 처음부터 끝까지 읽습니다.
-3. `skills/video-pitfalls` 장부를 훑습니다.
+3. `skills/video-done`(완료·성공 조건)에서 이 단계의 조건을 확인합니다.
 4. 고치는 일이면 **바탕이 된 판**(어느 판에서 고치는지)을 `05_edit/revision_log.md` 첫 줄에 적습니다. 옛 판에서 고쳐 3D·목소리를 잃은 사고가 있었습니다.
 
 ## 1. 기획 파일 — `check` 가 MUST 로 요구 (없으면 렌더 직전에 멈춤)
@@ -75,5 +75,5 @@ description: '이어 읽는 시장' 분석(심층) 영상을 만들거나 고칠
 
 ## 8. 새 지적이 오면
 1. 원문 그대로 `python -m ytflow feedback "원문"` (영상 판정은 `review`).
-2. 두 번째이거나 "앞으로·항상"이면 매뉴얼 한 줄 + `skills/video-pitfalls` 한 줄 + **막는 곳**(엔진 > 공용 함수 > 검사 > 검수 물음). 같은 실수가 두 번이면 코드로 막습니다.
+2. "앞으로·항상"이면 매뉴얼 한 줄 + `skills/video-done` 에 **끝났을 때 보이는 상태와 확인하는 쪽**(엔진 > 공용 함수 > 검사 > Opus·Fable 검수) 한 줄.
 3. 매뉴얼은 잠금(`manual-lock acquire`) → 고치고 main 에 합침 → `release`.

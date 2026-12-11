@@ -9,7 +9,7 @@ description: 주제 선정부터 자료조사, 대본, 소스 탐색, 편집, �
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`. 안 하면 `check`·`hybrid`·`preflight` 가 멈춥니다.
 2. **`manual/README.md` 를 처음부터 끝까지 읽습니다.** 한 장이고, 효력 있는 매뉴얼은 이것뿐입니다.
 3. 시장이면 `manual/templates/market-analysis.md` 도 처음부터 읽고 `skills/market-analysis-video` 를 따릅니다.
-4. 렌더 전에 `skills/video-pitfalls` 장부를 훑습니다.
+4. 렌더 전·업로드 전에 `skills/video-done`(완료·성공 조건)으로 끝났는지 확인합니다.
 
 ## 1. 단계와 결정 (README)
 | 단계 | 할 일 | 명령 | 지킬 README |
@@ -43,4 +43,4 @@ python -m ytflow review <프로젝트> --pass | --reject "이유"
 ## 4. 끝난 뒤
 - `REPORT.md` 의 남은 일(임시 화면, 재확인 필요)을 사용자에게 알립니다.
 - 기획 문서만 커밋합니다. main 에는 통과되어 올릴 영상만 합칩니다.
-- 새 지적이 오면 `python -m ytflow feedback "원문"` → 두 번째면 README·`video-pitfalls` 에 한 줄(README).
+- 새 지적이 오면 `python -m ytflow feedback "원문"` → "앞으로·항상"이면 끝났을 때 보이는 상태로 바꿔 `video-done` 에 한 줄(README).
