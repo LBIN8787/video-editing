@@ -199,3 +199,4 @@
 2026-12-11 11:35 | 비공개 올림 | 20261210-market-deep-broadcom-ai-2028 | 3단계 Fable 검수 통과(7곳 고쳐 재렌더) → https://youtu.be/p7LaTPl9Qjs · 사용자 확인 뒤 예약(추천 12-12 07:00)
 2026-12-11 12:20 | 제작 시작 | 20261211-market-deep-selloff-two-hikes | (PC)
 2026-12-11 14:40 | D2 승인 대기 | 20261211-market-deep-selloff-two-hikes | 대본·초안 렌더(미업로드) 끝, 사용자 D1·D2 통과 전 업로드·검수 안 함 → inbox/decisions/20261211-20261211-market-deep-selloff-two-hikes-D2.md (PC)
+2026-12-11 14:45 | 없음 | - | 훑기(클라우드 Sonnet): 뉴스레터 12-11 몫 마지막 행이 12/11 06:23 KST(10:42 판단 이전)라 새 market 행 없음, 큰 날(지수 ±3%)은 12/10 낙폭으로 selloff-two-hikes 편이 이미 D2 승인 대기, 큐 비어 있음, 브로드컴 비공개 올림·마이크론 지켜봄 그대로 (클라우드 Sonnet)
