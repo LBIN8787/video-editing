@@ -1,37 +1,37 @@
 {
  "schema": 1,
- "generated": "2026-12-11T20:45:58",
- "source_hash": "1756aa27af02",
+ "generated": "2026-12-11T13:21:21",
+ "source_hash": "febf337e64a9",
  "audit": {
-  "date": "2026-12-10T13:21",
+  "date": "2026-12-11T13:21",
   "counts": {
-   "fix": 0,
-   "ask": 10,
+   "fix": 3,
+   "ask": 7,
    "new": 0,
    "resolved": 1
   },
   "items": [
    {
-    "kind": "pending",
-    "level": "ask",
-    "file": "manual/CHANGELOG.md",
+    "kind": "coderef",
+    "level": "fix",
+    "file": "manual/intents.yaml",
     "line": 0,
-    "text": "[2026-12-10 · 20261210-market-deep-nvidia-10q-vs-oath 기각] 주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠",
-    "why": "반영 대기 — 매뉴얼을 고치고 manual-bump (그동안 check G0 실패)",
-    "id": "48bf9d850a",
+    "text": "intent:df9de51b → sec:README§9",
+    "why": "판정이 가리키는 절·코드 줄이 없음 (줄이 옮겨짐) — 새 위치로 다시 판정",
+    "id": "2ef790bfae",
     "new": false,
-    "since": "2026-12-10"
+    "since": "2026-12-11"
    },
    {
-    "kind": "pending",
-    "level": "ask",
-    "file": "manual/CHANGELOG.md",
+    "kind": "coderef",
+    "level": "fix",
+    "file": "manual/intents.yaml",
     "line": 0,
-    "text": "[2026-12-10 · 20261210-market-deep-warsh-hike-2027 기각] 주제가 맞지 않음(12-10 사용자): 사실 나열·정보 전달로 끝나고 무엇으로 이어지는지·인사이트·결론이 없음. 비공개로 둠",
-    "why": "반영 대기 — 매뉴얼을 고치고 manual-bump (그동안 check G0 실패)",
-    "id": "9741eb7134",
+    "text": "intent:acf6edef → sec:README§6",
+    "why": "판정이 가리키는 절·코드 줄이 없음 (줄이 옮겨짐) — 새 위치로 다시 판정",
+    "id": "42f6132996",
     "new": false,
-    "since": "2026-12-10"
+    "since": "2026-12-11"
    },
    {
     "kind": "nousage",
@@ -111,64 +111,32 @@
     "since": "2026-12-08"
    },
    {
-    "kind": "contra",
-    "level": "ask",
-    "file": "manual/README.md",
-    "line": "§6-5",
-    "text": "c-20261209-market-angle: manual/README.md ↔ manual/templates/market-analysis.md — 시장 주제의 미래 각도",
-    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
-    "id": "e2e45cca7d",
+    "kind": "sweep",
+    "level": "fix",
+    "file": "manual/contradictions.yaml",
+    "line": 0,
+    "text": "전체 모순 점검 차례 (지난 점검 2026-12-04)",
+    "why": "skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full",
+    "id": "08b54422f1",
     "new": false,
-    "since": "2026-12-09"
+    "since": "2026-12-11"
    }
   ],
   "resolved": [
    {
-    "kind": "stale",
-    "level": "fix",
-    "file": "manual/graph.json",
+    "kind": "proposal",
+    "level": "ask",
+    "file": "proposals/manual/20261211-194027-main.md",
     "line": 0,
-    "text": "매뉴얼 그래프가 옛것",
-    "why": "python -m ytflow manual-graph",
-    "id": "9e7e585dd5",
+    "text": "[request] 시장 영상 두 입구(발언 먼저·이슈 먼저) 규칙을 manual/templates/market-analysis.md §7 로 반영 — 사용자 요청 2026-12-11, 근거 docs/90",
+    "why": "main 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
+    "id": "69d3f49724",
     "new": false,
-    "since": "2026-12-10",
-    "resolved": "2026-12-10"
+    "since": "2026-12-11",
+    "resolved": "2026-12-11"
    }
   ],
   "log": [
-   {
-    "date": "2026-12-08T13:19",
-    "fix": 1,
-    "ask": 7,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-08T13:19",
-    "fix": 0,
-    "ask": 7,
-    "new": 0,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-09T13:18",
-    "fix": 1,
-    "ask": 7,
-    "new": 1,
-    "resolved": 0,
-    "note": ""
-   },
-   {
-    "date": "2026-12-09T13:19",
-    "fix": 1,
-    "ask": 8,
-    "new": 2,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-09T13:19",
     "fix": 1,
@@ -216,9 +184,46 @@
     "new": 0,
     "resolved": 1,
     "note": ""
+   },
+   {
+    "date": "2026-12-11T13:19",
+    "fix": 8,
+    "ask": 9,
+    "new": 9,
+    "resolved": 2,
+    "note": ""
+   },
+   {
+    "date": "2026-12-11T13:20",
+    "fix": 4,
+    "ask": 8,
+    "new": 1,
+    "resolved": 6,
+    "note": ""
+   },
+   {
+    "date": "2026-12-11T13:20",
+    "fix": 3,
+    "ask": 8,
+    "new": 0,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-11T13:21",
+    "fix": 3,
+    "ask": 7,
+    "new": 0,
+    "resolved": 1,
+    "note": "정기 검토"
    }
   ],
-  "fixed": []
+  "fixed": [
+   "화면 의도 기록 5건 옛 절(§3·§6)→§1",
+   "가설 규칙 줄 폐지 오탐(감사 예외어에 '금지' 추가)",
+   "모순 c-20261209-market-angle 닫음(양쪽 문장 사라짐)",
+   "두 입구 제안 반영 완료 표시"
+  ]
  },
  "stats": {
   "manual_version": 196,
@@ -238,7 +243,7 @@
   "conflicts": 0,
   "code": 86,
   "terms": 128,
-  "bans": 11,
+  "bans": 10,
   "feedback": 439,
   "topics": 4,
   "episodes": 80,
@@ -246,10 +251,10 @@
   "tiers": {
    "principle": 0,
    "standard": 9,
-   "style": 2,
+   "style": 1,
    "trial": 0
   },
-  "overfit": 1,
+  "overfit": 0,
   "principle_bans": 0
  },
  "pending": [],
@@ -265,13 +270,13 @@
  "bans": [
   {
    "section": "sec:README§1",
-   "text": "연출을 고른 근거와 의도가 남아야 합니다 (추적 불가능한 슬롭 금지). — 11-24 「이것을 선택한 근거와 의도가 명확해야합니다」 · 11-24 「추적 불가능하고 일관성이 없는 단순 슬롭입니다」",
+   "text": "연출을 고른 근거와 의도가 남아야 합니다 (추적 불가능한 슬롭 금지).",
    "themes": [
     "intent"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:d0e5995c",
+   "tier_key": "ban:caeb01a3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -284,13 +289,13 @@
   },
   {
    "section": "sec:README§1",
-   "text": "배경음은 넣지 않고, 완성본을 보고 사용자가 정합니다. — 11-29 「배경음은 완성본을 보고 제가 판단합니다」",
+   "text": "배경음은 넣지 않고, 완성본을 보고 사용자가 정합니다.",
    "themes": [
     "sound"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:af1a400d",
+   "tier_key": "ban:eebd8bb3",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
    "overfit": false,
@@ -303,30 +308,11 @@
   },
   {
    "section": "sec:README§2",
-   "text": "나열하지 않고 원리와 인과로 이해되게 씁니다 (공식을 외우는 게 아니라 증명을 따라가는 구조). — 11-22 「결과론적이 아니라 인과관계와 원리 구조를 바탕으로 자연스럽게 이해가 되는 방식을 선호해요」",
-   "themes": [
-    "background"
-   ],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:93f33380",
-   "tier_auto": "style",
-   "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
-   "overfit": true,
-   "single": false,
-   "tier": "style",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "스타일 기본값"
-  },
-  {
-   "section": "sec:README§2",
-   "text": "세부정보를 다 전하려 하지 않고 그 의미를 전합니다. — 12-07 「이 세부정보를 전달하려 애쓰지 말고 이것이 가지는 의미 자체를 알기쉽게 설명해서 이해시키세요」",
+   "text": "나열하지 않고 원리와 인과로 이해되게 씁니다",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:fdc1d043",
+   "tier_key": "ban:c86d38f3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -339,11 +325,11 @@
   },
   {
    "section": "sec:README§2",
-   "text": "용어는 포장이고 뜻이 본질입니다. 수준은 중고등학생, 비유는 사실과 달라지게 하지 않습니다. — 12-04 「전문용어는 껍데기 포장이에요 본질은 그 안에 있는 사람들이 쉽게 이해 할 수 있는 설명이구요」 · 11-26 「중학생 고등학생도 이해할 정도로 해주세요」 · 12-03 「너무 비유한다고 사실과 조금 달라지게 말하는걸 자제해주세요」",
+   "text": "세부정보를 다 전하려 하지 않고 그 의미를 전합니다.",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:4f76a819",
+   "tier_key": "ban:1446be58",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -356,13 +342,30 @@
   },
   {
    "section": "sec:README§2",
-   "text": "말투는 '~습니다'를 유지합니다 (에요체 금지). — 11-27 「말투를 그냥 바꾸지말아주세요 너뮤 어색하네요」 · 11-27 「데요 에요 너무 싼티나요」",
+   "text": "용어는 포장이고 뜻이 본질입니다. 수준은 중고등학생, 비유는 사실과 달라지게 하지 않습니다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:2ec3d8f5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§2",
+   "text": "말투는 '~습니다'를 유지합니다 (에요체 금지).",
    "themes": [
     "script"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:b539fa98",
+   "tier_key": "ban:ea6e3a99",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -375,11 +378,11 @@
   },
   {
    "section": "sec:README§2",
-   "text": "판단을 밝힐 때는 '가설'이라고만 씁니다 ('저희'·'이 채널의 해석' 금지). — 11-22 「이채널해석 이렇게 하면 이 채널이 책임진다 처럼 느껴져서 그냥 가설 이런식으로 하는게 나아보여요」 · 12-01 「이 채널이보단 가설로 정정해주세요」",
+   "text": "판단을 밝힐 때는 '가설'이라고만 씁니다 ('저희'·'이 채널의 해석' 금지).",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:6c0df21c",
+   "tier_key": "ban:a8ca16ac",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -392,11 +395,11 @@
   },
   {
    "section": "sec:README§4",
-   "text": "초안은 무료 더빙, ElevenLabs 는 사용자가 통과시킨 뒤에만 쓰고 직접 API 로만 씁니다. 이미지 생성에는 쓰지 않습니다. — 11-26 「일레븐랩스 입히지 말고 일단 무료음성부터 시작하세요」 · 12-05 「처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?」 · 11-22 「일레븐랩스 사용시 반드시 api로 mcp로 사용하지 마세요」",
+   "text": "초안은 무료 더빙, ElevenLabs 는 사용자가 통과시킨 뒤에만 쓰고 직접 API 로만 씁니다. 이미지 생성에는 쓰지 않습니다.",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:462b3397",
+   "tier_key": "ban:a1cabdce",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -409,13 +412,13 @@
   },
   {
    "section": "sec:README§4",
-   "text": "D2(대본) 승인 전에는 렌더하지 않습니다. D2 에는 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 먼저 보이고, 사용자가 통과하면 python -m ytflow user-ok <프로젝트> D2 --quote \"사용자 말\" 로 기록합니다(정기 루틴·에이전트는 스스로 기록하지 않음, 없으면 hybrid 가 멈춤). — 12-11 「대본(D2) 단계에서 … 승인받은 뒤 렌더하세요」",
+   "text": "D2(대본) 승인 전에는 렌더하지 않습니다. D2 에는 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 먼저 보이고, 승인이(opus5.5) 통과하면 python -m ytflow user-ok <프로젝트> D2 --quote \"opus말\" 로 기록합니다(정기 루틴·에이전트는 스스로 기록하지 않음, 없으면 hybrid 가 멈춤).",
    "themes": [
     "script"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:cb3ee482",
+   "tier_key": "ban:05d96a43",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -428,28 +431,11 @@
   },
   {
    "section": "sec:README§4",
-   "text": "고정 참조를 하지 않습니다. 지시문(루틴·스킬·프롬프트·OPCT 노드)은 매뉴얼을 버전·절 번호·문서 번호로 가리키지 않고, 항상 최신 main 의 AGENTS.md 부터 읽게만 합니다. 규칙은 이 매뉴얼에만 두고 지시문에 베끼지 않으며, 다른 곳에서 가리킬 때는 번호가 아니라 이름으로 부릅니다. 매뉴얼 버전은 manual/VERSION 한 곳에서만 알립니다. — 12-11 「무언가를 지정해서 이걸 참조해야 하는건 안좋은 것 같습니다」 · 12-11 「고정참조는",
+   "text": "고정 참조를 하지 않습니다. 지시문(루틴·스킬·프롬프트·OPCT 노드)은 매뉴얼을 버전·절 번호·문서 번호로 가리키지 않고, 항상 최신 main 의 AGENTS.md 부터 읽게만 합니다. 규칙은 이 매뉴얼에만 두고 지시문에 베끼지 않으며, 다른 곳에서 가리킬 때는 번호가 아니라 이름으로 부릅니다. 매뉴얼 버전은 manual/VERSION 한 곳에서만 알립니다. - (검사: scripts/pin_check.py, 테스트 tests/test_pin_check.py)",
    "themes": [],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:7d921fc7",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "section": "sec:README§4",
-   "text": "매뉴얼은 오래되거나 상반되는 지침을 지워 헷갈리지 않게 합니다. — 11-20 「메뉴얼이 너무 과복잡하지 않도록 오래된 지침들이나 상반되는 지침 등은 지워주세요」",
-   "themes": [],
-   "absolute": false,
-   "must": false,
-   "tier_key": "ban:77bb8128",
+   "tier_key": "ban:54caead0",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -508,8 +494,8 @@
    "kind": "doc",
    "key": "README",
    "file": "manual/README.md",
-   "label": "제작 매뉴얼",
-   "lines": 63,
+   "label": "README",
+   "lines": 59,
    "versions": [
     21,
     23,
@@ -520,15 +506,31 @@
     86,
     124,
     146,
+    147,
     152,
+    153,
+    154,
+    155,
+    157,
     170,
+    171,
     172,
     173,
     174,
     175,
-    189
+    182,
+    183,
+    184,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    193,
+    196
    ],
-   "last_version": 189
+   "last_version": 196
   },
   {
    "id": "sec:README§1",
@@ -553,13 +555,10 @@
    "label": "대본 (모든 채널)",
    "title": "2. 대본 (모든 채널)",
    "line": 22,
-   "end": 39,
+   "end": 38,
    "tag_version": null,
    "versions": [],
-   "last_version": null,
-   "terms": [
-    "term:tech-spread"
-   ]
+   "last_version": null
   },
   {
    "id": "sec:README§3",
@@ -569,8 +568,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "3. 제목·썸네일 (모든 채널)",
-   "line": 40,
-   "end": 46,
+   "line": 39,
+   "end": 45,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -583,8 +582,8 @@
    "level": 2,
    "label": "목소리·권리·운영",
    "title": "4. 목소리·권리·운영",
-   "line": 47,
-   "end": 63,
+   "line": 46,
+   "end": 59,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -4371,7 +4370,13 @@
    "label": "v145",
    "summary": "심층 감시 판단 Fable → Opus, 검수는 Fable 그대로 (09 §2-00, 사용자 11/27)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "bb85c15d090d7df0791bb1d1bf63499f296c4544",
+    "subject": "뉴스레터 소재 수집 2026-11-27 05:40 (메일 18통·소재 220개, X 검색 403 · JSTOR 추적링크→정규주소 교체)",
+    "date": "2026-11-27",
+    "other_files": []
+   }
   },
   {
    "id": "ver:146",
@@ -4383,7 +4388,13 @@
    "applied": [],
    "themes": [
     "background"
-   ]
+   ],
+   "commit": {
+    "sha": "b1d3b556b695652aff9c56251062adaa2b82dc01",
+    "subject": "매뉴얼 v146: 인터뷰는 본인 영상으로 주장 전체를 먼저·'가설' 표기(모든 채널)·바탕 톤 통일·한국 고리는 자연스러울 때만·썸네일 확정 글씨",
+    "date": "2026-11-27",
+    "other_files": []
+   }
   },
   {
    "id": "ver:147",
@@ -4396,7 +4407,13 @@
    "themes": [
     "background",
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "f9c3cda480606906e63b7e87e4f1475ce4cd0ad4",
+    "subject": "매뉴얼 v147: 인터뷰 중심 분석 영상 만드는 순서 — 견본 다모다란 편 2판 (09 §5-00-1)",
+    "date": "2026-11-27",
+    "other_files": []
+   }
   },
   {
    "id": "ver:148",
@@ -4408,7 +4425,16 @@
    "applied": [],
    "themes": [
     "motion"
-   ]
+   ],
+   "commit": {
+    "sha": "8c0073ba272a2b09e9eabbadbc9b395c2b5af481",
+    "subject": "Add world-history topic and shot planning to manual v148 (#123)",
+    "date": "2026-11-28",
+    "other_files": [
+     "docs/faceless-history-frame-study-20261128.md",
+     "proposals/manual/20261128-182041-x_world-history-evidence.md"
+    ]
+   }
   },
   {
    "id": "ver:149",
@@ -4421,7 +4447,23 @@
    "themes": [
     "script",
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "6af5ffde5b5dc7b2e019ad5d5894c8ee3928e429",
+    "subject": "시장: 시청자 질문 장부 — 유튜브 댓글의 오해·헷갈림·의문을 주제로 (manual v149)",
+    "date": "2026-11-29",
+    "other_files": [
+     ".gitignore",
+     "AGENTS.md",
+     "config/local_routines/channel-ops.md",
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-scan.md",
+     "config/local_routines/market-daily.md",
+     "inbox/viewer-questions/ledger.md",
+     "ytflow/cli.py",
+     "ytflow/stages/viewerq.py"
+    ]
+   }
   },
   {
    "id": "ver:150",
@@ -4431,7 +4473,19 @@
    "label": "v150",
    "summary": "시장: 이어 뻗기형 — 지난 영상의 언급을 공학·시장 구조·제도·역사·공급망 축으로 깊게(branches.md)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "35f69e2c6b8f0932f3d3a950b1ee2ea3b133644d",
+    "subject": "시장: 이어 뻗기형 — 지난 영상의 언급을 다른 축으로 깊게 (manual v150)",
+    "date": "2026-11-29",
+    "other_files": [
+     "AGENTS.md",
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-scan.md",
+     "config/local_routines/market-daily.md",
+     "inbox/research/branches.md"
+    ]
+   }
   },
   {
    "id": "ver:151",
@@ -4443,7 +4497,15 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "ed6cf47bf5e631998feebdf98c4bb8d215a127fb",
+    "subject": "시장 대본 플롯 = 기승전결 — 한 질문·한 갈등·한 반전 (manual v151)",
+    "date": "2026-11-29",
+    "other_files": [
+     "config/local_routines/deep-watch-make.md"
+    ]
+   }
   },
   {
    "id": "ver:152",
@@ -4453,7 +4515,13 @@
    "label": "v152",
    "summary": "기승전결 세부 박자 — 공통(README §2-3-1)·시장(기-1~결-5)·호기심·시사/역사·AI 롱폼/쇼츠",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "c87838fdfb9a7377fda3556f1ab14028b670a35c",
+    "subject": "기승전결 세부 박자 — 모든 채널 대본 플롯 (manual v152)",
+    "date": "2026-11-29",
+    "other_files": []
+   }
   },
   {
    "id": "ver:153",
@@ -4463,7 +4531,13 @@
    "label": "v153",
    "summary": "이름 있는 사람 발언의 목적 — 흥미+신뢰로 몰입, 시작에서 이탈 막기 (고르는 기준 둘)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "96524a34ecf72d8cade0aa2419e0a2e1838cff87",
+    "subject": "이름 있는 사람 발언의 목적: 흥미+신뢰로 몰입, 시작에서 이탈 막기 (manual v153)",
+    "date": "2026-11-29",
+    "other_files": []
+   }
   },
   {
    "id": "ver:154",
@@ -4473,7 +4547,16 @@
    "label": "v154",
    "summary": "기승전결 최종 검수는 Fable — 렌더(또는 D2) 직전 다섯 물음, script_review.md 기록",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "ca63246afb8e631669ecdfd822b6f7f1f264376e",
+    "subject": "기승전결 최종 검수는 Fable (manual v154)",
+    "date": "2026-11-29",
+    "other_files": [
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:155",
@@ -4483,7 +4566,15 @@
    "label": "v155",
    "summary": "기승전결 상세(호기심·시사/역사·AI) + 박자 → 화면(16, 장면표 템플릿) — Fable 승인",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "75a90ace6ab870c663379b56ad7d97f431fee908",
+    "subject": "기승전결 상세(호기심·시사/역사·AI) + 박자 → 화면 — Fable 승인 (manual v155)",
+    "date": "2026-11-29",
+    "other_files": [
+     "AGENTS.md"
+    ]
+   }
   },
   {
    "id": "ver:156",
@@ -4495,7 +4586,15 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "57e20bd23725b9942b88bc0c4a0b954264a36aef",
+    "subject": "주제 × 장르 × 구성(17) + 아홉 축 뼈대 카드(18) — Fable 승인 (manual v156)",
+    "date": "2026-11-29",
+    "other_files": [
+     "AGENTS.md"
+    ]
+   }
   },
   {
    "id": "ver:157",
@@ -4507,7 +4606,17 @@
    "applied": [],
    "themes": [
     "sound"
-   ]
+   ],
+   "commit": {
+    "sha": "087cf09513c17ea745c4961a465bd387433cf8c1",
+    "subject": "사용자 결정 반영: 답의 확실성 축 · 배경음 완성본 판단 · 화면 '재구성' (manual v157)",
+    "date": "2026-11-29",
+    "other_files": [
+     "AGENTS.md",
+     "styles/mystery-archive/STYLE.md",
+     "ytflow/stages/hybrid.py"
+    ]
+   }
   },
   {
    "id": "ver:158",
@@ -4525,7 +4634,27 @@
    ],
    "themes": [
     "emphasis"
-   ]
+   ],
+   "commit": {
+    "sha": "71449260e14d80fc86b7a9162e36122f06ee8ba9",
+    "subject": "매뉴얼 v158: 자동판 품질 저하 바로잡기 — 11-26 시장 세션의 빠진 코드·규칙 합침(원문+번역 자막 bite_pairs·쟁점판·썸네일 합친 판·같은 인물 다른 사진·3D 표시 위치·검토용 비공개는 재생목록 빼기), 체크리스트 끈 자리에 줄마다 그림, 장 표지 사진 표지·짧은 겹침, 시장 설명 화면 무채색, 판단·제작·검수 지시문",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "prompts/thumbnail.md",
+     "styles/3d-docu-motion/sets/dc-rack.html",
+     "ytflow/stages/cutaway3d.py",
+     "ytflow/stages/cutedit.py",
+     "ytflow/stages/edit10.py",
+     "ytflow/stages/graphics.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/syncqa.py",
+     "ytflow/stages/thumbnail.py",
+     "ytflow/stages/ytpublish.py"
+    ]
+   }
   },
   {
    "id": "ver:159",
@@ -4537,7 +4666,16 @@
    "applied": [],
    "themes": [
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "6adc6cdf3f412bf58fa1fb9f06a3ce9c9a23fcad",
+    "subject": "매뉴얼 v159: 장면별 연출 의도·근거·문제·보완·검수 체크 장면표, 체크리스트 그림은 하나(v158 바로잡기), 3초 간격 프레임 검수",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:160",
@@ -4550,7 +4688,18 @@
    "themes": [
     "emphasis",
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "76df67595de78ca983ba22cb76fbb8a7a0c82a57",
+    "subject": "매뉴얼 v160: 시장 채널 기본 베이스(19장 — 축별 기준·편집의 기승전결·주제별 튜닝·기획 기록) + 해외 시청자(intl: 영어 제목·설명 현지화·영어 자막)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md",
+     "ytflow/cli.py",
+     "ytflow/stages/intl.py",
+     "ytflow/stages/ytpublish.py"
+    ]
+   }
   },
   {
    "id": "ver:161",
@@ -4562,7 +4711,15 @@
    "applied": [],
    "themes": [
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "7c4c028c6dbaa57bb6e68319ccad809f8f77c7af",
+    "subject": "매뉴얼 v161: Fable 종합 검수 — 풀이 과정(사슬) 검수, 일곱 축 판정·근거, fable_review.md",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:162",
@@ -4572,7 +4729,15 @@
    "label": "v162",
    "summary": "Fable 검수를 제작 축 열 개 위에서: 축마다 선택·구현·품질 + 모든 축에 걸친 점검(기획↔구현·개선 타당성·남은 개선·모순·사실·자체 검수) + 편집의 기승전결 — '사슬 일치' 축과 '사슬'이라는 검수 말 삭제(인과 사슬은 연출 요소)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "b506944a03682f4d29f33273aa8128056e45d081",
+    "subject": "매뉴얼 v162: Fable 검수를 제작 축 열 개 위에서 — 사슬 일치 축 삭제(사용자 11-30)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:163",
@@ -4585,7 +4750,13 @@
    "themes": [
     "background",
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "489fad2c6376dd3aa1593ee2031a08aa6cb2444c",
+    "subject": "매뉴얼 v163: 연출 요소는 축과 풀이 과정에서 피어난다(정답 복사 금지), Fable 점검 추가",
+    "date": "2026-11-30",
+    "other_files": []
+   }
   },
   {
    "id": "ver:164",
@@ -4597,7 +4768,17 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "fb1dc663e059ca2e6467a74d44dee0109e808ee5",
+    "subject": "매뉴얼 v164: 풀이 과정 기록 아홉 가지(19 §9)와 템플릿, 지시문·Fable 입력",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:165",
@@ -4609,7 +4790,13 @@
    "applied": [],
    "themes": [
     "emphasis"
-   ]
+   ],
+   "commit": {
+    "sha": "14f720b8a9613c1a4874e18a6b07a4c429007512",
+    "subject": "매뉴얼 v165: 방송 화면 발언 자막도 영어 원문+한글 번역(사용자 11-30 결정)",
+    "date": "2026-11-30",
+    "other_files": []
+   }
   },
   {
    "id": "ver:166",
@@ -4621,7 +4808,16 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "4e7406cde6b2abd8712001109bef25128137d4cc",
+    "subject": "매뉴얼 v166: 논리·자료 검수(19 §10) — 가정 민감도·일반화·부재 주장·숫자 출처 계층 (마벨 편 크리도 사례)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:167",
@@ -4631,7 +4827,15 @@
    "label": "v167",
    "summary": "검수 나눠 보기(세부 Opus·최종 Fable), 놓쳤던 것 표(19 §8-D), 숫자 둘 이상 딱지는 세지 않음",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "2b7b74a4a5d488aa676a0ff2742d94471a8b6b50",
+    "subject": "매뉴얼 v167: 검수 나눠 보기(세부 Opus·최종 Fable), 마벨 6판에서 놓쳤던 것 표(19 §8-D)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   }
   },
   {
    "id": "ver:168",
@@ -4642,6 +4846,14 @@
    "summary": "결에서 의견 정리는 대조되는 두 의견 versus (19 §4-1), 반대편은 같은 주장을 겨눔 (19 §8-D)",
    "applied": [],
    "themes": [],
+   "commit": {
+    "sha": "30610142e9d3c6210094111d4f04da4cf69c9002",
+    "subject": "매뉴얼: 결의 의견 정리는 대조되는 두 의견 vs 구도 (19 §4-1, 검수 8-0d)",
+    "date": "2026-11-30",
+    "other_files": [
+     "config/local_routines/deep-watch-review.md"
+    ]
+   },
    "terms": [
     "term:versus"
    ]
@@ -4654,7 +4866,13 @@
    "label": "v169",
    "summary": "중립 원칙: 인사이트 다양하게·좋은 면 나쁜 면 같은 무게·채널은 손 들지 않음 (19 §1-1, G3 SHOULD)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "09c4e510ca44c820c72be0c032fe4b3c545b1f49",
+    "subject": "매뉴얼 v169: 중립 원칙 — 인사이트는 다양하게, 판단은 시청자에게 (19 §1-1, check G3 SHOULD)",
+    "date": "2026-11-30",
+    "other_files": []
+   }
   },
   {
    "id": "ver:170",
@@ -4672,7 +4890,16 @@
    ],
    "themes": [
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "ff8bda6123230d7b4e3a77e431d872c3b0ea1381",
+    "subject": "매뉴얼 v170: README §2-9 시청자 인지부하 줄이기 (데일 편 기각) · 데일 편·주제 #18 보류",
+    "date": "2026-11-30",
+    "other_files": [
+     "channels/ch-market-daily/episodes.md",
+     "inbox/research/deep-topics.md"
+    ]
+   }
   },
   {
    "id": "ver:171",
@@ -4682,7 +4909,13 @@
    "label": "v171",
    "summary": "12-01 사용자 피드백 6건을 공통 기준으로: 2-8 '이 채널이' 문장 주어 금지(재발) · 2-10 사용자 질문은 조사 지시 · 2-11 업종 안의 칸 + '왜'는 숫자·원리 두 축 · 2-12 '볼 것'은 올린 날 signal_watch 등록 · 19 §1-2~1-4·§4-1 대조 진위·§6-3",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "d9d7902d34b3692aa0f4bd7b945489e12aa3ad1e",
+    "subject": "매뉴얼 v171: 12-01 피드백 6건 — 가설 표기 재발·질문은 조사·업종 칸·두 축·신호 등록·대조 진위",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:172",
@@ -4692,7 +4925,13 @@
    "label": "v172",
    "summary": "근거→설명 문단 원리(README §2-7-1): 문단=주장 하나, 근거 우선순위 발언>1차 자료 화면>숫자, 설명은 의문에만, 장면표 역할 칸, AI 해자 편 견본 · 데일 편 인지부하 원인은 숫자로 바로잡음",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "da6f9671033dbed881d3835552d3a690e8a72e2f",
+    "subject": "매뉴얼 v172: 문단 단위 근거→설명 (README §2-7-1), 데일 편 인지부하=숫자 바로잡음, 칸·원리는 설명 장면",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:173",
@@ -4702,7 +4941,13 @@
    "label": "v173",
    "summary": "질문은 검증이지 지시가 아니다(README §2-10): 전제부터 1차 근거로, 맞으면 그대로라고 답하고 고치지 않음, 근거가 가리키는 만큼만 고침, 지시와 검증 구분",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "3dcedad4c0953bff5d0c84ffbe8caed6f72d220a",
+    "subject": "매뉴얼 v173: 질문은 검증이지 지시가 아니다 (README §2-10)",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:174",
@@ -4712,7 +4957,13 @@
    "label": "v174",
    "summary": "사용자가 말하는 지식·인사이트는 참고 단서(README §2-10) — 1차 근거에 대 보고 우리가 판단, 영상 방향을 그 말에 맞춰 틀지 않음",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "7d2ab380fc1a73272ddaca88bab84b434fda3fa4",
+    "subject": "매뉴얼 v174: 사용자 지식·인사이트는 참고 단서 (README §2-10)",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:175",
@@ -4722,7 +4973,13 @@
    "label": "v175",
    "summary": "렌더 전 자체 점검(README §2-13): 원본 앞머리·옛 발언과 지금의 말·단정의 높이·소개 전 사용·줄인 문장의 단서·통용 분류·화면 글자·썸네일 인물 + 19 §8 토큰을 아끼는 순서",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "c1982d18b0d70f0d290cf811592dbfebecd6cc4d",
+    "subject": "매뉴얼 v175: 렌더 전 자체 점검표(README §2-13) · 토큰을 아끼는 순서(19 §8)",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:176",
@@ -4732,7 +4989,13 @@
    "label": "v176",
    "summary": "토큰의 가장 큰 몫은 맥락 길이×턴 수(19 §8 0번) — 단계마다 새 세션·호출 묶기·큰 출력은 하위 에이전트로",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "ed503dc78832bbc9f375e26546006d8044c297d3",
+    "subject": "매뉴얼 v176: 토큰 = 맥락 길이×턴 수 (19 §8 0번)",
+    "date": "2026-12-01",
+    "other_files": []
+   }
   },
   {
    "id": "ver:177",
@@ -4745,6 +5008,12 @@
    "themes": [
     "background"
    ],
+   "commit": {
+    "sha": "1a4974fe35e41084c553c989c38b22f46cdea8e2",
+    "subject": "매뉴얼 v177: 정리형 장면 유형 신호 · 맞대기 움직임",
+    "date": "2026-12-01",
+    "other_files": []
+   },
    "terms": [
     "term:tech-split-screen"
    ]
@@ -4759,7 +5028,13 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "ce5be7b3aa3b427de9a0c135c4f0d7e6dd0cb359",
+    "subject": "매뉴얼 v178: 대본 13 §5-1 전문용어는 쉬운 말 → 비유(한 편 한 세계) → 왜 중요한가 → 구조면 3D·모션, §7 9-1 (2026-12-03 사용자)",
+    "date": "2026-12-03",
+    "other_files": []
+   }
   },
   {
    "id": "ver:179",
@@ -4771,7 +5046,13 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "644e836a5394a467065858b81a7147bc39d14107",
+    "subject": "매뉴얼 v179: 13 §5-1 기준 수준 중고등학생, 정확한 쉬운 말 먼저·비유는 핵심 관계가 실제와 같을 때만 (2026-12-03 사용자)",
+    "date": "2026-12-03",
+    "other_files": []
+   }
   },
   {
    "id": "ver:180",
@@ -4783,7 +5064,13 @@
    "applied": [],
    "themes": [
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "c70f7abd3f91f9d44bb804d7cfde6bfeaa821b67",
+    "subject": "매뉴얼 v180: 시장 분석 영상 고정 템플릿 v1 — 잠금 표·3D/비유 언제 쓰나·새 설명 장면 먼저 보여 주기 (2026-12-03 사용자)",
+    "date": "2026-12-03",
+    "other_files": []
+   }
   },
   {
    "id": "ver:181",
@@ -4795,7 +5082,13 @@
    "applied": [],
    "themes": [
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "82ea5299a870532d8c07f53888f3bc288058ea0f",
+    "subject": "매뉴얼 v181: 사용자 점검 답 반영 기록 (feedback·CHANGELOG·그래프)",
+    "date": "2026-12-03",
+    "other_files": []
+   }
   },
   {
    "id": "ver:182",
@@ -4808,7 +5101,26 @@
    "themes": [
     "motion",
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "6816cd48cdb666cd9a753721e148b70eda04eba1",
+    "subject": "매뉴얼 v182: 되풀이 피드백을 막는 곳까지 고정 — 시장 템플릿 v2(§0 되풀이 목록·끝 화면 흰색·원문 확대 zoom_focus·§2-1 원리 먼저)·check G5 MUST(ko·mark)·Fable 물음 7·제작/검수 지시서·스킬 market-analysis-video",
+    "date": "2026-12-03",
+    "other_files": [
+     ".agents/skills/edit-style-archive/SKILL.md",
+     ".agents/skills/edit-style-hybrid/SKILL.md",
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/edit-style-archive/SKILL.md",
+     ".claude/skills/edit-style-hybrid/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "proposals/manual/20261203-183433-local_runner.md",
+     "proposals/manual/20261203-210307-local_runner.md",
+     "skills/market-analysis-video/SKILL.md",
+     "ytflow/stages/checklist.py"
+    ]
+   }
   },
   {
    "id": "ver:183",
@@ -4820,7 +5132,21 @@
    "applied": [],
    "themes": [
     "variety"
-   ]
+   ],
+   "commit": {
+    "sha": "9264c2181f0055dddc2b1bfe04aa565959041e04",
+    "subject": "매뉴얼 v183: 용어는 포장, 뜻이 본질 — 비전공자가 뜻을 이해하게, 이해는 그래픽·지도처럼 볼 정보는 카드·같이",
+    "date": "2026-12-04",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "proposals/manual/20261204-100339-HEAD.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-script/SKILL.md"
+    ]
+   }
   },
   {
    "id": "ver:184",
@@ -4832,7 +5158,54 @@
    "applied": [],
    "themes": [
     "length"
-   ]
+   ],
+   "commit": {
+    "sha": "356c0416246eec184f1a148a72080fb11b770dc1",
+    "subject": "매뉴얼 v184 압축: README 한 장(자주 한 피드백 50개·운영 절차)만 남기고 01~19 문서 삭제, 모순은 §10 표로 결론, 과적합·층 미정 감사 정리, 스킬·AGENTS.md 압축, video-pitfalls 신설, 옛 근거 참조는 manual/v183",
+    "date": "2026-12-05",
+    "other_files": [
+     ".agents/skills/channel-run/SKILL.md",
+     ".agents/skills/edit-style-archive/SKILL.md",
+     ".agents/skills/edit-style-hook-shorts/SKILL.md",
+     ".agents/skills/edit-style-hybrid/SKILL.md",
+     ".agents/skills/edit-style-illustrated/SKILL.md",
+     ".agents/skills/edit-style-journey/SKILL.md",
+     ".agents/skills/edit-style-kinetic/SKILL.md",
+     ".agents/skills/edit-style-new/SKILL.md",
+     ".agents/skills/edit-style-news-desk/SKILL.md",
+     ".agents/skills/edit-style-pool/SKILL.md",
+     ".agents/skills/edit-style-story-board/SKILL.md",
+     ".agents/skills/manual-review/SKILL.md",
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-edit/SKILL.md",
+     ".agents/skills/video-make/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/agents/fable.md",
+     ".claude/agents/senior.md",
+     ".claude/agents/worker.md",
+     ".claude/skills/channel-run/SKILL.md",
+     ".claude/skills/edit-style-archive/SKILL.md",
+     ".claude/skills/edit-style-hook-shorts/SKILL.md",
+     ".claude/skills/edit-style-hybrid/SKILL.md",
+     ".claude/skills/edit-style-illustrated/SKILL.md",
+     ".claude/skills/edit-style-journey/SKILL.md",
+     ".claude/skills/edit-style-kinetic/SKILL.md",
+     ".claude/skills/edit-style-new/SKILL.md",
+     ".claude/skills/edit-style-news-desk/SKILL.md",
+     ".claude/skills/edit-style-pool/SKILL.md",
+     ".claude/skills/edit-style-story-board/SKILL.md",
+     ".claude/skills/manual-review/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-edit/SKILL.md",
+     ".claude/skills/video-make/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "AGENTS.md",
+     "prompts/script_hybrid.md",
+     "prompts/script_knowledge.md"
+    ]
+   }
   },
   {
    "id": "ver:185",
@@ -4842,7 +5215,13 @@
    "label": "v185",
    "summary": "v185: 매뉴얼을 짜임새 위주 두 장(README·시장 포맷)으로, 설명 장면 카드 고정 해제, 실무 노하우는 skills/market-analysis-video, 피드백 성적표 check 연결",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "169d5ae597f86fb64a922b76354d395f21a514e3",
+    "subject": "매뉴얼 v185 버전 올림",
+    "date": "2026-12-05",
+    "other_files": []
+   }
   },
   {
    "id": "ver:186",
@@ -4852,7 +5231,30 @@
    "label": "v186",
    "summary": "DESIGN.md 신설 — 어떤 AI 든 같은 디자인: 화면은 엔진으로만(PIL·자체 HTML·덧대기 금지, preflight engine_render 가 막음), 디자인 토큰·장면 사전·3D·견본 편, 시장 시작 틀 templates/market-analysis.hybrid.json",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "293e4241d272dbecc60670702ff09442c9671a12",
+    "subject": "매뉴얼 v186: DESIGN.md — 어떤 AI 든 같은 디자인",
+    "date": "2026-12-05",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-edit/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-edit/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "AGENTS.md",
+     "DESIGN.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-edit/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/hookshort.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/preflight.py",
+     "ytflow/stages/presenter.py",
+     "ytflow/stages/shorts_hf.py"
+    ]
+   }
   },
   {
    "id": "ver:187",
@@ -4865,7 +5267,21 @@
    "themes": [
     "sound",
     "emphasis"
-   ]
+   ],
+   "commit": {
+    "sha": "de348b24e0a36efc51eba63bb426043c2661f332",
+    "subject": "매뉴얼 v187: 전문용어 읽는 법(ASIC 에이직·SRAM 에스램, tts.pronounce) main 합침",
+    "date": "2026-12-06",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/hybrid.py"
+    ]
+   }
   },
   {
    "id": "ver:188",
@@ -4875,7 +5291,18 @@
    "label": "v188",
    "summary": "미래 주제 = 앞으로 중요해질 것 → 풀 구조 → 길목의 기술·기업(정해진 로드맵·알려진 병목 아님), 요청 주제를 바꾸면 D2 때 밝힘 · 설명 판이 글자 카드뿐이면 성적표 MUST(explain-has-graphic, cards_only 이유) (2026-12-07 칩 병목 편 사용자)",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "e4c9806451ec66fb368afb85a3758848fd7657dd",
+    "subject": "매뉴얼 v188: 미래 주제 기준 + 설명 판 글자 카드뿐이면 MUST (12-07 칩 병목 편 사용자)",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "ytflow/stages/guards.py"
+    ]
+   }
   },
   {
    "id": "ver:189",
@@ -4887,7 +5314,21 @@
    "applied": [],
    "themes": [
     "intent"
-   ]
+   ],
+   "commit": {
+    "sha": "0aec795e3e556fcee41de30ed9eb73a1b09bd59b",
+    "subject": "매뉴얼 v189: 정보 이해가 목적 — 숫자는 그래픽으로 크기를 잡아 준 뒤 설명, 카드는 설명이 아님 (12-07 사용자)",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     "DESIGN.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-pitfalls/SKILL.md"
+    ]
+   }
   },
   {
    "id": "ver:190",
@@ -4899,7 +5340,24 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "8d6ad4c6eab2fd4106d8caa1df51487c8092793c",
+    "subject": "매뉴얼 v190: 세부정보 대신 의미 — 숫자·세부를 다 전하려 하지 말고 그 뜻을 쉬운 말로",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-pitfalls/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-pitfalls/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "prompts/script.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-pitfalls/SKILL.md",
+     "skills/video-script/SKILL.md"
+    ]
+   }
   },
   {
    "id": "ver:191",
@@ -4909,7 +5367,17 @@
    "label": "v191",
    "summary": "최신 자료 우선: 같은 주장이면 가장 최근 발언·실적, 옛 자료는 후속 확인·이유를 D1에",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "360b38c8793fba62fa5f5d4b9744ecfe0f46444b",
+    "subject": "매뉴얼 v191: 최대한 최신 자료로 — 옛 발언은 후속 확인, 쓰면 이유를 D1에",
+    "date": "2026-12-07",
+    "other_files": [
+     ".agents/skills/video-research/SKILL.md",
+     ".claude/skills/video-research/SKILL.md",
+     "skills/video-research/SKILL.md"
+    ]
+   }
   },
   {
    "id": "ver:192",
@@ -4932,7 +5400,13 @@
    ],
    "themes": [
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "65ff723a4903da296c2cc4483afba2169d22a326",
+    "subject": "manual-bump v192: 시장 분석 매뉴얼 정리",
+    "date": "2026-12-11",
+    "other_files": []
+   }
   },
   {
    "id": "ver:193",
@@ -4946,6 +5420,46 @@
     "motion",
     "background"
    ],
+   "commit": {
+    "sha": "55d0d39f4c64efc7bf90289ab47e747b193a4fa4",
+    "subject": "매뉴얼 v193: 사용자 말 근거 규칙만 남김, 방송사 20·60초 상한 폐지, 가설 표기·발언 비중·VS 고정·구성 고정 검사, 무료 더빙 먼저",
+    "date": "2026-12-11",
+    "other_files": [
+     ".agents/skills/edit-style-hybrid/SKILL.md",
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/skills/edit-style-hybrid/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-review.md",
+     "docs/50-clip-lane.md",
+     "docs/55-celebrity-effect.md",
+     "docs/57-osint-sixsigma-benchmark.md",
+     "docs/59-person-interview-2611.md",
+     "docs/63-source-radar.md",
+     "docs/70-insight-collection.md",
+     "docs/73-sixsigma-topic-sourcing.md",
+     "projects/20261210-market-deep-broadcom-ai-2028/05_edit/guards.json",
+     "projects/20261210-market-deep-broadcom-ai-2028/05_edit/guards.md",
+     "prompts/script_hybrid.md",
+     "prompts/script_source.md",
+     "scripts/daily_20261120/make.py",
+     "scripts/deep_20261126_eisman/make.py",
+     "scripts/deep_20261127_damodaran/make.py",
+     "scripts/deep_20261204_huang/make.py",
+     "scripts/deep_20261210_nvidia10q/make.py",
+     "skills/edit-style-hybrid/SKILL.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-script/SKILL.md",
+     "styles/source-cut/STYLE.md",
+     "ytflow/stages/checklist.py",
+     "ytflow/stages/cliplane.py",
+     "ytflow/stages/guards.py",
+     "ytflow/stages/hybrid.py",
+     "ytflow/stages/radar.py"
+    ]
+   },
    "terms": [
     "term:tech-share"
    ]
@@ -4977,10 +5491,13 @@
     "background"
    ],
    "commit": {
-    "sha": "a80390ab92e774c541dedf05ad0f6b333b2ea009",
-    "subject": "심층 감시(클라우드) 18:45: 안 만듦·지켜봄",
+    "sha": "2484cd93f340cd57c1fcad4aa977e9fa77e7fd5e",
+    "subject": "시장 포맷 v5: 발언 먼저·15분 이상·발언 비중 필수, 훅 시험 3종, 시한성 우선순위 (docs/89)",
     "date": "2026-12-11",
-    "other_files": []
+    "other_files": [
+     "docs/89-market-interview-first-format.md",
+     "ytflow/stages/guards.py"
+    ]
    },
    "terms": [
     "term:tech-share"
@@ -4996,7 +5513,15 @@
    "applied": [],
    "themes": [
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "2ac67b1f8540114753c6b692c2c761bddade1238",
+    "subject": "매뉴얼: 고정 참조 금지 규칙 + 시장 두 입구(발언 먼저·이슈 먼저), 매뉴얼 안 절 번호·버전 표기 제거",
+    "date": "2026-12-11",
+    "other_files": [
+     "scripts/pin_check.py"
+    ]
+   }
   },
   {
    "id": "rev:1",
@@ -7659,7 +8184,7 @@
      "by": ""
     },
     {
-     "ref": "sec:README§3",
+     "ref": "sec:README§1",
      "status": "aligned",
      "note": "v184: 옛 sec:12§0-1 → sec:README§3 (매뉴얼 압축). 설명 칸 '넘치면' 문구를 같은 패턴 반복으로 고침 (2026-11-24)",
      "by": "Claude"
@@ -8105,7 +8630,7 @@
      "by": ""
     },
     {
-     "ref": "sec:README§3",
+     "ref": "sec:README§1",
      "status": "aligned",
      "note": "v184: 옛 sec:05§0-5 → sec:README§3 (매뉴얼 압축). '고정이 기본' → 의미 없는 흔들기·박자마다 이동은 하지 않음 (2026-11-24 고침)",
      "by": "Claude"
@@ -8448,15 +8973,9 @@
      "by": ""
     },
     {
-     "ref": "sec:README§3",
+     "ref": "sec:README§1",
      "status": "aligned",
-     "note": "v184: 옛 sec:README§2-5 → sec:README§3 (매뉴얼 압축). v34 에서 §2-5 를 '말하는 것이 그 순간 화면에 생긴다'(작업 기준)로 다시 씀 — 카메라 고정이 기본, 원근·대기 동작은 켜는 기본값, 정지 비율은 참고",
-     "by": "사용자 결정 2026-11-15 (매뉴얼 v34 — '말이 화면에 생기는 쪽', 스타일 규칙 유동)"
-    },
-    {
-     "ref": "sec:README§6",
-     "status": "aligned",
-     "note": "v184: 옛 sec:09§6 → sec:README§6 (매뉴얼 압축). README §2-5 를 고쳐 09 §6(억지 카메라 없음·확대 없음)과 같은 방향이 됨 — 충돌 해소",
+     "note": "v184: 옛 sec:README§2-5 → sec:README§3 (매뉴얼 압축). v34 에서 §2-5 를 '말하는 것이 그 순간 화면에 생긴다'(작업 기준)로 다시 씀 — 카메라 고정이 기본, 원근·대기 동작은 켜는 기본값, 정지 비율은 참고 / 옛 sec:README§6 읽기와 합침: README §2-5 를 고쳐 09 §6(억지 카메라 없음·확대 없음)과 같은 방향이 됨 — 충돌 해소",
      "by": "사용자 결정 2026-11-15 (매뉴얼 v34 — '말이 화면에 생기는 쪽', 스타일 규칙 유동)"
     }
    ],
@@ -8939,7 +9458,7 @@
      "by": ""
     },
     {
-     "ref": "sec:README§6",
+     "ref": "sec:README§1",
      "status": "aligned",
      "note": "v184 README §3-12·§10 표로 바로잡음 (카메라는 이유 있을 때만, 확대·축소 남용 금지). v184: 옛 sec:09§6 → sec:README§6 (매뉴얼 압축). v31 을 '시장 채널은 카메라 움직임을 모두 끈다'(전면 금지)로 옮겼음 → v125 에서 '남용 금지, 개념 설명 장면(docu)은 이유를 적고 허용'으로 바로잡음",
      "by": "사용자 바로잡음 2026-11-24"
@@ -26613,7 +27132,6 @@
    ],
    "instead": [],
    "mentioned_in": [
-    "sec:README§2",
     "ver:92",
     "check:173",
     "intent:a9c58f2c",
@@ -86891,7 +87409,16 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
+   ]
+  },
+  {
+   "s": "ver:147",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
    ]
   },
   {
@@ -86899,7 +87426,40 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
+   ]
+  },
+  {
+   "s": "ver:153",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:154",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:155",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:157",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
    ]
   },
   {
@@ -86907,7 +87467,16 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
+   ]
+  },
+  {
+   "s": "ver:171",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
    ]
   },
   {
@@ -86915,7 +87484,8 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
    ]
   },
   {
@@ -86923,7 +87493,8 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
    ]
   },
   {
@@ -86931,7 +87502,8 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
    ]
   },
   {
@@ -86939,7 +87511,56 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
+   ]
+  },
+  {
+   "s": "ver:182",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:183",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:184",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:186",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:187",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:188",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
    ]
   },
   {
@@ -86947,7 +87568,40 @@
    "t": "doc:README",
    "kind": "touched",
    "via": [
-    "changelog"
+    "changelog",
+    "git"
+   ]
+  },
+  {
+   "s": "ver:190",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:191",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:193",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
+   ]
+  },
+  {
+   "s": "ver:196",
+   "t": "doc:README",
+   "kind": "touched",
+   "via": [
+    "git"
    ]
   },
   {
