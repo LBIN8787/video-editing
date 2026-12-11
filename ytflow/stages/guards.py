@@ -206,6 +206,132 @@ def measure(path: Path) -> dict:
         "motion_beats": motion_beats,
     }
 
+# ── 2026-12-11 매뉴얼 정리(v193): 사용자 말로 막는 것 ─────────────────────────────────────────────
+
+# 자료·사진·확대 녹취록 화면 — 발언 원본을 못 찾을 때만 (12-01 사용자: "자료사진보다는 발언을 중시하며 발언이 없을 시 자료사진을 사용합니다")
+MATERIAL_TYPES = {"zoomshot", "quote", "newspapers", "people"}
+
+# 판단을 밝히는 말은 '가설'이라고만 (11-21 "이건 이 채널의 의견 이런거 없애주세요", 11-22 "이채널해석 … 그냥 가설", 12-01 "이 채널이보단 가설로 정정")
+_OURS = re.compile(r"저희|이\s*채널\s*(?:의|이|은|만의)?\s*(?:해석|가설|판단|의견|생각|시각|분석)|이채널\s*(?:해석|가설|판단|의견)"
+                   r"|우리\s*(?:의\s*)?(?:해석|가설|판단|의견|시각|생각)")
+_NOT_SHOWN = {"decide", "hold", "no_bite", "open_reason", "cards_only", "no_pics", "no_source", "why", "why_not", "_role", "_from",
+              "intent", "structure_change", "refs", "situation", "pick",
+              "clip", "ko", "en", "quote_en"}   # 설계 메모 + 말한 사람의 원문·번역(그 사람의 '저희'는 우리 말이 아님)
+
+
+def our_interpretation(spec: dict) -> list[str]:
+    """대본(화면·소리에 나가는 글)에서 '저희/이 채널의 해석/우리 가설' 류를 찾는다."""
+    hits: list[str] = []
+
+    def walk(x, where):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in _NOT_SHOWN:
+                    continue
+                walk(v, f"{where}.{k}" if where else str(k))
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, f"{where}[{i}]")
+        elif isinstance(x, str):
+            m_ = _OURS.search(x)
+            if m_:
+                hits.append(f"{where}: '{m_.group(0)}'")
+
+    walk(spec.get("scenes") or [], "scenes")
+    walk({k: v for k, v in spec.items() if k not in ("scenes", "footage")}, "")
+    return hits
+
+
+def versus_photos(sc: dict, project_dir: Path) -> list[str]:
+    """VS 장면의 두 사람 사진(프로젝트 기준 경로). 없으면 ValueError — 사진 두 장이 없으면 렌더하지 않는다."""
+    ph = list(sc.get("bg_split") or [])
+    if len(ph) < 2:
+        ph = [(sc.get("left") or {}).get("photo"), (sc.get("right") or {}).get("photo")]
+    ph = [p for p in ph if p]
+    if len(ph) < 2:
+        raise ValueError(f"versus #{sc.get('id')} 에 두 사람 사진이 없음 — bg_split 또는 left.photo·right.photo (2026-12-11 사용자: VS 는 두 사람 사진 반씩)")
+    miss = [p for p in ph[:2] if not (project_dir / p).exists()]
+    if miss:
+        raise ValueError(f"versus #{sc.get('id')} 사진 파일이 없음: {miss}")
+    return ph[:2]
+
+
+VS_ONE_LINE = 20   # '짧은 한 줄' 어림: 통과한 VS 칸 값은 모두 17자 이내였다 (11-26 dc-funding·11-30·12-06)
+
+
+def versus_problems(sc: dict, project_dir: Path) -> list[str]:
+    """VS 장면 고정 규칙 (2026-12-11 사용자: '이전처럼'). 문제 목록, 비면 통과."""
+    out, sid = [], f"#{sc.get('id')}"
+    if sc.get("even"):
+        out.append(f"{sid} 'even'(같은 색) 옵션 — 오른쪽은 대비되는 강조색으로 고정, 옵션 없음")
+    try:
+        versus_photos(sc, project_dir)
+    except ValueError as e:
+        out.append(str(e))
+    L, R = sc.get("left") or {}, sc.get("right") or {}
+    for side, it in (("left", L), ("right", R)):
+        who = (it.get("who") or "").strip()
+        if not who:
+            out.append(f"{sid} {side}.who(이름 있는 사람)이 없음 — 이름 있는 두 사람의 판단을 하나씩 맞댐")
+        elif who not in (it.get("label") or ""):
+            out.append(f"{sid} {side}.label 에 이름('{who}')이 보이지 않음")
+        v = (it.get("value") or "").strip()
+        if not v or len(v) > VS_ONE_LINE or "\n" in v:
+            out.append(f"{sid} {side}.value 는 짧은 한 줄이어야 함 ({len(v)}자: '{v[:24]}')")
+    if (L.get("who") or "").strip() and (L.get("who") or "").strip() == (R.get("who") or "").strip():
+        out.append(f"{sid} 두 칸이 같은 사람 — 이름 있는 '두 사람'")
+    kl, kr = L.get("kind", "판단"), R.get("kind", "판단")
+    mid = sc.get("mid", "vs")
+    if kl != kr and mid != "그런데":
+        out.append(f"{sid} 종류가 다른 두 칸({kl}/{kr})은 'vs' 가 아니라 mid:'그런데' (11-22)")
+    if kl == kr and mid not in ("vs", ""):
+        out.append(f"{sid} 같은 종류끼리는 mid 'vs' (지금 '{mid}')")
+    beats = sc.get("beats") or []
+    anchored = {k for b in beats for k in ((b.get("at") or {}) if isinstance(b.get("at"), dict) else {})}
+    if not {"left", "right"} <= anchored:
+        out.append(f"{sid} 말하는 순간에 맞춰 나타나게 beats[].at 에 left·right 낱말 (12-01 '맞대기는 정적이지 않게')")
+    return out
+
+
+def reference_episode(root: Path = ROOT) -> str:
+    """직전 통과 편 = manual/reviews.md 에서 가장 나중에 '통과'된 시장 심층 편 (manual/structure_reference.txt 가 있으면 그 첫 줄)."""
+    f = root / "manual" / "structure_reference.txt"
+    if f.exists() and f.read_text(encoding="utf-8").strip():
+        return f.read_text(encoding="utf-8").strip().splitlines()[0].strip()
+    last = ""
+    rv = root / "manual" / "reviews.md"
+    if rv.exists():
+        for ln in rv.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) >= 4 and cells[3] == "통과" and "-market-deep" in cells[1]:
+                last = cells[1]
+    return last
+
+
+def _first_order(types: list[str]) -> list[str]:
+    seen: list[str] = []
+    for t in types:
+        if t and t not in seen:
+            seen.append(t)
+    return seen
+
+
+def structure_vs_reference(scenes: list[dict], ref_scenes: list[dict]) -> list[str]:
+    """영상 구성 — 장면 종류(기준 편에 없는 종류 금지)와 장 순서(종류가 처음 나오는 차례가 기준 편과 같음)."""
+    new_t = [s.get("type") for s in scenes]
+    ref_t = [s.get("type") for s in ref_scenes]
+    probs = []
+    extra = sorted({t for t in new_t if t} - {t for t in ref_t if t})
+    if extra:
+        probs.append(f"기준 편에 없는 장면 종류: {extra}")
+    fo_new, fo_ref = _first_order(new_t), _first_order(ref_t)
+    common = [t for t in fo_ref if t in fo_new]
+    seq_new = [t for t in fo_new if t in common]
+    if seq_new != common:
+        probs.append(f"종류가 처음 나오는 차례가 기준 편과 다름: 이 편 {seq_new} · 기준 {common}")
+    return probs
+
+
 
 def baseline(names: list[str]) -> dict:
     ms = [measure(ROOT / "projects" / n) for n in names if (ROOT / "projects" / n / "02_script" / "hybrid.json").exists()]
@@ -233,9 +359,12 @@ def scorecard(path: Path) -> dict:
         "장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
         m["chapters_no_bite"][:6], "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중")
     if bb.get("bite_share"):
-        add("bite-share-regress", "참고", m["bite_share"] >= bb["bite_share"] * 0.6,
-            "원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님)",
-            f"이 편 {m['bite_share']:.0%} · 기준 {bb['bite_share']:.0%} ({', '.join(x[9:30] for x in bb['_from'])})")
+        # 2026-12-11 사용자: "발언은 길게, 설명은 짧게" — 발언 비중이 낮으면 렌더 전에 막는다 (참고 → MUST).
+        # 기준은 사용자가 좋다고 한 발언 중심 편의 중앙값, 그 6할 아래면 낮은 것 (숫자 목표가 아니라 '후퇴'를 막는 선)
+        add("bite-share-low", "MUST", m["bite_share"] >= bb["bite_share"] * 0.6,
+            "원본 발언 비중이 발언 중심 기준 편보다 크게 낮지 않다 — 발언은 길게, 설명은 짧게",
+            f"이 편 {m['bite_share']:.0%} · 기준 {bb['bite_share']:.0%} ({', '.join(x[9:30] for x in bb['_from'])})",
+            "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게")
     # 2) 말할 때 화면이 바뀜 — 숫자 없는 박자도 (12-04 '슬라이드쇼')
     add("explain-beat-changes", "MUST", not m["static_beats"],
         "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
@@ -278,6 +407,28 @@ def scorecard(path: Path) -> dict:
         add("card-only-regress", "참고", m["card_only_share"] <= max(base["card_only_share"] * 1.5, 0.34),
             "설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로",
             f"이 편 {m['card_only_share']:.0%} ({m['card_only_boards'][:6]}) · 통과 편 {base['card_only_share']:.0%}")
+    # 7) 자료·사진·확대 녹취록 화면은 발언 원본을 못 찾을 때만 (12-01·12-11) — 장면에 no_source: "못 찾은 이유"
+    mat = [f"#{x.get('id')}:{x.get('type')}" for x in sc_ if x.get("type") in MATERIAL_TYPES and not x.get("no_source")]
+    add("material-needs-no-source", "MUST", not mat,
+        "자료·사진·확대 녹취록 화면(zoomshot·quote·newspapers·people)은 발언 원본을 못 찾았을 때만 — 장면에 no_source: \"못 찾은 이유\"",
+        f"이유 없는 자료 장면 {len(mat)}장 {mat[:8]}", "12-01 자료사진보다 발언, 발언이 없을 시 자료사진")
+    # 8) 판단은 '가설'이라고만 — 저희·이 채널의 해석·우리 가설 금지 (11-21·11-22·12-01)
+    spec_ = _load(path / "02_script" / "hybrid.json") or {}
+    ours = our_interpretation(spec_)
+    add("hypothesis-wording", "MUST", not ours, "판단을 밝힐 때는 '가설'이라고만 — '저희·이 채널의 해석·우리 가설' 쓰지 않음",
+        f"{len(ours)}곳 {ours[:5]}", "11-21 이 채널의 의견 없애기 / 11-22 이채널해석→가설 / 12-01 이 채널→가설")
+    # 9) VS 장면 고정 (12-11)
+    vs_bad = [p_ for x in sc_ if x.get("type") == "versus" for p_ in versus_problems(x, path)]
+    add("versus-fixed", "MUST", not vs_bad, "VS 는 이전 방식 하나로 — 두 사람 사진 반씩·오른쪽 대비 강조색·이름 있는 두 사람·짧은 한 줄·말할 때 나타남",
+        vs_bad[:6], "12-11 이전처럼 고정 / 11-22 vs 자리 / 12-01 정적이지 않게")
+    # 10) 영상 구성은 직전 통과 편과 같게 (12-11) — 바꾸려면 spec.structure_change: "이유(사용자 말·날짜)"
+    ref = reference_episode()
+    rp = ROOT / "projects" / ref / "02_script" / "hybrid.json" if ref else None
+    if rp is not None and rp.exists() and ref != path.name:
+        diffs = structure_vs_reference(sc_, (_load(rp) or {}).get("scenes") or [])
+        ok_ = (not diffs) or bool(spec_.get("structure_change"))
+        add("structure-same-as-passed", "MUST", ok_, f"영상 구성(장면 종류·장 순서)이 직전 통과 편({ref})과 같다 — 바꾸려면 structure_change: \"이유\"",
+            diffs or "같음", "12-11 매번 영상 구성이 달라지기만 해봐")
     return {"measure": m, "baseline": base, "bite_baseline": bb, "rows": rows,
             "must_fail": [r["id"] for r in rows if r["level"] == "MUST" and not r["ok"]]}
 

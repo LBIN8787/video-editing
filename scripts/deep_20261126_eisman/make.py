@@ -40,7 +40,7 @@ brief = {
         {"kind": "youtube", "detail": "아이스먼 DOAC 인터뷰 조회 약 334만 (공개 3일)", "url": EIS_URL},
         {"kind": "youtube", "detail": "국내 요약 영상 다수 — 식스시그마 7.2만·월가 통역사 7,400 등, 대부분 '오픈AI 망하면 침체' 각도 (2026-11-26 유튜브 검색)", "url": "https://www.youtube.com/results?search_query=%EC%95%84%EC%9D%B4%EC%8A%A4%EB%A8%BC"},
         {"kind": "market", "detail": "11/25 하이닉스 -11.05%·삼성 -9.87% — 한국 계좌의 질문", "url": "https://www.koreajoongangdaily.com/business/kospi-plunges-back-below-5000-as-chip-selloff-returns/12990750"}],
-    "visual_sources": ["아이스먼 인터뷰 원본(방송 매체, 한 구간 20초 이내)", "골드만삭스 공식 대담 원본", "엔비디아 10-Q 원문 숫자", "직접 그린 사슬·달력"],
+    "visual_sources": ["아이스먼 인터뷰 원본(방송 매체)", "골드만삭스 공식 대담 원본", "엔비디아 10-Q 원문 숫자", "직접 그린 사슬·달력"],
     "candidates": [
         {"topic": "아이스먼 vs 골드만 맞대기 (선택)", "why": "원본 둘 + 1차 문서 대조 + 한국 고리, 판단 단계(Fable) 선택"},
         {"topic": "BNP 애커먼 마이크론 강등 — 메모리 수급 균형 2027 중반", "why": "원본 영상 없음, 최근 메모리 편과 질문이 가까움 → 이 편의 달력 근거로만"},

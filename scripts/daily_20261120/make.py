@@ -83,11 +83,11 @@ def M(t, do, **kw):
 BITES = "--bites" in sys.argv
 CLIPS = {
     "amodei": {"file": "amodei_nasdaq_20261119.mp4", "url": "https://www.youtube.com/watch?v=FgAtTAgBT2Q", "start": "3:50", "end": "4:05",
-               "who": "다리오 아모데이", "credit": "Nasdaq 공식 채널 (YouTube) · 2026.11.19 상장 행사", "license": "인용(20초 이내)"},
+               "who": "다리오 아모데이", "credit": "Nasdaq 공식 채널 (YouTube) · 2026.11.19 상장 행사", "license": "인용"},
     "meeks": {"file": "meeks_cnbc_site_20261119.mp4", "url": "https://www.cnbc.com/video/2026/11/19/anthropics-ipo-should-lift-the-ai-trade-says-paul-meeks.html", "start": "3:16", "end": "3:35",
-              "who": "폴 미크스", "credit": "CNBC 공식 영상 · 2026.11.19 Squawk Box", "license": "인용(20초 이내)"},
+              "who": "폴 미크스", "credit": "CNBC 공식 영상 · 2026.11.19 Squawk Box", "license": "인용"},
     "tomlee": {"file": "tomlee_cnbc_site_20261119.mp4", "url": "https://www.cnbc.com/video/2026/11/19/this-is-a-pretty-health-correction-in-tech-says-fundstrats-tom-lee.html", "start": "0:54", "end": "1:13",
-               "who": "톰 리", "credit": "CNBC 공식 영상 · 2026.11.19 Closing Bell", "license": "인용(20초 이내)"},
+               "who": "톰 리", "credit": "CNBC 공식 영상 · 2026.11.19 Closing Bell", "license": "인용"},
 }
 
 

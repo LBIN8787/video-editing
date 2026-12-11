@@ -8,7 +8,7 @@ CEO·CFO·업계 사람이 직접 말하는 장면을 쓰고, 그 위에 자막�
 - 기사·공시·X 캡처 10~20%
 
 ### 한 body 섹션의 리듬 (편집점)
-1. **원본 발언 2~3개** (kind=quote, 각 6~20초): 누가·언제·어디서 한 말인지 label 에. 원문은 quote_en, 번역은 narration.
+1. **원본 발언 2~3개** (kind=quote, 길이 상한 없음 — 그 생각이 끝날 때까지): 누가·언제·어디서 한 말인지 label 에. 원문은 quote_en, 번역은 narration.
    발언 사이 내레이션은 짧은 다리 역할(beat=fact 또는 why)이고, 화면은 같은 행사의 원본 영상(source_video)을 소리 끄고 깝니다.
 2. **핵심 요약 카드** (beat=summary, visual_type=card): "정리하면 ~". 방금 들은 발언을 숫자·흐름 하나로 정리합니다.
    예) CFO 발언 2개 → number_compare "설비투자 가이던스 1,150억 → 1,450억 달러".

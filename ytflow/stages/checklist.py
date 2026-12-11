@@ -564,11 +564,11 @@ def run(path: Path, upto: str = "G8") -> Report:
             if brand == "curiosity":   # v25 (2026-11-14 사용자: "사진을 잘 뽑은 정적인 동영상 같다 — 동적인 움직임을 살려라", README §2-5)
                 R.add("G6", "참고", "curiosity 움직임: 정지 화면 몫 (사진 슬라이드처럼 멈춰 보이지 않는지 — 숫자를 맞추려 화면을 흔들지 않음)", mo.get("static_ratio", 1) <= 0.3, f"정지 {mo.get('static_ratio')}")
         el = any((path / "03_voice").glob("el*")) or any((path / "03_voice").glob("*eleven*"))
-        try:
-            el = el or (config.channel(ch).get("tts") or {}).get("backend") == "elevenlabs"
-        except Exception:
-            pass
-        R.add("G6", "SHOULD", "최종 목소리 ElevenLabs", el, "")
+        user_pass = ((_load(path / "state.json") or {}).get("reviewed") or {}).get("result") == "pass"
+        # 2026-11-26 "일레븐랩스 입히지 말고 일단 무료음성부터", 12-05 "처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?"
+        R.add("G6", "MUST", "초안은 무료 더빙 — ElevenLabs 는 사용자가 통과시킨 뒤에만", (not el) or user_pass,
+              "ElevenLabs 녹음이 있는데 사용자 통과 기록(state.json reviewed)이 없음" if el and not user_pass else "")
+        R.add("G6", "참고", "통과 뒤 최종 목소리 ElevenLabs", (el and user_pass) or not user_pass, "")
 
     if last >= 6:  # G7 포장
         pk = spec.get("package") or {}
