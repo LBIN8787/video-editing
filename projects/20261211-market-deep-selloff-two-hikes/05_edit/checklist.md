@@ -1,11 +1,11 @@
 # 체크리스트 — 20261211-market-deep-selloff-two-hikes
 
-매뉴얼 v192 · 2026-12-11T13:53:11 · **통과**
+매뉴얼 v193 · 2026-12-11T14:11:17 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
 | G0 | MUST | 기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음) | ✅ |  |
-| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ✅ | manual/graph.json |
+| G0 | SHOULD | 매뉴얼 그래프가 최신 (python -m ytflow manual-graph) | ⚠️ | manual/graph.json |
 | G1 | MUST | topic_brief.json 있음 | ✅ | 01_research/topic_brief.json (schemas/topic_brief.schema.json) |
 | G1 | MUST | 브랜드(ai/market/curiosity) | ✅ | market |
 | G1 | MUST | 욕망·시청자 질문 | ✅ | 내년 인상 두 번, 어떤 숫자가 나오면 사라지나 |
@@ -79,10 +79,10 @@
 | G5 | SHOULD | v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음 | ✅ | 표지 ['h_six', 'w_speed', 'w_test', 'h_two_three'] · 가장 많은 출처 ('연준(Federal Reserve |
 | G5 | 참고 | 반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나 | ℹ️ | 100% |
 | G5 | 참고 | 같은 장면 type 이 이어지는 구간 — 하는 일이 바뀌었는데 화면이 같지 않나 | ℹ️ | ['bite'] |
-| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 746초 |
-| G5 | 참고 | 장 전환 없이 이어지는 가장 긴 구간 | ℹ️ | 최장 238초 |
+| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 745초 |
+| G5 | 참고 | 장 전환 없이 이어지는 가장 긴 구간 | ℹ️ | 최장 237초 |
 | G5 | SHOULD | 스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1) | ✅ | 5종 ['data-report', 'explain-stage', 'hybrid-causal', 'paper-column', 'source-cut |
-| G5 | 참고 | 스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속 | ℹ️ | source-cut 0.33 · 겹침 0 · 최장 연속 3 |
+| G5 | 참고 | 스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속 | ℹ️ | source-cut 0.34 · 겹침 0 · 최장 연속 3 |
 | G5 | 참고 | 강조 횟수·강조가 겹친 장면 — 기억할 숫자·반전·결론에만 썼는지 (05 §0-1) | ✅ | 0번 [] · 겹친 장면 [] |
 | G5 | SHOULD | 핵심 단어 띄우기에 문장을 쓰지 않음 — 자막과 같은 내용을 위에 반복하지 않음 (v3) | ✅ | [] |
 | G5 | SHOULD | 그래픽 팩이 브랜드에 맞는 스타일 등록부 안 (styles/recipes) | ✅ | paper-sketch / 등록부 ['blueprint', 'clean-flat', 'clean-white', 'corkboard', 'crum |
@@ -90,13 +90,17 @@
 | G5 | MUST | 연출 결정 기록: 영상 방향·장면마다 고른 것·버린 대안·근거·의도, 같은 상황 같은 선택 (decide, 05 §0-9) | ✅ | python -m ytflow decide <프로젝트> → 02_script/DIRECTION_LOG.md |
 | G5 | SHOULD | edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움) | ✅ | python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md |
 | G4 | MUST | 성적표: 장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: "이유" | ✅ | [] |
-| G4 | 참고 | 성적표: 원본 발언 비중이 기준 편보다 크게 떨어지지 않았나 (목표 아님) | ✅ | 이 편 31% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-shar |
+| G4 | MUST | 성적표: 원본 발언 비중이 발언 중심 기준 편보다 크게 낮지 않다 — 발언은 길게, 설명은 짧게 | ✅ | 이 편 31% · 기준 49% (market-deep-eisman-ca, market-deep-anthropic, market-deep-shar |
 | G4 | MUST | 성적표: 설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: "이유" | ✅ | 0곳 [] · 가장 긴 0.0초  · 설명 시간 중 0% |
 | G4 | MUST | 성적표: 체크리스트마다 그 표 전체가 말하는 것을 그림 하나(pics)로, 줄을 읽을 때마다 한 칸씩 — 맞는 그림이 없으면 no_pics: "이유" | ✅ | 그림 없는 체크리스트 [] · 항목 4 그림 1 · 종류 ['lamps'] |
 | G4 | MUST | 성적표: 첫 장면은 이름 있는 사람의 결론 발언(bite) — 원본이 없으면 첫 장면에 open_reason: "이유" | ✅ | 첫 장면: bite |
 | G4 | MUST | 성적표: 끝(끝 화면 앞)이 체크리스트 여러 장이 아니다 — 처음 질문에 답 한 줄, 볼 것은 판가름에 쓰는 것만 한 장 | ✅ | 끝 화면 앞 연속 체크리스트 1장 |
 | G4 | MUST | 성적표: 설명 판은 동사를 연기하는 그래픽과 함께(카드만 X) — 정리·질문 한 줄처럼 글자판이어야 하면 cards_only: "이유" | ✅ | 글자 카드뿐인 판 0장 [] |
 | G4 | 참고 | 성적표: 설명 판이 글자 카드뿐인 비율이 통과 편보다 크게 늘지 않았나 — 동사를 연기하는 사물로 | ✅ | 이 편 0% ([]) · 통과 편 45% |
+| G4 | MUST | 성적표: 자료·사진·확대 녹취록 화면(zoomshot·quote·newspapers·people)은 발언 원본을 못 찾았을 때만 — 장면에 no_source: "못 찾은 이유" | ✅ | 이유 없는 자료 장면 0장 [] |
+| G4 | MUST | 성적표: 판단을 밝힐 때는 '가설'이라고만 — '저희·이 채널의 해석·우리 가설' 쓰지 않음 | ✅ | 0곳 [] |
+| G4 | MUST | 성적표: VS 는 이전 방식 하나로 — 두 사람 사진 반씩·오른쪽 대비 강조색·이름 있는 두 사람·짧은 한 줄·말할 때 나타남 | ✅ | [] |
+| G4 | MUST | 성적표: 영상 구성(장면 종류·장 순서)이 직전 통과 편(20261122-market-deep-memory-insight)과 같다 — 바꾸려면 structure_change: "이유" | ✅ | ["기준 편에 없는 장면 종류: ['compare', 'versus']", "종류가 처음 나오는 차례가 기준 편과 다름: 이 편 ['bite', |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사는 manual/README.md §3·§9 와 skills/video-pitfalls 를 확인하세요.
