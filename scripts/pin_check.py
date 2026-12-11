@@ -6,7 +6,7 @@
 - 규칙은 매뉴얼 한 곳에만 둔다. 지시문(루틴·스킬·프롬프트)은 규칙을 베끼지 않고 그 이름으로 가리킨다.
 
 검사 대상(에이전트가 지시로 읽는 곳): AGENTS.md CLAUDE.md skills/ prompts/ config/local_routines/ channels/(README·channel.yaml) styles/(*.md)
-제외(기록): manual/ docs/ projects/ inbox/ scripts/ episodes.md CHANGELOG — 지난 일의 근거라 지우지 않는다.
+제외(기록): manual/ 의 이력·기록 파일 docs/ projects/ inbox/ scripts/ episodes.md CHANGELOG — 지난 일의 근거라 지우지 않는다.
 
   python scripts/pin_check.py            # 목록과 개수, 있으면 종료 코드 1
   python scripts/pin_check.py --quiet    # 개수만
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 TARGETS = [
     "AGENTS.md", "CLAUDE.md", "skills", "prompts", "config/local_routines",
-    "channels", "styles",
+    "channels", "styles", "manual/README.md", "manual/templates",
 ]
 SUFFIX = {".md", ".yaml", ".yml", ".txt"}
 SKIP_NAMES = {"episodes.md", "queue.md"}
