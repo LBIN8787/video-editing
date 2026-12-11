@@ -285,7 +285,7 @@ def main(argv: list[str] | None = None) -> None:
     rv = sub.add_parser("review", help="사용자 검토 기록: --pass 면 매뉴얼 그대로, --reject \"이유\" 면 기준 변경 대기로")
     rv.add_argument("project"); rv.add_argument("--pass", dest="passed", action="store_true")
     rv.add_argument("--reject", default=""); rv.add_argument("--note", default="")
-    uo = sub.add_parser("user-ok", help="사용자 승인 기록(D1~D4) — 사용자가 한 말을 --quote 로 그대로. 에이전트·루틴이 스스로 승인하지 않음 (standing.py)")
+    uo = sub.add_parser("user-ok", help="승인 기록(D1~D4) — 승인한 쪽(사용자 또는 시장 영상의 Opus 5.5·Fable 검수)의 판정 원문을 --quote 로 그대로 (standing.py)")
     uo.add_argument("project"); uo.add_argument("gate", choices=["D1", "D2", "D3", "D4"]); uo.add_argument("--quote", required=True)
     so = sub.add_parser("short", help="세로 쇼츠 (Claude 판, HyperFrames): 02_script/short.json → 05_edit/final.mp4")
     so.add_argument("project")

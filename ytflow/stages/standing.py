@@ -8,7 +8,7 @@
   (① 발언 비중·② 가설 표기·④ 통과 전 ElevenLabs 는 v193 의 guards `bite-share-low`·`hypothesis-wording`·G6 MUST 가 맡음)
   ③ time_caps     — 자료표·대본에 발언 구간 시간 상한이 있으면 멈춤 (12-10 폐지)
   ⑤ latest_axis   — 같은 인물·회사의 더 새로운 자료(실적 콜·공시·새 인터뷰)가 있는데 옛 발언이 축이면 멈춤
-  + approvals     — D2(대본) 사용자 승인 기록 없이 렌더하지 않음 (python -m ytflow user-ok <프로젝트> D2 --quote "사용자 말")
+  + approvals     — D2(대본) 승인 기록 없이 렌더하지 않음. 시장 영상의 승인자는 모델 검수(D1 Opus 판단 · D2 Opus 5.5 · D3·D4 업로드 직전 Fable 최종 검수 한 번 — 나머지 검수는 Opus, 12-11 사용자: 사람 개입 없이 비공개 업로드까지) — python -m ytflow user-ok <프로젝트> D2 --quote "Opus 5.5 판정 원문"
 
 끄는 법은 '이유를 장부에 남기는 것'뿐입니다 (hybrid.json 의 speech_waiver·latest_waiver — 값에는 사용자 승인 문구를 그대로).
 """
@@ -124,7 +124,7 @@ def record_approval(path: Path, gate: str, quote: str) -> Path:
     if gate not in ("D1", "D2", "D3", "D4"):
         raise SystemExit("gate 는 D1·D2·D3·D4 중 하나")
     if len(quote.strip()) < 2:
-        raise SystemExit("--quote 에 사용자가 그 승인을 말한 원문을 적으세요 (루틴·에이전트가 대신 승인하지 않습니다)")
+        raise SystemExit("--quote 에 그 승인을 말한 원문을 적으세요 (승인한 쪽의 판정 원문 — 사용자 말 또는 Opus 5.5·Fable 판정). 근거 없는 빈 승인은 기록하지 않습니다")
     d = approvals(path)
     d.setdefault("enforce", True)
     d[gate] = {"quote": quote.strip(), "at": dt.datetime.now().isoformat(timespec="minutes")}
@@ -145,6 +145,6 @@ def enforced(path: Path) -> bool:
 def require_d2(path: Path, what: str = "렌더") -> None:
     if enforced(path) and not approvals(path).get("D2"):
         raise SystemExit(
-            f"[standing] {what} 멈춤: 사용자의 D2(대본) 승인 기록이 없습니다 ({_appr_file(path).relative_to(config.ROOT)}).\n"
-            "        D2 에 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 보이고 사용자가 통과시킨 뒤:\n"
-            f'        python -m ytflow user-ok {path.name} D2 --quote "<사용자가 한 말 그대로>"  (에이전트·루틴은 스스로 승인하지 않습니다)')
+            f"[standing] {what} 멈춤: D2(대본) 승인 기록이 없습니다 ({_appr_file(path).relative_to(config.ROOT)}).\n"
+            "        D2 에 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 보이고, 대본을 쓰지 않은 Opus 5.5 가 통과시킨 뒤:\n"
+            f'        python -m ytflow user-ok {path.name} D2 --quote "<Opus 5.5 의 판정 원문>"  (대본을 쓴 세션은 자기 대본을 승인하지 않고, 별도 Opus 5.5 검수가 판정합니다)')

@@ -11,7 +11,7 @@
 # 쓰는 곳: ytflow/llm.py (claude-cli·api → anthropic, codex-cli → openai) · .claude/agents/{senior,worker}.md
 # 새 모델이 나오면: providers 의 이름만 바꾸고 checked 날짜를 고친다 (정기 검토가 30일마다 묻는다).
 # 2026-11-27 사용자: "판단이 필요한 부분이 아니라 단순 작업은 소넷이 판단이 필요하면 작업은 opus 종합적인 검수가 필요한 부분은 페이블이 계층적으로 판단의 중요성에 따라서 이를 나누어줘"
-#   → 세 층: simple(Sonnet, 판단 없는 단순 작업) · judge/complex(Opus, 판단이 필요한 작업) · review(Fable, D2·D4 직전 종합 검수 — .claude/agents/fable.md)
+#   → 세 층: simple(Sonnet, 판단 없는 단순 작업) · judge/complex(Opus, 판단이 필요한 작업) · review(Fable, 비공개 업로드 직전 최종 검수 한 번만 — 작은 검수는 모두 Opus, 2026-12-11 사용자 · .claude/agents/fable.md)
 checked: '2026-11-27'
 tiers:
   judge:   {label: 판단, effort: high}

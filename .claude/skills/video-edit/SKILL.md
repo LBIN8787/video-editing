@@ -34,7 +34,7 @@ python -m ytflow stage <프로젝트> assemble    # draft.mp4 → 마스터링 f
    - 자막 문장을 화면에 다시 쓰지 않았나, 강조 남용 없나 
    - 사족: 구석 꼬리표·출처 상자·메타 설명·앞 편 언급 
    - 화면 글자·숫자·제목·설명란이 대본 기준본·팩트시트와 맞나 — 근거·비약·괴리·착각. 못 본 항목은 '⚠️ 미검수'로 보고
-3. `python -m ytflow sync-qa <프로젝트>` → `python -m ytflow preflight <프로젝트> --looked` (겹침·자막 밀림·싱크·대본 검사, 실패면 업로드 불가) → **D3 사용자 통과**.
+3. `python -m ytflow sync-qa <프로젝트>` → `python -m ytflow preflight <프로젝트> --looked` (겹침·자막 밀림·싱크·대본 검사, 실패면 업로드 불가) → **D3 통과**(시장 분석은 업로드 직전 Fable 최종 검수, 그 밖은 사용자).
 
 ## 3. 길이
 목표 분량은 없습니다 (README). 늘리려고 반복하거나 줄이려고 근거를 빼지 않습니다.

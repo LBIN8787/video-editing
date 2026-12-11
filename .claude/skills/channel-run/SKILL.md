@@ -33,7 +33,7 @@ python -m ytflow make --channel <id> --from-text <조사글.md>   # 붙여 넣�
 - 고쳤다면 `python -m ytflow stage <프로젝트> script` 부터 다시.
 
 ## 4. 끝난 뒤
-- `python -m ytflow check <프로젝트>` MUST 실패 0 → `preflight <프로젝트> --looked` → **D3**.
-- 제목 후보·썸네일 A/B/C 를 휴대폰 크기로 보여 주고 **D4** (README) → `yt-pack` → `yt-publish <프로젝트> --at none --privacy private`. 예약은 사용자가 말할 때 `--update-meta --at`.
+- `python -m ytflow check <프로젝트>` MUST 실패 0 → `preflight <프로젝트> --looked` → **D3**(시장은 업로드 직전 Fable 최종 검수 한 번).
+- 제목 후보·썸네일 A/B/C 를 휴대폰 크기로 보고 **D4**(시장은 같은 Fable 최종 검수, 그 밖은 사용자) → `yt-pack` → `yt-publish <프로젝트> --at none --privacy private`. 예약은 사용자가 말할 때 `--update-meta --at`.
 - 영상 보관: `python -m ytflow upload <프로젝트>` (Google Drive 기본).
 - `channels/<id>/episodes.md` 의 상태 칸을 '업로드 YYYY-MM-DD'로 고칩니다. `REPORT.md` 의 남은 일을 알리고, 기획 문서만 커밋합니다.
