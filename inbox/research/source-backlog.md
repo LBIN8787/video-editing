@@ -7,6 +7,7 @@
 
 | 처음 나온 회차 | 누가 | 무엇 (쓸 문장) | 원본 후보 (공식) | 다시 다룰 때 | 받는 길 | 상태 |
 |---|---|---|---|---|---|---|
+| 20261212-market-deep-socher-chip-launch | 리처드 소처 | 칩 개발과 클라우드 고객의 도입 사이의 시간 | [20VC](https://www.thetwentyminutevc.com/richard-socher-2) · [영상](https://youtu.be/YjTriVKrMnI) | 음원 18분 51초·37분 40초·40분 54초 부근, 영상판 별도 대조 | 공식 배포 영상 및 이용 조건 확인 | 음원 확인, 영상 확보 대기 |
 | 20261118-market-daily | 콜레트 크레스 (엔비디아 임시 CEO) | 어닝콜 "It's business as usual. We've engaged with our customers, we've engaged with our suppliers, our partners." | 엔비디아 IR 웹캐스트 Q3 FY2027 (2026-11-17) https://events.q4inc.com/attendee/902213296 (IR 일정 피드에서 확인, 다시 듣기는 4분기 실적 콜까지) | 엔비디아 10-Q·다음 실적·CEO 선임 | 등록(이름·이메일) 화면이 있는 Q4 웹캐스트 → 사용자 PC에서 등록 후 녹화 (클라우드가 임의 정보로 등록하지 않음) | 대기 |
 | 20261118-market-daily | 하비 존스 (엔비디아 이사회 의장) | 콜 "does not intend to reinstate Jensen as CEO" | 같은 웹캐스트 | 리더십·CEO 선임 소식 | 위와 같음 | 대기 |
 | 20261118-market-daily | 젠슨 황 (엔비디아 전 CEO) | 복귀 의향 "If the Board of Directors decides that my return is in the best interest of our shareholders" | CBS 뉴스 공식 영상 'Jensen Huang says he's willing to return as Nvidia CEO' (2026-11-17) | 황 복귀·의회 증언·재무장관 '10일'(25일 무렵) | PC (YouTube·방송사) | 대기 |
