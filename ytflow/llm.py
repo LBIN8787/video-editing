@@ -34,13 +34,13 @@ def _cfg() -> dict:
     return config.load("pipeline").get("llm", {})
 
 
-# 모델 역할 (config/models.yaml — 단순 Sonnet · 판단 Opus · 종합 검수 Fable, 2026-11-27 사용자)
+# 작업별 모델은 config/models.yaml에서 선택한다.
 import contextvars as _cv
 _TASK: _cv.ContextVar[str] = _cv.ContextVar("ytflow_llm_task", default="")
 
 
 def _role(provider: str = "anthropic") -> dict:
-    """지금 단계(task)의 티어 설정 {model, cli, effort}. 티어(judge·complex·simple)는 제공사 공통, 모델 이름만 제공사별.
+    """지금 단계(task)의 티어 설정 {model, cli, effort}. 티어(frontier·main·light)는 제공사 공통, 모델 이름만 제공사별.
     models.yaml 이 없으면 빈 dict (pipeline.yaml 값을 씀)."""
     f = config.CONFIG_DIR / "models.yaml"
     if not f.exists():

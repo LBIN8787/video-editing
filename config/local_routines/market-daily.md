@@ -36,7 +36,7 @@
 5. 커밋: `projects/<YYYYMMDD>-market-daily/01_research/`·`inbox/research/deep-topics.md`·`inbox/signals/log.md`·`inbox/insights/`·`inbox/viewer-questions/ledger.md`·`inbox/research/branches.md` 만. **렌더·yt-pack·yt-publish 를 하지 않습니다.**
 6. 보고(LOCAL_RESULT.md) 첫 줄: `시장 <날짜>: 쌓음 — <주제 n개에 더함, 새 주제 m개>`. 그 아래 가장 많이 쌓인 주제 3개(번호·질문·쌓인 날 수)와 인사이트 ① 영상 후보 상위 2개(주제 질문·누가) — 감시 작업이 다음 차례에 읽습니다.
 
-7. **분석 영상 후보 넘기기 (2026-11-26 사용자: "인사이트 수집기를 바탕으로 오늘 아침 작업으로 분석영상 제작해주세요. 업로드는 바로하지 말고 예약으로 하세요"):** 이 단계 다음에 판단 → 제작 → 검수·예약 단계가 이어집니다(심층 감시와 같은 지시문). 작업 폴더 맨 위에 `DEEP_SCAN.md`(git 에 넣지 않음)를 `deep-watch-scan.md` 형식으로 씁니다 — 후보는 `inbox/insights/<오늘>.md` 의 ① 영상 후보와 `inbox/research/branches.md` 의 이어 뻗기 후보(종류 `이어뻗기형`, 원본 = 지난 편의 그 사람 발언), ② 경로가 market 인 높은 순 상위, `deep-topics.md` 의 쌓인 주제에서 강한 순서로 최대 5개, 종류는 `인사이트형`. 후보마다 '결론을 말하는 이름 있는 사람 · 그 결론 원문(영상 ?t=초) · 주 시청자 니즈(내 종목·언제까지)'를 적습니다. 최근 14일 `projects/*-market-deep-*` 와 같은 질문은 뺍니다. 평일·토요일엔 `ROUTINE_STOP` 을 만들지 않습니다. LOCAL_RESULT.md 셋째 줄에 '분석 후보: <가장 강한 후보>'.
+7. **분석 영상 후보 넘기기** — 판단·제작·독립 검수 뒤에는 비공개 업로드만 가능합니다. 작업 폴더 맨 위에 `DEEP_SCAN.md`(git 에 넣지 않음)를 `deep-watch-scan.md` 형식으로 씁니다 — 후보는 `inbox/insights/<오늘>.md` 의 ① 영상 후보와 `inbox/research/branches.md` 의 이어 뻗기 후보(종류 `이어뻗기형`, 원본 = 지난 편의 그 사람 발언), ② 경로가 market 인 높은 순 상위, `deep-topics.md` 의 쌓인 주제에서 강한 순서로 최대 5개, 종류는 `인사이트형`. 후보마다 '결론을 말하는 이름 있는 사람 · 그 결론 원문(영상 ?t=초) · 주 시청자 니즈(내 종목·언제까지)'를 적습니다. 최근 14일 `projects/*-market-deep-*` 와 같은 질문은 뺍니다. 평일·토요일엔 `ROUTINE_STOP` 을 만들지 않습니다. LOCAL_RESULT.md 셋째 줄에 '분석 후보: <가장 강한 후보>'.
 
 ## B. 일요일 — 한 주 종합 영상 (계속 만듦 — 2026-11-25 사용자: "일주일 주간 종합은 만드시고 앞으로 분석을 주력으로 합시다")
 아래 매뉴얼의 절차로 `<YYYYMMDD>-market-weekly` 를 만들어 올립니다. 이번 주 `deep-topics.md` 에 쌓인 것을 한 주의 흐름으로 엮습니다. 일요일은 이 영상으로 끝 — 다 올리면 작업 폴더 맨 위에 빈 파일 `ROUTINE_STOP` 을 만들어 뒤의 분석 단계를 건너뜁니다(한 아침에 영상 두 편을 만들지 않음).
@@ -90,7 +90,7 @@
    - 사생활·소문은 쓰지 않습니다. `thumbnail_qa.json` 의 `face_area` ≥ 0.06·`ok` 를 확인합니다.
    - **올릴 썸네일은 자동으로 고릅니다** (2026-11-20 사용자): `thumbnail` 단계가 A/B/C 에 근거 점수를 매겨 `05_edit/thumbnail_pick.json` 을 남기고, `yt-publish` 가 기본으로 그것을 올립니다. `thumbnail_pick.json` 도 기획 문서와 함께 커밋해야 Actions 가 읽습니다. 보고에 고른 썸네일과 점수 이유 한 줄, Studio '테스트 및 비교'에 넣을 나머지 둘을 적습니다.
 4. **묶음·보관**: `yt-pack` → `upload` → `channels/ch-market-daily/episodes.md` 한 줄 → `check <프로젝트>` → 기획 문서만 커밋해 main 에 푸시.
-   큰 파일(영상·음성·그림)은 git 에 넣지 않습니다. 실행기가 끝난 뒤 Google Drive `영상/<프로젝트>/` 로 옮깁니다.
+   큰 파일은 Git에 넣지 않고 로컬 작업 폴더에 보존합니다. Drive 자동 보관은 하지 않습니다.
 5. **유튜브 올리기** (docs/24) — **끝나는 즉시 비공개, 예약 없음** (2026-11-29 사용자: "앞으로 예약대신 작업 끝나는 즉시 우선 비공개로 올리세요 비공개로 올린 뒤 제가 한번 보고나서 이후에 예약으로 바꿔달라고 하겠습니다."): `yt-publish <프로젝트> --dry-run --at none --privacy private` 으로 제목·재생목록과 private·publishAt null 확인 → `yt-publish <프로젝트> --at none --privacy private`. 보고에 '비공개로 올림 — 보시고 예약 시각 알려 주세요'와 추천 시각. 사용자가 예약을 요청하면 그때 `yt-publish <프로젝트> --update-meta --at <시각>`. 몇 분 뒤 `git pull` 해서 `05_edit/youtube_publish.json`(영상 주소·경고) 확인. Actions 실패·비밀값 없음이면 보고만.
 
 - **올리기 전 종합 검수 (Fable, 사람 없이):** 렌더 뒤 `python -m ytflow preflight <프로젝트>` → `05_edit/preflight_frames.jpg` 를 직접 보고 → `--looked`. 실패하면 고치고 다시 렌더. `yt-publish` 는 이것 없이 새 영상을 올리지 않습니다. 인사이트는 그 주의 큰 이슈까지 넓게 모으고 주장마다 검증 한 줄(받치는 사실·어긋나는 사실·판정), 한쪽에 기울지 않게.
@@ -98,7 +98,7 @@
 ## 지킬 것
 - 확인된 숫자와 발언만. 장중 값을 마감처럼 쓰지 않음. 투자 권유 표현 금지. 개인(사인)의 이름 금지.
 - 사이트 차단·봇 확인을 우회하지 않습니다. 막히면 다른 1차 출처를 쓰거나 그 이야기를 뺍니다 — 막힌 사실은 보고에 한 줄만.
-- ElevenLabs 이외의 유료 크레딧 도구는 쓰지 않습니다.
+- ElevenLabs는 사용자가 해당 최종 더빙을 승인한 경우에만 직접 API로 사용합니다. 새로운 결제나 타 유료 도구 사용은 하지 않습니다.
 
 ## 보고 (LOCAL_RESULT.md)
 첫 줄: `시장 <날짜>: <올림|초안만|안 만듦> — <제목>` 한 줄.

@@ -1,8 +1,8 @@
 '이어 읽는 시장' 심층(분석) 영상의 **소재 감시 — 클라우드 차례 (훑기 Sonnet → 판단 Opus)**입니다. **4시간마다** 클라우드 루틴으로 돕니다.
-영상은 만들지 않습니다. "만든다"로 정해지면 **일감 한 장**을 `inbox/deep-watch/queue/` 에 올리고 끝냅니다 — 제작·검수·예약 업로드는 사용자 PC 의 `market-deep-watch`(4시간마다, 클라우드 차례 1시간 반 뒤)가 그 일감을 집어 이어 갑니다.
+영상은 만들지 않습니다. "만든다"로 정해지면 **일감 한 장**을 `inbox/deep-watch/queue/` 에 올리고 끝냅니다 — 제작·검수·비공개 업로드는 사용자 PC 의 `market-deep-watch`(4시간마다, 클라우드 차례 1시간 반 뒤)가 그 일감을 집어 이어 갑니다.
 
 > 2026-11-26 사용자: "4시간 간격으로 설정하고 클라우드에서 탐색해주세요 영상 제작만 로컬에서 진행하시구요"
-> 2026-11-24 사용자: "소재 감시는 당연히 sonnet이 하시구요" · 판단·검수는 Fable → 2026-11-27 사용자: "네 바꿔주세요" (판단 = Opus, Fable 은 종합 검수만 — manual/11 §1-1).
+> 단순 자료 훑기는 경량, 주제 판단은 주력, 최난도 판단 및 조율은 최상위 모델에 배정합니다.
 
 ## 0. 준비
 - 저장소 LBIN8787/video-editing 이 없으면 add_repo(owner LBIN8787, repo video-editing, access push) → clone → register_repo_root. main 에서 `git pull`. `pip install -q -r requirements.txt`. `git config core.hooksPath .githooks`.

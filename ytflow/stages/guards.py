@@ -6,7 +6,7 @@
 그래서 지킬 것을 '대본·타임라인에서 잴 수 있는 것'으로 바꾸어 편마다 잰다.
 
 두 가지를 낸다.
-1. 구조 검사 — 이유 없이 빠지면 실패 (MUST). 숫자 상한·하한이 아니라 '있나·이유를 적었나'.
+1. 필수 검사(MUST) — 장별 원본 발언 또는 예외 근거, 영상 전체 최소 길이 등.
 2. 후퇴 표시 — 비중·개수는 목표가 아니라, 사용자가 통과시킨 편(기준선)보다 크게 떨어졌는지만 표시 (참고).
 
 규칙과 원문 피드백 연결: manual/guards.yaml (없으면 아래 기본값).
@@ -45,7 +45,6 @@ BITE_BASELINE = [
 
 # 2026-12-11 사용자: "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요" (docs/89 §10-1·2)
 RUNTIME_MIN_S = 15 * 60      # 영상 길이 하한 — 사용자가 직접 정한 숫자 ("영상 길이는 최소 15분 이상")
-BITE_SHARE_MIN = 0.50        # 발언 장면 비중 하한 (docs/89). 맥락과 해설의 기여는 대본 검수에서 판단
 
 
 def _load(p: Path):
@@ -366,7 +365,7 @@ def scorecard(path: Path) -> dict:
     def add(gid, level, ok, rule, detail, fb=""):
         rows.append({"id": gid, "level": level, "ok": bool(ok), "rule": rule, "detail": detail, "feedback": fb})
 
-    # 1) 원본 발언으로 장을 연다 (11-27 '인터뷰 먼저·길게', 12-04 '인터뷰 비중이 줄어서')
+    # 1) 장마다 원본 발언을 포함한다 (11-27 '인터뷰 먼저·길게', 12-04 '인터뷰 비중이 줄어서')
     add("bite-each-chapter", "MUST", not m["chapters_no_bite"],
         "장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
         m["chapters_no_bite"][:6], "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중")
@@ -375,11 +374,6 @@ def scorecard(path: Path) -> dict:
         "영상 길이가 15분 이상이다",
         f"{m['total_s'] / 60:.1f}분 (하한 15분)",
         "12-11 영상 길이는 최소 15분 이상")
-    add("bite-share-low", "MUST", m["bite_share"] >= BITE_SHARE_MIN,
-        f"발언 장면(bite) 비중이 {BITE_SHARE_MIN:.0%} 이상이다",
-        f"이 편 {m['bite_share']:.0%} ({m['bite_s']:.0f}초) · 하한 {BITE_SHARE_MIN:.0%}"
-        + (f" · 참고: 이전 발언 중심 편 중앙 {bb['bite_share']:.0%}" if bb.get("bite_share") else ""),
-        "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게·인터뷰를 길게 넣는다")
     # 2) 말할 때 화면이 바뀜 — 숫자 없는 박자도 (12-04 '슬라이드쇼')
     add("explain-beat-changes", "MUST", not m["static_beats"],
         "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",

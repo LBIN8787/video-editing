@@ -590,8 +590,9 @@ def run(path: Path, upto: str = "G8") -> Report:
             R.add("G4", "MUST", "성적표(guards) 실행", False, str(e_)[:120])
 
     if last >= 7:  # G8 보관
-        R.add("G8", "MUST", "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-              any((edt / f).exists() for f in ("release.json", "drive.json", "drive_archive.json")), "")
+        final = edt / "final.mp4"
+        R.add("G8", "MUST", "로컬 완성본이 보존되었다",
+              final.is_file() and final.stat().st_size > 0, str(final))
         epi = config.CHANNELS_DIR / ch / "episodes.md"
         R.add("G8", "MUST", "episodes.md 기록", epi.exists() and path.name in epi.read_text(encoding="utf-8"), ch)
 

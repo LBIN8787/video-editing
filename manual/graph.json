@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-12T19:22:05",
- "source_hash": "753db979bcca",
+ "generated": "2026-12-12T20:45:19",
+ "source_hash": "976a8710a9c8",
  "audit": {
   "date": "2026-12-11T13:21",
   "counts": {
@@ -226,8 +226,8 @@
   ]
  },
  "stats": {
-  "manual_version": 199,
-  "versions": 199,
+  "manual_version": 200,
+  "versions": 200,
   "reviews": 69,
   "rejects": 38,
   "passes": 31,
@@ -237,14 +237,14 @@
   "sections": 5,
   "must": 0,
   "auto": 0,
-  "intents": 479,
+  "intents": 480,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 86,
   "terms": 128,
   "bans": 15,
-  "feedback": 441,
+  "feedback": 442,
   "topics": 4,
   "episodes": 81,
   "main_situations": 18,
@@ -504,13 +504,14 @@
   },
   {
    "section": "sec:README§4",
-   "text": "D2(대본) 승인 전에는 렌더하지 않습니다. D2 에는 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 먼저 보이고, 승인이(opus5.5) 통과하면 python -m ytflow user-ok <프로젝트> D2 --quote \"opus말\" 로 기록합니다(정기 루틴·에이전트는 스스로 기록하지 않음, 없으면 hybrid 가 멈춤).",
+   "text": "D2 대본 검수는 작성자와 다른 검수자가 맡습니다. 원본 구간과 앞뒤 맥락, 해설이 더한 분석, 이전 발언과의 차이, 주요 수치의 근거를 확인합니다. 시간 비율은 합격 조건에서 제외합니다. 실제 판정과 주체가 기록되기 전에는 렌더하지 않습니다. 모델의 검수 의견을 사용자 승인으로 기록하지 않습니다.",
    "themes": [
-    "script"
+    "script",
+    "depth"
    ],
    "absolute": false,
    "must": false,
-   "tier_key": "ban:05d96a43",
+   "tier_key": "ban:c602df02",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -2470,14 +2471,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:593",
+   "id": "check:594",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
-   "label": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
+   "label": "로컬 완성본이 보존되었다",
    "file": "ytflow/stages/checklist.py",
-   "line": 593,
-   "tier_key": "check:3d8271a6",
+   "line": 594,
+   "tier_key": "check:bf00969d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -2489,13 +2490,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:596",
+   "id": "check:597",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
    "label": "episodes.md 기록",
    "file": "ytflow/stages/checklist.py",
-   "line": 596,
+   "line": 597,
    "tier_key": "check:45482bc9",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -7758,7 +7759,34 @@
    "themes": [
     "script",
     "depth"
-   ]
+   ],
+   "commit": {
+    "sha": "c40eb941e408efd4c1fd7e72dcb2ec501ebacaac",
+    "subject": "시장 대본을 인터뷰 맥락과 심층 분석의 완료 기준으로 검수하도록 정리",
+    "date": "2026-12-12",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-done/SKILL.md",
+     ".agents/skills/video-script/SKILL.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-done/SKILL.md",
+     ".claude/skills/video-script/SKILL.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-done/SKILL.md",
+     "skills/video-script/SKILL.md",
+     "ytflow/stages/guards.py"
+    ]
+   }
+  },
+  {
+   "id": "ver:200",
+   "kind": "version",
+   "v": 200,
+   "date": "2026-12-12",
+   "label": "v200",
+   "summary": "시장 영상의 인터뷰 시간 비율 하한을 폐지하고 전체 15분과 장별 원본 근거 기준을 유지했습니다. 최상위 모델은 가장 어려운 판단과 오케스트레이션, 주력 모델은 일반 판단, 경량 모델은 단순 작업에 배정합니다. 작업별 참조 문서와 완료 조건을 구분하고 독립 검수와 사용자 승인의 경계를 명확히 했습니다.",
+   "applied": [],
+   "themes": []
   },
   {
    "id": "rev:1",
@@ -24456,6 +24484,32 @@
    ],
    "themes": [],
    "ann_key": "intent:edee9195",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:b6296e09",
+   "kind": "intent",
+   "quote": "50%조건은 삭제하세요 실행하세요. 모델 출력기준은 모든걸 astra로 한다는건 아닙니다. 모델출력기준은 흔히 가장 어려운 판단이나 오케스트레이션은 해당 모델의 가장 최상급 프론티어모델 그 아래 대부분판단이 필요한 것은 주력모델 판단이 별로필요하지 않은 작업은 경량모델 느낌입니다.",
+   "label": "50%조건은 삭제하세요 실행하세요. 모델 출력기준은 모든걸 astra로 한다는건 아닙니다. 모델출력기준은 흔",
+   "versions": [],
+   "date": "2026-12-12",
+   "sources": [
+    {
+     "ref": "fb:442",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:b6296e09"
+   ],
+   "themes": [],
+   "ann_key": "intent:b6296e09",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -42965,6 +43019,34 @@
    "tier_key": "fb:b886bf5a",
    "tier_auto": "principle",
    "why": "사실·법·권리·안전에 관한 말",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:442",
+   "kind": "feedback",
+   "date": "2026-12-12",
+   "quote": "50%조건은 삭제하세요 실행하세요. 모델 출력기준은 모든걸 astra로 한다는건 아닙니다. 모델출력기준은 흔히 가장 어려운 판단이나 오케스트레이션은 해당 모델의 가장 최상급 프론티어모델 그 아래 대부분판단이 필요한 것은 주력모델 판단이 별로필요하지 않은 작업은 경량모델 느낌입니다.",
+   "label": "50%조건은 삭제하세요 실행하세요. 모델 출력기준은 모든걸 astra로 한다는건 아닙니다. 모델출력기준은 흔",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:b6296e09",
+   "tier_key": "fb:b6296e09",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
    "overfit": false,
    "single": false,
    "tier": "standard",
@@ -90198,12 +90280,12 @@
    "kind": "enforces"
   },
   {
-   "s": "check:593",
+   "s": "check:594",
    "t": "gate:G8",
    "kind": "enforces"
   },
   {
-   "s": "check:596",
+   "s": "check:597",
    "t": "gate:G8",
    "kind": "enforces"
   },
@@ -93333,6 +93415,11 @@
   {
    "s": "intent:a02a2392",
    "t": "fb:132",
+   "kind": "quoted_in"
+  },
+  {
+   "s": "intent:b6296e09",
+   "t": "fb:442",
    "kind": "quoted_in"
   },
   {
@@ -104078,6 +104165,11 @@
   {
    "s": "fb:441",
    "t": "intent:b886bf5a",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:442",
+   "t": "intent:b6296e09",
    "kind": "quoted_as"
   }
  ]
