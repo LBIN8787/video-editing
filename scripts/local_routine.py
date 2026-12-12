@@ -176,12 +176,18 @@ def market_steps(job_name: str, steps: list[dict], handoff: Path, *, weekly: boo
     """시장 두 작업만: 단계별 모델을 정하고 review 앞에 Opus 상세 검수 단계를 끼운다. 다른 작업은 그대로."""
     if job_name not in MARKET_JOBS:
         return steps
+    if weekly and job_name == "market-daily":
+        # 주간 종합은 이 단계에서 독립 검수와 비공개 제출을 마친다.
+        # 종료 표식이 누락돼도 분석 편 판단이나 업로드를 다시 시작하지 않는다.
+        steps = [s for s in steps if s.get("name") == "collect"]
+        if len(steps) != 1:
+            raise RuntimeError("일요일 주간 종합 단계가 하나여야 합니다")
     out: list[dict] = []
     for st in steps:
         st = dict(st, market_policy=True)
         name = st.get("name", "")
         task = "final_review" if name == "review" else st.get("task", name)
-        if weekly and name == "collect":
+        if weekly and job_name == "market-daily" and name == "collect":
             task = "make"
         st["model"] = model_for(task)
         if st.get("name") == "review":

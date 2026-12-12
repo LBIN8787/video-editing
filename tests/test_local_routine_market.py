@@ -94,5 +94,21 @@ def test_uncommitted_files_are_preserved(tmp_path, monkeypatch):
 
 def test_weekly_writing_uses_main():
     tasks = lr.market_steps("market-daily", DAILY, HANDOFF, weekly=True)
-    assert tasks[0]["model"] == main
-    assert tasks[-1]["model"] == frontier
+    assert [(step["name"], step["model"]) for step in tasks] == [("collect", main)]
+    with pytest.raises(RuntimeError):
+        lr.market_steps("market-daily", DAILY[1:], HANDOFF, weekly=True)
+    # 별도 대기열로 들어온 심층 작업의 독립 검수는 일요일에도 유지한다.
+    deep = lr.market_steps("market-deep-watch", DAILY[2:], HANDOFF, weekly=True)
+    assert [s["model"] for s in deep] == [main, main, frontier]
+
+
+@pytest.mark.parametrize("job,weekly,expected", [
+    ("market-daily", False, [light, main, main, main, frontier]),
+    ("market-daily", True, [main]),
+    ("market-deep-watch", True, [main, main, frontier]),
+])
+def test_scheduled_model_plan_from_real_jobs(job, weekly, expected):
+    scheduled = lr.load_jobs(lr.ROOT)[job]["steps"]
+    plan = lr.market_steps(job, scheduled, HANDOFF, weekly=weekly)
+    assert [step["model"] for step in plan] == expected
+    assert all(lr.step_prompt(step, lr.ROOT).strip() for step in plan)

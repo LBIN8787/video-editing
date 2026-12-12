@@ -54,7 +54,7 @@
 4. **검사·렌더**: `python -m ytflow check <프로젝트> --upto G5` (MUST 실패 0) → `python -m ytflow hybrid <프로젝트>`. ElevenLabs 실패 → edge 면 초안 목소리 — 3단계에서 올리지 않도록 보고에 적음.
 5. **제목·썸네일**: (심층은 날짜·'심층' 딱지·지수 띠 없음, 인물이면 `layout: person`), `thumbnail` 단계 → `05_edit/thumbnail_pick.json`. 태그 15~20개.
 6. **종합 검수 준비**: `python -m ytflow preflight <프로젝트>` 까지 돌려 둡니다(`--looked` 는 3단계가 직접 보고 붙임).
-7. **묶음**: `yt-pack <프로젝트>` → `05_edit/youtube.md` 설명란에 **원본 번호 목록과 날짜**가 있는지 확인(①②③… 사람·매체·원본 제목·공개 날짜·주소 — 없으면 hybrid.json 소스 정보를 고쳐 다시 `yt-pack`) → `upload <프로젝트>` → 기획 문서만 커밋해 main 에 push.
+7. **묶음**: `yt-pack <프로젝트>` → `05_edit/youtube.md` 설명란에 **원본 번호 목록과 날짜**가 있는지 확인(①②③… 사람·매체·원본 제목·공개 날짜·주소 — 없으면 hybrid.json 소스 정보를 고쳐 다시 `yt-pack`). 로컬에 완성본을 보존하고 기획 문서만 커밋해 main에 반영합니다. Drive 보관은 사용자가 해당 작업을 요청한 경우에만 합니다. 유튜브 제출은 최종 검수 단계에서 담당합니다.
 
 ## 보고 (LOCAL_RESULT.md)
 첫 줄: `심층 제작 <프로젝트>: 렌더 끝 — <제목 후보 1>` (못 끝냈으면 `심층 제작 <프로젝트>: 못 끝냄 — <이유>` 로 쓰고 작업 폴더 맨 위에 `ROUTINE_STOP` 을 만듦 → 검수·공개로 넘어가지 않음).
