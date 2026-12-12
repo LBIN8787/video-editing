@@ -1,8 +1,8 @@
 {
  "project": "20261212-market-deep-socher-chip-launch",
  "manual_version": "198",
- "checked": "2026-12-12T15:47:36",
- "pass": false,
+ "checked": "2026-12-12T20:24:23",
+ "pass": true,
  "rows": [
   {
    "gate": "G0",
@@ -534,7 +534,7 @@
    "level": "참고",
    "item": "자료 화면 없이 그래픽만 이어지는 가장 긴 구간",
    "ok": false,
-   "detail": "최장 955초"
+   "detail": "최장 957초"
   },
   {
    "gate": "G5",
@@ -639,7 +639,7 @@
    "level": "MUST",
    "item": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
    "ok": true,
-   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.07, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.1}"
+   "detail": "{'within_0_5s': 1.0, 'p95_abs_offset': 0.07, 'median_abs_offset': 0.05, 'video_minus_audio_s': -0.033}"
   },
   {
    "gate": "G6",
@@ -799,14 +799,14 @@
    "gate": "G8",
    "level": "MUST",
    "item": "완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json)",
-   "ok": false,
+   "ok": true,
    "detail": ""
   },
   {
    "gate": "G8",
    "level": "MUST",
    "item": "episodes.md 기록",
-   "ok": false,
+   "ok": true,
    "detail": "ch-market-daily"
   }
  ]

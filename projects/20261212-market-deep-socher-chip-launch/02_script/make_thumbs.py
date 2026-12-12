@@ -134,6 +134,8 @@ def person2(src, box, shift, label, l1, l2, hl, hl_fill, cred, maxw=600):
     base = region2(src, box, shift)
     lg = (shift - 10, 5, shift + 280, 100)   # 협찬사 로고는 흐리게 (남의 로고를 썸네일에 싣지 않음)
     base.paste(base.crop(lg).filter(ImageFilter.GaussianBlur(30)), lg[:2])
+    lg2 = (shift + 520, 630, min(W, shift + 760), H)   # 아래쪽 협찬사(Eight Sleep) 로고도 흐리게 (최종 검수 12-12)
+    base.paste(base.crop(lg2).filter(ImageFilter.GaussianBlur(30)), lg2[:2])
     im = left_dark(base, start=0.56).convert("RGBA")
     d = ImageDraw.Draw(im)
     d.rectangle([48, 190, 56, 228], fill=hl_fill)

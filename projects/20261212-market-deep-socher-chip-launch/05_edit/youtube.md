@@ -3,18 +3,20 @@
 ## 제목 (기본 → 테스트 및 비교 후보)
 1. 리처드 소처 "3~4년 뒤면 엔비디아도 100배 빨라진다" — 칩 스타트업이 넘어야 할 '고객이 사는 날'
 2. 소처가 칩 스타트업 제안을 거르는 세 가지 질문 — 시제품, 양산, 소프트웨어·계약
-3. 엔비디아보다 1,000배 빠른 칩, 사는 날엔 10배? — 소처의 계산(가설)
+3. 엔비디아보다 1,000배 빠른 칩, 사는 날엔 10배? — 소처의 가정을 적용한 계산
 
 ## 설명란 (그대로 붙여 넣기)
 ```
-리처드 소처는 20VC(12월 5일)에서 엔비디아의 경쟁 칩 회사에 투자하지 않은 이유로 제안의 시간표를 든다: 첫 시제품, 대량 생산, 소프트웨어와 계약이 갖춰져 AWS에서 수천 개를 빌려 쓸 때까지 단계마다 12~18개월이라는 답을 들었고, 그 사이 엔비디아도 3~4년이면 지금의 100배 빨라진다는 것이다(그의 주장, 일화). 이 말을 그대로 넣은 가설 계산에서 '1,000배 빠르다'는 주장은 사는 날 10배로 줄고 '100배'는 사라진다. 소처는 연산이 모자라다는 확신과 칩 투자의 조심을 함께 말한다(회사에는 엔비디아·AMD 투자). 반례는 파는 길을 가진 쪽 — 아마존 트레이니엄3는 공개(2024.12) 뒤 1년 만에 정식 제공(2025.12), 오픈AI는 세레브라스 용량을 서비스 한 기능으로, 그록은 API 로 판다. 그러나 발표된 속도 숫자는 모두 자기 앞 세대·자기 표준과의 비교이고, 12월 1일 아마존 발표문에는 엔비디아와 같은 조건의 비교가 없다. 그래서 같은 조건 비교값이 나오기 전까지 속도 숫자는 발표일의 숫자다(가설).
+리처드 소처는 20VC(12월 5일)에서 엔비디아의 경쟁 칩 회사에 투자하지 않은 이유로 제안의 시간표를 든다: 첫 시제품, 대량 생산, 소프트웨어와 계약이 갖춰져 AWS에서 수천 개를 빌려 쓸 때까지 단계마다 12~18개월이라는 답을 들었고, 그 사이 엔비디아도 3~4년이면 지금의 100배 빨라진다는 것이다(그의 주장, 일화). 이 말을 그대로 넣은 가설 계산에서 '1,000배 빠르다'는 주장은 사는 날 10배로 줄고 '100배'는 사라진다. 소처는 연산이 모자라다는 확신과 칩 투자의 조심을 함께 말한다(회사에는 엔비디아·AMD 투자). 반례는 파는 길을 가진 쪽 — 아마존 트레이니엄3는 공개(2024.12) 뒤 1년 만에 정식 제공(2025.12), 오픈AI는 세레브라스 용량을 서비스 한 기능으로, 그록은 API로 판다. 그러나 발표된 속도 숫자는 모두 자기 앞 세대·자기 표준과의 비교이고, 12월 1일 아마존 발표문에는 엔비디아와 같은 조건의 비교가 없다. 그래서 같은 조건 비교값이 나오기 전까지 속도 숫자는 발표일의 숫자다(가설).
+
+계약과 매출의 관계는 계약 조건에 따라 다릅니다. 이용률이 낮아도 최소 구매 약정 등에 따라 매출이 발생할 수 있습니다.
 
 📌 챕터
 00:00 오프닝
 2:24 1. 새 칩은 왜 계속 나오나 — 연산이 모자라다는 믿음
 8:43 2. 발표일과 사는 날 사이 — 세 개의 관문
 11:34 3. 그런데 — 사는 날을 앞당긴 쪽도 있다
-14:31 4. 답 — 그리고 무엇을 보면 되나
+14:32 4. 답 — 그리고 무엇을 보면 되나
 
 📚 출처
 📅 자료 기준: 2026년 12월 12일
@@ -39,14 +41,15 @@
 - https://groq.com/newsroom/groq-becomes-an-nvidia-cloud-partner
 - https://groq.com/blog/letter-from-the-ceo-building-the-new-groq-as-the-fast-ai-cloud
 
-🎬 원본 영상 (짧은 인용)
+🎬 원본 영상 (인터뷰 인용)
 ① 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=2569
-② 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=1059
-③ 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=1733
-④ 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=2348
-⑤ 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=1261
-⑥ 리처드 소처 — 20VC with Harry Stebbings 공식 채널 (YouTube) · 2026.12.05 공개(현지) · 진행: 해리 스테빙스 · 「How I lost BILLIONS missing out on Cursor & why new chip companies are UNINVESTABLE | Recursive CEO」 · 공개 2026-12-05 (현지) https://www.youtube.com/watch?v=YjTriVKrMnI&t=2654
+② 20VC · 리처드 소처 인터뷰 https://www.youtube.com/watch?v=YjTriVKrMnI&t=1059
+③ 20VC · 리처드 소처 인터뷰 https://www.youtube.com/watch?v=YjTriVKrMnI&t=1733
+④ 20VC · 리처드 소처 인터뷰 https://www.youtube.com/watch?v=YjTriVKrMnI&t=2348
+⑤ 20VC · 리처드 소처 인터뷰 https://www.youtube.com/watch?v=YjTriVKrMnI&t=1261
+⑥ 20VC · 리처드 소처 인터뷰 https://www.youtube.com/watch?v=YjTriVKrMnI&t=2654
 
+한국어 해설에는 AI 합성 음성을 사용했습니다.
 ※ 정보 제공 목적이며 투자 권유가 아닙니다. 사실과 가설을 구분해 전달하며, 가설은 영상에서 '가설'이라고 밝힙니다.
 #소처 #엔비디아 #AI반도체
 ```
@@ -72,7 +75,7 @@
 05_edit/thumbnail_A.png · B · C → 유튜브 '테스트 및 비교'에 세 장 모두
 
 ## 체크
-- 공개 예약: 한국 시간 08:30 (평일, 채널 publish_time)  - 재생목록: 아침 브리핑 / 심층 / 주간
+- 검수용 비공개 · 예약 없음  - 재생목록: 아침 브리핑 / 심층 / 주간
 - 챕터 5개 (유튜브는 3개 이상·각 10초 이상이어야 표시)
 - '변경되거나 합성된 콘텐츠': 실제 인물·사건처럼 보이는 합성 없음 → 아니요 (AI 목소리 사용은 설명란·채널 정보에 밝힘)
 - 고정 댓글: 정정이 생기면 여기에 (manual/09 §12)
