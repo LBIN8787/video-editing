@@ -45,7 +45,7 @@ BITE_BASELINE = [
 
 # 2026-12-11 사용자: "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요" (docs/89 §10-1·2)
 RUNTIME_MIN_S = 15 * 60      # 영상 길이 하한 — 사용자가 직접 정한 숫자 ("영상 길이는 최소 15분 이상")
-BITE_SHARE_MIN = 0.50        # 원본 발언 비중 하한 — docs/89 제안값(약 절반). 늘어난 시간은 설명이 아니라 발언 몫
+BITE_SHARE_MIN = 0.50        # 발언 장면 비중 하한 (docs/89). 맥락과 해설의 기여는 대본 검수에서 판단
 
 
 def _load(p: Path):
@@ -372,11 +372,11 @@ def scorecard(path: Path) -> dict:
         m["chapters_no_bite"][:6], "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중")
     # 2026-12-11 사용자: "영상 길이는 최소 15분 이상" · "인터뷰 길이를 길게 넣는다" · "예 필수로 하세요" (11-21 '타임기준 없음'보다 나중 말)
     add("runtime-min", "MUST", m["total_s"] >= RUNTIME_MIN_S,
-        "영상 길이가 15분 이상이다 — 늘어난 시간은 설명이 아니라 원본 발언에서 나온다 (docs/89)",
+        "영상 길이가 15분 이상이다",
         f"{m['total_s'] / 60:.1f}분 (하한 15분)",
         "12-11 영상 길이는 최소 15분 이상")
     add("bite-share-low", "MUST", m["bite_share"] >= BITE_SHARE_MIN,
-        f"원본 발언 비중이 {BITE_SHARE_MIN:.0%} 이상이다 — 인터뷰를 길게, 설명은 간결하게",
+        f"발언 장면(bite) 비중이 {BITE_SHARE_MIN:.0%} 이상이다",
         f"이 편 {m['bite_share']:.0%} ({m['bite_s']:.0f}초) · 하한 {BITE_SHARE_MIN:.0%}"
         + (f" · 참고: 이전 발언 중심 편 중앙 {bb['bite_share']:.0%}" if bb.get("bite_share") else ""),
         "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게·인터뷰를 길게 넣는다")
