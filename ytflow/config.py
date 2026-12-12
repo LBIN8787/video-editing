@@ -61,7 +61,13 @@ def load(name: str) -> dict:
 
 
 def prompt(name: str) -> str:
-    return (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")
+    text = (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")
+    if name in {"script", "shorts_script"}:
+        manual = (ROOT / "manual" / "README.md").read_text(encoding="utf-8")
+        heading = "### 대본 구성과 재작성 기준"
+        section = manual.split(heading, 1)[1].split("\n## ", 1)[0]
+        text += "\n\n" + heading + section
+    return text
 
 
 def style_profile() -> dict:

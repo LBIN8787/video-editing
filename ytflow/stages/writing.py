@@ -255,9 +255,9 @@ class Term(BaseModel):
 
 class Script(BaseModel):
     title_working: str
-    core_message: str = Field("", description="시청자가 영상을 다 보고 기억할 한 문장 (숫자 1개 포함, 40자 안팎)")
+    core_message: str = Field("", description="시청자가 처음 질문에 답할 수 있는 한 문장")
     logic: list[str] = Field(default_factory=list,
-                             description="논리 구조 3~6단계: 무슨 일(사실·숫자) → 왜(원인) → 그래서(결과) → 전에도?(과거 사례) → 반론 → 의미")
+                             description="질문에서 답까지 이어지는 논리와 검증 과정")
     glossary: list[Term] = Field(default_factory=list, description="대본에 나오는 어려운 말과 쉬운 풀이")
     scenes: list[Scene]
 

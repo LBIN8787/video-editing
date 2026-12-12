@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-12T13:08:58",
- "source_hash": "f88385d10c45",
+ "generated": "2026-12-12T13:15:57",
+ "source_hash": "cccba918d0b8",
  "audit": {
   "date": "2026-12-11T13:21",
   "counts": {
@@ -226,15 +226,15 @@
   ]
  },
  "stats": {
-  "manual_version": 197,
-  "versions": 197,
+  "manual_version": 198,
+  "versions": 198,
   "reviews": 69,
   "rejects": 38,
   "passes": 31,
   "pending": 0,
   "rules": 0,
   "checks": 93,
-  "sections": 4,
+  "sections": 5,
   "must": 0,
   "auto": 0,
   "intents": 477,
@@ -243,14 +243,14 @@
   "conflicts": 0,
   "code": 86,
   "terms": 128,
-  "bans": 10,
+  "bans": 15,
   "feedback": 439,
   "topics": 4,
   "episodes": 81,
   "main_situations": 18,
   "tiers": {
    "principle": 0,
-   "standard": 9,
+   "standard": 14,
    "style": 1,
    "trial": 0
   },
@@ -394,6 +394,98 @@
    "tier_label": "작업 기준"
   },
   {
+   "section": "sec:README§h39",
+   "text": "전 · 검증 | 결론에 가장 큰 영향을 주는 가정을 실제 사례·비교·반대 근거로 시험한다. | 어떤 조건에서 결과가 달라지는지 보인다. 억지 반전이나 가짜 찬반을 만들지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:12bfa7bf",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§h39",
+   "text": "결 · 답 | 처음 질문에 조건을 담은 한 문장으로 답한다. | 시청자가 다음에 확인하거나 직접 해 볼 한 가지가 남는다. 새 논점은 열지 않는다.",
+   "themes": [
+    "intent"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:fbd4adf9",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§h39",
+   "text": "문단을 쓸 때 근거와 그 의미를 함께 제시한다. 사실은 출처와 시점, 발언은 주체와 전제, 제작자의 추론은 가설로 구분한다. 용어는 쉬운 뜻부터, 숫자는 비교 대상과 의미까지 설명한다. 장면에는 해당 문장을 뒷받침하는 원본이나 이해를 돕는 동작과 그 이유를 적는다. 화면과 내레이션에 같은 문장을 거듭 넣지 않는다.",
+   "themes": [],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:c11c4b70",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§h39",
+   "text": "형식에 맞춰 적용한다. 분석형은 주장을 검증하고, 시사형은 사건의 원인과 영향을 구별하고, 사용법 영상은 실제 결과와 재현 방법, 실패하는 조건을 보여 준다. 모든 채널에 인터뷰나 특정 시간 배분을 강제하지 않는다.",
+   "themes": [
+    "script",
+    "depth"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:f2e590f5",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "section": "sec:README§h39",
+   "text": "제목·도입·결론의 질문이 다르면 하나로 좁힌다. 결론을 뒷받침하지 않는 일화와 반복은 덜어 낸다.",
+   "themes": [
+    "variety"
+   ],
+   "absolute": false,
+   "must": false,
+   "tier_key": "ban:a85d5023",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
    "section": "sec:README§4",
    "text": "초안은 무료 더빙, ElevenLabs 는 사용자가 통과시킨 뒤에만 쓰고 직접 API 로만 씁니다. 이미지 생성에는 쓰지 않습니다.",
    "themes": [],
@@ -495,7 +587,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "README",
-   "lines": 59,
+   "lines": 84,
    "versions": [
     1,
     2,
@@ -579,6 +671,20 @@
    "last_version": null
   },
   {
+   "id": "sec:README§h39",
+   "kind": "section",
+   "doc": "doc:README",
+   "num": "h39",
+   "level": 3,
+   "label": "대본 구성과 재작성 기준",
+   "title": "대본 구성과 재작성 기준",
+   "line": 39,
+   "end": 63,
+   "tag_version": null,
+   "versions": [],
+   "last_version": null
+  },
+  {
    "id": "sec:README§3",
    "kind": "section",
    "doc": "doc:README",
@@ -586,8 +692,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "3. 제목·썸네일 (모든 채널)",
-   "line": 39,
-   "end": 45,
+   "line": 64,
+   "end": 70,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -600,8 +706,8 @@
    "level": 2,
    "label": "목소리·권리·운영",
    "title": "4. 목소리·권리·운영",
-   "line": 46,
-   "end": 59,
+   "line": 71,
+   "end": 84,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -7591,7 +7697,35 @@
    "label": "v197",
    "summary": "시장 심층편에서 당사자의 판단과 검증 자료를 분리하고 중심 원본 부재 시 보류",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "23e649b740ef811d1f01297425547cf711b647f5",
+    "subject": "시장 심층편 선정 시 중심 발언과 검증 자료를 구분하고 소처 인터뷰 조사 기록",
+    "date": "2026-12-12",
+    "other_files": [
+     ".agents/skills/video-done/SKILL.md",
+     ".claude/skills/video-done/SKILL.md",
+     "config/local_routines/deep-watch-judge.md",
+     "config/local_routines/deep-watch-make.md",
+     "config/local_routines/deep-watch-scan.md",
+     "inbox/research/source-backlog.md",
+     "projects/20261212-market-deep-socher-chip-launch/01_research/topic_decision.md",
+     "skills/video-done/SKILL.md"
+    ]
+   }
+  },
+  {
+   "id": "ver:198",
+   "kind": "version",
+   "v": 198,
+   "date": "2026-12-12",
+   "label": "v198",
+   "summary": "모든 채널 대본의 질문·원리·검증·결론 및 재작성 기준, 시장 발언 분석 적용",
+   "applied": [],
+   "themes": [
+    "script",
+    "depth"
+   ]
   },
   {
    "id": "rev:1",
@@ -89306,6 +89440,11 @@
   },
   {
    "s": "doc:README",
+   "t": "sec:README§h39",
+   "kind": "contains"
+  },
+  {
+   "s": "doc:README",
    "t": "sec:README§3",
    "kind": "contains"
   },
@@ -91861,6 +92000,16 @@
   },
   {
    "s": "ver:196",
+   "t": "theme:depth",
+   "kind": "about"
+  },
+  {
+   "s": "ver:198",
+   "t": "theme:script",
+   "kind": "about"
+  },
+  {
+   "s": "ver:198",
    "t": "theme:depth",
    "kind": "about"
   },
