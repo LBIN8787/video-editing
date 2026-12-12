@@ -22,7 +22,10 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGETS = [
     "AGENTS.md", "CLAUDE.md", "skills", "prompts", "config/local_routines",
     "channels", "styles", "manual/README.md", "manual/templates",
+    # 2026-12-12 추가: 루틴 설정·클라우드 루틴·에이전트 정의도 지시문 ("manual/11 §1-1"·fable.md "§5" 가 여기 남아 있었음)
+    "DESIGN.md", "config/local_routines.yaml", "config/cloud_routines", ".claude/agents",
 ]
+AGENT_DIR = ".claude/agents"   # .claude 는 복사본이라 건너뛰지만, 에이전트 정의는 원본
 SUFFIX = {".md", ".yaml", ".yml", ".txt"}
 SKIP_NAMES = {"episodes.md", "queue.md"}
 SKIP_PARTS = {".claude", ".agents", "work", "node_modules", ".git"}
@@ -31,6 +34,8 @@ SKIP_PARTS = {".claude", ".agents", "work", "node_modules", ".git"}
 RE_MANUAL_PATH = re.compile(r"manual/([0-9]{2}[-\w]*(?:\.md)?)")
 # 2) 매뉴얼 버전으로 고정 (매뉴얼 v191, README.md(v193), (v184 압축판) …)
 RE_VERSION_PIN = re.compile(r"(?:매뉴얼|README(?:\.md)?|manual)\s*\(?\s*v\s?\d{2,3}\b|\(v1\d{2}[^)]*\)")
+# 1-2) 없는 템플릿 파일을 가리킴 (manual/templates/process-notes.md …)
+RE_TEMPLATE_PATH = re.compile(r"manual/templates/([\w.\-]+\.(?:md|json|ya?ml))")
 # 3) 절 번호로 고정 (§2-1 · 09 §5 · manual/README.md §6)
 RE_SECTION_PIN = re.compile(r"(?:manual/[\w./\-]+|README(?:\.md)?|템플릿|매뉴얼|\b\d{2})\s*§\s?\d+(?:-\d+)*|§\s?\d+(?:-\d+){1,2}")
 
@@ -42,8 +47,12 @@ def iter_files():
             yield p
         elif p.is_dir():
             for f in sorted(p.rglob("*")):
-                if f.is_file() and f.suffix in SUFFIX and f.name not in SKIP_NAMES and not (set(f.parts) & SKIP_PARTS):
-                    rel = f.relative_to(ROOT).as_posix()
+                rel = f.relative_to(ROOT).as_posix()
+                skip = set(f.relative_to(ROOT).parts) & SKIP_PARTS
+                if t == AGENT_DIR:
+                    skip = set()
+                suffix_ok = f.suffix in SUFFIX or (f.suffix == ".json" and rel.startswith("manual/templates/"))   # 시작 틀도 세션이 복사해 읽음
+                if f.is_file() and suffix_ok and f.name not in SKIP_NAMES and not skip:
                     # channels/ 는 지시문(README·channel.yaml·brands.yaml)만. ops/·reviews 같은 기록은 지난 일의 근거라 제외
                     if rel.startswith("channels/") and f.name not in {"README.md", "channel.yaml", "brands.yaml"}:
                         continue
@@ -62,6 +71,9 @@ def scan() -> list[tuple[str, int, str, str]]:
             for m in RE_MANUAL_PATH.finditer(line):
                 name = m.group(1)
                 if not (ROOT / "manual" / name).exists() and not (ROOT / "manual" / (name + ".md")).exists():
+                    out.append((rel, i, "없는 문서", m.group(0)))
+            for m in RE_TEMPLATE_PATH.finditer(line):
+                if not (ROOT / "manual" / "templates" / m.group(1)).exists():
                     out.append((rel, i, "없는 문서", m.group(0)))
             for m in RE_VERSION_PIN.finditer(line):
                 out.append((rel, i, "버전 고정", m.group(0)))

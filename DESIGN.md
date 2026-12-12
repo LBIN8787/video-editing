@@ -6,14 +6,14 @@
 ## 1. 철칙 — 화면은 엔진으로만
 
 1. **영상 화면은 `02_script/hybrid.json` → `python -m ytflow hybrid <프로젝트>` 로만 만듭니다.** 디자인(색·글꼴·자막·배치·움직임)은 전부 엔진 안에 있고, hybrid.json 에는 **무엇을 보여 줄지**만 씁니다.
-2. **하지 않는 것:** 프로젝트 폴더에서 PIL(`ImageDraw`·`ImageFont`)로 프레임 그리기, 자체 HTML·three.js·캔버스 장면, ffmpeg `overlay`·`drawtext` 로 완성본 위에 덧대기, 시스템 글꼴(맑은 고딕 등)·새 색 코드 쓰기, 옛 편 `make.py` 의 도우미 함수 복사.
+2. **엔진 밖 그림은 엔진 장면으로 옮깁니다:** 프로젝트 폴더에서 PIL(`ImageDraw`·`ImageFont`)로 그린 프레임, 자체 HTML·three.js·캔버스 장면, ffmpeg `overlay`·`drawtext` 덧대기, 시스템 글꼴(맑은 고딕 등)·새 색 코드, 옛 편 `make.py` 도우미 함수 복사본이 보이면 아래 3번대로 엔진 장면으로 바꿉니다(완료 조건: 프로젝트 폴더에 그리기 코드 0, `preflight` 의 `engine_render` 통과).
 3. **엔진에 없는 그래픽이 필요하면** 프로젝트에 그리지 말고 **엔진에 공용 장면으로 추가**합니다 — `ytflow/stages/` 모듈의 `register()` 로 새 `type` 을. 색은 §2 토큰만 씁니다. 추가한 장면은 `styles/hybrid/scenes/<type>.md` 에 설명 한 장. 한 장면 시안을 사용자에게 먼저 보입니다.
 4. **막는 곳:** 엔진이 `final.mp4` 를 만들 때 `05_edit/engine_stamp.json` 을 남기고, `preflight` 의 `engine_render` 가 지금 `final.mp4` 와 다르면 **업로드를 막습니다.** 정말 엔진 밖 편집이 필요했으면 `02_script/design_exceptions.md` 에 무엇을·왜를 적고 사용자에게 알립니다.
 5. **고칠 때는 지적받은 장면만** `YTFLOW_ONLY=<번호> python -m ytflow hybrid <프로젝트> --fast` 로 다시 렌더합니다(엔진이 구간을 갈아 끼움). 바탕이 된 판을 `05_edit/revision_log.md` 첫 줄에.
 
 ## 2. 디자인 토큰 (시장 채널 — 바꾸지 않는 값)
 
-엔진이 자동으로 적용합니다. **hybrid.json 에 색·글꼴을 쓰지 않습니다.** 아래는 다른 화면(썸네일·채널 그림)을 맞출 때와 검수할 때 대조용입니다.
+엔진이 자동으로 적용합니다. **hybrid.json 에는 보여 줄 내용만 적고 색·글꼴은 엔진에 맡깁니다**(완료 조건: 성적표 `design-lock` 통과 — 색 코드·글꼴·`style` 0). 아래는 다른 화면(썸네일·채널 그림)을 맞출 때와 검수할 때 대조용입니다.
 
 | 역할 | 값 | 정의된 곳 |
 |---|---|---|
@@ -25,12 +25,12 @@
 | 장 표지 사진 듀오톤 | `#0B1626` → `#4C8DE6` | `channels/brands.yaml` |
 | 끝 화면 | **흰 카드** `#FBF8F1` 1200×380, -0.8° 기울임, 흐린 배경, 거친 빨간 줄, `sub` 빨강 | `hybrid.py` `s_outro` (시장은 밝은 판 강제) |
 
-**글꼴** (`ytflow/assets/fonts/`, 시장은 `typeset.BRAND_DEFAULT = gothic`): 제목·숫자 **Black Han Sans**, 상자 **NanumGothic ExtraBold**, 이름표·주석 **NanumGothic Bold**. 장면 HTML 의 모든 글꼴 별칭은 이 파일로 다시 묶입니다. 시스템 글꼴은 쓰지 않습니다.
+**글꼴** (`ytflow/assets/fonts/`, 시장은 `typeset.BRAND_DEFAULT = gothic`): 제목·숫자 **Black Han Sans**, 상자 **NanumGothic ExtraBold**, 이름표·주석 **NanumGothic Bold**. 장면 HTML 의 모든 글꼴 별칭은 이 파일로 다시 묶입니다. 글꼴은 이 세 가지만 씁니다.
 
 **자막** (`hybrid.subtitles()` + `skin.subtitle_style`): 1920×1080 ASS, NanumGothic 흰 글씨, 불투명 상자(slate 상자 `&H6A1E2A44`, 크기 52), 아래 가운데 `MarginV 48`, 약 24자에서 끊고 낱말 시작에 맞춤. 원본 발언(`bite`)은 영어 원문 + 한글 번역 2단 한 상자.
 
 **이름 자막** (`graphics.lower_bar`): 왼쪽 96·위 770, 강조색 막대 90×6, 이름 50px 흰색, 직함 26px `#EEEEEE`. 방송이 이미 이름을 보이면 `show_lower: false`.
-**출처 줄** (`label`): 시장 기본은 화면에 상자 없이 — 출처 상자·구석 꼬리표를 덧붙이지 않습니다. 장 꼬리표는 왼쪽 위 번호 알약.
+**출처 줄** (`label`): 시장 기본은 화면에 상자 없이, 출처는 `label` 로만 엔진에 넘깁니다. 장 꼬리표는 왼쪽 위 번호 알약.
 
 **고정 연출 값:** `zoom: "off"`(카메라 고정 — 이유가 있을 때만 장면에 적음), 배경음 없음, 반짝 소리·타격음 없음, 큰 글씨 키네틱 없음, 화면 글자 ≠ 자막 문장, 끝은 흰 카드.
 
@@ -44,6 +44,7 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 | 근거 — 글로 남은 원문 | `zoomshot`(원문 화면 확대, 글자에 테두리 + 한글 뜻) | `clip{src}`·`focus[{beat, box[x,y,w,h], label}]` — 코드에서는 `directions.zoom_focus()` |
 | 근거 — 실제 화면 | `footage`(영상 + 이름 자막), `chart`(실제 주가 선) | |
 | **이해 — 어떻게 작동하나** | `motionboard`(대사의 동사를 연기하는 사물) | `els{이름:{kind: person·card·img·text·arrow·brush·ban·dashed, x, y, w, icon, label, value, color}}` + 박자 `do`·`at{이름:"낱말"}` |
+| 이해 — 안이 보여야 하는 구조 (매뉴얼: "설명·서술이 필요한 박자에는 그래픽(3D 포함)을 씁니다") | `cutaway3d`(3D 단면, 시작 틀에 한 장면) | `set`·`titles` |
 | 이해 — 돈·주문·위험의 흐름 | `mechanism`(loop·tank·timeline·bars·decay·switch·survive) | `kind`·`cues` |
 | 이해 — 숫자가 얼마만큼인가 | `motionboard` 의 사물을 개수·크기로(아이콘 n개, `brush` 막대), `mechanism` `bars` | 숫자는 그림의 이름표(`value`), 말하는 순간 자라거나 늘어남 |
 | **한눈에 보기 — 여러 항목** | `checklist`(줄은 대본에 맞춰 하나씩, 그림 하나 `pics`), `compare`, `bars`, `versus`(맞서는 두 결론) | 정리 판은 `"skin": "dark-doc"`, 줄마다 `t`(그 낱말을 말할 때 나타남) |
@@ -52,21 +53,21 @@ hybrid.json 의 `type` 은 아래에서 고릅니다(엔진 `RENDER` 표 + `regi
 - **카드는 설명이 아닙니다.** 시청자는 비전공자 — 이해 박자는 그래픽(사물·구조·크기)이 먼저, 카드는 구석의 쉬운 뜻 하나(정보 이해가 목적, 12-07). 카드·글자·화살표만인 `motionboard` 는 `guards` `explain-has-graphic` 이 실패시킵니다(정리·질문 한 줄이면 `cards_only: "이유"`).
 - 장면마다 `decide{situation, pick, why, intent, over[{id, why_not}]}` 를 씁니다(`python -m ytflow decide`, G5 MUST). 같은 종류를 다시 쓰면 `differs` 에 '이번엔 왜'.
 - 말하는 순간 화면이 바뀌게 — 박자마다 `do`·`at`·`upto`·`shot` 중 하나. 이유 없이 두 문장 넘게 같은 화면이면 `guards` 가 실패시킵니다.
-- 위 표에 없는 `type`(`kinetic`·`bignum`·`quote`·`newsdesk`·`noir*`·`story`·`illust`·`cutaway3d` 등)은 다른 채널·옛 실험용입니다. 시장 편에 쓰려면 장면표에 이유를 적고 사용자에게 먼저 보입니다.
+- 시장 편은 위 표의 `type` 으로 만듭니다(완료 조건: 성적표 `design-lock` 통과). 표에 없는 `type`(`kinetic`·`bignum`·`quote`·`newsdesk`·`noir*`·`story`·`illust` 등)은 다른 채널·옛 실험용입니다. 시장 편에 필요하면 사용자에게 먼저 보이고, 사용자 말을 그대로 `02_script/design_exceptions.md` 에 `type: <이름> — "사용자 말"` 한 줄로 적은 뒤 씁니다.
 
 ## 4. 시작 틀
 
-**새 편은 `manual/templates/market-analysis.hybrid.json`(시작 틀)을 복사해 시작합니다.** 장면 종류마다 실제 한 장면이 들어 있습니다 — 필드 모양을 지어내지 말고 이 틀과 `styles/hybrid/scenes/<type>.md` 를 따릅니다. 특정 편을 견본으로 고정하지 않습니다(편마다 소재가 달라 그대로 따라 하면 과적합).
+**새 편은 `manual/templates/market-analysis.hybrid.json`(시작 틀)을 복사해 시작합니다.** 장면 종류마다 실제 한 장면이 들어 있습니다 — 필드 모양은 이 틀과 `styles/hybrid/scenes/<type>.md` 에서 가져옵니다. 견본은 이 시작 틀 하나입니다(편마다 소재가 달라 특정 편을 따라 하면 과적합). **이 문서가 화면의 유일한 기준입니다** — 지시문·옛 편이 다른 모양을 말하면 이 문서를 따릅니다.
 
 ## 5. 썸네일
 
 엔진 밖(PIL)이 허용되는 유일한 그림입니다. 바로 앞 통과 편의 `02_script/make_thumbs.py` 를 바탕으로 사진·문구만 바꿉니다.
 - 글꼴 **Noto Sans KR Black**, 외곽선 없음, 2층 왼쪽 정렬. 색 금색 `(246,196,38)` · 진홍 `(228,62,52)` · 흰색 `(250,250,250)` · 회색 `(200,202,210)`.
-- **한 사람 사진 + 그 사람의 주장 한 줄**(따옴표), 핵심 용어 그대로, 은유 대신 주어 + 주장. 분할·흑백·빨간 띠 쓰지 않음. A/B/C 는 서로 다르게, 앞 편과 다른 사진.
+- **한 사람 사진 + 그 사람의 주장 한 줄**(따옴표), 핵심 용어 그대로, 은유 대신 주어 + 주장. 사진은 한 장을 컬러 그대로(분할·흑백·빨간 띠 없이). A/B/C 는 서로 다르게, 앞 편과 다른 사진.
 
 ## 6. 렌더 전·뒤 스스로 보기
 
-1. 렌더 전: `python -m ytflow check <프로젝트> --upto G5`, `guards` MUST 0. hybrid.json 에 색 코드·글꼴 이름·`style` 덧대기가 없나.
+1. 렌더 전: `python -m ytflow check <프로젝트> --upto G5`, `guards` MUST 0. 그중 `design-lock` 이 hybrid.json 을 이 문서와 대조합니다 — 장면 사전 표의 `type`, 색 코드·글꼴·`style` 0, `skin` 은 정리 판(checklist·compare·bars)의 `dark-doc` 만, 장 표지는 `look/bg: photo` + `bg_src`, 끝 화면은 `title`·`sub` 만, 편 전체 `zoom: "off"`. 하나라도 다르면 렌더가 멈춥니다(완료 조건: `design-lock` 통과).
 2. 렌더 뒤: 3초 간격 프레임을 뽑아 **같은 종류의 앞선 통과 편 장면과 나란히** 봅니다 — 바탕 톤·글꼴·자막 상자·이름 자막 위치가 같은가. 다르면 엔진을 거치지 않은 것입니다.
 3. `python -m ytflow preflight <프로젝트> --looked` — `engine_render` 포함 전부 통과해야 올립니다.
 

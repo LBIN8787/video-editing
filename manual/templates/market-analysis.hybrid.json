@@ -1,8 +1,8 @@
 {
  "_comment": [
-  "시장 분석 영상 시작 틀 — DESIGN.md §5. 통과 편의 실제 장면을 종류마다 한 장씩 담았습니다(내용은 그 편의 것 — 새 편 내용으로 바꿉니다).",
+  "시장 분석 영상 시작 틀 — DESIGN.md 의 '시작 틀'. 통과 편의 실제 장면을 종류마다 한 장씩 담았습니다(내용은 그 편의 것 — 새 편 내용으로 바꿉니다).",
   "색·글꼴·스타일을 여기에 쓰지 않습니다(엔진이 적용). brand: market · zoom: off 는 그대로 둡니다.",
-  "_role·_from 키는 설명용 — 새 편에서는 지웁니다. 장면 순서·개수는 manual/templates/market-analysis.md §3(열기→쌓기→뒤집기→닫기)으로 정합니다.",
+  "_role·_from 키는 설명용 — 새 편에서는 지웁니다. 장면 순서·개수는 manual/templates/market-analysis.md 의 '구성과 대본'(기승전결)으로 정합니다.",
   "렌더: YTFLOW_TTS=edge python -m ytflow hybrid <프로젝트>"
  ],
  "asof": "2026년 12월 1일",
@@ -95,7 +95,7 @@
   "_see": "원본 클립 id → 파일·구간. bite.clip.src·chapter.bg_src 가 이 id 를 가리킴 — 견본 편 footage 참고"
  },
  "direction": {
-  "pick": "hybrid-causal — 대결형(19 §5, 소프트웨어 해자 편 틀): 맞서는 두 발언으로 열고, 양쪽 사슬을 같은 왼쪽→오른쪽 무대로, 전은 확인된 숫자 + 뒤집는 한 문장",
+  "pick": "hybrid-causal — 대결형: 맞서는 두 발언으로 열고, 양쪽 사슬을 같은 왼쪽→오른쪽 무대로, 전은 확인된 숫자 + 뒤집는 한 문장",
   "over": [
    {
     "id": "docu",
@@ -121,8 +121,6 @@
    "outro"
   ],
   "refs": [
-   "manual/19-market-base.md",
-   "manual/09-market-daily.md#5-00-1",
    "projects/20261130-market-deep-ai-moat/02_script/make_hybrid.py"
   ],
   "why": "질문이 'ASIC 이 GPU 자리를 빼앗나'라서 두 당사자의 맞선 결론(원본)과 그 사슬, 그리고 속도 vs 크기라는 어긋남을 한 편 안에서 맞대야 한다",
@@ -167,7 +165,7 @@
     "why": "기 = 결론이 분명한 이름 있는 사람의 말로 연다 — 실적 콜 다시 듣기는 암호화 스트림이라, 같은 주장을 한 방송 인터뷰 원본으로",
     "intent": "'맞춤 칩이 GPU 보다 낫다'는 강한 주장을 본인 목소리로 먼저 듣는다",
     "refs": [
-     "manual/19-market-base.md#4"
+     "DESIGN.md"
     ],
     "over": [
      {
@@ -265,7 +263,7 @@
     "why": "혹 탄의 말이 무엇에 대한 말인지(맞춤 칩 = 무엇, 얼마나 컸나)를 한 무대에",
     "intent": "낯선 말 ASIC 을 한 줄로 알고, 주장의 무게(매출)를 본다",
     "refs": [
-     "manual/19-market-base.md#3"
+     "DESIGN.md"
     ],
     "over": [
      {
@@ -344,7 +342,7 @@
     "why": "구리 쪽 근거(전력)를 겨누는 빛 쪽 반격을 엔비디아 원문으로 — 같은 회사가 양쪽 숫자를 냄",
     "intent": "전력 차이가 줄고 있다는 것을 원문으로 본다",
     "refs": [
-     "manual/09-market-daily.md#5-00-1"
+     "DESIGN.md"
     ],
     "differs": "같은 'said' 라도 말이 아니라 글로 남은 문서 — 영상 원본(bite)이 없는 회사 자료라 원문 화면 확대"
    }
@@ -407,9 +405,7 @@
     "why": "기-2 앞에서 낯선 두 말(스케일아웃·스케일업)을 자리로 보여 줌 — 11/28 편에서 쓴 같은 3D(사용자가 인정한 자산) 를 다시 씀",
     "intent": "스케일아웃은 랙 사이(빛), 스케일업은 랙 안(구리)이라는 자리를 눈으로 안다",
     "refs": [
-     "manual/05-style-matching.md#0-10",
-     "manual/15-visual-lab.md",
-     "type:cutaway3d"
+     "DESIGN.md"
     ]
    }
   },
@@ -459,7 +455,6 @@
     "why": "판돈을 주가가 아니라 매출로 — 'ASIC 이 GPU 자리를 빼앗나'에 직접 답하는 숫자는 두 회사의 매출 크기와 성장 속도 (사용자 12-01: 발언 뒤 주가 비교는 주제와 연결 근거 없음)",
     "intent": "맞춤 칩은 빨리 크지만 아직 작다는 판돈을 숫자로",
     "refs": [
-     "manual/19-market-base.md#10",
      "projects/20261201-market-deep-asic/01_research/factsheet.md"
     ],
     "over": [
@@ -517,7 +512,7 @@
     "why": "같은 단위(억 달러) 세 해 — 두 배씩 크는 크기를 막대로, 목표임을 라벨로",
     "intent": "맞춤 칩 쪽이 말하는 미래의 크기",
     "refs": [
-     "manual/19-market-base.md#10"
+     "DESIGN.md"
     ],
     "over": [
      {
@@ -575,7 +570,7 @@
     "why": "주장 다음의 확인 — 회사가 밝힌 고객을 한 줄씩, 쏠림은 warn",
     "intent": "맞춤 칩의 돈줄이 어디서, 얼마나 몰려 오는지",
     "refs": [
-     "manual/19-market-base.md#1-1"
+     "DESIGN.md"
     ],
     "over": [
      {
@@ -611,7 +606,10 @@
    "beats": [
     {
      "say": "두 사람의 결론을 나란히 놓겠습니다. 혹 탄은 작업에 맞춰 만든 칩이 범용 GPU 보다 언제든 훨씬 낫다고 했고, 젠슨 황은 엔비디아보다 나은 걸 만들기는 쉽지 않다고 했습니다.",
-     "at": {"left": "혹 탄은", "right": "젠슨 황은"}
+     "at": {
+      "left": "혹 탄은",
+      "right": "젠슨 황은"
+     }
     },
     {
      "question": "갈리는 고리 — AI 모델은 얼마나 빨리 바뀌나",
@@ -621,10 +619,10 @@
    "decide": {
     "situation": "compare",
     "pick": "versus",
-    "why": "결의 의견 정리 = 대조되는 두 의견 versus 한 장면 (19 §4-1) — 같은 질문에 반대 결론, 각자의 이해관계를 같은 무게로",
+    "why": "결의 의견 정리 = 대조되는 두 의견 versus 한 장면 — 같은 질문에 반대 결론, 각자의 이해관계를 같은 무게로",
     "intent": "'어디서 갈리나'(모델 변화 속도)와 이해관계를 가져간다",
     "refs": [
-     "manual/19-market-base.md#4-1"
+     "DESIGN.md"
     ],
     "over": [
      {

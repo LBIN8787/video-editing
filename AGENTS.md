@@ -13,11 +13,11 @@ Claude Code, Codex 등 어떤 코딩 에이전트든 이 파일과 `manual/READM
 | 무엇 | 어디 | 효력 |
 |---|---|---|
 | **제작 매뉴얼 — 한 장** | `manual/README.md` (처음부터 끝까지) | 지금 효력 있는 기준 전부. 다른 문서와 부딪히면 이것이 이김 |
-| 시장 분석 영상 화면 | `manual/templates/market-analysis.md` | 고정 템플릿. 세션이 바꾸지 않음 |
-| **화면 디자인 (색·글꼴·자막·장면 종류·3D)** | `DESIGN.md` | 고정. **화면은 엔진(`python -m ytflow hybrid`)으로만 그림** — PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, `preflight` 가 막음 |
+| 시장 분석 영상 화면 | `manual/templates/market-analysis.md` | 고정 템플릿. 바꿀 일이 생기면 `python -m ytflow manual-propose` 로 제안하고 사용자가 정함 |
+| **화면 디자인 (색·글꼴·자막·장면 종류·3D)** | `DESIGN.md` | 화면 모양의 유일한 기준. **화면은 엔진(`python -m ytflow hybrid`)으로만 그림** (완료 조건: 성적표 `design-lock`·`preflight` 의 `engine_render` 통과) |
 | 일하는 순서 | `skills/` (video-make · video-script · video-edit · channel-run · market-analysis-video · **video-done**) | 절차와 명령 |
 | 조사 기록 | `docs/` | **효력 없음.** 근거·배경으로만 읽음 |
-| 옛 매뉴얼 | 브랜치 `manual/v183` | 효력 없음. 코드·스타일 문서의 옛 절 번호(`manual/README.md` 등)는 옛 근거를 가리킬 뿐 |
+| 옛 매뉴얼 | 스냅샷 브랜치 `manual/vN` | 효력 없음. 코드·스타일 문서에 남은 옛 절 번호는 옛 근거일 뿐이고, 지금 기준은 위 문서를 이름으로 찾음 |
 
 **작업 시작 전:** `git fetch origin` → 뒤처졌으면 `git merge origin/main`(안 하면 `check`·`hybrid`·`preflight` 가 멈춤) → `manual/README.md` → `DESIGN.md` → 렌더 전·업로드 전 `skills/video-done`(완료·성공 조건).
 스킬은 `skills/` 가 원본입니다. `.claude/skills/`(Claude Code)와 `.agents/skills/`(Codex)는 `python scripts/sync_skills.py` 로 만든 복사본이므로 **원본만 고치고 동기화**합니다.
@@ -55,16 +55,16 @@ python -m ytflow upload <프로젝트>                         # 완성 영상 �
 ```
 
 ## 규칙 (모든 에이전트 공통)
-- **사실:** 숫자와 발언은 출처로 확인된 것만 씁니다. '재확인 필요'는 단정하지 않습니다. 투자 권유 표현은 금지합니다.
-- **소스:** YouTube 봇 확인이나 사이트 접근 차단을 **우회하지 않습니다.** 막히면 임시 화면을 두고 사용자 PC 에서 `rebuild` 하게 안내합니다.
+- **사실:** 숫자와 발언은 출처로 확인된 것만 씁니다. '재확인 필요'인 것은 '확인 중' 또는 '가설'로 밝혀 씁니다. 종목은 사라·팔라 대신 무엇을 보면 되는지로 씁니다(완료 조건: 팩트시트에 문장마다 출처, 대본에 매수·매도 권유 문장 0).
+- **소스:** YouTube 봇 확인이나 사이트 접근 차단이 뜨면 **그 자료는 거기서 멈추고** 임시 화면을 둔 뒤, 사용자 PC 에서 `rebuild` 하도록 보고에 적습니다(완료 조건: 보고에 막힌 주소와 `rebuild` 명령 한 줄).
 - **디자인은 하나:** 어떤 에이전트(Claude·Codex 등)든 `DESIGN.md` 를 먼저 읽고, 화면은 엔진의 장면 종류로만 만듭니다. 엔진에 없는 그래픽이 필요하면 프로젝트 폴더에 그리지 말고 엔진에 공용 장면으로 추가합니다.
-- **복제 금지:** 레퍼런스 채널의 대사·고유 캐릭터·로고·썸네일을 복제하지 않고 구조와 기법만 가져옵니다.
+- **레퍼런스는 구조만:** 레퍼런스 채널에서는 구조와 기법만 가져오고, 대사·캐릭터·로고·썸네일은 이 채널 것으로 새로 만듭니다(완료 조건: 레퍼런스의 문장·그림을 그대로 옮긴 곳 0).
 - **승인:** 최종 승인(주제·대본·영상·포장)은 사용자만 합니다. 작업이 끝나면 비공개로 올리고, 공개·예약은 사용자가 정합니다.
 - **제목·썸네일:** 모든 영상은 제목 후보와 썸네일 A/B/C 를 함께 만들고, 업로드 전에 보여 주고 통과받습니다.
 - **목소리:** 초안은 무료(edge·Gemini), 업로드 최종본은 영상 통과 뒤 ElevenLabs(직접 API). API 키는 채팅에 쓰지 않고 환경변수·네트워크 비밀값으로.
 - **결과 확인:** 렌더 뒤 프레임을 뽑아 직접 보고(`skills/video-edit`), `preflight` 를 통과시키고, `REPORT.md` 의 남은 일을 사용자에게 알립니다.
-- **커밋 대상:** 기획 문서(md/json/csv/yaml)는 커밋하고, 미디어(mp4/wav/png/jpg)·타 채널 자막·`styles/**/work/`·`.llm/` 은 커밋하지 않습니다. main 에는 통과되어 올릴 영상(과 그 세션의 코드·매뉴얼 변경)만 합칩니다.
-- **저장 위치:** 내려받은 자료·캡처·완성 영상 같은 **파일은 Google Drive**(`YTFLOW_DRIVE`, 예: `G:\내 드라이브\ytflow`)에 둡니다. C 드라이브는 늘리지 않습니다. git 저장소·가상환경·설치 도구는 예외.
+- **커밋 대상:** 커밋하는 것은 기획 문서(md/json/csv/yaml)입니다. 미디어(mp4/wav/png/jpg)·타 채널 자막·`styles/**/work/`·`.llm/` 은 Drive·로컬에 둡니다(완료 조건: 커밋에 미디어 파일 0). main 에는 통과되어 올릴 영상(과 그 세션의 코드·매뉴얼 변경)만 합칩니다.
+- **저장 위치:** 내려받은 자료·캡처·완성 영상 같은 **파일은 Google Drive**(`YTFLOW_DRIVE`, 예: `G:\내 드라이브\ytflow`)에 둡니다. C 드라이브에는 git 저장소·가상환경·설치 도구만 둡니다.
 - **외부 도구:** 버전은 `tools/external.json` 에 고정합니다.
 - **스키마:** 에이전트가 직접 쓰는 JSON 은 `schemas/*.schema.json` 을 따릅니다.
 - **보고:** 사용자에게 하는 보고·질문은 한국어로 합니다.

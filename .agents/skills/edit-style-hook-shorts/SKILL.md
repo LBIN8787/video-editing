@@ -8,6 +8,6 @@ description: 훅 쇼츠 스타일(얼굴 없이 — AI 목소리 + 저장소·�
 3. `02_script/hookshort.json`: brand, hook(lines·hl·logo·dur), keywords, scenes[media(file·pos·zoom), beats(say, insert: cards|number|code)], source.
    - 박자 하나 = 한 문장(12~20자 덩어리 1~2개). 같은 화면이 이어지면 자동으로 번갈아 확대.
    - 카드는 박자 2개에 하나 정도. 훅은 3초, 강조 낱말 하나.
-4. 렌더 → 프레임 확인(자막 한 줄·화면 끝에 닿지 않음, 카드가 자막을 가리지 않음).
+4. 렌더 → 프레임 확인(완료 조건: 자막이 한 줄이고 화면 끝과 떨어져 있음, 카드와 자막이 겹친 프레임이 0).
 
-5. **모션 무대:** 말한 것이 그 순간 화면에 생겨야 할 때(README) 박자에 `motion` — 낱말 `t` 를 말하는 순간 folder·file·gear·icon·arrow·count·type·check·pulse·out (docs). 남용하지 않습니다. 사물 가운데 y 는 자막(1330) 위.
+5. **모션 무대:** 말한 것이 그 순간 화면에 생겨야 할 때(README) 박자에 `motion` — 낱말 `t` 를 말하는 순간 folder·file·gear·icon·arrow·count·type·check·pulse·out (docs). `motion` 은 말한 것이 그 순간 생겨야 하는 박자에만 붙입니다(완료 조건: `motion` 이 붙은 박자마다 그 순간 말하는 낱말 `t` 가 있음). 사물 가운데 y 는 자막(1330) 위.
