@@ -151,7 +151,7 @@ def claude_ready(exe: str, env: dict) -> bool:
 def agent_cmd(wt: Path, env: dict, run: Run, model: str | None = None) -> tuple[list[str], str]:
     exe = find_claude()
     if exe and claude_ready(exe, env):
-        # model: 단계마다 모델을 고름 (예: 심층 감시의 판단·검수 = claude-fable-5-2, 2026-11-24 사용자 "판단은 fable이 해주세요")
+        # model: 단계마다 모델을 고름 (예: 최종 검수 = claude-fable-5-2 — 2026-12-12 사용자 "제가 분명 페이블은 최종검수1번이라 했거든요". 판단·검수·업로드는 claude-opus-5-5)
         return [exe, "-p", "--permission-mode", "bypassPermissions"] + (["--model", model] if model else []), \
             f"claude({model})" if model else "claude"
     if exe:

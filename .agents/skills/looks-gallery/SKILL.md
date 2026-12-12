@@ -38,7 +38,7 @@ description: 영상 구성요소·화풍·연출 목록을 눈으로 보여 준�
 - PC 세션: `python -m ytflow looks --draw auto` — 이 PC 에 있는 무료 길을 차례로: ① Codex CLI(ChatGPT 구독, 로컬 Claude Code 세션도 이 명령으로 `codex exec` 를 불러 맡김) ② Gemini API 키(`GEMINI_API_KEY`, Google AI Studio) ③ 둘 다 없으면 주문서(`ORDERS.md`)만 → 사람이 ChatGPT·Gemini 앱에 붙여 그리고 같은 폴더에 `<id>.png` → `looks --register`. 끝나면 `styles/looks_examples.json` 을 커밋하고 할 일 파일을 done 으로.
 - 그림은 `<예시 폴더>/<화풍 id>.png` (PC: `YTFLOW_DRIVE/looks/`, 클라우드: `~/.cache/ytflow/looks/`). 있으면 페이지에 자동으로 들어간다.
 - 없는 것만 그리기: 사용자 PC 에서 `python -m ytflow looks --draw codex` (Codex 구독, 무료 길). 클라우드에서는 `--draw manual` 로 주문서(`ORDERS.md`)만 만들고, 필요하면 `inbox/requests/` 로 피클에게 요청.
-- **ElevenLabs 로 그림을 만들지 않는다** (2026-11-20 사용자). 유료 그림 생성도 사용자 승인 없이 쓰지 않는다.
+- **그림은 위의 무료 길(Codex·Gemini·주문서)로 만든다** (2026-11-20 사용자 — ElevenLabs 는 그림 길에서 뺌). 유료 그림 생성은 사용자 승인을 받은 뒤에만 쓴다(완료 조건: 쓴 길이 `looks --draw` 의 무료 길이거나, 유료면 사용자 승인 말이 보고에 있음).
 - 클라우드 세션은 예시 그림이 캐시에 없을 수 있다 — 그러면 Drive `ytflow/looks/` 에서 받아 `~/.cache/ytflow/looks/` 에 두고 만든다(파일당 10MB 이하). 없으면 '준비 중' 칸으로 두고 그렇다고 말한다.
 
 ## 화풍을 더하거나 판정이 바뀌면

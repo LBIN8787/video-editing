@@ -5,7 +5,7 @@
 원인: 매뉴얼 글·검사 '참고'로만 있어서 지켜지지 않았다(발언 비중 참고 표시 6%·20초 상한이 자료표·코드에 남음·통과 전 ElevenLabs).
 여기서 하는 일 (guards.scorecard 가 MUST 로 부름 — check G4·렌더 전 gate 에서 멈춤):
 
-  (① 발언 비중·② 가설 표기·④ 통과 전 ElevenLabs 는 v193 의 guards `bite-share-low`·`hypothesis-wording`·G6 MUST 가 맡음)
+  (② 가설 표기·④ 통과 전 ElevenLabs 는 guards `hypothesis-wording`·G6 MUST 가 맡음. ① 발언 비중 하한은 2026-12-12 사용자가 지움)
   ③ time_caps     — 자료표·대본에 발언 구간 시간 상한이 있으면 멈춤 (12-10 폐지)
   ⑤ latest_axis   — 같은 인물·회사의 더 새로운 자료(실적 콜·공시·새 인터뷰)가 있는데 옛 발언이 축이면 멈춤
   + approvals     — D2(대본) 승인 기록 없이 렌더하지 않음. 시장 영상의 승인자는 모델 검수(D1 Opus 판단 · D2 Opus 5.5 · D3·D4 업로드 직전 Fable 최종 검수 한 번 — 나머지 검수는 Opus, 12-11 사용자: 사람 개입 없이 비공개 업로드까지) — python -m ytflow user-ok <프로젝트> D2 --quote "Opus 5.5 판정 원문"

@@ -7,7 +7,7 @@ description: 운영 채널(channels/<id>) 규칙으로 이번 회차 영상을 �
 
 ## 0. 시작 전에 (매번)
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
-2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 채널 상태는.
+2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 채널마다 지금 상태는 아래 1번과 `channels/<id>/README.md` 에 있습니다.
 3. 시장이면 `manual/templates/market-analysis.md` 와 `skills/market-analysis-video` 를 따릅니다.
 4. 렌더 전·업로드 전에 `skills/video-done`(완료·성공 조건)으로 끝났는지 확인합니다.
 
@@ -15,7 +15,7 @@ description: 운영 채널(channels/<id>) 규칙으로 이번 회차 영상을 �
 `python -m ytflow channels` 로 목록을 봅니다. 채널마다 `channels/<id>/README.md`·`channel.yaml`, 브랜드 라인은 `channels/brands.yaml`.
 - **market:** 분석 주력. 매일 브리핑 영상은 만들지 않고, 일요일 주간 종합만 (`ch-market-daily`). 그 밖에 `ch-source-brief`·`ch-paper-column`·`ch-data-motion`·`ch-money-shorts`.
 - **ai:** `ch-ai-guide`(롱폼)·`ch-ai-shorts`(쇼츠). **issues:** `ch-issues`·`ch-issues-daily`. 공통 규칙만 적용.
-- **curiosity:** `ch-knowledge` — **11-29부터 중지.** 사용자가 재개를 말할 때까지 새 편·결정 요청을 하지 않습니다.
+- **curiosity:** `ch-knowledge` — **11-29부터 중지.** 사용자가 재개를 말할 때까지 이 채널은 그대로 두고 다른 채널 일을 합니다(완료 조건: 이 채널의 새 프로젝트·결정 요청이 0건).
 - 형식: 서술할 내용이 많은 분석 → 롱폼, 한 가지 안내 → 쇼츠. 형식이 다른 소재는 `channels/<id>/queue.md` 로.
 - 사용자가 준 주제 목록은 제안입니다. 소스가 더 강한 주제가 먼저입니다(README).
 

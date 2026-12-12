@@ -45,7 +45,7 @@ BITE_BASELINE = [
 
 # 2026-12-11 사용자: "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요" (docs/89 §10-1·2)
 RUNTIME_MIN_S = 15 * 60      # 영상 길이 하한 — 사용자가 직접 정한 숫자 ("영상 길이는 최소 15분 이상")
-BITE_SHARE_MIN = 0.50        # 원본 발언 비중 하한 — docs/89 제안값(약 절반). 늘어난 시간은 설명이 아니라 발언 몫
+# 원본 발언 비중 하한(50%)은 2026-12-12 사용자가 매뉴얼에서 지움("50%조건 매뉴얼에서 삭제했어") — 비중은 measure 에 참고로만 남김
 
 
 def _load(p: Path):
@@ -375,11 +375,6 @@ def scorecard(path: Path) -> dict:
         "영상 길이가 15분 이상이다 — 늘어난 시간은 설명이 아니라 원본 발언에서 나온다 (docs/89)",
         f"{m['total_s'] / 60:.1f}분 (하한 15분)",
         "12-11 영상 길이는 최소 15분 이상")
-    add("bite-share-low", "MUST", m["bite_share"] >= BITE_SHARE_MIN,
-        f"원본 발언 비중이 {BITE_SHARE_MIN:.0%} 이상이다 — 인터뷰를 길게, 설명은 간결하게",
-        f"이 편 {m['bite_share']:.0%} ({m['bite_s']:.0f}초) · 하한 {BITE_SHARE_MIN:.0%}"
-        + (f" · 참고: 이전 발언 중심 편 중앙 {bb['bite_share']:.0%}" if bb.get("bite_share") else ""),
-        "12-01 발언을 중시 / 12-09 인터뷰 길게 설명은 간결 / 12-11 발언을 길게·인터뷰를 길게 넣는다")
     # 2) 말할 때 화면이 바뀜 — 숫자 없는 박자도 (12-04 '슬라이드쇼')
     add("explain-beat-changes", "MUST", not m["static_beats"],
         "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
@@ -454,6 +449,12 @@ def scorecard(path: Path) -> dict:
         ok_ = (not diffs) or bool(spec_.get("structure_change"))
         add("structure-same-as-passed", "MUST", ok_, f"영상 구성(장면 종류·장 순서)이 직전 통과 편({ref})과 같다 — 바꾸려면 structure_change: \"이유\"",
             diffs or "같음", "12-11 매번 영상 구성이 달라지기만 해봐")
+    # 11) 화면은 DESIGN.md 하나 (12-12) — 장면 종류·색·글꼴·skin·장 표지·끝 화면·zoom 을 DESIGN.md·시작 틀과 대조
+    from . import design_lock
+    _dl = design_lock.problems(spec_, path)
+    add("design-lock", "MUST", not _dl,
+        "화면이 DESIGN.md 와 같다 — 다르면 DESIGN.md 대로 고치거나, 사용자 말을 그대로 02_script/design_exceptions.md 에 type: 줄로",
+        _dl[:8] or "같음", "12-12 기존영상과 디자인부터 다른데 / 12-05 엔진 밖 그림 괴리감")
     return {"measure": m, "baseline": base, "bite_baseline": bb, "rows": rows,
             "must_fail": [r["id"] for r in rows if r["level"] == "MUST" and not r["ok"]]}
 

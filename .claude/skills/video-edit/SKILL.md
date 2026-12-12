@@ -7,10 +7,10 @@ description: 대본과 소스로 음성(TTS/녹음), 장면 화면(카드·애�
 
 ## 0. 시작 전에 (매번)
 1. `git fetch origin` → 뒤처졌으면 `git merge origin/main`.
-2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 화면은, 운영은.
+2. **`manual/README.md` 를 처음부터 끝까지 읽습니다**(한 장). 화면은 README 의 '화면' 규칙, 운영은 '목소리·권리·운영' 규칙을 봅니다.
 3. 시장이면 `manual/templates/market-analysis.md` 를 읽습니다(잠금 표).
-4. **`DESIGN.md` 를 읽습니다 — 화면은 엔진으로만**(PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, 없는 그래픽은 엔진에 공용 장면으로). 엔진이 남긴 표시와 완성본이 다르면 `preflight` 가 업로드를 막습니다.
-5. **렌더 전에 `skills/video-done` 의 해당 단계 조건을 확인합니다.** 대본이 D2 를 통과하지 않았으면 렌더하지 않습니다(README).
+4. **`DESIGN.md` 를 읽습니다 — 화면은 엔진(`python -m ytflow hybrid`)으로만 만들고, 없는 그래픽은 엔진에 공용 장면으로 더합니다**(완료 조건: `preflight` engine_render 통과). 엔진이 남긴 표시와 완성본이 다르면 `preflight` 가 업로드를 막습니다.
+5. **렌더 전에 `skills/video-done` 의 해당 단계 조건을 확인합니다.** 렌더는 대본이 D2 를 통과한 뒤에 시작합니다(완료 조건: `user-ok D2` 기록이 있음 — 없으면 `hybrid` 가 멈춤).
 
 ## 1. 렌더
 - 연출 결정 먼저: `python -m ytflow edit-plan <프로젝트>` → `python -m ytflow decide <프로젝트>` (장면마다 의도·근거·문제·보완·체크, README).
@@ -22,8 +22,8 @@ python -m ytflow stage <프로젝트> assets      # 스타일 렌더러로 장�
 python -m ytflow stage <프로젝트> subtitles   # subs.ass(번인)·subs.srt·chapters.json
 python -m ytflow stage <프로젝트> assemble    # draft.mp4 → 마스터링 final.mp4(−14 LUFS)
 ```
-- **목소리:** 무료(edge·Gemini) 먼저. ElevenLabs 는 영상 통과 뒤 직접 API 로만(MCP 금지), 더빙 여부는 파일 44.1kHz 로 확인.
-- **배경음:** 넣지 않고 넘깁니다. 넣을지는 사용자가 완성본을 보고 정합니다.
+- **목소리:** 무료(edge·Gemini) 먼저. ElevenLabs 는 영상 통과 뒤 직접 API 로만 부르고(MCP 도구 대신), 더빙 여부는 파일 44.1kHz 로 확인.
+- **배경음:** 배경음 트랙은 비워 둡니다(완료 조건: 렌더 설정에 배경음 파일이 없음). 넣을지는 사용자가 완성본을 보고 정합니다.
 - **고칠 때:** 바뀐 장면만 `YTFLOW_ONLY=<번호>` 로 렌더하고 구간을 교체합니다. 렌더 뒤 새로 만든 장면을 파일 시각으로 확인해 보고합니다. **지적한 것만** 고칩니다.
 
 ## 2. 검수 (반드시 직접 봄)
@@ -37,4 +37,4 @@ python -m ytflow stage <프로젝트> assemble    # draft.mp4 → 마스터링 f
 3. `python -m ytflow sync-qa <프로젝트>` → `python -m ytflow preflight <프로젝트> --looked` (겹침·자막 밀림·싱크·대본 검사, 실패면 업로드 불가) → **D3 통과**(시장 분석은 업로드 직전 Fable 최종 검수, 그 밖은 사용자).
 
 ## 3. 길이
-목표 분량은 없습니다 (README). 늘리려고 반복하거나 줄이려고 근거를 빼지 않습니다.
+분량은 내용으로 정합니다(완료 조건: 늘리려고 되풀이한 문장과 줄이려고 뺀 근거가 0). 시장 분석의 길이 조건은 `skills/video-done` 의 렌더 전 표(`runtime-min`)를 따릅니다.

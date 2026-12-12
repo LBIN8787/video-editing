@@ -18,7 +18,7 @@ python -m ytflow style <id> ref1.mp4 [ref2.mp4 ...] --title "<채널 이름>"
 | `styles/<id>/metrics.json` | 하드 컷/분, 화면 변화/분, 정지 비율, 밝은/어두운 비율, 팔레트, 자막 상자, 배경음악 |
 | `styles/<id>/rules.json` | 장면 시트를 보고 정리한 규칙 (배경, 배치, 움직임, 반복 요소, 글꼴, 자막, 소리, 렌더러가 못 하는 것) |
 | `styles/<id>/edit.yaml` | 렌더러 선택 + 측정한 색·속도 |
-| `styles/<id>/STYLE.md`, `script.md` | 초안 (이미 있으면 덮어쓰지 않음) |
+| `styles/<id>/STYLE.md`, `script.md` | 초안 (이미 있으면 있던 파일을 그대로 둠) |
 
 manual 백엔드라면 `rules.json` 요청이 `.llm/requests/` 에 남습니다. `styles/<id>/work/` 의 sheet·motion 이미지를 직접 보고 답을 씁니다(`schemas/style_rules.schema.json`).
 
@@ -41,5 +41,5 @@ manual 백엔드라면 `rules.json` 요청이 `.llm/requests/` 에 남습니다.
 3. **스킬 추가:** `skills/edit-style-<id>/SKILL.md` 를 만든 뒤 `python scripts/sync_skills.py` 를 실행합니다.
 
 ## 지킬 것
-- 레퍼런스의 대사, 고유 캐릭터, 로고, 썸네일을 복제하지 않습니다. 구조와 기법만 가져옵니다.
-- 레퍼런스 프레임과 영상은 저장소에 올리지 않습니다(`styles/**/work/` 는 .gitignore).
+- 레퍼런스에서는 구조와 기법만 가져옵니다(완료 조건: 새 스타일 파일에 레퍼런스의 대사·고유 캐릭터·로고·썸네일이 0개).
+- 레퍼런스 프레임과 영상은 `styles/<id>/work/` 나 저장소 밖에 둡니다(완료 조건: `git status` 에 레퍼런스 이미지·영상이 없음 — `styles/**/work/` 는 .gitignore).

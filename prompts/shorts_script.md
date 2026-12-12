@@ -12,4 +12,4 @@
 - visual: page_top(저장소 첫 화면) / page_readme(설명 부분) / page_install(설치 부분) / card / big_text / compare
   page 장면이 전체의 40~60%. 숫자는 card(number_compare) 로, 핵심 한마디는 big_text 로.
 - emphasis: 문장에 실제로 있는 단어 1개 (노란 자막).
-- README 에 없는 기능·숫자를 지어내지 마세요. 라이선스·주의사항이 있으면 한 장면에 짧게.
+- 기능·숫자는 README 에 있는 것으로 씁니다(완료 조건: 대본의 기능·숫자마다 README 에서 같은 내용을 찾을 수 있음). 라이선스·주의사항이 있으면 한 장면에 짧게.
