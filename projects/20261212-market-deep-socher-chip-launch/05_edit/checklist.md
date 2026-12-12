@@ -1,6 +1,6 @@
 # 체크리스트 — 20261212-market-deep-socher-chip-launch
 
-매뉴얼 v198 · 2026-12-12T15:47:36 · **MUST 실패 2개**
+매뉴얼 v198 · 2026-12-12T20:24:23 · **통과**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@
 | G5 | SHOULD | v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음 | ⚠️ | 표지 ['k_compute', 'k_early', 'k_capex', 'k_tokens'] · 가장 많은 출처 ('20VC with Harry  |
 | G5 | 참고 | 반복 피로: 같은 채널 직전 편과 화면 구성이 얼마나 겹치나 | ✅ | 67% |
 | G5 | 참고 | 같은 장면 type 이 이어지는 구간 — 하는 일이 바뀌었는데 화면이 같지 않나 | ✅ | [] |
-| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 955초 |
+| G5 | 참고 | 자료 화면 없이 그래픽만 이어지는 가장 긴 구간 | ℹ️ | 최장 957초 |
 | G5 | 참고 | 장 전환 없이 이어지는 가장 긴 구간 | ℹ️ | 최장 379초 |
 | G5 | SHOULD | 스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1) | ✅ | 4종 ['data-report', 'explain-stage', 'paper-column', 'source-cut'] |
 | G5 | 참고 | 스타일 조합: 가장 많이 쓴 스타일의 몫·겹친 장면·같은 스타일 연속 | ℹ️ | source-cut 0.59 · 겹침 0 · 최장 연속 4 |
@@ -117,8 +117,8 @@
 | G4 | MUST | 성적표: 판단을 밝힐 때는 '가설'이라고만 — '저희·이 채널의 해석·우리 가설' 쓰지 않음 | ✅ | 0곳 [] |
 | G4 | MUST | 성적표: VS 는 이전 방식 하나로 — 두 사람 사진 반씩·오른쪽 대비 강조색·이름 있는 두 사람·짧은 한 줄·말할 때 나타남 | ✅ | [] |
 | G4 | MUST | 성적표: 영상 구성(장면 종류·장 순서)이 직전 통과 편(20261122-market-deep-memory-insight)과 같다 — 바꾸려면 structure_change: "이유" | ✅ | 같음 |
-| G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ❌ |  |
-| G8 | MUST | episodes.md 기록 | ❌ | ch-market-daily |
+| G8 | MUST | 완성본 보관 기록 — Drive(drive.json·drive_archive.json) 또는 공개 가능한 것만 GitHub Release(release.json) | ✅ |  |
+| G8 | MUST | episodes.md 기록 | ✅ | ch-market-daily |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사는 manual/README.md §3·§9 와 skills/video-done 의 완료·성공 조건을 확인하세요.
