@@ -1,0 +1,978 @@
+{
+ "project": "20261212-market-deep-socher-chip-launch",
+ "topic": "market",
+ "topic_name": "주식 · 시장",
+ "scenes": [
+  {
+   "scene": 1,
+   "type": "bite",
+   "chapter": 0,
+   "situation": "call-bite",
+   "inset3d": false,
+   "situation_name": "어닝콜·기자회견 발언",
+   "origin": "add",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "유닷컴을 세웠고 지금은 스스로 발전하는 인공지능을 만드는 리커시브의 CEO, 리처드 소처입니다. 지난주 공개된 20VC 인터뷰에서, 엔비디아의 경쟁 칩 회사에 투자하지 않은 이유를 이렇게 설명했습니다.",
+     "situations": [
+      "call-bite",
+      "said"
+     ],
+     "hits": [
+      "CEO"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "번역만 읽기",
+   "why": "원문+번역 2단, 그 사람의 목소리 (03 §0-1, source-cut)"
+  },
+  {
+   "scene": 2,
+   "type": "checklist",
+   "chapter": 0,
+   "situation": "cause",
+   "inset3d": false,
+   "situation_name": "원인 → 결과를 잇는다",
+   "origin": "main",
+   "also": [
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "먼저 밝혀 둘 것이 있습니다. 20VC 소개에 따르면 소처의 회사에는 엔비디아와 AMD가 투자했습니다. 그의 말이 그 때문이라고 단정할 근거는 없지만, 엔비디아 경쟁자를 평가한 말이라는 전제는 두고 듣겠습니다.",
+     "situations": [
+      "cause"
+     ],
+     "hits": [
+      "때문"
+     ]
+    },
+    {
+     "say": "이 영상의 질문은 하나입니다. 엔비디아보다 빠르다는 칩은, 고객이 사는 날에도 더 빠를까. 소처가 제안자에게 묻는 것은 발표일의 속도가 아니라 시제품, 대량 생산, 소프트웨어와 계약이 갖춰지는 날입니다. 그 사이 엔비디아도 달립니다. 다만 12개월에서 18개월은 그가 든 일화이지 개발 ",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "map_causal",
+    "analogy"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    },
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "match-move",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "장면마다 새 도식 (같은 칸 위치 유지)",
+   "why": "화살표가 말과 함께 그어져야 '이어진다'가 보임",
+   "card_gap": {
+    "because": [
+     "cause"
+    ],
+    "scenes": [
+     "map_causal",
+     "analogy"
+    ],
+    "three_d": []
+   }
+  },
+  {
+   "scene": 3,
+   "type": "chapter",
+   "chapter": 1,
+   "situation": "question",
+   "inset3d": false,
+   "situation_name": "질문·명제 한 줄을 던진다",
+   "origin": "main",
+   "also": [
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "먼저, 새 칩 회사가 왜 계속 나오는지부터 보겠습니다. 소처는 칩 투자에는 조심스러워도, 연산이 모자라다는 데에는 확신이 있습니다.",
+     "situations": [
+      "question",
+      "structure"
+     ],
+     "hits": [
+      "왜 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "card_type",
+    "chapter"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-reveal",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "그림을 억지로 넣기",
+   "why": "질문은 글자 하나로 — 강조 예산 안에서 (05 §0-1)"
+  },
+  {
+   "scene": 4,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "진행자가 지금 연산을 구하기가 얼마나 어려우냐고 묻자, 소처는 이렇게 답했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 5,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "소처의 말을 줄이면 이렇습니다. 작은 연산은 쉽게 빌리고, 큰 연산은 구하기 어렵습니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "앞으로 몇 해는 인프라가 지어져 쉬워질 것으로 보지만, 모두가 에이전트를 늘 돌리려면 아직 한참 모자라다는 것이 그의 판단입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 6,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [
+    "compare"
+   ],
+   "beats": [
+    {
+     "say": "연산이 병목이라는 말에, 진행자가 데이터가 연산보다 훨씬 중요하다고 한 손님도 있었다고 되묻자 소처는 이렇게 답했습니다.",
+     "situations": [
+      "said",
+      "compare"
+     ],
+     "hits": [
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 7,
+   "type": "bite",
+   "chapter": 1,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "연산 값이 얼마나 커졌는지는 소처의 회사가 보여 줍니다. 진행자가 개발자 급여의 몇 퍼센트를 토큰에 쓰느냐고 묻자 그는 '100퍼센트를 한참 넘는다'고 답했고, 예산을 어떻게 짜고 상한은 두느냐는 물음에는 이렇게 말했습니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했",
+      "답했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 8,
+   "type": "motionboard",
+   "chapter": 1,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "cause",
+    "point"
+   ],
+   "beats": [
+    {
+     "say": "사람보다 컴퓨팅과 에이전트에 더 쓴다는 이야기입니다. 개발자 급여를 한 줄로 놓으면, 토큰 지출은 그 줄을 훨씬 넘습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "다만 에이전트 수가 직원 수보다 많은 작은 팀, 소처 자기 회사의 사례입니다. 산업 평균으로 옮길 수는 없습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "그래도 연산 값이 이렇게 크기 때문에 더 싸고 빠른 칩의 제안이 줄을 선다는 것이 가설입니다. 소처는 그 제안을 어떻게 거를까요.",
+     "situations": [
+      "cause",
+      "point"
+     ],
+     "hits": [
+      "때문"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 9,
+   "type": "chapter",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "이제 소처가 칩 제안을 거르는 방법입니다. 발표일의 속도가 아니라, 고객이 실제로 쓰는 날을 묻습니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "칩 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 10,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "소처가 제안자에게 던진 질문은 세 가지입니다. 첫 시제품은 언제인가, 대량 생산은 언제인가, 소프트웨어와 계약까지 갖춰 클라우드에서 빌려 쓰는 날은 언제인가.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "제안자의 답은 첫 단계가 12개월에서 18개월, 다음 단계도 같고, 마지막 단계도 같았다고 합니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "그대로 이으면 3년 안팎이고, 소처가 말한 3~4년과 맞습니다. 다만 일화이고, 단계가 겹치면 짧아질 수 있어서 개발 평균으로 읽으면 안 됩니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 11,
+   "type": "bars",
+   "chapter": 2,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "소처의 반박을 그대로 넣어 계산해 보겠습니다. 3~4년 뒤 엔비디아가 지금의 100배 빠르다면, 오늘 100배 빠르다는 칩은 사는 날 같은 속도가 됩니다. 1,000배라는 주장은 10배로 줄어듭니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "엔비디아가 100배 빨라진다는 것은 소처의 주장이고, 같은 일을 같은 조건에서 잰 값일 때만 성립하는 계산입니다. 가설이고, 틀릴 수 있습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 12,
+   "type": "bite",
+   "chapter": 2,
+   "situation": "said",
+   "inset3d": false,
+   "situation_name": "누가 말했다",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "소처는 같은 생각을 더 일반적인 투자 원칙으로도 말했습니다. 칩을 두고 한 말은 아니고, 유익한 AI 서비스가 모두 좋은 투자는 아니라는 지적에 대한 답입니다.",
+     "situations": [
+      "said"
+     ],
+     "hits": [
+      "말했"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "bite",
+    "footage",
+    "quote"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "j-l-cut",
+     "status": "candidate"
+    },
+    {
+     "id": "rough-highlight",
+     "status": "partial"
+    }
+   ],
+   "blocked": [],
+   "avoid": "내레이션으로만 전하기",
+   "why": "그 사람의 목소리·원문이 증거 (source-cut, 03 §0-1)"
+  },
+  {
+   "scene": 13,
+   "type": "motionboard",
+   "chapter": 2,
+   "situation": "structure",
+   "inset3d": false,
+   "situation_name": "구조·공간·안쪽을 보여 준다 (무엇이 어디에 있고 어떻게 이어지나)",
+   "origin": "main",
+   "also": [],
+   "beats": [
+    {
+     "say": "이 원칙을 칩에 옮기면 가설은 이렇습니다. 속도 발표는 값을 만든 날이고, 값을 거둔 날은 고객이 같은 일을 더 싸게 돌려 다시 주문하는 날입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "두 날 사이를 버티는 돈이 설비투자입니다. 칩 사업은 그 사이가 길고 비쌉니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "설비",
+      "칩 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "cutaway3d",
+    "mechanism",
+    "motionboard"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "spotlight",
+     "status": "have"
+    },
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "부품 이름을 글씨 카드·목록으로만 나열, 근거 없는 수치를 3D 에 붙이기",
+   "why": "2026-11-29 사용자: \"단순 글씨카드에서 끝나는게 아니라 추가 설명이 있으면 좋은 장면은 3d그래픽이나 상황에 따라 모션그래픽 등을 추가\" — 공간 관계는 글보다 한 번 보는 것이 빠름 (05 §0-10, styles/3d-docu-motion)"
+  },
+  {
+   "scene": 14,
+   "type": "chapter",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "그런데 이 규칙에는 예외 후보가 있습니다. 소처 본인도 인정했듯, 이미 파는 길을 가진 쪽입니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 15,
+   "type": "bite",
+   "chapter": 3,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "같은 답의 뒷부분입니다. 소처는 이 사업을 이렇게 평가하고, 예외도 인정했습니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 16,
+   "type": "checklist",
+   "chapter": 3,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "소처가 든 세 관문을 이미 갖춘 쪽이 있습니다. 칩을 설계하고, 클라우드를 운영하고, 고객도 가진 아마존입니다. 2024년 12월 트레이니엄3를 공개했고 첫 인스턴스는 2025년 말로 예상했는데, 2025년 12월 2일 정식 제공을 알렸습니다. 같은 때 Bedrock 서비스는 이미 이 ",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2024년"
+     ]
+    },
+    {
+     "say": "지난 12월 1일 공개한 3SR은 제한적 프리뷰이고, 트레이니엄4는 2027년 하반기가 목표입니다. 다만 이 1년을 신생 회사의 출시 기간으로 읽으면 안 됩니다. 아마존은 앞 세대 칩과 클라우드, 고객이 이미 있었습니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2027년"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 17,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "open-scene",
+   "inset3d": false,
+   "situation_name": "장면을 연다 (사람·장소·날짜)",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "structure"
+   ],
+   "beats": [
+    {
+     "say": "세 길의 공통점은 고객이 칩을 사서 소프트웨어를 옮기지 않아도 된다는 점입니다. 아마존은 자기 클라우드 서비스 안에서, 오픈AI는 코딩 모델의 한 기능으로, 그록은 API 호출로 칩의 속도를 팝니다.",
+     "situations": [
+      "structure"
+     ],
+     "hits": [
+      "안에서"
+     ]
+    },
+    {
+     "say": "소처가 말한 세 번째 관문, 소프트웨어와 계약의 문턱이 낮아지는 길입니다. 하지만 이 길도 단계를 거칩니다. 오픈AI와 세레브라스는 1월 14일 750메가와트를 발표하고 한 달쯤 뒤 연구 프리뷰를 냈지만, 용량은 2028년까지 단계적으로 들어옵니다.",
+     "situations": [
+      "open-scene"
+     ],
+     "hits": [
+      "2028년"
+     ]
+    },
+    {
+     "say": "그록은 엔비디아와 비독점 기술 라이선스를 맺었고, 12월 서한에서는 2027년 엔비디아 시스템으로 확대하겠다고 했습니다. 경쟁과 협력이 한 회사 안에 같이 있습니다. 어느 쪽도 계약 규모가 곧 매출이라는 증거는 아닙니다.",
+     "situations": [
+      "earnings",
+      "open-scene"
+     ],
+     "hits": [
+      "매출"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "kb",
+    "footage",
+    "stage"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "draw-on",
+     "status": "have"
+    }
+   ],
+   "blocked": [
+    "parallax-photo"
+   ],
+   "avoid": "글자 카드로 열기",
+   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)"
+  },
+  {
+   "scene": 18,
+   "type": "motionboard",
+   "chapter": 3,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "open-scene",
+    "said"
+   ],
+   "beats": [
+    {
+     "say": "그러면 속도 숫자는 무엇과 비교한 걸까요. 2024년 트레이니엄3는 앞 세대의 4배라고 소개됐습니다. 이번 12월 1일에는 3SR에서 자사 모델 엘고가 초당 최대 2,200토큰, 기존 표준 속도의 약 5배라고 했고, 트레이니엄4는 트레이니엄3의 10배 연산을 내세웠습니다.",
+     "situations": [
+      "open-scene",
+      "said"
+     ],
+     "hits": [
+      "2024년"
+     ]
+    },
+    {
+     "say": "모두 자기 앞 세대나 자기 표준과의 비교입니다. 이 발표문에는 엔비디아와 같은 모델, 같은 조건에서 맞붙인 숫자가 없습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "비교"
+     ]
+    },
+    {
+     "say": "아마존이 틀렸다는 말이 아니라, 발표된 속도 숫자만으로는 엔비디아보다 빠른지 알 수 없다는 말입니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 19,
+   "type": "chapter",
+   "chapter": 4,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "timeline"
+   ],
+   "beats": [
+    {
+     "say": "처음 질문으로 돌아가겠습니다. 엔비디아보다 빠르다는 칩은, 고객이 사는 날에도 더 빠를까.",
+     "situations": [
+      "compare",
+      "timeline"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 20,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": null,
+   "inset3d": false,
+   "situation_name": null,
+   "origin": null,
+   "also": [],
+   "beats": [
+    {
+     "say": "답은 이렇습니다. 지금 공개된 자료만으로는 알 수 없습니다. 같은 일을 같은 조건에서, 고객이 사는 날의 엔비디아와 맞붙인 숫자가 나오기 전까지 속도는 발표일의 숫자입니다.",
+     "situations": [],
+     "hits": []
+    },
+    {
+     "say": "파는 길을 이미 가진 아마존은 공개에서 정식 제공까지 1년이었지만, 그 1년이 신생 회사에도 통하는 규칙은 아닙니다.",
+     "situations": [],
+     "hits": []
+    }
+   ]
+  },
+  {
+   "scene": 21,
+   "type": "motionboard",
+   "chapter": 4,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "earnings",
+    "cause"
+   ],
+   "beats": [
+    {
+     "say": "이 답이 틀릴 수 있는 곳도 적어 두겠습니다. 양산과 소프트웨어가 겹쳐 진행되면 예상보다 빨리 쓰일 수 있고, 속도에 큰 가치를 두는 고객은 초기 비용을 감수할 수 있습니다.",
+     "situations": [
+      "compare"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    },
+    {
+     "say": "반대로 계약이 있어도 실제 이용률이 낮거나 도입이 미뤄지면, 당장 매출은 생기지 않습니다.",
+     "situations": [
+      "earnings"
+     ],
+     "hits": [
+      "매출"
+     ]
+    },
+    {
+     "say": "그래서 칩 발표 기사를 볼 때는 숫자보다 단계를 먼저 보시면 됩니다. 시제품인지, 양산인지, 고객이 실제로 쓰는 단계인지, 그리고 계약 총액과 가동분이 나뉘어 있는지입니다. 한국 공급사의 수주는 별도 계약으로만 확인할 수 있어서 이 영상은 추정하지 않습니다.",
+     "situations": [
+      "cause",
+      "compare"
+     ],
+     "hits": [
+      "그래서"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  },
+  {
+   "scene": 22,
+   "type": "checklist",
+   "chapter": 4,
+   "situation": "next-week",
+   "inset3d": false,
+   "situation_name": "다음 주 볼 일정",
+   "origin": "add",
+   "also": [
+    "open-scene"
+   ],
+   "beats": [
+    {
+     "say": "판가름은 세 가지입니다. 3SR이 제한적 프리뷰에서 접근 대상을 넓히는지, 트레이니엄4가 2027년 하반기 일정을 지키는지, 세레브라스 750메가와트 가운데 실제로 가동한 양이 공개되는지입니다.",
+     "situations": [
+      "next-week",
+      "open-scene"
+     ],
+     "hits": [
+      "일정"
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "timeline",
+    "checklist"
+   ],
+   "type_fits": true,
+   "techniques": [
+    {
+     "id": "stagger",
+     "status": "have"
+    }
+   ],
+   "blocked": [],
+   "avoid": "일정 나열만",
+   "why": "v29 일정마다 왜 중요·볼 숫자·결과별 해석"
+  },
+  {
+   "scene": 23,
+   "type": "outro",
+   "chapter": 4,
+   "situation": "compare",
+   "inset3d": false,
+   "situation_name": "둘을 비교한다",
+   "origin": "main",
+   "also": [
+    "open-scene",
+    "media"
+   ],
+   "beats": [
+    {
+     "say": "엔비디아보다 빠르다는 칩이 고객이 사는 날에도 더 빠른지는, 같은 조건에서 그날의 엔비디아와 맞붙인 값이 나올 때까지 알 수 없습니다.",
+     "situations": [
+      "open-scene",
+      "compare"
+     ],
+     "hits": [
+      "그날"
+     ]
+    },
+    {
+     "say": "기사를 읽을 때는 속도보다 단계를 먼저 보세요. 시제품인지, 양산인지, 고객이 실제로 쓰는지입니다.",
+     "situations": [
+      "compare",
+      "media"
+     ],
+     "hits": [
+      "보다 "
+     ]
+    }
+   ],
+   "recommended_scenes": [
+    "versus",
+    "bars",
+    "compare"
+   ],
+   "type_fits": false,
+   "techniques": [
+    {
+     "id": "split-screen",
+     "status": "partial"
+    },
+    {
+     "id": "chart-morph",
+     "status": "candidate"
+    }
+   ],
+   "blocked": [],
+   "avoid": "숫자 나열",
+   "why": "같은 틀에 나란히"
+  }
+ ],
+ "coverage": 0.74,
+ "fit": 0.59,
+ "counts": {
+  "compare": 5,
+  "said": 4,
+  "structure": 2,
+  "open-scene": 2,
+  "call-bite": 1,
+  "cause": 1,
+  "question": 1,
+  "next-week": 1
+ },
+ "defaults": {
+  "zoom": "off",
+  "camera": "calm",
+  "bgm": "none",
+  "motion_beats": true
+ },
+ "card_gaps": 1
+}
