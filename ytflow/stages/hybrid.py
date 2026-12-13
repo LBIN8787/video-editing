@@ -1294,7 +1294,7 @@ def voice(project: Project, spec: dict) -> dict:
     def _tag(t: str) -> str:
         sp = _spoken(t)
         return tag + ("\n#spoken=" + sp if sp != t else "")
-    if True:   # 읽는 법을 안 정한 영어 약어는 ElevenLabs 가 한 글자씩 읽을 수 있음 — 무료 렌더 때부터 알림 (manual/README §8-2)
+    if True:   # 읽는 법을 안 정한 영어 약어는 ElevenLabs 가 한 글자씩 읽을 수 있음 — 무료 렌더 때부터 알림
         _ab = sorted({w for sc in spec["scenes"] for b in sc["beats"] for w in re.findall(r"(?<![A-Za-z])[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*", _spoken(b["say"]))})
         if _ab:
             print(f"[hybrid] 읽는 법 확인: {', '.join(_ab)} — 한 글자씩 읽으면 안 되는 말은 channel.yaml tts.pronounce 에 (예: ASIC: 에이직)")

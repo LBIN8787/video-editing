@@ -279,7 +279,7 @@ def save_tier(key: str, tier: str, note: str = "", by: str = "사용자", text: 
     else:
         doc["tiers"][key] = {k: v for k, v in {"tier": tier, "note": note, "by": by, "text": text[:120],
                                                  "date": dt.date.today().isoformat()}.items() if v}
-    head = ("# 규칙의 네 층 — 사람이 확정한 분류 (자동 추정을 덮어씀). manual-ui '한눈에 → 규칙의 층'에서 고칩니다. (docs/31 §9, manual/README §3-1)\n"
+    head = ("# 규칙의 네 층 — 사람이 확정한 분류 (자동 추정을 덮어씀). manual-ui '한눈에 → 규칙의 층'에서 고칩니다. (docs/31 §9)\n"
             "# principle 영구 원칙(사실·법·권리·안전, 진짜 금지) · standard 작업 기준(품질 방법, 버전으로 바뀜)\n"
             "# style 스타일 기본값(소리·카메라·바탕·비율 — 금지 아님, 켜고 끔) · trial 실험 기록(한 영상의 반응 — 금지·MUST 로 만들지 않음)\n"
             "# key 는 그 줄 글자에서 자동으로 만들어짐 — 글자를 고치면 key 가 바뀌어 자동 추정으로 돌아갑니다 (text 는 알아보기용).\n")
@@ -1151,7 +1151,7 @@ def usage_md() -> str:
     L = ["# 10. 언제 무엇을 쓰나 — 기능·연출·편집법 용도표", "",
          "> 2026-11-15 사용자: \"어떤 상황에서 애니메이션을 넣고 언제 그림판을 넣는지 — 기능에 맞추어 그 기능들·연출들·편집법들이 언제 쓰이는지 먼저 정리. 이 둘만이 아니라 전체 모두.\"",
          "> **자동 생성** (`python -m ytflow manual-graph`). 고칠 곳: 장면·움직임·효과·그래픽 팩 `manual/usage.yaml` · 편집 스타일 `styles/recipes/*.yaml`(when·fits·avoid) · 연출 기법 `styles/techniques.yaml` · 상황 `manual/situations.yaml`·`topics/`.",
-         "> 모두 '스타일 기본값' 층의 **고르는 기준**이지 금지·필수가 아닙니다 (README §3-1). 원칙(사실·라이선스·권리)은 따로 지킵니다.", "",
+         "> 모두 '스타일 기본값' 층의 **고르는 기준**이지 금지·필수가 아닙니다. 원칙(사실·라이선스·권리)은 따로 지킵니다.", "",
          "## 1. 애니메이션 무대(`stage`) vs 이야기 그림판(`story`)", ""]
     cs = us.get("compare_stage_story") or {}
     for key, title in (("stage", "애니메이션 무대 `stage`"), ("story", "이야기 그림판 `story`")):

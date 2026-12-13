@@ -13,7 +13,7 @@
 - Reporting API (같은 권한): 노출 수·노출 클릭률 (channel_reach_basic_a1 — 작업을 만든 다음 날부터 매일 보고서가 쌓임)
 
 저장: data/analytics/<채널>/ (작은 csv·json, git) · 보고서: channels/<채널 폴더>/ops/<YYYYMMDD>.md
-판정은 고정 숫자가 아니라 같은 채널 영상끼리 견줌 (manual README §5 — 숫자 상한·하한 대신 목적).
+판정은 고정 숫자가 아니라 같은 채널 영상끼리 견줌 (숫자 상한·하한 대신 목적).
 댓글 작성자 이름은 저장하지 않음. 답글·삭제·공개 상태 변경은 이 명령이 하지 않음(보고서에 제안만).
 """
 from __future__ import annotations
@@ -513,7 +513,7 @@ def report(name: str, ch: dict, got: dict | None = None) -> Path:
     lines += ["", "## 7. 해석과 다음 실험 (운영 에이전트가 채움)",
               "- 앞선 영상과 처진 영상의 차이를 **주제·제목·썸네일·훅(첫 30초)·결말·화면** 중 하나로 짚고, 근거(표의 수치·빠진 지점의 말)를 붙인다.",
               "- 다음 편에서 **하나만** 바꿔 볼 것 (가설 → 바꿀 것 → 무엇으로 확인) — `data/analytics/experiments.md` 에 기록.",
-              "- 매뉴얼로 옮기지 않는다: 한두 편의 반응은 '실험 기록' 층(manual README §3-1). 같은 결과가 여러 편 쌓이면 `manual-propose`."]
+              "- 매뉴얼로 옮기지 않는다: 한두 편의 반응은 '실험 기록'에만 남김. 같은 결과가 여러 편 쌓이면 `manual-propose`."]
     out = config.ROOT / "channels" / ch["dir"] / "ops" / f"{t:%Y%m%d}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

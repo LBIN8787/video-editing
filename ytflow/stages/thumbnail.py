@@ -942,7 +942,7 @@ def packaging_issues(project: Project) -> list[str]:
 
 
 def packaging_notes(project: Project) -> list[str]:
-    """막지는 않고 알리기만 (스타일 기본값은 MUST 검사로 만들지 않음 — manual/README §3-1): 브리핑에 인물 썸네일."""
+    """막지는 않고 알리기만 (스타일 기본값은 MUST 검사로 만들지 않음): 브리핑에 인물 썸네일."""
     f, hy = project.dir("edit") / "thumbnail_pick.json", project.dir("script") / "hybrid.json"
     if series(project) != "brief" or not (f.exists() and hy.exists()):
         return []

@@ -8,8 +8,8 @@
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 # v184 (2026-12-04): 매뉴얼을 README 한 장으로 압축하며 v183까지의 모순 90건을 닫음 — 결론은 manual/README.md §10 표,
 # 옛 장부는 git show origin/manual/v183:manual/contradictions.yaml
-last_sweep: '2026-12-04'
-last_commit: 613fb92acc66cf0d10154897a3a8a1f8ae7b2732
+last_sweep: '2026-12-13'
+last_commit: a0dc388673ae08a9f8e104827d03cb7776f91934
 items:
 - id: c-20261209-market-angle
   found: '2026-12-09'
@@ -27,3 +27,19 @@ items:
   fix: 템플릿이 맞으면 README §6-5 를 "소재별 각도(기술은 구조→길목, 시장·거시는 돈의 흐름→조건)"로 맞춤
   status: resolved
   resolved: 2026-12-11 정기 검토 — 12-11 사용자가 README 를 사용자 원문 규칙만 남기게 다시 쓰며 README 의 길목 줄이 없어지고 템플릿에도 길목 틀이 없음 → 맞댈 양쪽이 남지 않음
+- id: c-20261213-dead-refs
+  found: '2026-12-13'
+  topic: 지운 옛 매뉴얼 문서·없어진 README 절을 가리키는 참조
+  a:
+    file: manual/templates/market-analysis.hybrid.json
+    line: refs
+    text: manual/09-market-daily.md·19-market-base.md·05-style-matching.md·15-visual-lab.md (11곳)
+  b:
+    file: manual/README.md
+    line: 머리말
+    text: 효력 있는 매뉴얼은 README 한 장 — 옛 문서는 manual/v183 브랜치에만
+  current: b
+  why: 시작 틀을 복사한 새 편의 decide 가 'refs 를 찾을 수 없음'(MUST)으로 멈춤. 코드 3곳의 'README §3-1'(규칙 층)은 12-11 재작성 뒤 제목·썸네일 절을 가리킴
+  fix: 깨진 refs 삭제, 코드 문구에서 README §3-1 표기 삭제
+  status: resolved
+  resolved: 2026-12-13 정기 검토
