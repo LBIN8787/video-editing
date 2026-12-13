@@ -216,3 +216,4 @@
 2026-12-12 13:40 | 제작 시작 | 20261212-market-deep-socher-chip-launch | (PC)
 2026-12-12 14:45 | 없음 | - | 훑기(클라우드 Sonnet): 뉴스레터·신호 로그 마지막 수집이 12/12 07:58 KST 로 08:40 판단 이전이라 새 market 행 없음, 토요일이라 큰 날(지수 ±3%) 없음. 큐 비어 있음, socher-chip-launch PC 제작 중·selloff-two-hikes D2 대기·브로드컴 비공개 올림·마이크론·황·쿡 청문회 지켜봄 그대로 (클라우드 Sonnet)
 2026-12-12 20:26 | 비공개 업로드 | 20261212-market-deep-socher-chip-launch | Astra 검수, 한영 자막, 공개 예약 없음. https://youtu.be/JwYJBCdbsgE
+2026-12-13 22:40 | 없음 | - | 훑기(클라우드 Sonnet): 뉴스레터 12-13 몫(17:40 KST 수집)의 새 market 행은 FinancialJuice 속보(후티 사우디 시설 공격·USTR 멕시코 301조·오픈AI 4분기 기업용 매출 목표 42% 미달 WSJ·트럼프-젤렌스키 통화)와 Axios 단신뿐 — 이름 있는 사람의 새 원본·'앞으로' 판단 없음(기준 -1·1), 일요일이라 큰 날(지수 ±3%) 없음. 큐 비어 있음, socher-chip-launch·broadcom·chambers 비공개 올림, selloff-two-hikes D2 대기, 마이크론(12/17)·황·쿡(12/14 청문회) 지켜봄 그대로 (클라우드 Sonnet)
