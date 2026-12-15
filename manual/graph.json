@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-14T13:20:47",
- "source_hash": "7de858c98bb0",
+ "generated": "2026-12-15T13:19:37",
+ "source_hash": "6d1abc8a0373",
  "audit": {
-  "date": "2026-12-14T13:20",
+  "date": "2026-12-15T13:19",
   "counts": {
-   "fix": 0,
+   "fix": 1,
    "ask": 7,
    "new": 0,
-   "resolved": 1
+   "resolved": 0
   },
   "items": [
    {
@@ -87,9 +87,7 @@
     "id": "78fa44b302",
     "new": false,
     "since": "2026-12-08"
-   }
-  ],
-  "resolved": [
+   },
    {
     "kind": "stale",
     "level": "fix",
@@ -99,35 +97,11 @@
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
     "new": false,
-    "since": "2026-12-14",
-    "resolved": "2026-12-14"
+    "since": "2026-12-15"
    }
   ],
+  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-11T13:20",
-    "fix": 4,
-    "ask": 8,
-    "new": 1,
-    "resolved": 6,
-    "note": ""
-   },
-   {
-    "date": "2026-12-11T13:20",
-    "fix": 3,
-    "ask": 8,
-    "new": 0,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-11T13:21",
-    "fix": 3,
-    "ask": 7,
-    "new": 0,
-    "resolved": 1,
-    "note": "정기 검토"
-   },
    {
     "date": "2026-12-13T13:19",
     "fix": 4,
@@ -183,9 +157,35 @@
     "new": 0,
     "resolved": 1,
     "note": ""
+   },
+   {
+    "date": "2026-12-15T13:18",
+    "fix": 0,
+    "ask": 7,
+    "new": 0,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-15T13:19",
+    "fix": 1,
+    "ask": 7,
+    "new": 1,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-15T13:19",
+    "fix": 1,
+    "ask": 7,
+    "new": 0,
+    "resolved": 0,
+    "note": "정기 검토"
    }
   ],
-  "fixed": []
+  "fixed": [
+   "없음"
+  ]
  },
  "stats": {
   "manual_version": 200,
@@ -568,7 +568,6 @@
     174,
     175,
     189,
-    198,
     200
    ],
    "last_version": 200
@@ -5044,13 +5043,7 @@
    "applied": [],
    "themes": [
     "depth"
-   ],
-   "commit": {
-    "sha": "98396b27f2832eaa8940c3d18b9b9222c4427998",
-    "subject": "심층 감시(클라우드) 02:45: 없음",
-    "date": "2026-12-11",
-    "other_files": []
-   }
+   ]
   },
   {
    "id": "ver:197",
@@ -5060,22 +5053,7 @@
    "label": "v197",
    "summary": "시장 심층편에서 당사자의 판단과 검증 자료를 분리하고 중심 원본 부재 시 보류",
    "applied": [],
-   "themes": [],
-   "commit": {
-    "sha": "23e649b740ef811d1f01297425547cf711b647f5",
-    "subject": "시장 심층편 선정 시 중심 발언과 검증 자료를 구분하고 소처 인터뷰 조사 기록",
-    "date": "2026-12-12",
-    "other_files": [
-     ".agents/skills/video-done/SKILL.md",
-     ".claude/skills/video-done/SKILL.md",
-     "config/local_routines/deep-watch-judge.md",
-     "config/local_routines/deep-watch-make.md",
-     "config/local_routines/deep-watch-scan.md",
-     "inbox/research/source-backlog.md",
-     "projects/20261212-market-deep-socher-chip-launch/01_research/topic_decision.md",
-     "skills/video-done/SKILL.md"
-    ]
-   }
+   "themes": []
   },
   {
    "id": "ver:198",
@@ -5093,20 +5071,7 @@
     "sha": "548de25e0b307b916a947e4099846acd4bfab1b6",
     "subject": "전체 채널 대본의 도입·질문·원리·검증·결론 기준을 생성과 독립 검수에 연결",
     "date": "2026-12-12",
-    "other_files": [
-     ".agents/skills/video-done/SKILL.md",
-     ".agents/skills/video-script/SKILL.md",
-     ".claude/skills/video-done/SKILL.md",
-     ".claude/skills/video-script/SKILL.md",
-     "config/local_routines/deep-watch-make.md",
-     "prompts/script.md",
-     "prompts/script_hybrid.md",
-     "skills/video-done/SKILL.md",
-     "skills/video-script/SKILL.md",
-     "tests/test_script_structure.py",
-     "ytflow/config.py",
-     "ytflow/stages/writing.py"
-    ]
+    "other_files": []
    }
   },
   {
@@ -87840,14 +87805,6 @@
    "kind": "touched",
    "via": [
     "changelog"
-   ]
-  },
-  {
-   "s": "ver:198",
-   "t": "doc:README",
-   "kind": "touched",
-   "via": [
-    "git"
    ]
   },
   {
