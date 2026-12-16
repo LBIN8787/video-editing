@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated": "2026-12-15T13:19:37",
- "source_hash": "6d1abc8a0373",
+ "generated": "2026-12-16T13:19:07",
+ "source_hash": "09603dff945e",
  "audit": {
-  "date": "2026-12-15T13:19",
+  "date": "2026-12-16T13:18",
   "counts": {
    "fix": 1,
    "ask": 7,
@@ -97,35 +97,11 @@
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
     "new": false,
-    "since": "2026-12-15"
+    "since": "2026-12-16"
    }
   ],
   "resolved": [],
   "log": [
-   {
-    "date": "2026-12-13T13:19",
-    "fix": 4,
-    "ask": 7,
-    "new": 1,
-    "resolved": 0,
-    "note": ""
-   },
-   {
-    "date": "2026-12-13T13:21",
-    "fix": 1,
-    "ask": 7,
-    "new": 1,
-    "resolved": 4,
-    "note": ""
-   },
-   {
-    "date": "2026-12-13T13:21",
-    "fix": 0,
-    "ask": 7,
-    "new": 0,
-    "resolved": 1,
-    "note": "정기 검토"
-   },
    {
     "date": "2026-12-14T13:18",
     "fix": 0,
@@ -176,6 +152,30 @@
    },
    {
     "date": "2026-12-15T13:19",
+    "fix": 1,
+    "ask": 7,
+    "new": 0,
+    "resolved": 0,
+    "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-16T13:18",
+    "fix": 0,
+    "ask": 7,
+    "new": 0,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-16T13:18",
+    "fix": 1,
+    "ask": 7,
+    "new": 1,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-16T13:18",
     "fix": 1,
     "ask": 7,
     "new": 0,
@@ -567,10 +567,9 @@
     173,
     174,
     175,
-    189,
-    200
+    189
    ],
-   "last_version": 200
+   "last_version": 189
   },
   {
    "id": "sec:README§1",
@@ -5066,13 +5065,7 @@
    "themes": [
     "script",
     "depth"
-   ],
-   "commit": {
-    "sha": "548de25e0b307b916a947e4099846acd4bfab1b6",
-    "subject": "전체 채널 대본의 도입·질문·원리·검증·결론 기준을 생성과 독립 검수에 연결",
-    "date": "2026-12-12",
-    "other_files": []
-   }
+   ]
   },
   {
    "id": "ver:199",
@@ -5085,24 +5078,7 @@
    "themes": [
     "script",
     "depth"
-   ],
-   "commit": {
-    "sha": "c40eb941e408efd4c1fd7e72dcb2ec501ebacaac",
-    "subject": "시장 대본을 인터뷰 맥락과 심층 분석의 완료 기준으로 검수하도록 정리",
-    "date": "2026-12-12",
-    "other_files": [
-     ".agents/skills/market-analysis-video/SKILL.md",
-     ".agents/skills/video-done/SKILL.md",
-     ".agents/skills/video-script/SKILL.md",
-     ".claude/skills/market-analysis-video/SKILL.md",
-     ".claude/skills/video-done/SKILL.md",
-     ".claude/skills/video-script/SKILL.md",
-     "skills/market-analysis-video/SKILL.md",
-     "skills/video-done/SKILL.md",
-     "skills/video-script/SKILL.md",
-     "ytflow/stages/guards.py"
-    ]
-   }
+   ]
   },
   {
    "id": "ver:200",
@@ -5114,51 +5090,10 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "c3afa870ae857cd2f1f827911d385255fa51a88a",
-    "subject": "시장 영상의 인터뷰 비율 하한을 없애고 판단 난이도별 모델과 검수 기준을 통합",
-    "date": "2026-12-12",
-    "other_files": [
-     ".agents/skills/channel-run/SKILL.md",
-     ".agents/skills/channel-run/references/criteria.md",
-     ".agents/skills/manual-review/SKILL.md",
-     ".agents/skills/manual-review/references/criteria.md",
-     ".agents/skills/market-analysis-video/SKILL.md",
-     ".agents/skills/market-analysis-video/references/criteria.md",
-     ".agents/skills/video-done/SKILL.md",
-     ".agents/skills/video-done/references/criteria.md",
-     ".agents/skills/video-edit/SKILL.md",
-     ".agents/skills/video-edit/references/criteria.md",
-     ".agents/skills/video-make/SKILL.md",
-     ".agents/skills/video-make/references/criteria.md",
-     ".agents/skills/video-script/SKILL.md",
-     ".agents/skills/video-script/references/criteria.md",
-     ".claude/agents/fable.md",
-     ".claude/agents/senior.md",
-     ".claude/agents/worker.md",
-     ".claude/skills/channel-run/SKILL.md",
-     ".claude/skills/channel-run/references/criteria.md",
-     ".claude/skills/manual-review/SKILL.md",
-     ".claude/skills/manual-review/references/criteria.md",
-     ".claude/skills/market-analysis-video/SKILL.md",
-     ".claude/skills/market-analysis-video/references/criteria.md",
-     ".claude/skills/video-done/SKILL.md",
-     ".claude/skills/video-done/references/criteria.md",
-     ".claude/skills/video-edit/SKILL.md",
-     ".claude/skills/video-edit/references/criteria.md",
-     ".claude/skills/video-make/SKILL.md",
-     ".claude/skills/video-make/references/criteria.md",
-     ".claude/skills/video-script/SKILL.md",
-     ".claude/skills/video-script/references/criteria.md",
-     "AGENTS.md",
-     "config/cloud_routines/deep-watch-scan-judge.md",
-     "config/local_routines.yaml",
-     "config/local_routines/curiosity.md",
-     "config/local_routines/deep-watch-make.md",
-     "config/local_routines/deep-watch-review.md",
-     "config/local_routines/deep-watch-scan.md",
-     "config/local_routines/market-daily.md",
-     "config/models.yaml"
-    ]
+    "sha": "64f96a495b0065d7747065b1c469f72670d3d580",
+    "subject": "뉴스레터 수집 잠금 2026-12-13-0540 선점",
+    "date": "2026-12-13",
+    "other_files": []
    }
   },
   {
@@ -87805,14 +87740,6 @@
    "kind": "touched",
    "via": [
     "changelog"
-   ]
-  },
-  {
-   "s": "ver:200",
-   "t": "doc:README",
-   "kind": "touched",
-   "via": [
-    "git"
    ]
   },
   {
