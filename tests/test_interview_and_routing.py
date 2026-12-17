@@ -7,8 +7,8 @@ from ytflow import llm
 from ytflow.stages import guards
 
 
-@pytest.mark.parametrize("seconds,clip,ok", [(900, 160, True), (899, 600, False), (900, 450, True)])
-def test_interview_share_is_diagnostic(tmp_path, seconds, clip, ok, monkeypatch):
+@pytest.mark.parametrize("seconds,clip", [(900, 160), (599, 300), (900, 450)])
+def test_interview_share_is_diagnostic(tmp_path, seconds, clip, monkeypatch):
     monkeypatch.setattr(guards, "baseline", lambda _: {})
     monkeypatch.setattr(guards, "reference_episode", lambda: None)
     script, edit = tmp_path / "02_script", tmp_path / "05_edit"
@@ -23,7 +23,7 @@ def test_interview_share_is_diagnostic(tmp_path, seconds, clip, ok, monkeypatch)
     score = guards.scorecard(tmp_path)
     assert score["measure"]["bite_share"] == pytest.approx(clip / seconds, abs=0.001)
     assert not any("bite-share" in row["id"] for row in score["rows"])
-    assert ("runtime-min" not in score["must_fail"]) == ok
+    assert not any(r["id"] in ("runtime-min", "structure-same-as-passed") for r in score["rows"])  # 12-17 폐지
     assert "bite-each-chapter" not in score["must_fail"]
     assert {"latest-axis", "no-speech-cap"} <= {r["id"] for r in score["rows"] if r["level"] == "MUST"}
     spec["scenes"][1]["type"] = "explain"

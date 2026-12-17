@@ -44,7 +44,6 @@ BITE_BASELINE = [
 
 
 # 2026-12-11 사용자: "예 필수로 하세요 인터뷰 영상을 좀 길게 하시구요" (docs/89 §10-1·2)
-RUNTIME_MIN_S = 15 * 60      # 영상 길이 하한 — 사용자가 직접 정한 숫자 ("영상 길이는 최소 15분 이상")
 
 
 def _load(p: Path):
@@ -369,11 +368,7 @@ def scorecard(path: Path) -> dict:
     add("bite-each-chapter", "MUST", not m["chapters_no_bite"],
         "장마다 원본 발언(bite)이 있다 — 원본이 없는 장은 chapter 에 no_bite: \"이유\"",
         m["chapters_no_bite"][:6], "11-27 인터뷰 먼저·길게 / 12-04 인터뷰 비중")
-    # 2026-12-11 사용자: "영상 길이는 최소 15분 이상" · "인터뷰 길이를 길게 넣는다" · "예 필수로 하세요" (11-21 '타임기준 없음'보다 나중 말)
-    add("runtime-min", "MUST", m["total_s"] >= RUNTIME_MIN_S,
-        "영상 길이가 15분 이상이다",
-        f"{m['total_s'] / 60:.1f}분 (하한 15분)",
-        "12-11 영상 길이는 최소 15분 이상")
+    # 12-17 사용자: 영상 길이 하한 폐지 ("근거에 따라") — 길이는 measure.total_s 로만 기록
     # 2) 말할 때 화면이 바뀜 — 숫자 없는 박자도 (12-04 '슬라이드쇼')
     add("explain-beat-changes", "MUST", not m["static_beats"],
         "설명 장면에서 화면이 안 바뀐 채 두 문장 넘게 말하지 않는다(do·at·upto·motion 으로 문장마다) — 멈출 이유가 있으면 박자에 hold: \"이유\"",
@@ -440,14 +435,8 @@ def scorecard(path: Path) -> dict:
     vs_bad = [p_ for x in sc_ if x.get("type") == "versus" for p_ in versus_problems(x, path)]
     add("versus-fixed", "MUST", not vs_bad, "VS 는 이전 방식 하나로 — 두 사람 사진 반씩·오른쪽 대비 강조색·이름 있는 두 사람·짧은 한 줄·말할 때 나타남",
         vs_bad[:6], "12-11 이전처럼 고정 / 11-22 vs 자리 / 12-01 정적이지 않게")
-    # 10) 영상 구성은 직전 통과 편과 같게 (12-11) — 바꾸려면 spec.structure_change: "이유(사용자 말·날짜)"
-    ref = reference_episode()
-    rp = ROOT / "projects" / ref / "02_script" / "hybrid.json" if ref else None
-    if rp is not None and rp.exists() and ref != path.name:
-        diffs = structure_vs_reference(sc_, (_load(rp) or {}).get("scenes") or [])
-        ok_ = (not diffs) or bool(spec_.get("structure_change"))
-        add("structure-same-as-passed", "MUST", ok_, f"영상 구성(장면 종류·장 순서)이 직전 통과 편({ref})과 같다 — 바꾸려면 structure_change: \"이유\"",
-            diffs or "같음", "12-11 매번 영상 구성이 달라지기만 해봐")
+    # 12-17 사용자: 직전 통과 편과 같은 구성 규칙 폐지 — 뼈대(원발언→질문→장별 근거→반례→조건부 답→지표)만 고정,
+    #   그 검사는 video-workflow-lab market-structure 게이트가 맡음
     return {"measure": m, "baseline": base, "bite_baseline": bb, "rows": rows,
             "must_fail": [r["id"] for r in rows if r["level"] == "MUST" and not r["ok"]]}
 

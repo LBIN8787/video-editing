@@ -49,8 +49,8 @@
 |---|---|
 | 최신 main 에서 작업한다 | `gate.ensure_fresh` · `scripts/fresh_check.py` |
 | 화면은 엔진(`hybrid`)으로만 그렸다. 새 편은 `market-analysis.hybrid.json` 에서 시작했다 | `preflight` engine_render |
-| 영상 구성(장 순서·장면 종류)이 직전 통과 편과 같다. 달라지면 사용자 말이 `structure_change` 에 있다 | **MUST `structure-same-as-passed`** |
-| 영상 길이가 15분 이상이다. 인터뷰와 해설의 비율은 참고용이다 | **MUST `runtime-min`** |
+| 뼈대가 원발언 → 질문 → 장별 근거(새 질문일 때만 새 장) → 독립 검증·반례 → 처음 질문에 조건부 답 → 다음에 볼 지표 순서다. 장 수·장면 종류는 질문에 따른다 (12-17 사용자 "뼈대만 고정") | `market-workflow` 의 market-structure 게이트 |
+| 길이는 질문과 근거가 끝나는 곳에서 끝난다. 하한·비율 없음 (12-17 사용자 "근거에 따라", 15분 하한 폐지) | 측정만 (`measure.total_s`) |
 | VS 는 두 사람 사진을 반씩 깔고 오른쪽은 대비되는 강조색이며, 같은 종류끼리만 맞댄다 | **MUST `versus-fixed`** |
 | 말하는 순간 하나씩 나타난다(다 적어 둔 판이 한꺼번에 놓이지 않는다) | 성적표 MUST · 3초 간격 프레임 |
 | 설명·서술이 필요한 박자에 그래픽(3D 포함)이 있고, 숫자는 그림으로 크기를 잡아 준 뒤 설명한다 | **MUST `explain-has-graphic`** |
