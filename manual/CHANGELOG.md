@@ -6,6 +6,9 @@
 
 ## 반영 대기
 
+## v202 — 2026-12-18
+- 시장 포맷: 12-18 사용자 결정은 공통 원본(video-workflow-lab shared/editorial/index.md, docs/market-lines.md)에만 적고 여기선 가리키기만(중복 방지). docs/89 의 15분 하한에 폐지 표시. 사용자 원문 5건 기록
+
 ## v201 — 2026-12-17
 - 시장 영상 기준의 원본을 공통 워크플로(video-workflow-lab/shared, 스킬 market-workflow)로 연결. 15분 하한 폐지(근거에 따라), 직전 통과 편과 같은 구성 규칙 폐지(뼈대만 고정), 대본 사용자 확인은 요청할 때만, 시장 그래픽은 Codex CPU 편 기준 (12-17 사용자)
 
