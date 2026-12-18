@@ -6,6 +6,9 @@
 
 ## 반영 대기
 
+## v203 — 2026-12-18
+- 시장 포맷은 공통 워크플로를 가리키기만(목적·완료 조건은 랩 requirements.json, §1~7 원문은 랩 docs/market-format.md), 생태계 지도
+
 ## v202 — 2026-12-18
 - 시장 포맷: 12-18 사용자 결정은 공통 원본(video-workflow-lab shared/editorial/index.md, docs/market-lines.md)에만 적고 여기선 가리키기만(중복 방지). docs/89 의 15분 하한에 폐지 표시. 사용자 원문 5건 기록
 
