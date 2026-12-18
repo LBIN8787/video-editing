@@ -292,6 +292,9 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
         return _resume(pr, old, rec_p, thumb)
     meta, s = build_meta(pr, at, privacy)
     video = edir / "final.mp4"
+    if (edir / "subs.ass").exists():   # 자막 한 자리가 아니면 올리지 않음 (2026-12-18 사용자: 스카이다이브 편)
+        from . import subpos
+        subpos.check(edir / "subs.ass")
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
             "category": meta["snippet"]["categoryId"], "tags": len(meta["snippet"]["tags"]),
             "thumbnail": f"thumbnail_{thumb}.png", "playlist": (s.get("playlists") or {}).get(kind_of(pr)), "captions": bool(s["captions"])}

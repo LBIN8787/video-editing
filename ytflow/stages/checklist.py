@@ -515,6 +515,10 @@ def run(path: Path, upto: str = "G8") -> Report:
 
     if last >= 5:  # G6 완성본
         R.add("G6", "MUST", "final.mp4", (edt / "final.mp4").exists(), "")
+        if (edt / "subs.ass").exists():   # 자막 한 자리 (2026-12-18 사용자: 스카이다이브 편 자막 위치가 자꾸 바뀜)
+            from . import subpos as _sp
+            _bad = _sp.problems(edt / "subs.ass")
+            R.add("G6", "MUST", "자막 줄이 영상 내내 같은 자리 — 겹침 0초·위치 태그 없음 (python -m ytflow.stages.subpos fix)", not _bad, _bad[:3])
         lq = _load(path / "04_assets" / "layout_qa.json")
         _soft = ("stage/crowded", "stage/text", "stage/static")   # v38: 숫자로 감지하는 '붐빔·글자 수·정지'는 참고 — 판단은 D3 화면 확인
         def _split(v):
