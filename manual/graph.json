@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated": "2026-12-18T22:30:30",
- "source_hash": "830d73beba76",
+ "generated": "2026-12-18T22:55:48",
+ "source_hash": "9faad2f5474d",
  "audit": {
   "date": "2026-12-18T13:22",
   "counts": {
@@ -199,8 +199,8 @@
   ]
  },
  "stats": {
-  "manual_version": 203,
-  "versions": 203,
+  "manual_version": 204,
+  "versions": 204,
   "reviews": 69,
   "rejects": 38,
   "passes": 31,
@@ -210,14 +210,14 @@
   "sections": 5,
   "must": 0,
   "auto": 0,
-  "intents": 487,
+  "intents": 488,
   "misaligned": 0,
   "intents_reviewed": 7,
   "conflicts": 0,
   "code": 86,
   "terms": 128,
   "bans": 15,
-  "feedback": 449,
+  "feedback": 450,
   "topics": 4,
   "episodes": 81,
   "main_situations": 18,
@@ -7865,7 +7865,23 @@
    "applied": [],
    "themes": [
     "variety"
-   ]
+   ],
+   "commit": {
+    "sha": "5ca026c1b4555c3cfe908bfdc66add6a72eb4172",
+    "subject": "매뉴얼 v203: 시장 포맷은 공통 워크플로를 가리키기만 — 목적·완료 조건(랩 requirements.json), §1~7 원문(랩 docs/market-format.md), 생태계 지도, 사용자 원문 2건",
+    "date": "2026-12-18",
+    "other_files": []
+   }
+  },
+  {
+   "id": "ver:204",
+   "kind": "version",
+   "v": 204,
+   "date": "2026-12-18",
+   "label": "v204",
+   "summary": "시장 포맷 옛 원문은 manual/v202 를 가리킴(랩 사본 삭제), 지침은 완료 조건 중심",
+   "applied": [],
+   "themes": []
   },
   {
    "id": "rev:1",
@@ -24786,6 +24802,32 @@
     "intent"
    ],
    "ann_key": "intent:8a0d1752",
+   "meaning": "",
+   "not_meant": [],
+   "note": "",
+   "readings": [],
+   "status": "unreviewed",
+   "annotated": false
+  },
+  {
+   "id": "intent:911b2f9b",
+   "kind": "intent",
+   "quote": "사용자가 말한 지침을 전부 세세히 적지말고 완료조건을 토대로 다듬으세요",
+   "label": "사용자가 말한 지침을 전부 세세히 적지말고 완료조건을 토대로 다듬으세요",
+   "versions": [],
+   "date": "2026-12-18",
+   "sources": [
+    {
+     "ref": "fb:450",
+     "kind": "feedback"
+    }
+   ],
+   "variants": [],
+   "member_ids": [
+    "intent:911b2f9b"
+   ],
+   "themes": [],
+   "ann_key": "intent:911b2f9b",
    "meaning": "",
    "not_meant": [],
    "note": "",
@@ -43544,6 +43586,34 @@
    "repo_label": "시장",
    "intent": "intent:8a0d1752",
    "tier_key": "fb:8a0d1752",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "기록할 때 지정",
+   "tier_note": "",
+   "tier_fixed": true,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "fb:450",
+   "kind": "feedback",
+   "date": "2026-12-18",
+   "quote": "사용자가 말한 지침을 전부 세세히 적지말고 완료조건을 토대로 다듬으세요",
+   "label": "사용자가 말한 지침을 전부 세세히 적지말고 완료조건을 토대로 다듬으세요",
+   "fb_kind": "direction",
+   "fb_kind_label": "방향·기준 요청",
+   "project": "",
+   "about": "",
+   "note": "",
+   "pending": false,
+   "themes": [],
+   "scope": "standard",
+   "repo": "market",
+   "repo_label": "시장",
+   "intent": "intent:911b2f9b",
+   "tier_key": "fb:911b2f9b",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -96980,6 +97050,11 @@
    "kind": "quoted_in"
   },
   {
+   "s": "intent:911b2f9b",
+   "t": "fb:450",
+   "kind": "quoted_in"
+  },
+  {
    "s": "intent:06e6cfa2",
    "t": "ver:32",
    "kind": "interpreted_in"
@@ -104827,6 +104902,11 @@
   {
    "s": "fb:449",
    "t": "intent:8a0d1752",
+   "kind": "quoted_as"
+  },
+  {
+   "s": "fb:450",
+   "t": "intent:911b2f9b",
    "kind": "quoted_as"
   }
  ]

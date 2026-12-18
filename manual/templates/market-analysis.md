@@ -8,6 +8,6 @@
 | 채널 방향과 기각 이유 | `shared/editorial/index.md` |
 | 줄기 지도·다시 만들 목록 | `docs/market-lines.md` |
 | AI 인프라 생태계 지도 | `shared/ecosystem.json` (`wiki/market-workflow/ecosystem.md`) |
-| 이 파일의 옛 §1~7 원문 (배경, 기준 아님) | `docs/market-format.md` — 옛 스크립트의 `market-analysis.md#N` 은 이 문서의 N절 |
+| 이 파일의 옛 §1~7 원문 (배경, 기준 아님) | 이 저장소 브랜치 `manual/v202` 의 같은 파일 — 옛 스크립트의 `market-analysis.md#N` 은 그 판본의 N절 |
 
-방법은 모델이 판단합니다. 블록 지침은 지금까지 통한 예시이고, 완료 조건을 더 잘 채우는 방법이 있으면 그쪽을 씁니다 (2026-12-18 사용자: "모델이 똑똑해질수록 발목잡지 않도록").
+방법은 모델이 판단합니다. 공통 워크플로의 블록 지침은 완료 조건과 지금까지 통한 예시만 적습니다.
