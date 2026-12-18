@@ -515,6 +515,9 @@ def run(path: Path, upto: str = "G8") -> Report:
 
     if last >= 5:  # G6 완성본
         R.add("G6", "MUST", "final.mp4", (edt / "final.mp4").exists(), "")
+        from . import bitesubs as _bs   # 원음 구간 (2026-12-18 사용자: 오라클 편 영어 자막·요점 그래픽)
+        _bb = _bs.problems(path)
+        R.add("G6", "MUST", "원음 구간마다 영어 원문 자막(한글 위)과 G17 요점 그래픽 (05_edit/bites.json)", not _bb, _bb[:3])
         lq = _load(path / "04_assets" / "layout_qa.json")
         _soft = ("stage/crowded", "stage/text", "stage/static")   # v38: 숫자로 감지하는 '붐빔·글자 수·정지'는 참고 — 판단은 D3 화면 확인
         def _split(v):

@@ -292,6 +292,8 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
         return _resume(pr, old, rec_p, thumb)
     meta, s = build_meta(pr, at, privacy)
     video = edir / "final.mp4"
+    from . import bitesubs   # 원음 구간에 영어 자막·요점 그래픽이 없으면 올리지 않음 (2026-12-18 사용자: 오라클 편)
+    bitesubs.check(pr.path)
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
             "category": meta["snippet"]["categoryId"], "tags": len(meta["snippet"]["tags"]),
             "thumbnail": f"thumbnail_{thumb}.png", "playlist": (s.get("playlists") or {}).get(kind_of(pr)), "captions": bool(s["captions"])}
