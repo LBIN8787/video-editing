@@ -3,7 +3,7 @@
 ## 1. 채널 고르기 (README)
 `python -m ytflow channels` 로 목록을 봅니다. 채널마다 `channels/<id>/README.md`·`channel.yaml`, 브랜드 라인은 `channels/brands.yaml`.
 - **market:** 분석 주력. 매일 브리핑 영상은 만들지 않고, 일요일 주간 종합만 (`ch-market-daily`). 그 밖에 `ch-source-brief`·`ch-paper-column`·`ch-data-motion`·`ch-money-shorts`.
-- **ai:** `ch-ai-guide`(롱폼)·`ch-ai-shorts`(쇼츠). **issues:** `ch-issues`·`ch-issues-daily`. 공통 규칙만 적용.
+- **ai:** `ch-ai-guide`(롱폼)·`ch-ai-shorts`(쇼츠). **issues:** `ch-issues`. 공통 규칙만 적용.
 - **curiosity:** `ch-knowledge` — **11-29부터 중지.** 사용자가 재개를 말할 때까지 새 편·결정 요청을 하지 않습니다.
 - 형식: 서술할 내용이 많은 분석 → 롱폼, 한 가지 안내 → 쇼츠. 형식이 다른 소재는 `channels/<id>/queue.md` 로.
 - 사용자가 준 주제 목록은 제안입니다. 소스가 더 강한 주제가 먼저입니다(README).

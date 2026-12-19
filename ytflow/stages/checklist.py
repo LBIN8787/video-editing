@@ -142,7 +142,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         from . import savecheck
         sv = savecheck.read(Path(path) / "01_research")
         R.add("G2", "MUST" if ed_ch == "ch-market-daily" else "SHOULD", "시장: SAVE(오선) 시장 소식 알림 확인 기록 — 상태 '확인함' 또는 '확인 못 함: 이유' (01_research/save_check.md)",
-              sv["done"], sv["status"] or "save_check.md 없음 (python -m ytflow daily 가 만듦)")
+              sv["done"], sv["status"] or "save_check.md 없음 (python -m ytflow save-check <프로젝트> 가 만듦)")
         R.add("G2", "SHOULD", "시장: SAVE 실제로 확인함 (항목 1개 이상)", sv["done"] and sv["status"].startswith("확인함") and sv["items"] >= 1,
               f"{sv['status']} · 항목 {sv['items']}")
     if last >= 1:  # G2 소스
@@ -224,19 +224,12 @@ def run(path: Path, upto: str = "G8") -> Report:
         if brand in ("market", "issues") and spec.get("scenes"):   # v18 연결·의미 (03 §0-1)
             fs_all = (res / "factsheet.md").read_text(encoding="utf-8") if (res / "factsheet.md").exists() else ""
             says_all = " ".join(b.get("say", "") for s in spec["scenes"] for b in s.get("beats", []))
-            R.add("G3", "MUST" if ch in ("ch-market-daily", "ch-issues-daily") else "SHOULD",
+            R.add("G3", "MUST" if ch == "ch-market-daily" else "SHOULD",
                   "연결·의미: 팩트시트에 '## 해석'(근거 번호와 함께) — 사실만 옮기지 않기 (03 §0-1)", "## 해석" in fs_all, "")
             R.add("G4", "SHOULD", "연결·의미: 대본에서 해석을 해석이라고 밝힘 ('해석'·'의미'·'로 볼 수 있')",
                   any(w in says_all for w in ("가설", "해석", "의미", "로 볼 수 있", "라고 봅니다")), "")
-        if ch in ("ch-market-daily", "ch-issues-daily"):   # v17 매일 브리핑 (03 §0, 08 §0-2)
-            db = _load(res / "daily_brief.json")
-            R.add("G1", "MUST", "매일 브리핑: daily_brief.json 있음 (python -m ytflow daily)", db is not None, "01_research/daily_brief.json")
-            intro_txt = " ".join(b.get("say", "") for s in spec.get("scenes", [])[:2] for b in s.get("beats", []))
-            # 아침 브리핑(…-daily)만: 심층·분석은 늦게 올려도 맞도록 날짜를 여는 말에 넣지 않고 설명란 '자료 기준'에 (2026-11-23 사용자:
-            # "브리핑에만 날자를 적는게 좋아보여" · "마지막에 ~~일까지의 자료 이런거 꼭 필요할꺼요?", preflight timing 과 같은 기준)
-            if path.name.endswith("-daily"):
-                R.add("G4", "MUST", "매일 브리핑: 첫 두 장면 안에 기준 시각('○일 마감 기준' / '○시 기준') — 인트로 없이 (README §2-1)", "기준" in intro_txt, "")
-            if ch == "ch-market-daily":
+        if ch == "ch-market-daily":   # 매일 브리핑은 2026-12-19 사용자 요청으로 삭제 — 시장 분석 편 기준만 남김
+            if True:
                 fs = (res / "factsheet.md").read_text(encoding="utf-8") if (res / "factsheet.md").exists() else ""
                 kinds = [k for k in ("이슈", "보고서", "전망", "실적") if k in fs]
                 R.add("G3", "MUST", "시간대: 팩트시트에 현지(ET)·한국(KST) 시각을 함께 적음 — 날짜·장 구분 착각 방지 (09 §3-6, 2026-11-22 사용자)",

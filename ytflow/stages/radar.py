@@ -128,14 +128,13 @@ def _kr_cover(y, p: dict, cfg: dict) -> dict:
 
 
 def _event(day: str, cfg: dict) -> dict:
-    from . import daily
-    from .marketdata import fetch
+    from .marketdata import INDICES, fetch, last_change
     cache = Path(config.CACHE_DIR) / "radar" / "prices"
     out = []
-    names = dict((t, n) for t, n, _ in daily.INDICES)
+    names = dict((t, n) for t, n, _ in INDICES)
     for t in cfg.get("event_indices") or []:
         try:
-            p = daily._pct(fetch(t, "1mo", cache), day, t)
+            p = last_change(fetch(t, "1mo", cache), day, t)
         except Exception:  # noqa: BLE001
             p = None
         if p:
@@ -295,7 +294,7 @@ def to_md(r: dict, window: float = 9) -> str:
         L.append(f"- **원본형 1순위**: {f['person']} — 〈{f['title']}〉 ({f['channel']}, {f['duration_min']}분, 공개 {f.get('age_days')}일 전, "
                  f"조회 {f['views']:,}) · {_deadline(f, window)} · 국내 해설 {_kr_text(f.get('kr'))}")
     if not ev["big"] and not live:
-        L.append("- 큰 날도, 새 원본도 없음 → 평소 브리핑(daily_brief) 주제로.")
+        L.append("- 큰 날도, 새 원본도 없음 → 쌓인 주제(inbox/research/deep-topics.md)에서.")
     L += ["", f"## ⓑ 큰 날인가 (사건형, 기준 ±{ev['threshold']:g}%)", "", "| 지수 | 날짜 | 등락 |", "|---|---|---|"]
     for x in ev["indices"]:
         L.append(f"| {x['name']} | {x['date']} | {'**' if x in ev['big'] else ''}{x['pct']:+.2f}%{'**' if x in ev['big'] else ''} |")

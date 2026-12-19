@@ -9,7 +9,7 @@
 | **ai** — AI 더 잘 쓰기 | AI 를 더 잘 알고 다루고 싶다 | `ch-ai-guide`(롱폼) · `ch-ai-shorts` |
 | **market** — 시장의 이유 | 돈의 흐름을 알아 이기고 싶다 | `ch-market-daily`(분석 주력) · `ch-source-brief` · `ch-paper-column` · `ch-data-motion` · `ch-money-shorts` |
 | **curiosity** — 몰랐던 이유 | 현대인의 행동과 일상이 궁금하다 | `ch-knowledge` |
-| **issues** — 이슈의 구조 | 세상이 어떻게 돌아가는지 알고 싶다 | `ch-issues` (시사·역사 심층, 시사 빠른 정리) · `ch-issues-daily` |
+| **issues** — 이슈의 구조 | 세상이 어떻게 돌아가는지 알고 싶다 | `ch-issues` (시사·역사 심층, 시사 빠른 정리) |
 
 아래 표의 폴더는 브랜드 아래의 **제작 라인**(형식 + 기본 편집 스타일)입니다. 편집 스타일은 영상·장면마다 `../manual/README.md` ·`../DESIGN.md` 로 다시 고릅니다.
 
@@ -24,7 +24,6 @@
 | [`ch-money-shorts`](ch-money-shorts/README.md) (가칭) 1분 경제 상식 | 쇼츠 안내 (정보형) | 쇼츠 (`shorts-aitips`, 카드·큰 글씨) | 쇼츠 | 대기열에서 주 3~5편 |
 | [`ch-knowledge`](ch-knowledge/README.md) (가칭) 몰랐던 이유 | 롱폼 이야기 (심리·현대 일상) | 하이브리드 (`hybrid`) | 삽화 이야기 + 모션그래픽 설명 + 실제 자료 증거 | 주 1편 + 몰아보기 |
 | [`ch-issues`](ch-issues/README.md) 이슈의 구조 | 롱폼 시사·역사 | 하이브리드 (`hybrid`) | 기록 사진·영상, 지도·연표·비교 | 주 1~2편 |
-| `ch-issues-daily` 어제 세상 | 롱폼 매일 시사 | 하이브리드 (`hybrid`) | 기록 사진·영상, 지도·연표·비교 | 평일 매일 |
 
 ## 소스 찾는 법 (채널마다 출발점이 다름 — docs/07-sourcing.md)
 | 채널 | 출발점 | 무엇부터 찾나 |

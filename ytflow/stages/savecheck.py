@@ -7,8 +7,8 @@ SAVE: '투자의 모든 소식, 이제 한 곳에서' (Fivelines, 앱 + 웹 http
 - → 우회·비공개 API 호출 금지. **사람이 앱/웹에서 확인**하고 그 결과를 적는다.
 
 흐름:
-1. `python -m ytflow daily --project <날짜>-market-daily` 가 `01_research/save_check.md` (확인 표) 를 만든다.
-2. 사람이 SAVE 를 보고 표를 채운다. 또는 저장소 `inbox/save/<YYYYMMDD>*.md|txt` 에 메모를 올려 두면 daily 가 표에 옮긴다.
+1. `python -m ytflow save-check <프로젝트>` 가 `01_research/save_check.md` (확인 표) 를 만든다.
+2. 사람이 SAVE 를 보고 표를 채운다. 또는 저장소 `inbox/save/<YYYYMMDD>*.md|txt` 에 메모를 올려 두면 save-check 가 표에 옮긴다.
 3. SAVE 소식은 **단서**: 영상에 넣을 것은 1차 출처(SEC·DART·IR·연준·통계)로 다시 확인해 factsheet 에 쓴다 (manual/09 §3).
    SAVE 의 요약 문장을 그대로 옮기지 않는다 (use=reference).
 4. `check` (G2): 상태가 '확인함' 또는 '확인 못 함: 이유' 여야 함 (MUST, 빈칸이면 실패), '확인함' + 항목 1개 이상 (SHOULD).

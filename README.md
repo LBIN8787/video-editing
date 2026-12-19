@@ -32,7 +32,6 @@ LLM 연결은 `config/pipeline.yaml` 의 `llm.backend` 로 고릅니다: `claude
 ## 한 편 만드는 흐름 (요약)
 
 ```bash
-python -m ytflow daily --brand market --project 20261120-market-daily   # 매일 브리핑 주제 찾기 (시장·시사)
 python -m ytflow edit-plan <프로젝트>      # 박자마다 상황 → 장면·연출 (편집 전에 EDIT_CONTEXT.md 먼저 읽기)
 python -m ytflow hybrid <프로젝트>         # 02_script/hybrid.json → final.mp4 (끝에 sync-qa 자동)
 python -m ytflow check <프로젝트>          # 매뉴얼 체크리스트 (MUST 실패 시 종료 코드 1)

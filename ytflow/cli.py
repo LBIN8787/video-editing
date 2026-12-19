@@ -230,7 +230,7 @@ def cmd_run(p: Project, a) -> None:
 
 # 최신 main 이 아니면 멈추는 명령 (제작·포장·업로드). 읽기·기록 명령은 제외
 FRESH_CMDS = {"make", "run", "stage", "rebuild", "hybrid", "check", "preflight", "thumbnail", "upload", "yt-publish", "yt-pack", "cut",
-              "voice-import", "clip-order", "clip-fetch", "sync-qa", "review-packet", "daily", "short", "hookshort", "presenter"}
+              "voice-import", "clip-order", "clip-fetch", "sync-qa", "review-packet", "short", "hookshort", "presenter"}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -355,10 +355,9 @@ def main(argv: list[str] | None = None) -> None:
     dm = sub.add_parser("demand", help="분야별 수요 분석 (검색 → 채널 → 아웃라이어) → .cache/demand/<날짜>/summary.md")
     dm.add_argument("--channel", default="ch-knowledge")
     dm.add_argument("--top", type=int, default=25)
-    dl = sub.add_parser("daily", help="매일 브리핑 주제 찾기: 전날 시장(지수·업종·큰 움직임·이슈/보고서/전망) 또는 전날 시사 이슈 → daily_brief.md")
-    dl.add_argument("--brand", default="market", choices=["market", "issues"])
-    dl.add_argument("--date", default="", help="기준 거래일 YYYY-MM-DD (기본: 한국 아침 기준 가장 최근 거래일)")
-    dl.add_argument("--project", default="", help="결과를 넣을 프로젝트 (없으면 새로 만듦)")
+    svc = sub.add_parser("save-check", help="SAVE(오선) 소식 확인 표 → 01_research/save_check.md (사람이 앱/웹에서 보고 채움)")
+    svc.add_argument("project")
+    svc.add_argument("--date", default="", help="기준 날짜 YYYY-MM-DD (기본: 오늘)")
     ins = sub.add_parser("insights", help="인사이트 수집: 기술·시장 인사이트가 나오는 자리를 훑고 '앞으로에 대한 판단'을 주제별 장부로 → inbox/insights/<날짜>.md (docs/70)")
     ins.add_argument("--no-llm", action="store_true", help="자리 훑기만 (거르기·판단 뽑기 없이)")
     ins.add_argument("--extract", type=int, default=None, help="자막까지 열어 판단을 뽑을 후보 수 (기본: config 의 extract_top)")
@@ -749,9 +748,12 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "earnings-call":
         from .stages import earnings
         earnings.run(a.project, a.source, a.ticker, a.period)
-    elif a.cmd == "daily":
-        from .stages import daily
-        daily.run(a.brand, a.date, a.project)
+    elif a.cmd == "save-check":
+        from datetime import datetime as _dt, timedelta as _td, timezone as _tz
+        from .stages import savecheck
+        rdir = Project.open(a.project).path / "01_research"
+        rdir.mkdir(parents=True, exist_ok=True)
+        print(savecheck.ensure(rdir, a.date or _dt.now(_tz(_td(hours=9))).date().isoformat()))
     elif a.cmd == "insights":
         from .stages import insights
         if a.mark:

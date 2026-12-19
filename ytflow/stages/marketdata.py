@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 INTERVAL = {"5d": "1h", "1mo": "1d", "3mo": "1d", "6mo": "1d", "1y": "1wk", "2y": "1wk", "5y": "1mo", "10y": "1mo"}
@@ -73,3 +73,30 @@ def fmt_price(v: float, cur: str) -> str:
     if cur in ("USD", ""):
         return f"${v:,.2f}" if v < 1000 else f"{v:,.0f}"
     return f"{v:,.2f}"
+
+
+# 지수 이름 (레이더의 '큰 날' 판단·생태계 훑기에서 같이 씀)
+INDICES = [("^GSPC", "S&P 500", "us"), ("^IXIC", "나스닥", "us"), ("^DJI", "다우", "us"), ("^SOX", "필라델피아 반도체", "us"),
+           ("^VIX", "VIX(변동성)", "us"), ("^KS11", "코스피", "kr"), ("^KQ11", "코스닥", "kr"),
+           ("KRW=X", "원/달러 환율", "fx"), ("^TNX", "미 10년물 금리", "rate")]
+
+
+def closed(ticker: str, date: str) -> bool:
+    """그 날짜의 장이 이미 끝났나 (장중 값은 '마감'이 아님). 한국 15:30 KST, 미국 16:00 ET(≈21:00 UTC), 그 밖은 하루 지나면."""
+    now_utc = datetime.now(timezone.utc)
+    if ticker.endswith((".KS", ".KQ")) or ticker in ("^KS11", "^KQ11"):
+        end = datetime.fromisoformat(date).replace(hour=6, minute=30, tzinfo=timezone.utc)
+    elif ticker.endswith(("=X", "=F", "-USD", ".T", ".TW", ".PA")):
+        end = datetime.fromisoformat(date).replace(tzinfo=timezone.utc) + timedelta(days=1)
+    else:
+        end = datetime.fromisoformat(date).replace(hour=21, minute=15, tzinfo=timezone.utc)
+    return now_utc >= end
+
+
+def last_change(rows: list[dict], day: str, ticker: str = "") -> dict | None:
+    """day(YYYY-MM-DD) 이하, 장이 끝난 가장 최근 거래일의 종가와 그 전 거래일 대비 등락."""
+    rows = [r for r in rows if r["date"] <= day and (not ticker or closed(ticker, r["date"]))]
+    if len(rows) < 2:
+        return None
+    a, b = rows[-2], rows[-1]
+    return {"date": b["date"], "close": b["close"], "prev": a["close"], "pct": round((b["close"] / a["close"] - 1) * 100, 2)}

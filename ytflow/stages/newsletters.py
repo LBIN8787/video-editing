@@ -9,7 +9,7 @@
 SAVE(오선) 알림(`[save알림]` 메일, 2026-11-20 개편)은 원문 링크가 없는 **단신 한 줄**이라 따로
 `inbox/save/` 에 쌓지 않고, 같은 파일의 다섯 카테고리 중 하나로 들어갑니다(config 의 `headline: true` 소스).
 그 행은 원문·기사 칸이 비고 제목에 알림 시각을 붙입니다 — 빈 링크 괄호를 만들지 않습니다.
-시장·시사 매일 브리핑은 `daily` 가 그날 파일을 `daily_brief.md` 끝 '⑦ 뉴스레터 화제'로 붙입니다.
+`section()` 은 그날 파일에서 채널 몫을 '뉴스레터 화제' 절로 뽑습니다(단서).
 
 메일 가져오기 (클라우드 Python 은 Gmail 에 직접 못 들어감 → 에이전트가 Gmail 커넥터로):
     1) Gmail 검색 `label:뉴스레터 newer_than:2d` (또는 config/newsletters.yaml 의 보낸 사람)
@@ -640,7 +640,7 @@ def to_md(d: dict) -> str:
 
 
 def section(brands: tuple[str, ...], day: str, n: int = 15) -> str:
-    """daily_brief.md 에 붙일 '⑦ 뉴스레터 화제'. day 는 YYYY-MM-DD 또는 YYYYMMDD (영상 날짜)."""
+    """조사 노트에 붙일 '뉴스레터 화제'. day 는 YYYY-MM-DD 또는 YYYYMMDD (영상 날짜)."""
     d = _load(day.replace("-", ""))
     its = [x for x in d["items"] if x["brand"] in brands]
     L = ["", f"## ⑦ 뉴스레터 화제 ({'·'.join(BRAND_KO[b] for b in brands)}) — 단서, 1차 출처로 확인"]
