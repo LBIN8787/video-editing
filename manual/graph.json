@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "generated": "2026-12-19T12:01:22",
- "source_hash": "74a7285e9fab",
+ "generated": "2026-12-19T13:23:15",
+ "source_hash": "b3fd8aaeedd7",
  "audit": {
-  "date": "2026-12-18T13:22",
+  "date": "2026-12-19T13:23",
   "counts": {
    "fix": 1,
    "ask": 8,
@@ -108,35 +108,11 @@
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
     "new": false,
-    "since": "2026-12-18"
+    "since": "2026-12-19"
    }
   ],
   "resolved": [],
   "log": [
-   {
-    "date": "2026-12-15T13:19",
-    "fix": 1,
-    "ask": 7,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-16T13:18",
-    "fix": 0,
-    "ask": 7,
-    "new": 0,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-16T13:18",
-    "fix": 1,
-    "ask": 7,
-    "new": 1,
-    "resolved": 0,
-    "note": ""
-   },
    {
     "date": "2026-12-16T13:18",
     "fix": 1,
@@ -192,10 +168,34 @@
     "new": 0,
     "resolved": 0,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-19T13:22",
+    "fix": 1,
+    "ask": 8,
+    "new": 1,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-19T13:22",
+    "fix": 1,
+    "ask": 8,
+    "new": 1,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-19T13:23",
+    "fix": 1,
+    "ask": 8,
+    "new": 0,
+    "resolved": 0,
+    "note": "정기 검토"
    }
   ],
   "fixed": [
-   "모순 점검: 12-18 시장 템플릿 한 줄(결정은 공통 원본에만) — README·스킬과 반대 없음, 장부 갱신"
+   "모순 점검: 바뀐 지침 4개(시장 템플릿 축약·매일 브리핑 삭제) 모순 없음 → 장부 갱신"
   ]
  },
  "stats": {
@@ -5061,7 +5061,13 @@
    "label": "v200",
    "summary": "시장 영상의 인터뷰 시간 비율 하한을 폐지하고 전체 15분과 장별 원본 근거 기준을 유지했습니다. 최상위 모델은 가장 어려운 판단과 오케스트레이션, 주력 모델은 일반 판단, 경량 모델은 단순 작업에 배정합니다. 작업별 참조 문서와 완료 조건을 구분하고 독립 검수와 사용자 승인의 경계를 명확히 했습니다.",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "a63a305f85c997a42cdfcc6d36f7f6607dad1259",
+    "subject": "심층 감시(클라우드) 06:52: 안 만듦 — 베센트 마이애미 포럼(맥클렘 일감 맞은편·수출통제 줄기로 넘김)",
+    "date": "2026-12-16",
+    "other_files": []
+   }
   },
   {
    "id": "ver:201",
@@ -5073,7 +5079,23 @@
    "applied": [],
    "themes": [
     "script"
-   ]
+   ],
+   "commit": {
+    "sha": "e373d9b3a5b1f22dd8838681a9b67ce9965ac6fd",
+    "subject": "매뉴얼 v201: 시장 영상 기준을 공통 워크플로(video-workflow-lab/shared)로 연결, 15분 하한·직전 편 구성 동일 폐지, 대본 확인은 요청 시만",
+    "date": "2026-12-17",
+    "other_files": [
+     ".agents/skills/market-analysis-video/SKILL.md",
+     ".agents/skills/video-done/references/criteria.md",
+     ".claude/skills/market-analysis-video/SKILL.md",
+     ".claude/skills/video-done/references/criteria.md",
+     "DESIGN.md",
+     "skills/market-analysis-video/SKILL.md",
+     "skills/video-done/references/criteria.md",
+     "tests/test_interview_and_routing.py",
+     "ytflow/stages/guards.py"
+    ]
+   }
   },
   {
    "id": "ver:202",
@@ -5083,7 +5105,15 @@
    "label": "v202",
    "summary": "시장 포맷: 12-18 사용자 결정은 공통 원본(video-workflow-lab shared/editorial/index.md, docs/market-lines.md)에만 적고 여기선 가리키기만(중복 방지). docs/89 의 15분 하한에 폐지 표시. 사용자 원문 5건 기록",
    "applied": [],
-   "themes": []
+   "themes": [],
+   "commit": {
+    "sha": "5217029af0c664742833b0c25412d0fa063698bf",
+    "subject": "매뉴얼 v202: 시장 포맷은 공통 원본을 가리키기만(12-18 결정 중복 방지), docs/89 15분 하한 폐지 표시, 사용자 원문 기록",
+    "date": "2026-12-18",
+    "other_files": [
+     "docs/89-market-interview-first-format.md"
+    ]
+   }
   },
   {
    "id": "ver:203",
@@ -5095,7 +5125,13 @@
    "applied": [],
    "themes": [
     "variety"
-   ]
+   ],
+   "commit": {
+    "sha": "5ca026c1b4555c3cfe908bfdc66add6a72eb4172",
+    "subject": "매뉴얼 v203: 시장 포맷은 공통 워크플로를 가리키기만 — 목적·완료 조건(랩 requirements.json), §1~7 원문(랩 docs/market-format.md), 생태계 지도, 사용자 원문 2건",
+    "date": "2026-12-18",
+    "other_files": []
+   }
   },
   {
    "id": "ver:204",
@@ -5107,9 +5143,9 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "6c199e7b369e76335f93e4a57e7c5db7a6134eb1",
-    "subject": "심층 감시(클라우드) 10:45: 지켜봄·안 만듦",
-    "date": "2026-12-19",
+    "sha": "080586ffa36b768e4c38df9c7287bdbb5ea5999b",
+    "subject": "매뉴얼 v204: 시장 포맷 옛 원문은 manual/v202 를 가리킴, 지침은 완료 조건 중심(사용자 원문 1건)",
+    "date": "2026-12-18",
     "other_files": []
    }
   },
