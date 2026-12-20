@@ -8,9 +8,24 @@
 # 정기 작업(예약된 작업) 지시문은 저장소 밖에 있으므로 file 에 "schedule:<작업 이름>" 으로 적습니다.
 # v184 (2026-12-04): 매뉴얼을 README 한 장으로 압축하며 v183까지의 모순 90건을 닫음 — 결론은 manual/README.md §10 표,
 # 옛 장부는 git show origin/manual/v183:manual/contradictions.yaml
-last_sweep: '2026-12-13'
-last_commit: 84a39a0a6d381614d87ceba372dd49955e488420
+last_sweep: '2026-12-20'
+last_commit: d91335b2befb5043944bac9539ac8cdefa1b9ee4
 items:
+- id: c-20261220-market-lab-vs-hybrid
+  found: '2026-12-20'
+  topic: 시장 편을 무엇으로 만드나 (랩 그래프 vs 이 저장소 hybrid)
+  a:
+    file: manual/README.md
+    line: 머리말 '시장 편 실행은 하나'
+    text: 시장 편은 video-workflow-lab 의 orchestration.market_episode 로만 만들고 hybrid·손 스크립트로 만들지 않음, 기준이 다르면 랩이 이김 (2026-12-20 사용자)
+  b:
+    file: skills/market-analysis-video/references/criteria.md
+    line: 37·45·58 (+ skills/video-done/references/criteria.md:51)
+    text: 화면은 엔진(hybrid)으로만, 새 편은 market-analysis.hybrid.json 복사로 시작, YTFLOW_TTS=edge python -m ytflow hybrid 로 렌더
+  current: a
+  why: 12-20 사용자 원문이 더 새롭고 README 가 우선을 밝혀 실제 충돌은 README 쪽으로 풀림. 다만 시장 스킬·완료표 절차가 통째로 hybrid 기준이라 지우거나 랩 안내로 바꾸는 범위가 큼
+  fix: 시장 스킬 references 의 제작 절차(대본~렌더)를 '랩에서 함'으로 줄이고 포장·업로드만 남길지, video-done 시장 표 51행을 랩 증명(lab_proof.json)으로 바꿀지 사용자 확인
+  status: open
 - id: c-20261209-market-angle
   found: '2026-12-09'
   topic: 시장 주제의 미래 각도

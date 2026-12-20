@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-19T13:23:15",
- "source_hash": "b3fd8aaeedd7",
+ "generated": "2026-12-20T13:23:29",
+ "source_hash": "b7d3f1b21c86",
  "audit": {
-  "date": "2026-12-19T13:23",
+  "date": "2026-12-20T13:23",
   "counts": {
    "fix": 1,
-   "ask": 8,
-   "new": 0,
-   "resolved": 0
+   "ask": 9,
+   "new": 2,
+   "resolved": 5
   },
   "items": [
    {
@@ -100,6 +100,17 @@
     "since": "2026-12-18"
    },
    {
+    "kind": "contra",
+    "level": "ask",
+    "file": "manual/README.md",
+    "line": "머리말 '시장 편 실행은 하나'",
+    "text": "c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편을 무엇으로 만드나 (랩 그래프 vs 이 저장소 hybrid)",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "e81b8c8e43",
+    "new": true,
+    "since": "2026-12-20"
+   },
+   {
     "kind": "stale",
     "level": "fix",
     "file": "manual/graph.json",
@@ -107,28 +118,73 @@
     "text": "매뉴얼 그래프가 옛것",
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
-    "new": false,
-    "since": "2026-12-19"
+    "new": true,
+    "since": "2026-12-20"
    }
   ],
-  "resolved": [],
+  "resolved": [
+   {
+    "kind": "coderef",
+    "level": "fix",
+    "file": "manual/intents.yaml",
+    "line": 0,
+    "text": "intent:acf6edef → sec:README§h39",
+    "why": "판정이 가리키는 절·코드 줄이 없음 (줄이 옮겨짐) — 새 위치로 다시 판정",
+    "id": "c2b04d85f4",
+    "new": true,
+    "since": "2026-12-20",
+    "resolved": "2026-12-20"
+   },
+   {
+    "kind": "ref",
+    "level": "fix",
+    "file": "manual/README.md",
+    "line": 6,
+    "text": "docs/market-episode.md",
+    "why": "파일이 없음",
+    "id": "eabe3b8b63",
+    "new": true,
+    "since": "2026-12-20",
+    "resolved": "2026-12-20"
+   },
+   {
+    "kind": "ref",
+    "level": "fix",
+    "file": "skills/market-analysis-video/SKILL.md",
+    "line": 6,
+    "text": "docs/market-episode.md",
+    "why": "파일이 없음",
+    "id": "03391c3bde",
+    "new": true,
+    "since": "2026-12-20",
+    "resolved": "2026-12-20"
+   },
+   {
+    "kind": "sweep",
+    "level": "fix",
+    "file": "manual/contradictions.yaml",
+    "line": 0,
+    "text": "전체 모순 점검 차례 (지난 점검 2026-12-13)",
+    "why": "skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full",
+    "id": "45d466f895",
+    "new": true,
+    "since": "2026-12-20",
+    "resolved": "2026-12-20"
+   },
+   {
+    "kind": "sweep",
+    "level": "fix",
+    "file": "manual/contradictions.yaml",
+    "line": 0,
+    "text": "바뀐 지침 3개 모순 점검: AGENTS.md, manual/README.md, skills/market-analysis-video/SKILL.md",
+    "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
+    "id": "69b6eeb4aa",
+    "new": true,
+    "since": "2026-12-20",
+    "resolved": "2026-12-20"
+   }
+  ],
   "log": [
-   {
-    "date": "2026-12-16T13:18",
-    "fix": 1,
-    "ask": 7,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-17T13:22",
-    "fix": 1,
-    "ask": 7,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-17T13:22",
     "fix": 1,
@@ -192,11 +248,25 @@
     "new": 0,
     "resolved": 0,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-20T13:22",
+    "fix": 5,
+    "ask": 8,
+    "new": 5,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-20T13:23",
+    "fix": 1,
+    "ask": 9,
+    "new": 2,
+    "resolved": 5,
+    "note": ""
    }
   ],
-  "fixed": [
-   "모순 점검: 바뀐 지침 4개(시장 템플릿 축약·매일 브리핑 삭제) 모순 없음 → 장부 갱신"
-  ]
+  "fixed": []
  },
  "stats": {
   "manual_version": 204,
@@ -206,7 +276,7 @@
   "passes": 31,
   "pending": 0,
   "rules": 0,
-  "checks": 91,
+  "checks": 90,
   "sections": 5,
   "must": 0,
   "auto": 0,
@@ -367,7 +437,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§h39",
+   "section": "sec:README§h41",
    "text": "전 · 검증 | 결론에 가장 큰 영향을 주는 가정을 실제 사례·비교·반대 근거로 시험한다. | 어떤 조건에서 결과가 달라지는지 보인다. 억지 반전이나 가짜 찬반을 만들지 않는다.",
    "themes": [],
    "absolute": false,
@@ -384,7 +454,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§h39",
+   "section": "sec:README§h41",
    "text": "결 · 답 | 처음 질문에 조건을 담은 한 문장으로 답한다. | 시청자가 다음에 확인하거나 직접 해 볼 한 가지가 남는다. 새 논점은 열지 않는다.",
    "themes": [
     "intent"
@@ -403,7 +473,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§h39",
+   "section": "sec:README§h41",
    "text": "문단을 쓸 때 근거와 그 의미를 함께 제시한다. 사실은 출처와 시점, 발언은 주체와 전제, 제작자의 추론은 가설로 구분한다. 용어는 쉬운 뜻부터, 숫자는 비교 대상과 의미까지 설명한다. 장면에는 해당 문장을 뒷받침하는 원본이나 이해를 돕는 동작과 그 이유를 적는다. 화면과 내레이션에 같은 문장을 거듭 넣지 않는다.",
    "themes": [],
    "absolute": false,
@@ -420,7 +490,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§h39",
+   "section": "sec:README§h41",
    "text": "형식에 맞춰 적용한다. 분석형은 주장을 검증하고, 시사형은 사건의 원인과 영향을 구별하고, 사용법 영상은 실제 결과와 재현 방법, 실패하는 조건을 보여 준다. 모든 채널에 인터뷰나 특정 시간 배분을 강제하지 않는다.",
    "themes": [
     "script",
@@ -440,7 +510,7 @@
    "tier_label": "작업 기준"
   },
   {
-   "section": "sec:README§h39",
+   "section": "sec:README§h41",
    "text": "제목·도입·결론의 질문이 다르면 하나로 좁힌다. 결론을 뒷받침하지 않는 일화와 반복은 덜어 낸다.",
    "themes": [
     "variety"
@@ -561,7 +631,7 @@
    "key": "README",
    "file": "manual/README.md",
    "label": "README",
-   "lines": 84,
+   "lines": 86,
    "versions": [
     21,
     23,
@@ -590,8 +660,8 @@
    "level": 2,
    "label": "화면 (모든 채널)",
    "title": "1. 화면 (모든 채널)",
-   "line": 6,
-   "end": 21,
+   "line": 8,
+   "end": 23,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -604,22 +674,22 @@
    "level": 2,
    "label": "대본 (모든 채널)",
    "title": "2. 대본 (모든 채널)",
-   "line": 22,
-   "end": 38,
+   "line": 24,
+   "end": 40,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "sec:README§h39",
+   "id": "sec:README§h41",
    "kind": "section",
    "doc": "doc:README",
-   "num": "h39",
+   "num": "h41",
    "level": 3,
    "label": "대본 구성과 재작성 기준",
    "title": "대본 구성과 재작성 기준",
-   "line": 39,
-   "end": 63,
+   "line": 41,
+   "end": 65,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -632,8 +702,8 @@
    "level": 2,
    "label": "제목·썸네일 (모든 채널)",
    "title": "3. 제목·썸네일 (모든 채널)",
-   "line": 64,
-   "end": 70,
+   "line": 66,
+   "end": 72,
    "tag_version": null,
    "versions": [],
    "last_version": null
@@ -646,20 +716,20 @@
    "level": 2,
    "label": "목소리·권리·운영",
    "title": "4. 목소리·권리·운영",
-   "line": 71,
-   "end": 84,
+   "line": 73,
+   "end": 86,
    "tag_version": null,
    "versions": [],
    "last_version": null
   },
   {
-   "id": "check:109",
+   "id": "check:111",
    "kind": "check",
    "gate": "gate:G0",
    "level": "MUST",
    "label": "기각 사유가 매뉴얼에 모두 반영됨 (manual/CHANGELOG.md '반영 대기' 비어 있음)",
    "file": "ytflow/stages/checklist.py",
-   "line": 109,
+   "line": 111,
    "tier_key": "check:10c47a4b",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -672,33 +742,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:112",
+   "id": "check:114",
    "kind": "check",
    "gate": "gate:G0",
    "level": "SHOULD",
    "label": "매뉴얼 그래프가 최신 (python -m ytflow manual-graph)",
    "file": "ytflow/stages/checklist.py",
-   "line": 112,
+   "line": 114,
    "tier_key": "check:641e5114",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:118",
-   "kind": "check",
-   "gate": "gate:G1",
-   "level": "MUST",
-   "label": "topic_brief.json 있음",
-   "file": "ytflow/stages/checklist.py",
-   "line": 118,
-   "tier_key": "check:6ed71da2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -714,29 +765,10 @@
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST",
-   "label": "브랜드(ai/market/curiosity)",
+   "label": "topic_brief.json 있음",
    "file": "ytflow/stages/checklist.py",
    "line": 120,
-   "tier_key": "check:156c6444",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:121",
-   "kind": "check",
-   "gate": "gate:G1",
-   "level": "MUST",
-   "label": "욕망·시청자 질문",
-   "file": "ytflow/stages/checklist.py",
-   "line": 121,
-   "tier_key": "check:8c5f9052",
+   "tier_key": "check:6ed71da2",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -752,9 +784,47 @@
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST",
-   "label": "트리거·왜 지금",
+   "label": "브랜드(ai/market/curiosity)",
    "file": "ytflow/stages/checklist.py",
    "line": 122,
+   "tier_key": "check:156c6444",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:123",
+   "kind": "check",
+   "gate": "gate:G1",
+   "level": "MUST",
+   "label": "욕망·시청자 질문",
+   "file": "ytflow/stages/checklist.py",
+   "line": 123,
+   "tier_key": "check:8c5f9052",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:124",
+   "kind": "check",
+   "gate": "gate:G1",
+   "level": "MUST",
+   "label": "트리거·왜 지금",
+   "file": "ytflow/stages/checklist.py",
+   "line": 124,
    "tier_key": "check:eac5c5b1",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -767,52 +837,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:125",
+   "id": "check:127",
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST",
    "label": "욕망을 분명히 건드리고, 보여 줄 자료가 있다 (둘 중 하나라도 약하면 만들지 않음, 01 §3)",
    "file": "ytflow/stages/checklist.py",
-   "line": 125,
+   "line": 127,
    "tier_key": "check:8f0c1ee1",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:128",
-   "kind": "check",
-   "gate": "gate:G1",
-   "level": "MUST",
-   "label": "수요 증거 1개 이상",
-   "file": "ytflow/stages/checklist.py",
-   "line": 128,
-   "tier_key": "check:38af063f",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:129",
-   "kind": "check",
-   "gate": "gate:G1",
-   "level": "SHOULD",
-   "label": "후보 3개 비교 기록",
-   "file": "ytflow/stages/checklist.py",
-   "line": 129,
-   "tier_key": "check:ec50321e",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -827,10 +859,48 @@
    "id": "check:130",
    "kind": "check",
    "gate": "gate:G1",
+   "level": "MUST",
+   "label": "수요 증거 1개 이상",
+   "file": "ytflow/stages/checklist.py",
+   "line": 130,
+   "tier_key": "check:38af063f",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:131",
+   "kind": "check",
+   "gate": "gate:G1",
+   "level": "SHOULD",
+   "label": "후보 3개 비교 기록",
+   "file": "ytflow/stages/checklist.py",
+   "line": 131,
+   "tier_key": "check:ec50321e",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:132",
+   "kind": "check",
+   "gate": "gate:G1",
    "level": "SHOULD",
    "label": "우리만의 답(our_angle)",
    "file": "ytflow/stages/checklist.py",
-   "line": 130,
+   "line": 132,
    "tier_key": "check:6f4c3f1a",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -843,33 +913,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:146",
+   "id": "check:148",
    "kind": "check",
    "gate": "gate:G2",
    "level": "SHOULD",
    "label": "시장: SAVE 실제로 확인함 (항목 1개 이상)",
    "file": "ytflow/stages/checklist.py",
-   "line": 146,
+   "line": 148,
    "tier_key": "check:cbba8f47",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:152",
-   "kind": "check",
-   "gate": "gate:G2",
-   "level": "MUST",
-   "label": "자료 화면마다 credit·url",
-   "file": "ytflow/stages/checklist.py",
-   "line": 152,
-   "tier_key": "check:1453f647",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -885,9 +936,28 @@
    "kind": "check",
    "gate": "gate:G2",
    "level": "MUST",
-   "label": "금지 라이선스(NC·ND) 없음",
+   "label": "자료 화면마다 credit·url",
    "file": "ytflow/stages/checklist.py",
    "line": 154,
+   "tier_key": "check:1453f647",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:156",
+   "kind": "check",
+   "gate": "gate:G2",
+   "level": "MUST",
+   "label": "금지 라이선스(NC·ND) 없음",
+   "file": "ytflow/stages/checklist.py",
+   "line": 156,
    "tier_key": "check:cf948b26",
    "tier_auto": "principle",
    "why": "사실·법·권리·안전에 관한 말",
@@ -900,13 +970,13 @@
    "tier_label": "영구 원칙"
   },
   {
-   "id": "check:161",
+   "id": "check:163",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "팩트시트 + 출처 링크 3개 이상",
    "file": "ytflow/stages/checklist.py",
-   "line": 161,
+   "line": 163,
    "tier_key": "check:6ca26baf",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -919,13 +989,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:162",
+   "id": "check:164",
    "kind": "check",
    "gate": "gate:G3",
    "level": "SHOULD",
    "label": "확인 상태 표시(✅/⚠️)",
    "file": "ytflow/stages/checklist.py",
-   "line": 162,
+   "line": 164,
    "tier_key": "check:5f2790d9",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -938,33 +1008,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:163",
+   "id": "check:165",
    "kind": "check",
    "gate": "gate:G3",
    "level": "SHOULD",
    "label": "'쓰지 않는 것' 목록",
    "file": "ytflow/stages/checklist.py",
-   "line": 163,
+   "line": 165,
    "tier_key": "check:acd52f3c",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:169",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "SHOULD",
-   "label": "목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 169,
-   "tier_key": "check:4a2a4f69",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -979,11 +1030,11 @@
    "id": "check:171",
    "kind": "check",
    "gate": "gate:G4",
-   "level": "MUST",
-   "label": "core_message·question·logic",
+   "level": "SHOULD",
+   "label": "목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4)",
    "file": "ytflow/stages/checklist.py",
    "line": 171,
-   "tier_key": "check:94168727",
+   "tier_key": "check:4a2a4f69",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -999,9 +1050,28 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
-   "label": "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
+   "label": "core_message·question·logic",
    "file": "ytflow/stages/checklist.py",
    "line": 173,
+   "tier_key": "check:94168727",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:175",
+   "kind": "check",
+   "gate": "gate:G4",
+   "level": "MUST",
+   "label": "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 175,
    "terms": [
     "term:tech-spread"
    ],
@@ -1017,33 +1087,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:175",
+   "id": "check:177",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "대본 구성요소 대조표: 채널 대본 공식의 요소마다 있음/없음·어느 장 (02_script/script_review.md '구성요소', 13 §7)",
    "file": "ytflow/stages/checklist.py",
-   "line": 175,
+   "line": 177,
    "tier_key": "check:03138c54",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:179",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "SHOULD",
-   "label": "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 179,
-   "tier_key": "check:70132dca",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1058,10 +1109,29 @@
    "id": "check:181",
    "kind": "check",
    "gate": "gate:G4",
+   "level": "SHOULD",
+   "label": "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 181,
+   "tier_key": "check:70132dca",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:183",
+   "kind": "check",
+   "gate": "gate:G4",
    "level": "MUST",
    "label": "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3",
    "file": "ytflow/stages/checklist.py",
-   "line": 181,
+   "line": 183,
    "tier_key": "check:77c07967",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1074,13 +1144,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:184",
+   "id": "check:186",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "투자 권유 표현 0개",
    "file": "ytflow/stages/checklist.py",
-   "line": 184,
+   "line": 186,
    "tier_key": "check:05961be4",
    "tier_auto": "principle",
    "why": "사실·법·권리·안전에 관한 말",
@@ -1093,33 +1163,14 @@
    "tier_label": "영구 원칙"
   },
   {
-   "id": "check:186",
+   "id": "check:188",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "레퍼런스 채널 이름 0개",
    "file": "ytflow/stages/checklist.py",
-   "line": 186,
-   "tier_key": "check:375c93ea",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:188",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "MUST",
-   "label": "미완성 표시 0개",
-   "file": "ytflow/stages/checklist.py",
    "line": 188,
-   "tier_key": "check:a05876a7",
+   "tier_key": "check:375c93ea",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1134,10 +1185,29 @@
    "id": "check:190",
    "kind": "check",
    "gate": "gate:G4",
+   "level": "MUST",
+   "label": "미완성 표시 0개",
+   "file": "ytflow/stages/checklist.py",
+   "line": 190,
+   "tier_key": "check:a05876a7",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:192",
+   "kind": "check",
+   "gate": "gate:G4",
    "level": "SHOULD",
    "label": "과장 단어 0개",
    "file": "ytflow/stages/checklist.py",
-   "line": 190,
+   "line": 192,
    "tier_key": "check:793492d5",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1150,13 +1220,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:194",
+   "id": "check:196",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (README §2-2, 2026-11-20 사용자: 필수 아님)",
    "file": "ytflow/stages/checklist.py",
-   "line": 194,
+   "line": 196,
    "tier_key": "check:8d806552",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1169,13 +1239,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:196",
+   "id": "check:198",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)",
    "file": "ytflow/stages/checklist.py",
-   "line": 196,
+   "line": 198,
    "tier_key": "check:bb43c54e",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1188,13 +1258,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:205",
+   "id": "check:207",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "curiosity: 여는 장면이 곧 훅 — 소개·순서 예고·설명보다 앞 (04 §0)",
    "file": "ytflow/stages/checklist.py",
-   "line": 205,
+   "line": 207,
    "tier_key": "check:b1dbcf86",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1207,13 +1277,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:208",
+   "id": "check:210",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "curiosity: 훅의 질문(gap)이 나옴 (답은 숨김)",
    "file": "ytflow/stages/checklist.py",
-   "line": 208,
+   "line": 210,
    "tier_key": "check:42d95278",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1226,13 +1296,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:213",
+   "id": "check:215",
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST",
    "label": "curiosity: 시청자 조사 01_research/audience.md (주 시청자·유입 경로·유입 이유·끝까지 보는 이유)",
    "file": "ytflow/stages/checklist.py",
-   "line": 213,
+   "line": 215,
    "tier_key": "check:efc3f38d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1245,13 +1315,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:217",
+   "id": "check:219",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "curiosity: 편집 전에 대본만 사용자 검토 통과 (02_script/script_review.md '통과', 04 §0-6)",
    "file": "ytflow/stages/checklist.py",
-   "line": 217,
+   "line": 219,
    "tier_key": "check:ff264d53",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1264,13 +1334,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:223",
+   "id": "check:225",
    "kind": "check",
    "gate": "gate:G6",
    "level": "SHOULD",
    "label": "curiosity: 제목이 훅에서 나옴 (훅과 같은 낱말)",
    "file": "ytflow/stages/checklist.py",
-   "line": 223,
+   "line": 225,
    "tier_key": "check:1c527b40",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1283,13 +1353,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:229",
+   "id": "check:231",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "연결·의미: 대본에서 해석을 해석이라고 밝힘 ('해석'·'의미'·'로 볼 수 있')",
    "file": "ytflow/stages/checklist.py",
-   "line": 229,
+   "line": 231,
    "tier_key": "check:8142b347",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1302,13 +1372,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:235",
+   "id": "check:237",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "시간대: 팩트시트에 현지(ET)·한국(KST) 시각을 함께 적음 — 날짜·장 구분 착각 방지 (09 §3-6, 2026-11-22 사용자)",
    "file": "ytflow/stages/checklist.py",
-   "line": 235,
+   "line": 237,
    "tier_key": "check:f6e35c00",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1321,13 +1391,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:237",
+   "id": "check:239",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "매일 시장: 이야기마다 원인 종류(이슈·보고서·전망·실적)와 1차 출처를 팩트시트에",
    "file": "ytflow/stages/checklist.py",
-   "line": 237,
+   "line": 239,
    "tier_key": "check:406a96cc",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1340,13 +1410,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:246",
+   "id": "check:248",
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST/SHOULD",
    "label": "v26: topic_brief 에 known(이미 알려진 것)·new_angle(자료를 엮어야 보이는 것) — 제목·훅은 new_angle 에서 (03 §0-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 246,
+   "line": 248,
    "tier_key": "check:5e0e8fc3",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1359,13 +1429,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:252",
+   "id": "check:254",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
    "label": "v26: 팩트시트 '## 자료 지도' — 서로 다른 종류(보고서·발언·행동)를 맞대고, 자료마다 의미 칸 (03 §0-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 252,
+   "line": 254,
    "tier_key": "check:504b7c0f",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1378,33 +1448,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:258",
+   "id": "check:260",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "주간: 팩트시트 '## 다음 주 일정' — 한국 시간·볼 것·출처가 있는 지표·실적 일정 (manual/09 §2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 258,
+   "line": 260,
    "tier_key": "check:606b5c7a",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:266",
-   "kind": "check",
-   "gate": "gate:G3",
-   "level": "MUST/SHOULD",
-   "label": "v33: 팩트시트 '## 직접 계산' 1개+ (식·출처 숫자) — 연결 비율·민감도 (03 §0-4)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 266,
-   "tier_key": "check:dc4cff22",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1420,9 +1471,28 @@
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
-   "label": "v33: 팩트시트 '## 틀리는 경우' — 이 판단이 틀리는 조건 (03 §0-4)",
+   "label": "v33: 팩트시트 '## 직접 계산' 1개+ (식·출처 숫자) — 연결 비율·민감도 (03 §0-4)",
    "file": "ytflow/stages/checklist.py",
    "line": 268,
+   "tier_key": "check:dc4cff22",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:270",
+   "kind": "check",
+   "gate": "gate:G3",
+   "level": "MUST/SHOULD",
+   "label": "v33: 팩트시트 '## 틀리는 경우' — 이 판단이 틀리는 조건 (03 §0-4)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 270,
    "tier_key": "check:c1b69389",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1435,13 +1505,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:269",
+   "id": "check:271",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
    "label": "v33: 팩트시트 '## 신호' — 숫자 기준선·날짜가 있는 확인 신호 (03 §0-4)",
    "file": "ytflow/stages/checklist.py",
-   "line": 269,
+   "line": 271,
    "tier_key": "check:11d8ec6d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1454,13 +1524,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:273",
+   "id": "check:275",
    "kind": "check",
    "gate": "gate:G1",
    "level": "MUST/SHOULD",
    "label": "v28: topic_brief hub_event — 시장을 흔든 사건이 있으면 중심축, 없으면 '없음: 이유' (03 §0-3)",
    "file": "ytflow/stages/checklist.py",
-   "line": 273,
+   "line": 275,
    "tier_key": "check:0ca5e79a",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1473,33 +1543,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:275",
+   "id": "check:277",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
    "label": "v28: 팩트시트 '## 파급 경로'·'## 주의할 점' (03 §0-3)",
    "file": "ytflow/stages/checklist.py",
-   "line": 275,
+   "line": 277,
    "tier_key": "check:aa2e8f11",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": true,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:278",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "MUST/SHOULD",
-   "label": "v28: 여는 부분에 중심 사건 (03 §0-3)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 278,
-   "tier_key": "check:a868bf0d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1513,11 +1564,30 @@
   {
    "id": "check:280",
    "kind": "check",
+   "gate": "gate:G4",
+   "level": "MUST/SHOULD",
+   "label": "v28: 여는 부분에 중심 사건 (03 §0-3)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 280,
+   "tier_key": "check:a868bf0d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": true,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:282",
+   "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
    "label": "v26: 팩트시트 '## 매체 프레임' — 매체끼리 어떻게 다르게 읽었나 (제목·강조점·빠진 것, 03 §0-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 280,
+   "line": 282,
    "tier_key": "check:c65f0f64",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -1530,13 +1600,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:283",
+   "id": "check:285",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST/SHOULD",
    "label": "v28: 매체 프레임에 '입장' 칸 (낙관·우려·중립, 03 §0-3)",
    "file": "ytflow/stages/checklist.py",
-   "line": 283,
+   "line": 285,
    "tier_key": "check:08b63a1a",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1549,13 +1619,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:286",
+   "id": "check:288",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST/SHOULD",
    "label": "v26: 대본에 매체가 어떻게 다뤘나 + 말과 행동 맞대기 (03 §0-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 286,
+   "line": 288,
    "terms": [
     "term:tech-split-screen"
    ],
@@ -1571,13 +1641,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:295",
+   "id": "check:297",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "v143: 팩트시트 '## 인사이트' — 이름·직함 있는 사람의 판단(찬반이 갈리면 반박도), 원문·근거·출처 (09 §3-4)",
    "file": "ytflow/stages/checklist.py",
-   "line": 295,
+   "line": 297,
    "tier_key": "check:f105e1cd",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1590,13 +1660,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:298",
+   "id": "check:300",
    "kind": "check",
    "gate": "gate:G3",
    "level": "SHOULD",
    "label": "중립: 이름 있는 시각이 한쪽만이 아님 — 입장 둘 이상(낙관·우려·중립) (19 §1-1)",
    "file": "ytflow/stages/checklist.py",
-   "line": 298,
+   "line": 300,
    "tier_key": "check:3edcda7b",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1609,13 +1679,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:302",
+   "id": "check:304",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "v36: 팩트시트 '## 영상 소스' — 인터뷰·방송 원본 후보 1줄+ (못 찾으면 '없음: 이유') (09 §3-5)",
    "file": "ytflow/stages/checklist.py",
-   "line": 302,
+   "line": 304,
    "tier_key": "check:29010d7c",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1628,33 +1698,14 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:305",
+   "id": "check:307",
    "kind": "check",
    "gate": "gate:G3",
    "level": "SHOULD",
    "label": "v42: 팩트시트 '## CEO 소식' — 오늘 이야기와 이어지는 경영진의 말·행동 1줄+, 원문·공시 출처 (09 §3-4-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 305,
+   "line": 307,
    "tier_key": "check:05a3cad1",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:308",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "MUST",
-   "label": "v36: 대본에 인사이트 장면 (\\",
-   "file": "ytflow/stages/checklist.py",
-   "line": 308,
-   "tier_key": "check:175b5b50",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1669,10 +1720,29 @@
    "id": "check:310",
    "kind": "check",
    "gate": "gate:G4",
+   "level": "MUST",
+   "label": "v36: 대본에 인사이트 장면 (\\",
+   "file": "ytflow/stages/checklist.py",
+   "line": 310,
+   "tier_key": "check:175b5b50",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:312",
+   "kind": "check",
+   "gate": "gate:G4",
    "level": "SHOULD",
    "label": "v36: 매체·인물의 원본 발언 장면(bite) 1개+ — 원본이 없으면 인용 카드로 그려짐 (09 §3-5)",
    "file": "ytflow/stages/checklist.py",
-   "line": 310,
+   "line": 312,
    "terms": [
     "term:bite"
    ],
@@ -1688,13 +1758,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:326",
+   "id": "check:328",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "v27: 말로 숫자를 늘어놓는 순간 화면이 따라 바뀜 — 말은 많은데 화면이 멈춘 박자 없음 (manual/09 §6)",
    "file": "ytflow/stages/checklist.py",
-   "line": 326,
+   "line": 328,
    "tier_key": "check:d0100351",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1707,13 +1777,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:331",
+   "id": "check:333",
    "kind": "check",
    "gate": "gate:G6",
    "level": "MUST",
    "label": "제목·썸네일에 채널 이름(이어 읽는 시장) 없음 — 날짜만 (manual/09 §7)",
    "file": "ytflow/stages/checklist.py",
-   "line": 331,
+   "line": 333,
    "tier_key": "check:1a6212d9",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1726,13 +1796,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:334",
+   "id": "check:336",
    "kind": "check",
    "gate": "gate:G6",
    "level": "SHOULD",
    "label": "심층·분석 제목·썸네일에 날짜·'심층' 없음 — 브리핑에만 (manual/09 §7)",
    "file": "ytflow/stages/checklist.py",
-   "line": 334,
+   "line": 336,
    "tier_key": "check:566e65de",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1745,13 +1815,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:337",
+   "id": "check:339",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "market: 끝에 확인할 신호(checklist)",
    "file": "ytflow/stages/checklist.py",
-   "line": 337,
+   "line": 339,
    "terms": [
     "term:checklist"
    ],
@@ -1767,13 +1837,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:343",
+   "id": "check:345",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "issues: 사실 기준 시각(as_of)",
    "file": "ytflow/stages/checklist.py",
-   "line": 343,
+   "line": 345,
    "tier_key": "check:8745b5ff",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1786,13 +1856,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:345",
+   "id": "check:347",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "issues: 서로 다른 입장 2개 이상(각 출처)",
    "file": "ytflow/stages/checklist.py",
-   "line": 345,
+   "line": 347,
    "tier_key": "check:54636780",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1805,13 +1875,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:346",
+   "id": "check:348",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "issues: 대본에 '기준' 시점 언급",
    "file": "ytflow/stages/checklist.py",
-   "line": 346,
+   "line": 348,
    "tier_key": "check:b2bb6398",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1824,13 +1894,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:350",
+   "id": "check:352",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "issues: 단정·비하 금지어 없음",
    "file": "ytflow/stages/checklist.py",
-   "line": 350,
+   "line": 352,
    "tier_key": "check:e655dacb",
    "tier_auto": "principle",
    "why": "사실·법·권리·안전에 관한 말",
@@ -1843,33 +1913,14 @@
    "tier_label": "영구 원칙"
   },
   {
-   "id": "check:355",
+   "id": "check:357",
    "kind": "check",
    "gate": "gate:G3",
    "level": "MUST",
    "label": "issues: 교차 확인 — {sources} (08 §2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 355,
+   "line": 357,
    "tier_key": "check:3c4c63ff",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:356",
-   "kind": "check",
-   "gate": "gate:G4",
-   "level": "SHOULD",
-   "label": "issues: 모르는 것(unknowns) 말하기",
-   "file": "ytflow/stages/checklist.py",
-   "line": 356,
-   "tier_key": "check:43d9ec14",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1885,9 +1936,28 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
-   "label": "issues: 사람의 목소리 장면 1개 이상 (quote·이름 자막)",
+   "label": "issues: 모르는 것(unknowns) 말하기",
    "file": "ytflow/stages/checklist.py",
    "line": 358,
+   "tier_key": "check:43d9ec14",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:360",
+   "kind": "check",
+   "gate": "gate:G4",
+   "level": "SHOULD",
+   "label": "issues: 사람의 목소리 장면 1개 이상 (quote·이름 자막)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 360,
    "terms": [
     "term:quote"
    ],
@@ -1903,13 +1973,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:364",
+   "id": "check:366",
    "kind": "check",
    "gate": "gate:G1",
    "level": "SHOULD",
    "label": "issues: 이름 붙은 시리즈(series)",
    "file": "ytflow/stages/checklist.py",
-   "line": 364,
+   "line": 366,
    "tier_key": "check:37b2f474",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1922,13 +1992,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:372",
+   "id": "check:374",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음 (README §2-1)",
    "file": "ytflow/stages/checklist.py",
-   "line": 372,
+   "line": 374,
    "terms": [
     "term:intro"
    ],
@@ -1944,13 +2014,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:375",
+   "id": "check:377",
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
    "label": "말투: 말 걸기·감탄 표현 없음 (README §2-3, 참고용)",
    "file": "ytflow/stages/checklist.py",
-   "line": 375,
+   "line": 377,
    "tier_key": "check:9f786482",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -1963,13 +2033,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:390",
+   "id": "check:392",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "배경: 한 가지 바탕으로 고정하지 않음 — 장면이 하는 일이 바뀌면 바탕도 바뀜 (05 §0-2)",
    "file": "ytflow/stages/checklist.py",
-   "line": 390,
+   "line": 392,
    "tier_key": "check:2c299e6d",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -1982,13 +2052,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:434",
+   "id": "check:436",
    "kind": "check",
    "gate": "gate:G5",
    "level": "MUST",
    "label": "자료 확대(zoomshot): 영어 원문 focus 마다 ko(한글 뜻 판) (05 §2 표, 2026-12-02·03 사용자 — zoom_focus() 로 만들기)",
    "file": "ytflow/stages/checklist.py",
-   "line": 434,
+   "line": 436,
    "terms": [
     "term:zoomshot"
    ],
@@ -2004,13 +2074,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:436",
+   "id": "check:438",
    "kind": "check",
    "gate": "gate:G5",
    "level": "MUST",
    "label": "자료 확대(zoomshot): 테두리는 원문에서 찾은 글자 상자(mark)에 딱 맞게 — 카메라 자리(box)를 두르면 빈 곳·옆 줄을 덮음 (2026-12-02·03 사용자, 시장 템플릿 §0)",
    "file": "ytflow/stages/checklist.py",
-   "line": 436,
+   "line": 438,
    "terms": [
     "term:zoomshot"
    ],
@@ -2026,13 +2096,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:438",
+   "id": "check:440",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "v15: 카테고리 개성 — hybrid.json 에 brand (장 표지·인과 지도·듀오톤이 카테고리답게)",
    "file": "ytflow/stages/checklist.py",
-   "line": 438,
+   "line": 440,
    "tier_key": "check:aab08acb",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -2045,13 +2115,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:449",
+   "id": "check:451",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "v15: 장 표지 사진은 주제에 맞게 — 같은 사진 두 번 없음, 한 출처로 표지를 모두 때우지 않음",
    "file": "ytflow/stages/checklist.py",
-   "line": 449,
+   "line": 451,
    "tier_key": "check:02c1078e",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -2064,13 +2134,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:478",
+   "id": "check:480",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "스타일 조합: 한 스타일로만 만들지 않음 — 장면이 하는 일에 맞춰 섞음 (05 §0-1)",
    "file": "ytflow/stages/checklist.py",
-   "line": 478,
+   "line": 480,
    "tier_key": "check:99b8b152",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -2083,13 +2153,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:488",
+   "id": "check:490",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "핵심 단어 띄우기에 문장을 쓰지 않음 — 자막과 같은 내용을 위에 반복하지 않음 (v3)",
    "file": "ytflow/stages/checklist.py",
-   "line": 488,
+   "line": 490,
    "tier_key": "check:1aff01bf",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2102,13 +2172,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:490",
+   "id": "check:492",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "그래픽 팩이 브랜드에 맞는 스타일 등록부 안 (styles/recipes)",
    "file": "ytflow/stages/checklist.py",
-   "line": 490,
+   "line": 492,
    "terms": [
     "term:graphic-pack"
    ],
@@ -2124,13 +2194,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:492",
+   "id": "check:494",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "style-pick 기록 (상황에 맞춘 스타일 선택)",
    "file": "ytflow/stages/checklist.py",
-   "line": 492,
+   "line": 494,
    "tier_key": "check:9bfba96b",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -2143,13 +2213,13 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:506",
+   "id": "check:508",
    "kind": "check",
    "gate": "gate:G5",
    "level": "SHOULD",
    "label": "edit-plan 기록 (메인·주제 레포에서 이 영상의 상황별 장면·기법을 채움)",
    "file": "ytflow/stages/checklist.py",
-   "line": 506,
+   "line": 508,
    "tier_key": "check:949b9462",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2162,71 +2232,33 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:510",
+   "id": "check:514",
+   "kind": "check",
+   "gate": "gate:G6",
+   "level": "MUST",
+   "label": "랩 실행기 증명 (05_edit/lab_proof.json — 그래프 통과·검수 pass·final.mp4 해시는 yt-publish 가 확인)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 514,
+   "tier_key": "check:832e9e48",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:516",
    "kind": "check",
    "gate": "gate:G6",
    "level": "MUST",
    "label": "final.mp4",
    "file": "ytflow/stages/checklist.py",
-   "line": 510,
+   "line": 516,
    "tier_key": "check:502a31b3",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:530",
-   "kind": "check",
-   "gate": "gate:G6",
-   "level": "MUST",
-   "label": "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 530,
-   "tier_key": "check:4f448879",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:536",
-   "kind": "check",
-   "gate": "gate:G6",
-   "level": "SHOULD",
-   "label": "글자 겹침 점검 기록 (05_edit/overlap_qa.json)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 536,
-   "tier_key": "check:6265c603",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:541",
-   "kind": "check",
-   "gate": "gate:G6",
-   "level": "MUST",
-   "label": "화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 541,
-   "tier_key": "check:287f0a57",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -2242,9 +2274,47 @@
    "kind": "check",
    "gate": "gate:G6",
    "level": "SHOULD",
-   "label": "글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa)",
+   "label": "글자 겹침 점검 기록 (05_edit/overlap_qa.json)",
    "file": "ytflow/stages/checklist.py",
    "line": 542,
+   "tier_key": "check:6265c603",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:547",
+   "kind": "check",
+   "gate": "gate:G6",
+   "level": "MUST",
+   "label": "화면 글자 겹침 없음 — 글자끼리·카드에 가려짐·카드 밖 넘침·자막 자리 (overlap_qa)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 547,
+   "tier_key": "check:287f0a57",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:548",
+   "kind": "check",
+   "gate": "gate:G6",
+   "level": "SHOULD",
+   "label": "글자가 카드·강조 상자 가장자리에 걸치지 않음 (overlap_qa)",
+   "file": "ytflow/stages/checklist.py",
+   "line": 548,
    "tier_key": "check:65538b9a",
    "tier_auto": "style",
    "why": "소리·카메라·바탕·스타일 비율에 관한 말 — 기본값",
@@ -2257,52 +2327,14 @@
    "tier_label": "스타일 기본값"
   },
   {
-   "id": "check:548",
-   "kind": "check",
-   "gate": "gate:G6",
-   "level": "MUST",
-   "label": "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)",
-   "file": "ytflow/stages/checklist.py",
-   "line": 548,
-   "tier_key": "check:79a7c86e",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:551",
+   "id": "check:557",
    "kind": "check",
    "gate": "gate:G6",
    "level": "SHOULD",
    "label": "납품 점검(음량 등)",
    "file": "ytflow/stages/checklist.py",
-   "line": 551,
+   "line": 557,
    "tier_key": "check:5e0947d1",
-   "tier_auto": "standard",
-   "why": "제작 방법·품질 기준",
-   "overfit": false,
-   "single": false,
-   "tier": "standard",
-   "tier_by": "자동 추정",
-   "tier_note": "",
-   "tier_fixed": false,
-   "tier_label": "작업 기준"
-  },
-  {
-   "id": "check:562",
-   "kind": "check",
-   "gate": "gate:G6",
-   "level": "MUST",
-   "label": "초안은 무료 더빙 — ElevenLabs 는 사용자가 통과시킨 뒤에만",
-   "file": "ytflow/stages/checklist.py",
-   "line": 562,
-   "tier_key": "check:aaadcf0d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -2316,11 +2348,30 @@
   {
    "id": "check:568",
    "kind": "check",
+   "gate": "gate:G6",
+   "level": "MUST",
+   "label": "초안은 무료 더빙 — ElevenLabs 는 사용자가 통과시킨 뒤에만",
+   "file": "ytflow/stages/checklist.py",
+   "line": 568,
+   "tier_key": "check:aaadcf0d",
+   "tier_auto": "standard",
+   "why": "제작 방법·품질 기준",
+   "overfit": false,
+   "single": false,
+   "tier": "standard",
+   "tier_by": "자동 추정",
+   "tier_note": "",
+   "tier_fixed": false,
+   "tier_label": "작업 기준"
+  },
+  {
+   "id": "check:574",
+   "kind": "check",
    "gate": "gate:G7",
    "level": "MUST",
    "label": "제목 후보 3개 + 이유",
    "file": "ytflow/stages/checklist.py",
-   "line": 568,
+   "line": 574,
    "tier_key": "check:533d8276",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2333,13 +2384,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:570",
+   "id": "check:576",
    "kind": "check",
    "gate": "gate:G7",
    "level": "MUST",
    "label": "썸네일 A/B/C + 점검 ok",
    "file": "ytflow/stages/checklist.py",
-   "line": 570,
+   "line": 576,
    "tier_key": "check:a992f8cd",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2352,13 +2403,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:583",
+   "id": "check:589",
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
    "label": "성적표(guards) 실행",
    "file": "ytflow/stages/checklist.py",
-   "line": 583,
+   "line": 589,
    "tier_key": "check:40697b30",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2371,13 +2422,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:587",
+   "id": "check:593",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
    "label": "로컬 완성본이 보존되었다",
    "file": "ytflow/stages/checklist.py",
-   "line": 587,
+   "line": 593,
    "tier_key": "check:bf00969d",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -2390,13 +2441,13 @@
    "tier_label": "작업 기준"
   },
   {
-   "id": "check:590",
+   "id": "check:596",
    "kind": "check",
    "gate": "gate:G8",
    "level": "MUST",
    "label": "episodes.md 기록",
    "file": "ytflow/stages/checklist.py",
-   "line": 590,
+   "line": 596,
    "tier_key": "check:45482bc9",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
@@ -5061,13 +5112,7 @@
    "label": "v200",
    "summary": "시장 영상의 인터뷰 시간 비율 하한을 폐지하고 전체 15분과 장별 원본 근거 기준을 유지했습니다. 최상위 모델은 가장 어려운 판단과 오케스트레이션, 주력 모델은 일반 판단, 경량 모델은 단순 작업에 배정합니다. 작업별 참조 문서와 완료 조건을 구분하고 독립 검수와 사용자 승인의 경계를 명확히 했습니다.",
    "applied": [],
-   "themes": [],
-   "commit": {
-    "sha": "a63a305f85c997a42cdfcc6d36f7f6607dad1259",
-    "subject": "심층 감시(클라우드) 06:52: 안 만듦 — 베센트 마이애미 포럼(맥클렘 일감 맞은편·수출통제 줄기로 넘김)",
-    "date": "2026-12-16",
-    "other_files": []
-   }
+   "themes": []
   },
   {
    "id": "ver:201",
@@ -5081,20 +5126,10 @@
     "script"
    ],
    "commit": {
-    "sha": "e373d9b3a5b1f22dd8838681a9b67ce9965ac6fd",
-    "subject": "매뉴얼 v201: 시장 영상 기준을 공통 워크플로(video-workflow-lab/shared)로 연결, 15분 하한·직전 편 구성 동일 폐지, 대본 확인은 요청 시만",
-    "date": "2026-12-17",
-    "other_files": [
-     ".agents/skills/market-analysis-video/SKILL.md",
-     ".agents/skills/video-done/references/criteria.md",
-     ".claude/skills/market-analysis-video/SKILL.md",
-     ".claude/skills/video-done/references/criteria.md",
-     "DESIGN.md",
-     "skills/market-analysis-video/SKILL.md",
-     "skills/video-done/references/criteria.md",
-     "tests/test_interview_and_routing.py",
-     "ytflow/stages/guards.py"
-    ]
+    "sha": "e0ae742c3d9aabd905b2c21f6e61ba17ce5a8103",
+    "subject": "youtube: 20261218-market-deep-oracle-rpo-v3 올림·수정 기록",
+    "date": "2026-12-18",
+    "other_files": []
    }
   },
   {
@@ -6735,10 +6770,10 @@
    ]
   },
   {
-   "id": "code:ytflow/stages/checklist.py:178",
+   "id": "code:ytflow/stages/checklist.py:180",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 178,
+   "line": 180,
    "versions": [
     38
    ],
@@ -6746,10 +6781,10 @@
    "src": "if brand == \"curiosity\":   # v38: 호기심은 사실이 이야기 속에 (04 §0-6) — 비유와 대비 숫자만, SHOULD"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:191",
+   "id": "code:ytflow/stages/checklist.py:193",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 191,
+   "line": 193,
    "versions": [
     16
    ],
@@ -6757,10 +6792,10 @@
    "src": "import re as _re2   # v16 진행 말투: 연결어미로 문장을 끝내지 않기 (README §2-2)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:197",
+   "id": "code:ytflow/stages/checklist.py:199",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 197,
+   "line": 199,
    "versions": [
     17
    ],
@@ -6768,10 +6803,10 @@
    "src": "if brand == \"curiosity\" and longform and spec.get(\"scenes\"):   # v17 호기심 먼저 (04 §0)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:210",
+   "id": "code:ytflow/stages/checklist.py:212",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 210,
+   "line": 212,
    "versions": [
     24
    ],
@@ -6779,10 +6814,10 @@
    "src": "hk.get(\"gap\", \"\")[:40])   # v24 미주일기 문법: 여는 장면 → 그 일의 크기 → 질문 (첫 네 장면 안)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:211",
+   "id": "code:ytflow/stages/checklist.py:213",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 211,
+   "line": 213,
    "versions": [
     23
    ],
@@ -6790,10 +6825,10 @@
    "src": "# v23 시청자 먼저 (04 §0-6, docs/29): 상권 조사처럼 시청자를 먼저 알고, 대본이 지식 습득으로 치우치지 않게"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:224",
+   "id": "code:ytflow/stages/checklist.py:226",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 224,
+   "line": 226,
    "versions": [
     18
    ],
@@ -6801,10 +6836,10 @@
    "src": "if brand in (\"market\", \"issues\") and spec.get(\"scenes\"):   # v18 연결·의미 (03 §0-1)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:238",
+   "id": "code:ytflow/stages/checklist.py:240",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 238,
+   "line": 240,
    "versions": [
     26
    ],
@@ -6812,10 +6847,10 @@
    "src": "# v26 (03 §0-2, 2026-11-15 사용자): 뻔한 사실 말고 자료를 엮어야 보이는 것 — 자료 지도·말과 행동·매체 프레임"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:251",
+   "id": "code:ytflow/stages/checklist.py:253",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 251,
+   "line": 253,
    "versions": [
     38
    ],
@@ -6823,10 +6858,10 @@
    "src": "# v38: 원리(서로 다른 종류의 자료를 맞대 의미를 찾음)는 lvl, 분량은 참고 — 보고서가 없는 주제에 칸 채우기를 막음"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:259",
+   "id": "code:ytflow/stages/checklist.py:261",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 259,
+   "line": 261,
    "versions": [
     33
    ],
@@ -6834,10 +6869,10 @@
    "src": "# v33 머니크루 수준의 깊이 (03 §0-4, docs/31)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:267",
+   "id": "code:ytflow/stages/checklist.py:269",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 267,
+   "line": 269,
    "versions": [
     38
    ],
@@ -6845,10 +6880,10 @@
    "src": "# v38: 있어야 하는 것은 lvl, 셋을 채우는 것은 참고 — 약한 것을 채워 넣지 않게"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:272",
+   "id": "code:ytflow/stages/checklist.py:274",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 272,
+   "line": 274,
    "versions": [
     38
    ],
@@ -6856,10 +6891,10 @@
    "src": "no_hub = isinstance(hub, str) and hub.strip().startswith(\"없음\") and len(hub.strip()) > 4   # v38: 흔든 사건이 없는 기간은 \"없음: 이유\" — 지어내지 않음"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:288",
+   "id": "code:ytflow/stages/checklist.py:290",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 288,
+   "line": 290,
    "versions": [
     36
    ],
@@ -6867,10 +6902,10 @@
    "src": "# v36 (manual/09 §3-4·§3-5, 2026-11-17 사용자: \"여러 인사이트들 … 부실\" · \"인터뷰·방송 내용을 영상소스로\") — 11/18 회차부터"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:312",
+   "id": "code:ytflow/stages/checklist.py:314",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 312,
+   "line": 314,
    "versions": [
     27
    ],
@@ -6878,10 +6913,10 @@
    "src": "if ch == \"ch-market-daily\" and spec.get(\"scenes\"):   # v27 (manual/09 §6, 2026-11-15 사용자: \"말은 많은데 45일·60일만 강조된 채 멈춰 있다\")"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:368",
+   "id": "code:ytflow/stages/checklist.py:370",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 368,
+   "line": 370,
    "versions": [
     24
    ],
@@ -6889,10 +6924,10 @@
    "src": "if last >= 3:  # v24 인트로 없음 (README §2-1) · 말투 (README §2-3, 미주일기식)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:379",
+   "id": "code:ytflow/stages/checklist.py:381",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 379,
+   "line": 381,
    "versions": [
     38
    ],
@@ -6900,10 +6935,10 @@
    "src": "if brand == \"curiosity\":   # v38: 어미 비율은 이야기형(호기심)만 — 정보 채널은 어미 혼합 (11-workflow §3-2, 2026-11-17 사용자)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:403",
+   "id": "code:ytflow/stages/checklist.py:405",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 403,
+   "line": 405,
    "versions": [
     13
    ],
@@ -6911,10 +6946,10 @@
    "src": "# 바탕 계열 (v13, 2026-11-11 한 편 판정 \"돌려 써도 됨\" — 허락이지 명령이 아님): 같은 채널 직전 두 편과 같은 바탕 계열이면 참고로 표시"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:425",
+   "id": "code:ytflow/stages/checklist.py:427",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 425,
+   "line": 427,
    "versions": [
     15
    ],
@@ -6922,10 +6957,10 @@
    "src": "if spec.get(\"scenes\"):   # v15 카테고리 개성 (05 §0-7)"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:512",
+   "id": "code:ytflow/stages/checklist.py:518",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 512,
+   "line": 518,
    "versions": [
     38
    ],
@@ -6933,10 +6968,10 @@
    "src": "_soft = (\"stage/crowded\", \"stage/text\", \"stage/static\")   # v38: 숫자로 감지하는 '붐빔·글자 수·정지'는 참고 — 판단은 D3 화면 확인"
   },
   {
-   "id": "code:ytflow/stages/checklist.py:557",
+   "id": "code:ytflow/stages/checklist.py:563",
    "kind": "code",
    "file": "ytflow/stages/checklist.py",
-   "line": 557,
+   "line": 563,
    "versions": [
     25
    ],
@@ -8022,7 +8057,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:403",
+     "ref": "code:ytflow/stages/checklist.py:405",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8069,7 +8104,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:191",
+     "ref": "code:ytflow/stages/checklist.py:193",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8417,31 +8452,31 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:238",
+     "ref": "code:ytflow/stages/checklist.py:240",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:246",
+     "ref": "check:248",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:252",
+     "ref": "check:254",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:280",
+     "ref": "check:282",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:286",
+     "ref": "check:288",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8515,7 +8550,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:557",
+     "ref": "code:ytflow/stages/checklist.py:563",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8557,7 +8592,7 @@
      "kind": "code"
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:557",
+     "ref": "code:ytflow/stages/checklist.py:563",
      "kind": "code"
     }
    ],
@@ -8589,7 +8624,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:557",
+     "ref": "code:ytflow/stages/checklist.py:563",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8690,7 +8725,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:312",
+     "ref": "code:ytflow/stages/checklist.py:314",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8720,7 +8755,7 @@
      "by": ""
     },
     {
-     "ref": "check:326",
+     "ref": "check:328",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -8822,25 +8857,25 @@
      "by": ""
     },
     {
-     "ref": "check:273",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
      "ref": "check:275",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:278",
+     "ref": "check:277",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
-     "ref": "check:283",
+     "ref": "check:280",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:285",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9042,7 +9077,7 @@
      "kind": "code"
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:312",
+     "ref": "code:ytflow/stages/checklist.py:314",
      "kind": "code"
     }
    ],
@@ -9069,7 +9104,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:312",
+     "ref": "code:ytflow/stages/checklist.py:314",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9099,7 +9134,7 @@
      "by": ""
     },
     {
-     "ref": "check:326",
+     "ref": "check:328",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9424,7 +9459,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:288",
+     "ref": "code:ytflow/stages/checklist.py:290",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9448,19 +9483,19 @@
      "by": ""
     },
     {
-     "ref": "check:302",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:308",
+     "ref": "check:304",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
      "ref": "check:310",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:312",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9506,7 +9541,7 @@
    "date": "2026-11-17",
    "sources": [
     {
-     "ref": "code:ytflow/stages/checklist.py:288",
+     "ref": "code:ytflow/stages/checklist.py:290",
      "kind": "code"
     }
    ],
@@ -9527,7 +9562,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:288",
+     "ref": "code:ytflow/stages/checklist.py:290",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9551,19 +9586,19 @@
      "by": ""
     },
     {
-     "ref": "check:302",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:308",
+     "ref": "check:304",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
      "ref": "check:310",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:312",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9583,7 +9618,7 @@
    "date": "2026-11-17",
    "sources": [
     {
-     "ref": "code:ytflow/stages/checklist.py:288",
+     "ref": "code:ytflow/stages/checklist.py:290",
      "kind": "code"
     }
    ],
@@ -9604,7 +9639,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/stages/checklist.py:288",
+     "ref": "code:ytflow/stages/checklist.py:290",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -9628,19 +9663,19 @@
      "by": ""
     },
     {
-     "ref": "check:302",
-     "status": "unreviewed",
-     "note": "",
-     "by": ""
-    },
-    {
-     "ref": "check:308",
+     "ref": "check:304",
      "status": "unreviewed",
      "note": "",
      "by": ""
     },
     {
      "ref": "check:310",
+     "status": "unreviewed",
+     "note": "",
+     "by": ""
+    },
+    {
+     "ref": "check:312",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -19099,9 +19134,9 @@
    "note": "2026-11-29 사용자가 기승전결 세부 박자(기-1 결론 발언) 뒤에 목적을 밝힘 — README §2-3-1·09 §5-00 기-1 에 흥미·신뢰 두 기준으로 고르기를 넣음",
    "readings": [
     {
-     "ref": "sec:README§h39",
+     "ref": "sec:README§h41",
      "status": "aligned",
-     "note": "2026-12-13 정기 검토: README 재작성(12-11)으로 §6 없어짐 → 대본 구성 표의 열기(sec:README§h39). v184: 옛 sec:09§5-00 → sec:README§6 (매뉴얼 압축). 기-1 을 '결론 발언이 먼저'라는 순서 규칙에서 '흥미·신뢰를 주는 구간을 골라 먼저, 둘 다 약하면 부딪히는 사실로 열고 발언은 바로 뒤'로 바꿈",
+     "note": "2026-12-20 정기 검토: 시장 편 한 줄 추가로 줄이 밀림 h39 → h41. 2026-12-13 정기 검토: README 재작성(12-11)으로 §6 없어짐 → 대본 구성 표의 열기(sec:README§h39). v184: 옛 sec:09§5-00 → sec:README§6 (매뉴얼 압축). 기-1 을 '결론 발언이 먼저'라는 순서 규칙에서 '흥미·신뢰를 주는 구간을 골라 먼저, 둘 다 약하면 부딪히는 사실로 열고 발언은 바로 뒤'로 바꿈",
      "by": "사용자 설명 2026-11-29"
     }
    ],
@@ -22146,7 +22181,7 @@
    ],
    "mentioned_in": [
     "ver:20",
-    "check:310"
+    "check:312"
    ],
    "techniques": [
     "term:tech-j-l-cut",
@@ -22458,8 +22493,8 @@
     "term:layers"
    ],
    "mentioned_in": [
-    "check:434",
-    "check:436"
+    "check:436",
+    "check:438"
    ],
    "techniques": [
     "term:tech-zoom-into",
@@ -22544,7 +22579,7 @@
     "term:stage"
    ],
    "mentioned_in": [
-    "check:372"
+    "check:374"
    ]
   },
   {
@@ -23151,7 +23186,7 @@
     "term:footage"
    ],
    "mentioned_in": [
-    "check:358"
+    "check:360"
    ]
   },
   {
@@ -23198,7 +23233,7 @@
     "term:recap"
    ],
    "mentioned_in": [
-    "check:337"
+    "check:339"
    ]
   },
   {
@@ -26719,7 +26754,7 @@
     "ver:37",
     "ver:135",
     "ver:177",
-    "check:286",
+    "check:288",
     "intent:90fd95bc",
     "fb:390"
    ]
@@ -26996,7 +27031,7 @@
    "instead": [],
    "mentioned_in": [
     "ver:92",
-    "check:173",
+    "check:175",
     "intent:a9c58f2c",
     "intent:df69fddc",
     "intent:e51c20e6",
@@ -27674,7 +27709,7 @@
     "ver:13",
     "ver:50",
     "rev:15",
-    "check:490",
+    "check:492",
     "intent:00ba80c7"
    ]
   },
@@ -87555,7 +87590,7 @@
   },
   {
    "s": "doc:README",
-   "t": "sec:README§h39",
+   "t": "sec:README§h41",
    "kind": "contains"
   },
   {
@@ -87569,27 +87604,17 @@
    "kind": "contains"
   },
   {
-   "s": "check:109",
+   "s": "check:111",
    "t": "gate:G0",
    "kind": "enforces"
   },
   {
-   "s": "check:112",
+   "s": "check:114",
    "t": "gate:G0",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:118",
-   "t": "gate:G1",
    "kind": "enforces"
   },
   {
    "s": "check:120",
-   "t": "gate:G1",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:121",
    "t": "gate:G1",
    "kind": "enforces"
   },
@@ -87599,17 +87624,17 @@
    "kind": "enforces"
   },
   {
-   "s": "check:125",
+   "s": "check:123",
    "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:128",
+   "s": "check:124",
    "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:129",
+   "s": "check:127",
    "t": "gate:G1",
    "kind": "enforces"
   },
@@ -87619,12 +87644,17 @@
    "kind": "enforces"
   },
   {
-   "s": "check:146",
-   "t": "gate:G2",
+   "s": "check:131",
+   "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:152",
+   "s": "check:132",
+   "t": "gate:G1",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:148",
    "t": "gate:G2",
    "kind": "enforces"
   },
@@ -87634,13 +87664,8 @@
    "kind": "enforces"
   },
   {
-   "s": "check:161",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:162",
-   "t": "gate:G3",
+   "s": "check:156",
+   "t": "gate:G2",
    "kind": "enforces"
   },
   {
@@ -87649,8 +87674,13 @@
    "kind": "enforces"
   },
   {
-   "s": "check:169",
-   "t": "gate:G4",
+   "s": "check:164",
+   "t": "gate:G3",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:165",
+   "t": "gate:G3",
    "kind": "enforces"
   },
   {
@@ -87669,7 +87699,7 @@
    "kind": "enforces"
   },
   {
-   "s": "check:179",
+   "s": "check:177",
    "t": "gate:G4",
    "kind": "enforces"
   },
@@ -87679,7 +87709,7 @@
    "kind": "enforces"
   },
   {
-   "s": "check:184",
+   "s": "check:183",
    "t": "gate:G4",
    "kind": "enforces"
   },
@@ -87699,7 +87729,7 @@
    "kind": "enforces"
   },
   {
-   "s": "check:194",
+   "s": "check:192",
    "t": "gate:G4",
    "kind": "enforces"
   },
@@ -87709,38 +87739,38 @@
    "kind": "enforces"
   },
   {
-   "s": "check:205",
+   "s": "check:198",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:208",
+   "s": "check:207",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:213",
+   "s": "check:210",
+   "t": "gate:G4",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:215",
    "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:217",
+   "s": "check:219",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:223",
+   "s": "check:225",
    "t": "gate:G6",
    "kind": "enforces"
   },
   {
-   "s": "check:229",
+   "s": "check:231",
    "t": "gate:G4",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:235",
-   "t": "gate:G3",
    "kind": "enforces"
   },
   {
@@ -87749,22 +87779,22 @@
    "kind": "enforces"
   },
   {
-   "s": "check:246",
+   "s": "check:239",
+   "t": "gate:G3",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:248",
    "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:252",
+   "s": "check:254",
    "t": "gate:G3",
    "kind": "enforces"
   },
   {
-   "s": "check:258",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:266",
+   "s": "check:260",
    "t": "gate:G3",
    "kind": "enforces"
   },
@@ -87774,63 +87804,63 @@
    "kind": "enforces"
   },
   {
-   "s": "check:269",
+   "s": "check:270",
    "t": "gate:G3",
    "kind": "enforces"
   },
   {
-   "s": "check:273",
-   "t": "gate:G1",
+   "s": "check:271",
+   "t": "gate:G3",
    "kind": "enforces"
   },
   {
    "s": "check:275",
-   "t": "gate:G3",
+   "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:278",
-   "t": "gate:G4",
+   "s": "check:277",
+   "t": "gate:G3",
    "kind": "enforces"
   },
   {
    "s": "check:280",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:283",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:286",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:295",
+   "s": "check:282",
    "t": "gate:G3",
    "kind": "enforces"
   },
   {
-   "s": "check:298",
+   "s": "check:285",
    "t": "gate:G3",
    "kind": "enforces"
   },
   {
-   "s": "check:302",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:305",
-   "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:308",
+   "s": "check:288",
    "t": "gate:G4",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:297",
+   "t": "gate:G3",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:300",
+   "t": "gate:G3",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:304",
+   "t": "gate:G3",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:307",
+   "t": "gate:G3",
    "kind": "enforces"
   },
   {
@@ -87839,27 +87869,27 @@
    "kind": "enforces"
   },
   {
-   "s": "check:326",
+   "s": "check:312",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:331",
-   "t": "gate:G6",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:334",
-   "t": "gate:G6",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:337",
+   "s": "check:328",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:343",
+   "s": "check:333",
+   "t": "gate:G6",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:336",
+   "t": "gate:G6",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:339",
    "t": "gate:G4",
    "kind": "enforces"
   },
@@ -87869,23 +87899,23 @@
    "kind": "enforces"
   },
   {
-   "s": "check:346",
+   "s": "check:347",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:350",
+   "s": "check:348",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:355",
+   "s": "check:352",
+   "t": "gate:G4",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:357",
    "t": "gate:G3",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:356",
-   "t": "gate:G4",
    "kind": "enforces"
   },
   {
@@ -87894,27 +87924,27 @@
    "kind": "enforces"
   },
   {
-   "s": "check:364",
+   "s": "check:360",
+   "t": "gate:G4",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:366",
    "t": "gate:G1",
    "kind": "enforces"
   },
   {
-   "s": "check:372",
+   "s": "check:374",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:375",
+   "s": "check:377",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:390",
-   "t": "gate:G5",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:434",
+   "s": "check:392",
    "t": "gate:G5",
    "kind": "enforces"
   },
@@ -87929,17 +87959,17 @@
    "kind": "enforces"
   },
   {
-   "s": "check:449",
+   "s": "check:440",
    "t": "gate:G5",
    "kind": "enforces"
   },
   {
-   "s": "check:478",
+   "s": "check:451",
    "t": "gate:G5",
    "kind": "enforces"
   },
   {
-   "s": "check:488",
+   "s": "check:480",
    "t": "gate:G5",
    "kind": "enforces"
   },
@@ -87954,27 +87984,22 @@
    "kind": "enforces"
   },
   {
-   "s": "check:506",
+   "s": "check:494",
    "t": "gate:G5",
    "kind": "enforces"
   },
   {
-   "s": "check:510",
+   "s": "check:508",
+   "t": "gate:G5",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:514",
    "t": "gate:G6",
    "kind": "enforces"
   },
   {
-   "s": "check:530",
-   "t": "gate:G6",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:536",
-   "t": "gate:G6",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:541",
+   "s": "check:516",
    "t": "gate:G6",
    "kind": "enforces"
   },
@@ -87984,42 +88009,47 @@
    "kind": "enforces"
   },
   {
+   "s": "check:547",
+   "t": "gate:G6",
+   "kind": "enforces"
+  },
+  {
    "s": "check:548",
    "t": "gate:G6",
    "kind": "enforces"
   },
   {
-   "s": "check:551",
-   "t": "gate:G6",
-   "kind": "enforces"
-  },
-  {
-   "s": "check:562",
+   "s": "check:557",
    "t": "gate:G6",
    "kind": "enforces"
   },
   {
    "s": "check:568",
+   "t": "gate:G6",
+   "kind": "enforces"
+  },
+  {
+   "s": "check:574",
    "t": "gate:G7",
    "kind": "enforces"
   },
   {
-   "s": "check:570",
+   "s": "check:576",
    "t": "gate:G7",
    "kind": "enforces"
   },
   {
-   "s": "check:583",
+   "s": "check:589",
    "t": "gate:G4",
    "kind": "enforces"
   },
   {
-   "s": "check:587",
+   "s": "check:593",
    "t": "gate:G8",
    "kind": "enforces"
   },
   {
-   "s": "check:590",
+   "s": "check:596",
    "t": "gate:G8",
    "kind": "enforces"
   },
@@ -89884,97 +89914,97 @@
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:178",
+   "t": "code:ytflow/stages/checklist.py:180",
    "kind": "implemented_by"
   },
   {
    "s": "ver:16",
-   "t": "code:ytflow/stages/checklist.py:191",
+   "t": "code:ytflow/stages/checklist.py:193",
    "kind": "implemented_by"
   },
   {
    "s": "ver:17",
-   "t": "code:ytflow/stages/checklist.py:197",
+   "t": "code:ytflow/stages/checklist.py:199",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/checklist.py:210",
+   "t": "code:ytflow/stages/checklist.py:212",
    "kind": "implemented_by"
   },
   {
    "s": "ver:23",
-   "t": "code:ytflow/stages/checklist.py:211",
+   "t": "code:ytflow/stages/checklist.py:213",
    "kind": "implemented_by"
   },
   {
    "s": "ver:18",
-   "t": "code:ytflow/stages/checklist.py:224",
+   "t": "code:ytflow/stages/checklist.py:226",
    "kind": "implemented_by"
   },
   {
    "s": "ver:26",
-   "t": "code:ytflow/stages/checklist.py:238",
+   "t": "code:ytflow/stages/checklist.py:240",
    "kind": "implemented_by"
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:251",
+   "t": "code:ytflow/stages/checklist.py:253",
    "kind": "implemented_by"
   },
   {
    "s": "ver:33",
-   "t": "code:ytflow/stages/checklist.py:259",
+   "t": "code:ytflow/stages/checklist.py:261",
    "kind": "implemented_by"
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:267",
+   "t": "code:ytflow/stages/checklist.py:269",
    "kind": "implemented_by"
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:272",
+   "t": "code:ytflow/stages/checklist.py:274",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "code:ytflow/stages/checklist.py:288",
+   "t": "code:ytflow/stages/checklist.py:290",
    "kind": "implemented_by"
   },
   {
    "s": "ver:27",
-   "t": "code:ytflow/stages/checklist.py:312",
+   "t": "code:ytflow/stages/checklist.py:314",
    "kind": "implemented_by"
   },
   {
    "s": "ver:24",
-   "t": "code:ytflow/stages/checklist.py:368",
+   "t": "code:ytflow/stages/checklist.py:370",
    "kind": "implemented_by"
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:379",
+   "t": "code:ytflow/stages/checklist.py:381",
    "kind": "implemented_by"
   },
   {
    "s": "ver:13",
-   "t": "code:ytflow/stages/checklist.py:403",
+   "t": "code:ytflow/stages/checklist.py:405",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "code:ytflow/stages/checklist.py:425",
+   "t": "code:ytflow/stages/checklist.py:427",
    "kind": "implemented_by"
   },
   {
    "s": "ver:38",
-   "t": "code:ytflow/stages/checklist.py:512",
+   "t": "code:ytflow/stages/checklist.py:518",
    "kind": "implemented_by"
   },
   {
    "s": "ver:25",
-   "t": "code:ytflow/stages/checklist.py:557",
+   "t": "code:ytflow/stages/checklist.py:563",
    "kind": "implemented_by"
   },
   {
@@ -90264,17 +90294,12 @@
   },
   {
    "s": "ver:26",
-   "t": "check:246",
+   "t": "check:248",
    "kind": "implemented_by"
   },
   {
    "s": "ver:26",
-   "t": "check:252",
-   "kind": "implemented_by"
-  },
-  {
-   "s": "ver:33",
-   "t": "check:266",
+   "t": "check:254",
    "kind": "implemented_by"
   },
   {
@@ -90284,12 +90309,12 @@
   },
   {
    "s": "ver:33",
-   "t": "check:269",
+   "t": "check:270",
    "kind": "implemented_by"
   },
   {
-   "s": "ver:28",
-   "t": "check:273",
+   "s": "ver:33",
+   "t": "check:271",
    "kind": "implemented_by"
   },
   {
@@ -90299,42 +90324,42 @@
   },
   {
    "s": "ver:28",
-   "t": "check:278",
-   "kind": "implemented_by"
-  },
-  {
-   "s": "ver:26",
-   "t": "check:280",
+   "t": "check:277",
    "kind": "implemented_by"
   },
   {
    "s": "ver:28",
-   "t": "check:283",
+   "t": "check:280",
    "kind": "implemented_by"
   },
   {
    "s": "ver:26",
-   "t": "check:286",
+   "t": "check:282",
+   "kind": "implemented_by"
+  },
+  {
+   "s": "ver:28",
+   "t": "check:285",
+   "kind": "implemented_by"
+  },
+  {
+   "s": "ver:26",
+   "t": "check:288",
    "kind": "implemented_by"
   },
   {
    "s": "ver:143",
-   "t": "check:295",
+   "t": "check:297",
    "kind": "implemented_by"
   },
   {
    "s": "ver:36",
-   "t": "check:302",
+   "t": "check:304",
    "kind": "implemented_by"
   },
   {
    "s": "ver:42",
-   "t": "check:305",
-   "kind": "implemented_by"
-  },
-  {
-   "s": "ver:36",
-   "t": "check:308",
+   "t": "check:307",
    "kind": "implemented_by"
   },
   {
@@ -90343,18 +90368,23 @@
    "kind": "implemented_by"
   },
   {
+   "s": "ver:36",
+   "t": "check:312",
+   "kind": "implemented_by"
+  },
+  {
    "s": "ver:27",
-   "t": "check:326",
+   "t": "check:328",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "check:438",
+   "t": "check:440",
    "kind": "implemented_by"
   },
   {
    "s": "ver:15",
-   "t": "check:449",
+   "t": "check:451",
    "kind": "implemented_by"
   },
   {
@@ -93909,7 +93939,7 @@
   },
   {
    "s": "intent:8ecb5021",
-   "t": "code:ytflow/stages/checklist.py:557",
+   "t": "code:ytflow/stages/checklist.py:563",
    "kind": "quoted_in"
   },
   {
@@ -93999,7 +94029,7 @@
   },
   {
    "s": "intent:acfc4dc8",
-   "t": "code:ytflow/stages/checklist.py:312",
+   "t": "code:ytflow/stages/checklist.py:314",
    "kind": "quoted_in"
   },
   {
@@ -94609,7 +94639,7 @@
   },
   {
    "s": "intent:ca15e6d7",
-   "t": "code:ytflow/stages/checklist.py:288",
+   "t": "code:ytflow/stages/checklist.py:290",
    "kind": "quoted_in"
   },
   {
@@ -94644,7 +94674,7 @@
   },
   {
    "s": "intent:c9e1567a",
-   "t": "code:ytflow/stages/checklist.py:288",
+   "t": "code:ytflow/stages/checklist.py:290",
    "kind": "quoted_in"
   },
   {
