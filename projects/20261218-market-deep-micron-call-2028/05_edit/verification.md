@@ -24,7 +24,7 @@
 - MUST 실패 4 → 해당 없음 3 + 업로드 뒤 1:
   - G6 레이아웃·싱크: hybrid 렌더 보고서가 재는 항목 — lab/HyperFrames 렌더는 보고서를 만들지 않음. 위 프레임 확인·싱크 표본으로 대신함.
   - G4 성적표(guards): `02_script/hybrid.json` 전용 — lab 장면표에는 없음.
-  - G8 episodes.md: 업로드 뒤 기록.
+  - G8 episodes.md: 업로드 뒤 기록함.
 - preflight 도 lab 렌더 영상 미지원 → `--skip-preflight` 사유 기록.
 
 ## 남은 것
@@ -32,3 +32,6 @@
 - 번스타인·BNP 등 콜 뒤 원본 판단은 찾지 못해 쓰지 않음.
 - 채널 `tts.pronounce` 는 바꾸지 않음(회차 voice.py 에만).
 - 제목·썸네일 A/B 테스트, 공개·예약은 사용자 결정.
+
+## 업로드
+- 2026-12-20 15:22 비공개(예약 없음) https://youtu.be/fevBhSdzv0M · 썸네일 A · 자막 포함 (05_edit/youtube_publish.json).

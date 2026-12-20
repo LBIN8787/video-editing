@@ -1,6 +1,6 @@
 # 체크리스트 — 20261218-market-deep-micron-call-2028
 
-매뉴얼 v204 · 2026-12-20T15:08:25 · **MUST 실패 4개**
+매뉴얼 v204 · 2026-12-20T15:24:37 · **MUST 실패 3개**
 
 | 게이트 | 등급 | 항목 | 결과 | 내용 |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@
 | G7 | 참고 | 제목 앞부분에 질문·핵심 (목록에서 잘려도 무슨 영상인지 보이게) | ✅ | 마이크론 "2028년까지 빠듯" — 그런 |
 | G4 | MUST | 성적표(guards) 실행 | ❌ | [Errno 2] No such file or directory: 'projects\\20261218-market-deep-micron-call |
 | G8 | MUST | 로컬 완성본이 보존되었다 | ✅ | projects\20261218-market-deep-micron-call-2028\05_edit\final.mp4 |
-| G8 | MUST | episodes.md 기록 | ❌ | ch-market-daily |
+| G8 | MUST | episodes.md 기록 | ✅ | ch-market-daily |
 
 **참고**(ℹ️)는 실패가 아니라 측정값입니다 — 숫자를 맞추지 말고, 표시된 곳이 그 연출의 원리(manual/05 §0-0)에 맞는지 화면 확인(D3)에서 봅니다.
 사람 눈 검사는 manual/README.md §3·§9 와 skills/video-done 의 완료·성공 조건을 확인하세요.
