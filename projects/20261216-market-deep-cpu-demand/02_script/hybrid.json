@@ -1,0 +1,3952 @@
+{
+  "asof": "2026년 12월 14일",
+  "title": "AI가 빨라지면 CPU가 GPU보다 8배 더 필요할까?",
+  "question": "CPU가 GPU보다 많아지는 변화는 시장의 예상보다 빠른가?",
+  "core_message": "일부 에이전트 환경에서는 CPU 수가 GPU를 넘는다. 인텔은 연초 자사 기대를 웃도는 수요를 보고했지만, 시장 전체가 예상보다 빠르게 8대1로 바뀐다는 근거는 아직 없다.",
+  "brand": "market",
+  "zoom": "off",
+  "opinion_tag": false,
+  "logic": [
+    "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+    "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+    "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+    "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다."
+  ],
+  "glossary": [
+    {
+      "term": "랙",
+      "plain": "서버를 층층이 놓은 장비 한 대"
+    },
+    {
+      "term": "코어",
+      "plain": "CPU 안에서 일을 나눠 처리하는 부분"
+    },
+    {
+      "term": "추론",
+      "plain": "모델이 응답을 만드는 계산"
+    },
+    {
+      "term": "에이전트",
+      "plain": "도구를 써서 맡긴 일을 끝내는 AI"
+    }
+  ],
+  "compare_to": [],
+  "past_cases": [],
+  "analogies": [],
+  "package": {
+    "title": "AI가 빨라지면 CPU가 GPU보다 8배 더 필요할까?",
+    "title_options": [
+      "AI가 빨라지면 CPU가 GPU보다 8배 더 필요할까?",
+      "제주행 최저가 표 한 장, AI가 왜 CPU까지 바쁘게 할까?",
+      "인텔 서버 판매량 10% 늘 때, 평균 가격은 왜 54% 올랐나"
+    ],
+    "title_why": [
+      "인텔 설계자가 제시한 기업용 조건을 질문해 흥미를 만든다.",
+      "항공권 조회를 맡기는 상황에서 작업이 늘고 코어가 바빠지는 이유를 잇는다.",
+      "인텔 공시의 수량과 단가를 같은 기간으로 비교한다."
+    ],
+    "thumbnails": [
+      {
+        "id": "A",
+        "name": "에이전트와 CPU 시장",
+        "layout": "analysis_frame",
+        "image": {
+          "file": "04_assets/melo.jpg"
+        },
+        "kicker": "AI 에이전트의 일",
+        "lines": [
+          "GPU 한 개에",
+          "CPU 여덟 개?"
+        ],
+        "hl": [
+          "GPU 한 개에"
+        ],
+        "top": "어디까지 가능할까",
+        "person": {
+          "name": "루카스 멜로",
+          "role": "인텔 솔루션 설계자"
+        },
+        "face_h": 0.51,
+        "credit": "The Forecast by Nutanix",
+        "why": [
+          "인텔 설계자가 제시한 기업용 조건을 질문해 흥미를 만든다."
+        ],
+        "risk": [
+          "CPU 여덟 개?"
+        ]
+      },
+      {
+        "id": "B",
+        "name": "에이전트와 CPU 시장",
+        "layout": "analysis_frame",
+        "image": {
+          "file": "04_assets/lisa.jpg"
+        },
+        "kicker": "항공권 가격 비교",
+        "lines": [
+          "표 한 장에",
+          "조회는 여덟 번?"
+        ],
+        "hl": [
+          "표 한 장에"
+        ],
+        "top": "어디에 더 쓸까",
+        "person": {
+          "name": "리사 수",
+          "role": "AMD CEO"
+        },
+        "face_h": 0.51,
+        "credit": "iConnections · TomorrowX",
+        "why": [
+          "항공권 조회를 맡기는 상황에서 작업이 늘고 코어가 바빠지는 이유를 잇는다."
+        ],
+        "risk": [
+          "조회는 여덟 번?"
+        ]
+      },
+      {
+        "id": "C",
+        "name": "에이전트와 CPU 시장",
+        "layout": "analysis_frame",
+        "image": {
+          "file": "04_assets/tan.jpg"
+        },
+        "kicker": "인텔 서버 · 3분기 전년 대비",
+        "lines": [
+          "판매량 10% 증가",
+          "평균 판매가 +54%"
+        ],
+        "hl": [
+          "판매량 10% 증가"
+        ],
+        "top": "왜 벌어졌을까?",
+        "person": {
+          "name": "립부 탄",
+          "role": "인텔 CEO"
+        },
+        "face_h": 0.51,
+        "credit": "No Priors",
+        "why": [
+          "인텔 공시의 수량과 단가를 같은 기간으로 비교한다."
+        ],
+        "risk": [
+          "평균 판매가 +54%"
+        ]
+      }
+    ],
+    "thumb_pick": "A"
+  },
+  "direction": {
+    "pick": "현장 인터뷰, 항공권 가격표와 한 칩 안의 코어, 출하량 비교를 섞는다.",
+    "why": "같은 표를 따라가면 여러 조회가 물리 칩 수와 다르다는 것을 확인할 수 있다.",
+    "intent": "일부 에이전트 환경에서는 CPU 수가 GPU를 넘는다. 인텔은 연초 자사 기대를 웃도는 수요를 보고했지만, 시장 전체가 예상보다 빠르게 8대1로 바뀐다는 근거는 아직 없다.",
+    "over": [
+      {
+        "id": "news-desk",
+        "why_not": "대기와 처리 시간의 차이를 같은 가격표 여덟 장으로 계속 추적한다."
+      }
+    ],
+    "vocabulary": [
+      "bite",
+      "chapter",
+      "motionboard",
+      "compare",
+      "checklist",
+      "bars",
+      "outro"
+    ]
+  },
+  "footage": {
+    "tan": {
+      "file": "tan.mp4",
+      "url": "https://www.youtube.com/watch?v=asCgCv2XB4s",
+      "start": 330.82,
+      "end": 368.12,
+      "rights": "broadcast",
+      "channel": "No Priors",
+      "who": "립부 탄",
+      "credit": "2026.06.18 · No Priors",
+      "status": "분석에 필요한 직접 인용 후보. 외부 재배포 허락 미확인.",
+      "sha256": "32ea26e73ddbbca0f3f6999e46c938bc70a4be419637f0a66c6d08ea8bc28e42"
+    },
+    "lisa": {
+      "file": "lisa.mp4",
+      "url": "https://www.youtube.com/watch?v=MtFNcfB4JEU",
+      "start": 1092.52,
+      "end": 1126.29,
+      "rights": "broadcast",
+      "channel": "iConnections",
+      "who": "리사 수",
+      "credit": "2026.11.18 · iConnections TomorrowX",
+      "status": "분석에 필요한 직접 인용 후보. 외부 재배포 허락 미확인.",
+      "sha256": "1fad3e25b98ed9a6108db0781d854506bc801f38a09311f60e97862d55983176"
+    },
+    "melo": {
+      "file": "melo.mp4",
+      "url": "https://www.youtube.com/watch?v=2LN2jEBIy7o",
+      "start": 70.82,
+      "end": 103.82,
+      "rights": "broadcast",
+      "channel": "The Forecast by Nutanix",
+      "who": "루카스 멜로",
+      "credit": "2026.04 녹화 · The Forecast by Nutanix",
+      "status": "분석에 필요한 직접 인용 후보. 외부 재배포 허락 미확인.",
+      "sha256": "69a7fd5d675c3da838bb036623601f2877fe23f2e7878d9905e99c7aa16c23d2"
+    },
+    "lisa_tam": {
+      "file": "lisa_tam.mp4",
+      "url": "https://www.youtube.com/watch?v=MtFNcfB4JEU",
+      "start": 1133.32,
+      "end": 1166.72,
+      "rights": "broadcast",
+      "channel": "iConnections",
+      "who": "리사 수",
+      "credit": "2026.11.18 · iConnections TomorrowX",
+      "status": "분석에 필요한 직접 인용 후보. 외부 재배포 허락 미확인.",
+      "sha256": "e1fdcb4f61c818ea0161d1b35bd83989323cdd5d951d0bb9ab4a64b4e9426d68"
+    },
+    "melo_goal": {
+      "file": "melo_goal.mp4",
+      "url": "https://www.youtube.com/watch?v=2LN2jEBIy7o",
+      "start": 175.21,
+      "end": 220.55,
+      "rights": "broadcast",
+      "channel": "The Forecast by Nutanix",
+      "who": "루카스 멜로",
+      "credit": "2026.04 녹화 · The Forecast by Nutanix",
+      "status": "분석에 필요한 직접 인용 후보. 외부 재배포 허락 미확인.",
+      "sha256": "9260562834efd16411d9f714aea4c95168e52574d21c2292a4e512c12f36d5b8"
+    },
+    "intel_parallel": {
+      "channel": "Intel",
+      "who": "케보크 케치치안",
+      "url": "https://www.youtube.com/watch?v=7HvrdXjdlU8",
+      "credit": "2026.06 · Intel COMPUTEX",
+      "rights": "broadcast",
+      "status": "발표상 제시된 조건을 해설하기 위한 로컬 인용. 외부 재사용 허락 미확인.",
+      "file": "intel_parallel.mp4",
+      "start": 2046.11,
+      "end": 2081.65,
+      "sha256": "6303b0bd27012d8c52ea0f066bc6455af5699e99cfc95fe26c82d10db3142d77"
+    },
+    "intel_demo": {
+      "channel": "Intel",
+      "who": "존",
+      "url": "https://www.youtube.com/watch?v=7HvrdXjdlU8",
+      "credit": "2026.06 · Intel COMPUTEX",
+      "rights": "broadcast",
+      "status": "발표상 제시된 조건을 해설하기 위한 로컬 인용. 외부 재사용 허락 미확인.",
+      "file": "intel_demo.mp4",
+      "start": 2086.39,
+      "end": 2152.51,
+      "sha256": "26895aed390b85eb603113dd7d9c93de004dd6cec1e191467f100132cc311635"
+    }
+  },
+  "structure_change": "발언 중에는 발언의 범위와 기준을 표시한다. 해설은 제주행 수하물 조건, 코어의 처리량, 장비 증설의 손익, 서버 CPU 실측과 전망까지 발언의 함의를 검증한다.",
+  "scenes": [
+    {
+      "id": 1,
+      "chapter": 1,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "인텔의 제품 전략을 설명하는 립부 탄의 원음으로 시작한다. 학습과 추론을 구별하고 개발자에게 들은 이유까지 이어 간다.",
+        "differs": "립부 탄이 본 CPU 수요의 변화",
+        "intent": "립부 탄이 본 CPU 수요의 변화",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "립부 탄이 본 CPU 수요의 변화"
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.78,
+          "expected": "립부 탄과 No Priors 출처를 구별한다."
+        },
+        {
+          "at": 13.65,
+          "expected": "1대4도 가능하다는 단서가 보인다."
+        },
+        {
+          "at": 28.65,
+          "expected": "작업 조율을 언급한 배경이 들린다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "립부 탄",
+      "role": "인텔 CEO",
+      "label": "2026.06.18 · No Priors",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "tan",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "Right now the agentic AI and inference, CPU become, you know, highly in demand. And so, you know, versus one to eight in the training, CPU to GPU, now I can see one to four, maybe one to one. And I'm delighted CPU become important. I talked to some of the AI model and the developer, and they said, well, in terms of reinforced learning, in terms of the speed of orchestrating all the agents, and turn out the CPU is actually, is better. And so in some way I'm happy. Right now the demand is very high for my CPU.",
+            "ko": "지금은 에이전트형 AI와 추론 때문에 CPU 수요가 크게 늘었습니다. 예전에는 1대8이었습니다. 학습할 때 CPU와 GPU의 비율입니다. 지금은 1대4도 가능해 보입니다. 어쩌면 1대1까지도요. CPU가 중요해져서 기쁩니다. AI 모델 개발자들과 이야기를 나눴습니다. 강화학습이나 여러 에이전트의 일을 조율하는 속도 면에서 실제로 CPU가 더 낫다는 겁니다. 그런 점에서 기쁩니다. 지금 저희 CPU 수요가 아주 높습니다.",
+            "start": 0.0,
+            "end": 37.3
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "chapter": 1,
+      "type": "chapter",
+      "decide": {
+        "situation": "question",
+        "pick": "chapter",
+        "why": "왼쪽 CPU, 오른쪽 GPU를 고정해 잠정 동률을 표시하고 다음 질문을 띄운다.",
+        "differs": "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+        "intent": "일 대 일, 그다음은?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "왼쪽 CPU, 오른쪽 GPU를 고정해 잠정 동률을 표시하고 다음 질문을 띄운다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.71,
+          "expected": "왼쪽 CPU, 오른쪽 GPU를 고정해 잠정 동률을 표시하고 다음 질문을 띄운다."
+        }
+      ],
+      "title": "일 대 일, 그다음은?",
+      "num": "1",
+      "bg": "photo",
+      "look": "photo",
+      "bg_src": "tan",
+      "icon": "server",
+      "skin": "dark-doc",
+      "beats": [
+        {
+          "say": "인텔의 립부 탄은 일 대 일도 가능하다고 봤습니다. 그 선을 넘어 CPU가 더 많아지는 속도도 시장 예상보다 빠를까요?"
+        }
+      ],
+      "no_bite": "첫 발언은 이 장 제목에 앞서 원음으로 소개한다."
+    },
+    {
+      "id": 3,
+      "chapter": 1,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "가상 랙의 서랍 하나에서 CPU 2개와 GPU 4개를 보여 주고 18개를 합친다.",
+        "differs": "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+        "intent": "한 랙에 꽂힌 칩을 세면",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "가상 랙의 서랍 하나에서 CPU 2개와 GPU 4개를 보여 주고 18개를 합친다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 4.95,
+          "expected": "GB300 NVL72"
+        },
+        {
+          "at": 7.73,
+          "expected": "연산 서랍"
+        },
+        {
+          "at": 10.72,
+          "expected": "CPU 2 · GPU 4"
+        },
+        {
+          "at": 15.86,
+          "expected": "36개와 72개"
+        },
+        {
+          "at": 17.88,
+          "expected": "랙 내부 1대2"
+        }
+      ],
+      "title": "한 랙에 꽂힌 칩을 세면",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "서버를 층층이 꽂아 놓은 장비를 랙이라고 합니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "서버를 층"
+          }
+        },
+        {
+          "say": "엔비디아의 AI 서버가 들어 있는 랙에서 서랍 하나를 열어 보죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "엔비디아의"
+          }
+        },
+        {
+          "say": "CPU 두 개에 GPU 네 개입니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "CPU 두"
+          }
+        },
+        {
+          "say": "서랍 열여덟 개를 다 세면 CPU 서른여섯 개에 GPU 일흔두 개.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "서랍 열여"
+          }
+        },
+        {
+          "say": "이 랙 안에서는 일 대 이입니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "이 랙 안"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "GB300 NVL72",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "연산 서랍",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "CPU 2 · GPU 4",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "36개와 72개",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "랙 내부 1대2",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "rack"
+    },
+    {
+      "id": 4,
+      "chapter": 1,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "기존 랙 규격과 별개로 CPU 서버와 GPU 사이의 요청과 결과를 양방향으로 연결한다.",
+        "differs": "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+        "intent": "바로 옆에도 CPU가 있다",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "기존 랙 규격과 별개로 CPU 서버와 GPU 사이의 요청과 결과를 양방향으로 연결한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.2,
+          "expected": "추가 서버"
+        },
+        {
+          "at": 7.86,
+          "expected": "파일과 도구"
+        },
+        {
+          "at": 11.8,
+          "expected": "추론 결과"
+        },
+        {
+          "at": 17.41,
+          "expected": "랙은 그대로"
+        },
+        {
+          "at": 19.8,
+          "expected": "두 줄을 함께"
+        }
+      ],
+      "title": "바로 옆에도 CPU가 있다",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "그 옆에 컴퓨터를 더 놓을 수도 있습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "그 옆에 "
+          }
+        },
+        {
+          "say": "AMD가 소개한 구조에선 옆에 놓인 CPU 서버가 파일을 열고 도구를 실행하죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "AMD가 "
+          }
+        },
+        {
+          "say": "GPU는 그 결과를 받아 다음 답을 만듭니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "GPU는 "
+          }
+        },
+        {
+          "say": "옆에 CPU를 더 달아도 처음 본 랙은 그대로입니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "옆에 CP"
+          }
+        },
+        {
+          "say": "두 줄을 함께 셀 때 비율이 달라지죠.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "두 줄을 "
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "추가 서버",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "파일과 도구",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "추론 결과",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "랙은 그대로",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "두 줄을 함께",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "aisle"
+    },
+    {
+      "chapter": 1,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "가정 36개 추가를 별도 색으로 표시하고 72 대 72를 확인한 후 대수와 수요를 구분한다.",
+        "differs": "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+        "intent": "같은 장비도 어디까지 세느냐에 따라",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "가정 36개 추가를 별도 색으로 표시하고 72 대 72를 확인한 후 대수와 수요를 구분한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.46,
+          "expected": "CPU 36 · GPU 72"
+        },
+        {
+          "at": 6.23,
+          "expected": "가정 +36"
+        },
+        {
+          "at": 11.36,
+          "expected": "72 대 72"
+        },
+        {
+          "at": 14.09,
+          "expected": "AMD Helion"
+        },
+        {
+          "at": 22.92,
+          "expected": "혼합형"
+        },
+        {
+          "at": 26.61,
+          "expected": "어떤 상황에서?"
+        }
+      ],
+      "title": "같은 장비도 어디까지 세느냐에 따라",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "방금 센 건 CPU 서른여섯 개와 GPU 일흔두 개였죠.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "방금 센 "
+          }
+        },
+        {
+          "say": "옆에 CPU 서른여섯 개를 더 놓는다고 가정해 보겠습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "옆에 CP"
+          }
+        },
+        {
+          "say": "두 줄을 합치면 일 대 일입니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "두 줄을 "
+          }
+        },
+        {
+          "say": "AMD는 시월에 CPU만 채운 랙에서 에이전트를 돌리고, 모델은 다른 장비에 맡기는 설계도 공개했습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "AMD는 "
+          }
+        },
+        {
+          "say": "한 랙에 두 종류를 함께 넣는 설계도 있습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "한 랙에 "
+          }
+        },
+        {
+          "say": "그럼 언제 CPU가 더 필요할까요? 인텔의 데이터센터 책임자는 에이전트가 다른 에이전트를 불러내는 순간을 꼽습니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "그럼 언제"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "CPU 36 · GPU 72",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "가정 +36",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "72 대 72",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "AMD Helion",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "혼합형",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "어떤 상황에서?",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "other_rack",
+      "id": 5
+    },
+    {
+      "chapter": 1,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "병렬 작업과 비율 변화에 대한 인텔의 설명을 무대 시연 전에 듣는다.",
+        "differs": "에이전트가 동료를 부르면",
+        "intent": "에이전트가 동료를 부르면",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "병렬 작업과 비율 변화에 대한 인텔의 설명을 무대 시연 전에 듣는다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.75,
+          "expected": "인텔 발표자와 무대가 보인다."
+        },
+        {
+          "at": 13.59,
+          "expected": "업무 난도에 따른 차이를 언급한다."
+        },
+        {
+          "at": 34.31,
+          "expected": "CPU 하나에 GPU 8개 이상에서 일대일에 가까워진다는 전망이 들린다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "케보크 케치치안",
+      "role": "인텔 데이터센터 총괄",
+      "label": "2026.06 · Intel COMPUTEX",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "intel_parallel",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "This is particularly important as agents scale up their work, spawning new agents that work concurrently. And the category and the complexity of agents are going to be very different depending on the complexity of the work. That's the main reason that there's such a rapid increase in CPU demand. For agentic AI, the CPU orchestrates the show. Now what we're seeing is, we're also seeing the balance and the ratio of one CPU to eight GPU and more is coming much closer to parity.",
+            "ko": "에이전트가 하는 일이 커질수록 특히 중요해집니다. 동시에 일할 새 에이전트들을 만들어 내니까요. 에이전트의 종류와 복잡성은 크게 달라집니다. 맡긴 일이 얼마나 복잡한지에 따라서요. 그게 CPU 수요가 이렇게 빨리 늘어나는 주된 이유입니다. 에이전트 AI에서는 CPU가 일을 조율합니다. 또 저희가 보고 있는 변화가 있습니다. CPU 하나에 GPU 여덟 개 이상이었던 비율이 훨씬 더 일대일에 가까워지고 있습니다.",
+            "start": 0,
+            "end": 35.54
+          }
+        ]
+      },
+      "id": 6
+    },
+    {
+      "chapter": 1,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "가상 컴퓨터와 실제 칩을 분리하고 활성화 인원과 동시 사용량이 서로 다른 값임을 보여 준다.",
+        "differs": "서버와 주변 장비를 구별하고 활성화 인원과 물리 칩 수의 차이를 보인다.",
+        "intent": "에이전트 한 명당 칩 하나일까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "가상 컴퓨터와 실제 칩을 분리하고 활성화 인원과 동시 사용량이 서로 다른 값임을 보여 준다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.61,
+          "expected": "뮤즈"
+        },
+        {
+          "at": 7.52,
+          "expected": "가상머신"
+        },
+        {
+          "at": 10.5,
+          "expected": "한 장비를 공유"
+        },
+        {
+          "at": 19.69,
+          "expected": "6주 1천만 명 초과"
+        },
+        {
+          "at": 21.74,
+          "expected": "활성화와 이용"
+        },
+        {
+          "at": 30.4,
+          "expected": "동시 작업"
+        }
+      ],
+      "title": "에이전트 한 명당 칩 하나일까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "메타의 AI 비서 뮤즈는 클라우드에 자기 전용 컴퓨터가 있습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "메타의 A"
+          }
+        },
+        {
+          "say": "메타가 말하는 컴퓨터는 가상머신입니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "메타가 말"
+          }
+        },
+        {
+          "say": "실제 컴퓨터 한 대를 여러 대처럼 나눠 쓸 수 있죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "실제 컴퓨"
+          }
+        },
+        {
+          "say": "AMD가 실적 발표에서 소개한 수치를 보면, 첫 육 주 동안 뮤즈를 활성화한 사람이 천만 명을 넘었습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "AMD가 "
+          }
+        },
+        {
+          "say": "한 번 켜 본 사람도, 밤새 일을 맡긴 사람도 들어갈 수 있습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "한 번 켜"
+          }
+        },
+        {
+          "say": "장비 주문을 가늠하려면 같은 시간에 얼마나 많은 일이 돌아가는지부터 알아야 합니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "장비 주문"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "뮤즈",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "가상머신",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "한 장비를 공유",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "6주 1천만 명 초과",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "활성화와 이용",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "동시 작업",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "shared_pc",
+      "id": 7
+    },
+    {
+      "id": 8,
+      "chapter": 2,
+      "type": "chapter",
+      "decide": {
+        "situation": "question",
+        "pick": "chapter",
+        "why": "의뢰에서 작업 실행으로 이어지는 리사 수의 발언을 열고 특정 서비스 시연으로 오해하지 않게 한다.",
+        "differs": "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+        "intent": "AI에 표를 맡기면",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "의뢰에서 작업 실행으로 이어지는 리사 수의 발언을 열고 특정 서비스 시연으로 오해하지 않게 한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.02,
+          "expected": "의뢰에서 작업 실행으로 이어지는 리사 수의 발언을 열고 특정 서비스 시연으로 오해하지 않게 한다."
+        }
+      ],
+      "title": "AI에 표를 맡기면",
+      "num": "2",
+      "bg": "photo",
+      "look": "photo",
+      "bg_src": "lisa",
+      "icon": "server",
+      "skin": "dark-doc",
+      "beats": [
+        {
+          "say": "AI에 일을 맡기면 어떤 일이 벌어지는지, AMD의 리사 수가 예를 듭니다."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "chapter": 2,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "항공권 예약에서 소프트웨어 오류 찾기까지 한 가지 일을 맡기는 예를 살린다.",
+        "differs": "리사 수가 보기에 무엇이 달라졌나",
+        "intent": "리사 수가 보기에 무엇이 달라졌나",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "리사 수가 보기에 무엇이 달라졌나"
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.32,
+          "expected": "리사 수와 TomorrowX 출처를 확인한다."
+        },
+        {
+          "at": 16.32,
+          "expected": "챗봇에서 에이전트로 발언이 넘어간다."
+        },
+        {
+          "at": 30.02,
+          "expected": "소프트웨어 오류 찾기를 직접 언급한다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "리사 수",
+      "role": "AMD CEO",
+      "label": "2026.11.18 · iConnections TomorrowX",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "lisa",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "So if you think about it, you know, we started this whole AI conversation with ChatGPT and chatbots. And you asked questions and it gave you answers. They seemed good. And then you quickly have migrated, and this year has really been, in my opinion, the year of agents. And the idea that the technology can get good enough that it can complete a full task, not just ask a question, but actually give it a task, whether it's, you know, book your plane tickets, or it's, help me find flaws in my software, and that whole range of things.",
+            "ko": "돌이켜 보면 AI 이야기를 시작한 계기는 챗지피티와 챗봇이었습니다. 질문을 하면 답을 해 줬습니다. 꽤 괜찮아 보였습니다. 그런데 금세 다음 단계로 넘어갔습니다. 제가 보기에 올해는 그야말로 에이전트의 해였습니다. 기술이 이만큼 발전해서 일 하나를 끝까지 해낼 수 있게 된 겁니다. 질문에 그치지 않고 실제 일도 맡깁니다. 비행기 표를 예약해 달라거나 소프트웨어 오류를 찾아 달라는 식입니다. 그 밖에도 많은 일이 있습니다.",
+            "start": 0.0,
+            "end": 33.77
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "chapter": 2,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "금요일 19시 이후 제주행 가상 운임. 5만 원에 수하물 2만 원을 더하는 순간 최저가 표시가 6만 원으로 이동한다.",
+        "differs": "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+        "intent": "제주행 표, 어느 쪽이 쌀까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "금요일 19시 이후 제주행 가상 운임. 5만 원에 수하물 2만 원을 더하는 순간 최저가 표시가 6만 원으로 이동한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 0.9,
+          "expected": "제주행 검색 조건을 적을 종이가 오른쪽에서 들어와 책상 위에 멈춘다."
+        },
+        {
+          "at": 5.14,
+          "expected": "부칠 짐 한 개가 조건에 더해진다."
+        },
+        {
+          "at": 12.1,
+          "expected": "저녁 7시 이후로 출발 시각이 좁혀진다."
+        },
+        {
+          "at": 17.26,
+          "expected": "두 번째 종이인 운임표가 감속해 자리를 잡는다."
+        },
+        {
+          "at": 18.46,
+          "expected": "첫 표 5만 원에 선을 긋는다."
+        },
+        {
+          "at": 22.82,
+          "expected": "부치는 짐 2만 원을 더해 첫 표의 합계가 7만 원임을 보인다."
+        },
+        {
+          "at": 25.96,
+          "expected": "두 번째 표 6만 원을 강조한다."
+        },
+        {
+          "at": 27.93,
+          "expected": "수하물 포함에 밑줄을 긋는다."
+        },
+        {
+          "at": 30.42,
+          "expected": "가격표 위로 도장이 들어온다."
+        },
+        {
+          "at": 31.23,
+          "expected": "만 원이라는 말에 맞춰 도장 바닥이 종이에 닿는다."
+        },
+        {
+          "at": 31.85,
+          "expected": "도장을 들어 올린 뒤 1만 원 차이의 인쇄 자국을 멈춰 읽는다."
+        }
+      ],
+      "title": "제주행 표, 어느 쪽이 쌀까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "금요일 퇴근길에 제주도로 간다고 해 보죠.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "금요일 퇴"
+          }
+        },
+        {
+          "say": "부칠 가방이 하나 있습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "부칠 가방"
+          }
+        },
+        {
+          "say": "리사 수가 말한 대로 AI에 부탁해 봅니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "리사 수가"
+          }
+        },
+        {
+          "say": "저녁 일곱 시 이후에 출발하는 표 중에 짐 부치는 비용까지 합쳐서 가장 싼 걸 찾아줘.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "저녁 일곱"
+          }
+        },
+        {
+          "say": "맨 위에 오만 원짜리가 떴습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "맨 위에 "
+          }
+        },
+        {
+          "say": "그런데 가방을 부치려면 이만 원이 더 듭니다. 그 아래 육만 원짜리는 짐 부치는 값까지 포함돼 있죠. 결제할 때는 두 번째 표가 만 원 더 쌉니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "그런데 가"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "제주행",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "부칠 짐 하나",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "19시 이후",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "표 5만 원",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "짐 2만 원",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "짐 포함 6만 원",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "airfare"
+    },
+    {
+      "chapter": 2,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "모델이 조건을 정한 뒤 조회 프로그램이 항공사에서 요금을 받는다. 손님 2배와 1인당 후보 2배가 4배의 비교로 이어진다.",
+        "differs": "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+        "intent": "손님도 늘고, 비교할 표도 는다",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "모델이 조건을 정한 뒤 조회 프로그램이 항공사에서 요금을 받는다. 손님 2배와 1인당 후보 2배가 4배의 비교로 이어진다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.81,
+          "expected": "요청 한 번"
+        },
+        {
+          "at": 4.67,
+          "expected": "GPU 조건 해석"
+        },
+        {
+          "at": 10.59,
+          "expected": "CPU 조회와 계산"
+        },
+        {
+          "at": 17.89,
+          "expected": "2배 × 2배"
+        },
+        {
+          "at": 23.78,
+          "expected": "4배의 비교"
+        },
+        {
+          "at": 26.4,
+          "expected": "인텔의 시연"
+        }
+      ],
+      "title": "손님도 늘고, 비교할 표도 는다",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "우리는 한 번 물었습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "우리는 한"
+          }
+        },
+        {
+          "say": "이 예에서 GPU는 손님이 원하는 조건을 파악하는 AI 모델을 돌립니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "이 예에서"
+          }
+        },
+        {
+          "say": "CPU는 항공사마다 빈자리를 조회하고 짐 부치는 값까지 더해 주는 프로그램을 돌리죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "CPU는 "
+          }
+        },
+        {
+          "say": "모델이 빨라져서 같은 시간에 손님을 두 배 받고, 한 사람당 살펴볼 항공편도 두 배로 늘린다면 비교할 요금은 네 배가 됩니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "모델이 빨"
+          }
+        },
+        {
+          "say": "인텔은 무대에서 코딩으로 이 차이를 보여 줬습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "인텔은 무"
+          }
+        },
+        {
+          "say": "코드를 써 달라고 할 때와 검사까지 맡길 때, 위쪽 막대가 어떻게 달라지는지 보시죠.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "코드를 써"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "요청 한 번",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "GPU 조건 해석",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "CPU 조회와 계산",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "2배 × 2배",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "4배의 비교",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "인텔의 시연",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "comparison",
+      "id": 11
+    },
+    {
+      "chapter": 2,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "작업을 추가할 때 막대가 움직인다. 어느 쪽이 CPU 작업인지 시연자가 직접 설명하는 대목까지 확인한다.",
+        "differs": "코드를 생성하고 실행하기까지",
+        "intent": "코드를 생성하고 실행하기까지",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "작업을 추가할 때 막대가 움직인다. 어느 쪽이 CPU 작업인지 시연자가 직접 설명하는 대목까지 확인한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.69,
+          "expected": "인텔 컴퓨텍스 행사와 시연자를 확인한다."
+        },
+        {
+          "at": 26.47,
+          "expected": "GPU 작업이 거의 일곱 배인 지점을 본다."
+        },
+        {
+          "at": 38.02,
+          "expected": "초록과 파란색의 뜻을 발표자가 설명한다."
+        },
+        {
+          "at": 64.61,
+          "expected": "CPU 작업이 약간 더 큰 지점에서 마무리된다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "존",
+      "role": "인텔 시연자",
+      "label": "2026.06 · Intel COMPUTEX",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "intel_demo",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "You talked about how agentic AI is changing the compute requirements. Let's take a look at a real example. I have a traditional AI inference setup on the left-hand side of the screen. Let's send a request. Write a Python function that calls an OpenAI-compatible chat completions API. The model gets the response, generates code and sends the request back. Take a look at the slider on the top of the screen. GPU dominates. Nearly seven to one, GPU heavy. In contrast, let's take a look at an agentic AI system. Across the top, look at the pipeline stages. Green is GPU work. Blue is CPU work. Linting is happening on our Xeon 6 Plus processor with efficiency cores. Web fetch and compile is happening on our Xeon 6 performance cores. And unit testing is coming back and running on our Xeon 6 Plus efficiency cores. The right class of CPU for each stage of the pipeline. Take a look at the slider across the top again. We're near parity but CPU heavy this time.",
+            "ko": "에이전트 AI를 쓰면 필요한 연산이 달라진다고 하셨죠. 실제 예를 보시죠. 기존 방식의 AI 추론을 화면 왼쪽에 준비했습니다. 요청을 보내 보죠. 파이썬 함수를 하나 만들어 줘. 오픈AI와 호환되는 대화용 API를 호출하도록. 모델이 응답을 받고 코드를 생성해 요청을 돌려보냅니다. 화면 위쪽의 막대를 보세요. 거의 7대1로 GPU 쪽이 훨씬 큽니다. 이번엔 비교해 보죠. 에이전트 AI 시스템입니다. 위쪽에 작업 단계들이 보입니다. 초록은 GPU 작업, 파랑은 CPU 작업입니다. 코드 검사는 제온 6 플러스 프로세서의 효율 코어가 맡습니다. 웹 자료를 가져오고 코드를 변환하는 일은 제온 6의 성능 코어에서 합니다. 단위 테스트는 다시 돌아와서 제온 6 플러스의 효율 코어에서 실행합니다. 단계마다 적절한 종류의 CPU를 쓰는 겁니다. 위쪽 막대를 다시 보시죠. 거의 비슷한데 이번엔 CPU 쪽이 더 큽니다.",
+            "start": 0,
+            "end": 66.12
+          }
+        ]
+      },
+      "id": 12
+    },
+    {
+      "chapter": 2,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "인텔 무대의 초록 GPU와 파랑 CPU를 따라가되 작업 비중 수치와 칩 개수를 별도 표시한다.",
+        "differs": "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+        "intent": "막대가 재는 건 작업 비중",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "인텔 무대의 초록 GPU와 파랑 CPU를 따라가되 작업 비중 수치와 칩 개수를 별도 표시한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.66,
+          "expected": "GPU 우세"
+        },
+        {
+          "at": 8.34,
+          "expected": "CPU 먼저 1대7"
+        },
+        {
+          "at": 13.05,
+          "expected": "검사 후 CPU 우세"
+        },
+        {
+          "at": 22.47,
+          "expected": "작업 비중"
+        },
+        {
+          "at": 27.57,
+          "expected": "구매 대수 미상"
+        }
+      ],
+      "title": "막대가 재는 건 작업 비중",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "처음엔 GPU가 맡은 일이 CPU의 거의 일곱 배였습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "처음엔 G"
+          }
+        },
+        {
+          "say": "CPU와 GPU 순서로 읽으면 대략 일 대 칠이죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "CPU와 "
+          }
+        },
+        {
+          "say": "웹에서 자료를 가져오고 코드를 바꿔서 검사까지 하자 파란색 CPU 쪽이 조금 더 커졌습니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "웹에서 자"
+          }
+        },
+        {
+          "say": "그렇다고 인텔이 칩을 일곱 배로 늘렸다는 뜻은 아닙니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "그렇다고 "
+          }
+        },
+        {
+          "say": "막대가 보여 준 건 두 장치가 각각 얼마나 일했는지입니다. 장비를 몇 대 사야 하는지는 여전히 알 수 없습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "막대가 보"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "GPU 우세",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "CPU 먼저 1대7",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "검사 후 CPU 우세",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "작업 비중",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "구매 대수 미상",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "two_scales",
+      "id": 13
+    },
+    {
+      "id": 14,
+      "chapter": 2,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "논문에서 장비와 과제가 다른 사례 25%와 최대 65%로 구분. 별도 가정에서 모델 응답 부분만 줄인다.",
+        "differs": "제주행 표 한 장에서 조회와 부대비용 계산이 생기는 이유를 보여 주고 실제 코딩 시연과 대조한다.",
+        "intent": "검사 시간은 그대로인데",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "논문에서 장비와 과제가 다른 사례 25%와 최대 65%로 구분. 별도 가정에서 모델 응답 부분만 줄인다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 5.18,
+          "expected": "명령 실행 시간"
+        },
+        {
+          "at": 8.12,
+          "expected": "한 과제 25%"
+        },
+        {
+          "at": 11.61,
+          "expected": "다른 장비 최대 65%"
+        },
+        {
+          "at": 23.42,
+          "expected": "응답 시간 절반 가정"
+        },
+        {
+          "at": 29.31,
+          "expected": "검사 시간 고정"
+        }
+      ],
+      "title": "검사 시간은 그대로인데",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "실제로 시간을 잰 연구가 있습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "실제로 시"
+          }
+        },
+        {
+          "say": "코딩 도중 명령을 실행하는 데 한 장비에선 특정 과제의 전체 시간 중 사분의 일이 걸렸고, 다른 장비에선 과제에 따라 최대 육십오 퍼센트가 걸렸습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "코딩 도중"
+          }
+        },
+        {
+          "say": "두 장비는 CPU와 GPU가 모두 달랐습니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "두 장비는"
+          }
+        },
+        {
+          "say": "여기서 검사 시간은 그대로인데 모델이 답하는 시간만 절반으로 줄었다고 해 보죠.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "여기서 검"
+          }
+        },
+        {
+          "say": "일은 더 빨리 끝납니다. 그런데 전체 시간에서 검사가 차지하는 비중은 오히려 커집니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "일은 더 "
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "명령 실행 시간",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "한 과제 25%",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "다른 장비 최대 65%",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "응답 시간 절반 가정",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "검사 시간 고정",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "study"
+    },
+    {
+      "id": 15,
+      "chapter": 3,
+      "type": "chapter",
+      "decide": {
+        "situation": "question",
+        "pick": "chapter",
+        "why": "멜로 발언에 기업 업무라는 전제와 촬영 시점을 붙인다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "GPU가 다음 일을 기다릴 때",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "멜로 발언에 기업 업무라는 전제와 촬영 시점을 붙인다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.88,
+          "expected": "멜로 발언에 기업 업무라는 전제와 촬영 시점을 붙인다."
+        }
+      ],
+      "title": "GPU가 다음 일을 기다릴 때",
+      "num": "3",
+      "bg": "photo",
+      "look": "photo",
+      "bg_src": "melo",
+      "icon": "server",
+      "skin": "dark-doc",
+      "beats": [
+        {
+          "say": "기업에서 여러 일을 한꺼번에 맡길 때, 인텔의 루카스 멜로는 이런 구성까지 얘기합니다."
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "chapter": 3,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "기업 업무량과 고가의 GPU를 계속 가동하려는 목적이 모두 포함된 현장 발언을 보존한다.",
+        "differs": "멜로가 6~8대1을 거론한 조건",
+        "intent": "멜로가 6~8대1을 거론한 조건",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "멜로가 6~8대1을 거론한 조건"
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 0.87,
+          "expected": "멜로의 이름과 인터뷰 제작사를 확인한다."
+        },
+        {
+          "at": 13.99,
+          "expected": "기업 업무라는 전제를 확인한다."
+        },
+        {
+          "at": 20.21,
+          "expected": "CPU 여섯에서 여덟에 GPU 하나로 방향이 보인다."
+        },
+        {
+          "at": 30.15,
+          "expected": "비싼 GPU의 가동이 목적이라는 설명이 이어진다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "루카스 멜로",
+      "role": "인텔 클라우드 솔루션 설계자",
+      "label": "2026.04 녹화 · The Forecast by Nutanix",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "melo",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "We're even starting to see where the ratio of CPU to GPU needs to change. Today it's mostly one to one. You got a whole CPU and a GPU. But given the amount of work that those agents are doing on enterprise workloads, we're saying upwards of six to eight to one. So eight, six CPUs to one GPU, to keep that GPU busy, because there's so much time being done on the orchestration side of that, of that workflow. And again, you paid a lot for those GPUs. You want to make sure they're busy.",
+            "ko": "이제는 이런 변화도 보입니다. CPU와 GPU의 비율도 달라져야 합니다. 지금은 대체로 1대1입니다. CPU 하나에 GPU 하나입니다. 그런데 일의 양을 생각해 보십시오. 에이전트가 기업에서 처리하는 업무량입니다. 6대1에서 8대1까지도 얘기합니다. GPU 하나에 CPU 여덟 개, 여섯 개입니다. GPU가 계속 일하게 하려는 겁니다. 시간이 워낙 많이 들기 때문입니다. 여러 작업의 순서를 맞추는 데 말입니다. GPU에 큰돈을 들였습니다. 계속 일하게 해야 합니다.",
+            "start": 0.0,
+            "end": 33.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "chapter": 3,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "항공사 8곳의 응답 대기 중 다른 손님의 일을 표시한다. 가격표 8묶음이 돌아올 때 CPU 한 개 내부 코어를 드러낸다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "여덟 곳에 물어보면 칩도 여덟 개일까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "항공사 8곳의 응답 대기 중 다른 손님의 일을 표시한다. 가격표 8묶음이 돌아올 때 CPU 한 개 내부 코어를 드러낸다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.69,
+          "expected": "기업 업무 조율"
+        },
+        {
+          "at": 8.14,
+          "expected": "항공사 8곳"
+        },
+        {
+          "at": 12.4,
+          "expected": "응답 대기"
+        },
+        {
+          "at": 17.43,
+          "expected": "가격표 도착"
+        },
+        {
+          "at": 21.91,
+          "expected": "칩 하나 속 코어"
+        },
+        {
+          "at": 29.09,
+          "expected": "한 묶음 1초 가정"
+        }
+      ],
+      "title": "여덟 곳에 물어보면 칩도 여덟 개일까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "멜로가 전제로 둔 건 기업에서 여러 일의 순서를 맞추느라 시간이 많이 걸리는 경우입니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "멜로가 전"
+          }
+        },
+        {
+          "say": "아까 제주행 표를 여덟 군데에 물어봤다고 해 보죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "아까 제주"
+          }
+        },
+        {
+          "say": "답을 기다리는 동안 CPU는 다른 손님의 일을 처리할 수 있습니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "답을 기다"
+          }
+        },
+        {
+          "say": "그런데 여덟 곳에서 가격표가 한꺼번에 도착했습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "그런데 여"
+          }
+        },
+        {
+          "say": "CPU 칩 한 개 안에는 계산을 맡는 코어가 여러 개 있습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "CPU 칩"
+          }
+        },
+        {
+          "say": "가격표 한 묶음에서 조건에 맞는 표를 골라내는 데 코어 하나로 일 초가 걸린다고 가정하겠습니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "가격표 한"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "기업 업무 조율",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "항공사 8곳",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "응답 대기",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "가격표 도착",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "칩 하나 속 코어",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "한 묶음 1초 가정",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "fare_queue"
+    },
+    {
+      "chapter": 3,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "같은 여덟 묶음을 코어 한 칸에 쌓고 여덟 칸에 분배해 8초와 1초의 차이를 보인다. 하나의 칩 외곽선을 유지한다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "가장 늦게 도착하는 결과",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "같은 여덟 묶음을 코어 한 칸에 쌓고 여덟 칸에 분배해 8초와 1초의 차이를 보인다. 하나의 칩 외곽선을 유지한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 4.57,
+          "expected": "코어 하나 8초"
+        },
+        {
+          "at": 10.25,
+          "expected": "코어 여덟 1초"
+        },
+        {
+          "at": 13.12,
+          "expected": "7초 단축"
+        },
+        {
+          "at": 16.8,
+          "expected": "코어 수"
+        },
+        {
+          "at": 22.0,
+          "expected": "CPU 칩 하나"
+        }
+      ],
+      "title": "가장 늦게 도착하는 결과",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "코어 하나에 여덟 묶음을 차례로 맡기면 마지막 결과가 팔 초 뒤에 나옵니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "코어 하나"
+          }
+        },
+        {
+          "say": "코어 여덟 개가 한 묶음씩 동시에 처리하면 일 초면 됩니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "코어 여덟"
+          }
+        },
+        {
+          "say": "가장 싼 표를 칠 초 먼저 고를 수 있죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "가장 싼 "
+          }
+        },
+        {
+          "say": "여기서 여덟 개가 필요한 건 코어입니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "여기서 여"
+          }
+        },
+        {
+          "say": "칩 하나에 쓸 수 있는 코어가 여덟 개 있다면 그 칩 하나로도 됩니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "칩 하나에"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "코어 하나 8초",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "코어 여덟 1초",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "7초 단축",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "코어 수",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "CPU 칩 하나",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "cores",
+      "id": 18
+    },
+    {
+      "id": 19,
+      "chapter": 3,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "후보를 기다리는 GPU와 이미 질문이 쌓인 GPU 두 경우를 같은 지도에서 비교한다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "어디서 줄이 길어질까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "후보를 기다리는 GPU와 이미 질문이 쌓인 GPU 두 경우를 같은 지도에서 비교한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.26,
+          "expected": "가격표 대기"
+        },
+        {
+          "at": 10.33,
+          "expected": "GPU가 쉴 때"
+        },
+        {
+          "at": 12.45,
+          "expected": "CPU 증설 효과"
+        },
+        {
+          "at": 18.93,
+          "expected": "GPU가 밀릴 때"
+        }
+      ],
+      "title": "어디서 줄이 길어질까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "손님이 몰려서 가격표 정리가 밀립니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "손님이 몰"
+          }
+        },
+        {
+          "say": "GPU에서 돌아가는 모델은 최종 후보를 받아야 하는데, 달리 처리할 일도 없다면 그동안 쉬게 되죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "GPU에서"
+          }
+        },
+        {
+          "say": "이럴 땐 CPU 쪽을 보강하면 같은 GPU로 더 많은 손님을 받을 수 있습니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "이럴 땐 "
+          }
+        },
+        {
+          "say": "반대로 GPU 앞에 이미 질문이 쌓여 있다면 CPU만 늘려 봐야 손님은 계속 기다립니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "반대로 G"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "가격표 대기",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "GPU가 쉴 때",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "CPU 증설 효과",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "GPU가 밀릴 때",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        }
+      },
+      "doc3d": "wait_or_compute"
+    },
+    {
+      "chapter": 3,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "조회 요청부터 답변 완료까지 한 줄로 따라간 뒤 기존 장비 활용을 묻는 진행자에게 넘긴다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "여행사가 사려는 건 시간",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "조회 요청부터 답변 완료까지 한 줄로 따라간 뒤 기존 장비 활용을 묻는 진행자에게 넘긴다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.92,
+          "expected": "최종 가격까지"
+        },
+        {
+          "at": 4.93,
+          "expected": "고객의 기준"
+        },
+        {
+          "at": 8.32,
+          "expected": "기존 장비"
+        }
+      ],
+      "title": "여행사가 사려는 건 시간",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "여행사에 문의한 손님은 짐값까지 합친 가격을 언제 알려 줄지가 궁금합니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "여행사에 "
+          }
+        },
+        {
+          "say": "장비를 이미 사 둔 기업은 뭘 원할까요?",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "장비를 이"
+          }
+        },
+        {
+          "say": "진행자가 멜로에게 던진 질문입니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "진행자가 "
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "최종 가격까지",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "고객의 기준",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "기존 장비",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "travel_help",
+      "id": 20
+    },
+    {
+      "chapter": 3,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "질문과 답변을 함께 들려주고 메모리나 코어가 늘 때 실제로 어느 고객 지표가 달라지는지 살핀다.",
+        "differs": "멜로가 묻는 고객 응대 시간",
+        "intent": "멜로가 묻는 고객 응대 시간",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "질문과 답변을 함께 들려주고 메모리나 코어가 늘 때 실제로 어느 고객 지표가 달라지는지 살핀다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 8.06,
+          "expected": "진행자의 질문과 인텔 설계자의 답변이 이어진다."
+        },
+        {
+          "at": 20.78,
+          "expected": "기술부터 선택하는 문제를 짚는다."
+        },
+        {
+          "at": 35.85,
+          "expected": "고객 응대 시간을 예로 들고 있다."
+        },
+        {
+          "at": 43.75,
+          "expected": "서비스 목표를 먼저 정하자고 말한다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "루카스 멜로",
+      "role": "인텔 클라우드 솔루션 설계자",
+      "label": "2026.04 녹화 · The Forecast by Nutanix",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "melo_goal",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "Are you seeing customers building on existing technologies, adding new things? What is it that they want to do with what they have, and where they want to go? Yeah, there's definitely a challenge with the hype that AI or Gen AI equals GPUs, and a heavy focus on thinking about technology first. So what we're trying to get customers to do is to, one, focus on the business challenge. So what are you really trying to solve for? Is it, you know, getting insights from your HR data? Is it minimizing that customer support time? So starting with that in mind, that then aligns to AI use cases, eventually SLAs, and then eventually technology.",
+            "ko": "고객들은 기존 기술 위에 새로운 걸 더하고 있나요? 지금 가진 기술로 무얼 하고 싶어 하고 어디까지 가려 할까요? 네. 분명 어려운 점이 있습니다. AI나 생성형 AI 하면 GPU라는 인식도 있고 기술을 먼저 생각하는 경향이 강해요. 그래서 고객들에게 권하는 건 우선 업무에서 해결할 문제에 집중하라는 겁니다. 정말 해결하려는 일이 뭔가요? 인사 자료에서 의미를 찾는 건가요? 고객 응대 시간을 줄이는 건가요? 그 질문으로 시작해서 AI를 어디에 쓸지 정하고 서비스 수준을 정한 뒤 기술로 넘어갑니다.",
+            "start": 0,
+            "end": 45.34
+          }
+        ]
+      },
+      "id": 21
+    },
+    {
+      "chapter": 3,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "가상 손익 10만 원, 2천 원, 50건 본전. 하루 60건과 40건의 차이를 같은 축에서 비교한다.",
+        "differs": "항공사 여덟 곳의 대기와 계산을 분리하고, 코어를 늘려 절약한 시간이 장비 비용을 회수하는 조건을 계산한다.",
+        "intent": "하루 몇 건을 더 처리해야 할까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "가상 손익 10만 원, 2천 원, 50건 본전. 하루 60건과 40건의 차이를 같은 축에서 비교한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.67,
+          "expected": "가상 여행사"
+        },
+        {
+          "at": 6.2,
+          "expected": "추가 10만 원"
+        },
+        {
+          "at": 13.66,
+          "expected": "한 건 2천 원"
+        },
+        {
+          "at": 16.2,
+          "expected": "50건 본전"
+        },
+        {
+          "at": 18.97,
+          "expected": "60건 +2만 원"
+        }
+      ],
+      "title": "하루 몇 건을 더 처리해야 할까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "여행사가 예약 문의를 자동으로 처리한다고 가정해 보죠.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "여행사가 "
+          }
+        },
+        {
+          "say": "장비 임대료와 전기료가 하루에 십만 원 더 듭니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "장비 임대"
+          }
+        },
+        {
+          "say": "문의 한 건을 더 처리할 때마다 다른 비용을 이천 원씩 아낀다면, 하루에 오십 건을 더 받아야 본전입니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "문의 한 "
+          }
+        },
+        {
+          "say": "예순 건이면 이만 원이 남죠.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "예순 건이"
+          }
+        },
+        {
+          "say": "그런데 평소에 밀리는 문의가 하루 마흔 건뿐이면 같은 장비를 빌려도 이만 원이 모자랍니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "그런데 평"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "가상 여행사",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "추가 10만 원",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "한 건 2천 원",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "50건 본전",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "60건 +2만 원",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "profit",
+      "id": 22
+    },
+    {
+      "id": 23,
+      "chapter": 4,
+      "type": "chapter",
+      "decide": {
+        "situation": "question",
+        "pick": "chapter",
+        "why": "시장 규모와 대수의 단위를 구별할 수 있도록 리사 수의 달러 전망에 연결한다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "주문은 예상보다 빠르게 늘었나?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "시장 규모와 대수의 단위를 구별할 수 있도록 리사 수의 달러 전망에 연결한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 3.88,
+          "expected": "시장 규모와 대수의 단위를 구별할 수 있도록 리사 수의 달러 전망에 연결한다."
+        }
+      ],
+      "title": "주문은 예상보다 빠르게 늘었나?",
+      "num": "4",
+      "bg": "photo",
+      "look": "photo",
+      "bg_src": "lisa_tam",
+      "icon": "server",
+      "skin": "dark-doc",
+      "beats": [
+        {
+          "say": "이런 주문이 쌓이면 CPU 시장이 얼마나 커질까요? 리사 수의 전망입니다."
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "chapter": 4,
+      "type": "bite",
+      "decide": {
+        "situation": "said",
+        "pick": "bite",
+        "why": "시장 규모 전망과 업무 조율 수요를 끊지 않고 함께 듣는다. 다음 장면에서 해당 시장의 범위를 원자료로 확인한다.",
+        "differs": "리사 수의 전망과 이유",
+        "intent": "리사 수의 전망과 이유",
+        "over": [
+          {
+            "id": "quote",
+            "why_not": "리사 수의 전망과 이유"
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 3.37,
+          "expected": "같은 대담의 별도 발언임을 확인한다."
+        },
+        {
+          "at": 18.73,
+          "expected": "4~5년이라는 유보를 살린다."
+        },
+        {
+          "at": 21.55,
+          "expected": "기업의 전망으로 2,200억 달러를 확인한다."
+        },
+        {
+          "at": 29.88,
+          "expected": "작업 조율이 근거로 이어진다."
+        }
+      ],
+      "insight": true,
+      "beats": [],
+      "who": "리사 수",
+      "role": "AMD CEO",
+      "label": "2026.11.18 · iConnections TomorrowX",
+      "show_en": true,
+      "show_lower": false,
+      "dim": 0,
+      "clip": {
+        "src": "lisa_tam",
+        "lang": "en",
+        "cuts": [
+          {
+            "find": "And what that really needs is, that needs all kinds of compute. So CPUs now become super important. The CPU market used to be a market that would grow maybe single digits. It was a $20 billion market, $30 billion market. You know, we're now expecting that over the next four or five years it will be a $220 billion market. So it's incredible growth. — Wow. And it's because, you know, these agents actually need somebody to orchestrate the various workloads, and that's what CPUs do.",
+            "ko": "이런 일을 해내려면 여러 종류의 연산이 필요합니다. 그래서 CPU가 아주 중요해졌습니다. 예전에는 CPU 시장의 성장률이 아마 한 자릿수였을 겁니다. 200억, 300억 달러 규모의 시장이었습니다. 지금 저희는 앞으로 4~5년 안에 2,200억 달러 시장이 될 것으로 봅니다. 엄청난 성장입니다. — 놀랍습니다. 그 이유는 이 에이전트들이 다양한 일을 조율할 무언가가 필요하기 때문입니다. 그게 바로 CPU가 하는 일입니다.",
+            "start": 0.0,
+            "end": 33.4
+          }
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "AMD 2030년 데이터센터 CPU 시장 전체 전망을 달러로 표시한 뒤 실제 출하 수량으로 단위를 전환한다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "이천이백억 달러가 가리키는 범위",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "AMD 2030년 데이터센터 CPU 시장 전체 전망을 달러로 표시한 뒤 실제 출하 수량으로 단위를 전환한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.58,
+          "expected": "2,200억 달러"
+        },
+        {
+          "at": 4.08,
+          "expected": "2030년 전망"
+        },
+        {
+          "at": 6.86,
+          "expected": "데이터센터 CPU"
+        },
+        {
+          "at": 15.28,
+          "expected": "상품 구성"
+        },
+        {
+          "at": 22.81,
+          "expected": "출하량"
+        }
+      ],
+      "title": "이천이백억 달러가 가리키는 범위",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "이천이백억 달러.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "이천이백억"
+          }
+        },
+        {
+          "say": "AMD가 내다본 이천삼십 년 데이터센터 CPU 시장 전체의 규모입니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "AMD가 "
+          }
+        },
+        {
+          "say": "에이전트용에 일반 서버용, GPU를 지원하는 CPU까지 다 들어갑니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "에이전트용"
+          }
+        },
+        {
+          "say": "같은 수량을 팔아도 비싼 제품이 더 잘 팔리면 금액은 커집니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "같은 수량"
+          }
+        },
+        {
+          "say": "그래서 올해 실제로 몇 개나 더 출하됐는지 따로 찾아봤습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "그래서 올"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "2,200억 달러",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "2030년 전망",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "데이터센터 CPU",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "상품 구성",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "출하량",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "filing"
+    },
+    {
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "JPR 인텔·AMD 서버 CPU 출하량의 전년 동기 대비 13.6%, 22%, 약 23.4%를 같은 축에서 그리고 659만 개에서 813만 개를 대조한다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "서버 CPU 출하 증가율은 높아졌다",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "JPR 인텔·AMD 서버 CPU 출하량의 전년 동기 대비 13.6%, 22%, 약 23.4%를 같은 축에서 그리고 659만 개에서 813만 개를 대조한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.62,
+          "expected": "JPR 인텔·AMD"
+        },
+        {
+          "at": 7.42,
+          "expected": "1분기 +13.6%"
+        },
+        {
+          "at": 10.38,
+          "expected": "2분기 +22%"
+        },
+        {
+          "at": 18.07,
+          "expected": "659만 → 813만"
+        },
+        {
+          "at": 21.5,
+          "expected": "3분기 약 +23.4%"
+        }
+      ],
+      "title": "서버 CPU 출하 증가율은 높아졌다",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "조사업체 제이피알이 집계한 인텔과 AMD의 서버 CPU 출하량입니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "조사업체 "
+          }
+        },
+        {
+          "say": "작년 같은 분기보다 올해 일 분기엔 십삼 점 육 퍼센트, 이 분기엔 이십이 퍼센트 늘었습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "작년 같은"
+          }
+        },
+        {
+          "say": "삼 분기엔 작년 육백오십구만 개에서 올해 팔백십삼만 개로 늘었죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "삼 분기엔"
+          }
+        },
+        {
+          "say": "계산하면 약 이십삼 점 사 퍼센트입니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "계산하면 "
+          }
+        },
+        {
+          "say": "여기엔 에이전트와 상관없는 서버에 쓸 물량도 섞여 있습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "여기엔 에"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "JPR 인텔·AMD",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "1분기 +13.6%",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "2분기 +22%",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "659만 → 813만",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "3분기 약 +23.4%",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        }
+      },
+      "doc3d": "shipments",
+      "id": 26
+    },
+    {
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "전년 비 증가율의 차이 8.4%p와 약 1.4%p. 기준을 전분기 대비로 바꾼 뒤 8%에서 약 3.8%를 비교한다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "성장률은 올랐지만 더 가팔라졌을까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "전년 비 증가율의 차이 8.4%p와 약 1.4%p. 기준을 전분기 대비로 바꾼 뒤 8%에서 약 3.8%를 비교한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.2,
+          "expected": "전년 동기 대비"
+        },
+        {
+          "at": 5.65,
+          "expected": "증가율의 변화"
+        },
+        {
+          "at": 11.26,
+          "expected": "+8.4%p"
+        },
+        {
+          "at": 14.73,
+          "expected": "약 +1.4%p"
+        },
+        {
+          "at": 19.49,
+          "expected": "전 분기 대비"
+        },
+        {
+          "at": 24.43,
+          "expected": "8% → 약 3.8%"
+        }
+      ],
+      "title": "성장률은 올랐지만 더 가팔라졌을까?",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "전년 대비 성장률은 갈수록 높아지죠.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "전년 대비"
+          }
+        },
+        {
+          "say": "그런데 그래프의 기울기를 보세요.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "그런데 그"
+          }
+        },
+        {
+          "say": "일 분기에서 이 분기로 갈 때 증가율은 팔 점 사 퍼센트포인트 올랐습니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "일 분기에"
+          }
+        },
+        {
+          "say": "다음엔 약 일 점 사 퍼센트포인트 오르는 데 그쳤습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "다음엔 약"
+          }
+        },
+        {
+          "say": "바로 전 분기와 비교해도 출하량은 이 분기에 팔 퍼센트, 삼 분기엔 약 삼 점 팔 퍼센트 늘었습니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "바로 전 "
+          }
+        },
+        {
+          "say": "최근엔 늘어나는 속도가 한풀 꺾인 셈입니다. 그런데 인텔 매출만 보면 느낌이 다릅니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "최근엔 늘"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "전년 동기 대비",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "증가율의 변화",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "+8.4%p",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "약 +1.4%p",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "전 분기 대비",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "8% → 약 3.8%",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "growth",
+      "id": 27
+    },
+    {
+      "id": 28,
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "인텔 2026년 3분기 서버 제품 판매량 10% 증가와 평균 판매가격 54% 상승을 나란히 놓는다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "인텔이 더 판 수량과 가격",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "인텔 2026년 3분기 서버 제품 판매량 10% 증가와 평균 판매가격 54% 상승을 나란히 놓는다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.54,
+          "expected": "인텔 3분기"
+        },
+        {
+          "at": 8.7,
+          "expected": "수량 +10%"
+        },
+        {
+          "at": 11.59,
+          "expected": "평균 가격 +54%"
+        },
+        {
+          "at": 15.49,
+          "expected": "고가 제품 비중"
+        }
+      ],
+      "title": "인텔이 더 판 수량과 가격",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "인텔은 삼 분기 보고서에 서버 제품 판매량과 평균 판매 가격을 따로 실었습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "인텔은 삼"
+          }
+        },
+        {
+          "say": "작년 같은 기간보다 판매량은 십 퍼센트 늘었고 평균 판매 가격은 오십사 퍼센트 올랐습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "작년 같은"
+          }
+        },
+        {
+          "say": "비싼 제품이 차지하는 비중이 커진 게 가장 큰 이유입니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "비싼 제품"
+          }
+        },
+        {
+          "say": "대형 클라우드 업체가 더 많이 사 간 건 맞지만 인텔은 그중 에이전트용 물량을 따로 밝히지 않았습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "대형 클라"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "인텔 3분기",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "수량 +10%",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "평균 가격 +54%",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "고가 제품 비중",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        }
+      },
+      "doc3d": "intel"
+    },
+    {
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "가상 판매 100×100원에서 110×154원으로 단가와 수량을 차례로 바꿔 16,940원을 보인다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "같은 성장률을 가게에 대입하면",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "가상 판매 100×100원에서 110×154원으로 단가와 수량을 차례로 바꿔 16,940원을 보인다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 1.54,
+          "expected": "가상 판매"
+        },
+        {
+          "at": 6.1,
+          "expected": "매출 1만 원"
+        },
+        {
+          "at": 9.12,
+          "expected": "인텔 증가율"
+        },
+        {
+          "at": 12.99,
+          "expected": "110개"
+        },
+        {
+          "at": 16.32,
+          "expected": "154원"
+        },
+        {
+          "at": 19.92,
+          "expected": "매출 16,940원"
+        }
+      ],
+      "title": "같은 성장률을 가게에 대입하면",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "작년에 백 개를 개당 백 원에 팔았다고 가정해 보겠습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "작년에 백"
+          }
+        },
+        {
+          "say": "만 원어치였죠.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "만 원어치"
+          }
+        },
+        {
+          "say": "인텔이 공개한 두 증가율을 대입해 보죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "인텔이 공"
+          }
+        },
+        {
+          "say": "수량만 백열 개로 늘리면 만 천 원입니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "수량만 백"
+          }
+        },
+        {
+          "say": "평균 가격까지 백오십사 원으로 바꾸면 매출은 만 육천구백사십 원입니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "평균 가격"
+          }
+        },
+        {
+          "say": "판 수량은 십 퍼센트 늘었는데 매출은 약 육십구 퍼센트 늘었죠. 인텔의 판매량과 단가로 계산해 본 예입니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "판 수량은"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "가상 판매",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "매출 1만 원",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "인텔 증가율",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "110개",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "154원",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "매출 16,940원",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "price",
+      "id": 29
+    },
+    {
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "트렌드포스 2026년 10월 전망과 인텔 12월 경영진의 자체 예상을 분리한다. 추정과 실적의 범위를 구분한다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "시장도 이미 가속을 예상했다",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "트렌드포스 2026년 10월 전망과 인텔 12월 경영진의 자체 예상을 분리한다. 추정과 실적의 범위를 구분한다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2.29,
+          "expected": "시장 전망"
+        },
+        {
+          "at": 5.73,
+          "expected": "트렌드포스 10월"
+        },
+        {
+          "at": 8.16,
+          "expected": "올해 +31%"
+        },
+        {
+          "at": 11.1,
+          "expected": "내년 +40% 초과"
+        },
+        {
+          "at": 21.57,
+          "expected": "인텔 자체 예상"
+        },
+        {
+          "at": 28.45,
+          "expected": "연간 실적 미확정"
+        }
+      ],
+      "title": "시장도 이미 가속을 예상했다",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "그럼 시장이 예상한 것보다 빨라졌을까요?",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "그럼 시장"
+          }
+        },
+        {
+          "say": "지난 시월 트렌드포스는 서버 CPU 출하량이 올해 삼십일 퍼센트, 내년엔 사십 퍼센트 넘게 늘 것으로 봤습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "지난 시월"
+          }
+        },
+        {
+          "say": "이미 내년에 더 빨라질 거라고 본 겁니다.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "이미 내년"
+          }
+        },
+        {
+          "say": "십이월엔 인텔 재무책임자가 CPU 수요가 연초에 예상한 것보다 강했다고 밝혔습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "십이월엔 "
+          }
+        },
+        {
+          "say": "인텔의 기대는 웃돌았죠.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "인텔의 기"
+          }
+        },
+        {
+          "say": "시장 전체가 전망을 넘어섰는지는 아직 모릅니다. 앞서 본 두 회사의 분기 출하량과 시장 전체의 연간 전망은 비교 범위부터 다릅니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "시장 전체"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "시장 전망",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "트렌드포스 10월",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "올해 +31%",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "내년 +40% 초과",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "인텔 자체 예상",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "연간 실적 미확정",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "market_forecast",
+      "id": 30
+    },
+    {
+      "id": 31,
+      "chapter": 4,
+      "type": "motionboard",
+      "decide": {
+        "situation": "explain",
+        "pick": "motionboard",
+        "why": "AMD가 관찰한 일부 CPU 우세와 인텔의 조건부 구성 제안을 구별한다. 가정 1대1, 2대2, 16대2에서 같은 고객의 실제 설치 기록으로 돌아간다.",
+        "differs": "실제 출하량, 평균 가격, 시장 전망을 단위별로 비교하고 같은 범위에서 GPU도 늘 때의 8대1을 계산한다.",
+        "intent": "일 대 일 그다음의 조건",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "AMD가 관찰한 일부 CPU 우세와 인텔의 조건부 구성 제안을 구별한다. 가정 1대1, 2대2, 16대2에서 같은 고객의 실제 설치 기록으로 돌아간다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 5.25,
+          "expected": "일부 CPU 우세"
+        },
+        {
+          "at": 10.93,
+          "expected": "동시 두 배"
+        },
+        {
+          "at": 13.88,
+          "expected": "1대1"
+        },
+        {
+          "at": 25.1,
+          "expected": "16대2"
+        },
+        {
+          "at": 29.94,
+          "expected": "같은 고객의 설치"
+        },
+        {
+          "at": 42.18,
+          "expected": "시장 확산 미확인"
+        }
+      ],
+      "title": "일 대 일 그다음의 조건",
+      "theme": "dark",
+      "beats": [
+        {
+          "say": "일 대 일을 이미 넘어선 곳도 있습니다.",
+          "do": [
+            "spot0"
+          ],
+          "at": {
+            "spot0": "일 대 일"
+          }
+        },
+        {
+          "say": "AMD는 일부 에이전트 환경에서 GPU보다 CPU가 더 많다고 밝혔습니다.",
+          "do": [
+            "spot1",
+            {
+              "hi": "spot0"
+            }
+          ],
+          "at": {
+            "spot1": "AMD는 "
+          }
+        },
+        {
+          "say": "다만 CPU가 두 배로 늘 때 GPU도 두 배로 늘면 일 대 일은 그대로죠.",
+          "do": [
+            "spot2",
+            {
+              "hi": "spot1"
+            }
+          ],
+          "at": {
+            "spot2": "다만 CP"
+          }
+        },
+        {
+          "say": "처음에 하나씩 있었다고 해 보겠습니다.",
+          "do": [
+            "spot3",
+            {
+              "hi": "spot2"
+            }
+          ],
+          "at": {
+            "spot3": "처음에 하"
+          }
+        },
+        {
+          "say": "GPU가 두 개가 됐다면 인텔이 예로 든 팔 대 일에 이르려면 CPU는 열여섯 개가 필요합니다.",
+          "do": [
+            "spot4",
+            {
+              "hi": "spot3"
+            }
+          ],
+          "at": {
+            "spot4": "GPU가 "
+          }
+        },
+        {
+          "say": "이게 얼마나 빨리 퍼지는지는 같은 고객이 같은 범위에서 두 칩을 몇 개씩 더 설치했는지 봐야 알 수 있습니다. CPU 수요가 인텔 기대를 앞선 건 확인됐습니다. 시장 전체가 예상보다 빨리 팔 대 일로 가고 있다는 증거는 아직 없습니다.",
+          "do": [
+            "spot5",
+            {
+              "hi": "spot4"
+            }
+          ],
+          "at": {
+            "spot5": "이게 얼마"
+          }
+        }
+      ],
+      "els": {
+        "spot0": {
+          "kind": "text",
+          "text": "일부 CPU 우세",
+          "x": 306,
+          "y": 300,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot1": {
+          "kind": "text",
+          "text": "동시 두 배",
+          "x": 944,
+          "y": 300,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot2": {
+          "kind": "text",
+          "text": "1대1",
+          "x": 1582,
+          "y": 300,
+          "color": "#F5C460",
+          "size": 48
+        },
+        "spot3": {
+          "kind": "text",
+          "text": "16대2",
+          "x": 306,
+          "y": 585,
+          "color": "#88C9FA",
+          "size": 48
+        },
+        "spot4": {
+          "kind": "text",
+          "text": "같은 고객의 설치",
+          "x": 944,
+          "y": 585,
+          "color": "#F5F3EE",
+          "size": 48
+        },
+        "spot5": {
+          "kind": "text",
+          "text": "시장 확산 미확인",
+          "x": 1582,
+          "y": 585,
+          "color": "#F5C460",
+          "size": 48
+        }
+      },
+      "doc3d": "deployment"
+    },
+    {
+      "id": 32,
+      "chapter": 4,
+      "type": "outro",
+      "decide": {
+        "situation": "conclusion",
+        "pick": "outro",
+        "why": "두 종류의 칩을 같은 범위에서 추적할 때 보급 속도를 판단할 수 있다.",
+        "differs": "시장 전망과 실제 설치의 차이를 기억한다.",
+        "intent": "같은 고객은 CPU와 GPU를 몇 개 더 설치했을까?",
+        "over": [
+          {
+            "id": "checklist",
+            "why_not": "다음 실적에서 확인할 질문을 한 가지로 남긴다."
+          }
+        ],
+        "refs": [
+          "DESIGN.md",
+          "manual/templates/market-analysis.md"
+        ]
+      },
+      "visual_moments": [
+        {
+          "at": 2,
+          "expected": "같은 고객은 CPU와 GPU를 몇 개 더 설치했을까?"
+        }
+      ],
+      "title": "같은 고객은 CPU와 GPU를 몇 개 더 설치했을까?",
+      "beats": [],
+      "sub": "",
+      "light": true,
+      "dark": false,
+      "bg": "film",
+      "dur": 4.8
+    }
+  ]
+}
