@@ -265,6 +265,36 @@ def auto_thumb(pr: Project, thumb: str) -> str:
         return "A"
 
 
+def lab_gate(pr) -> None:
+    """시장 편은 워크플로 랩 실행기(orchestration.market_episode)의 증명이 있어야 올린다 (2026-12-20 사용자:
+    "세개로 갈라지지 않도록 통합하세요 워크플로우 랩으로요"). 05_edit/lab_proof.json 의 final_sha256 = 05_edit/final.mp4.
+    12/21 이후 시장 편에만 — 그 전 편(ytflow hybrid·회차 스크립트)은 그대로."""
+    import hashlib
+    try:
+        import yaml
+        ch = (yaml.safe_load((pr.path / "edit.yaml").read_text(encoding="utf-8")) or {}).get("channel", "")
+    except Exception:
+        ch = ""
+    name = pr.path.name
+    if ch != "ch-market-daily" or not name[:8].isdigit() or name[:8] < "20261221":
+        return
+    proof_p = pr.dir("edit") / "lab_proof.json"
+    if not proof_p.exists():
+        raise SystemExit("[yt-publish] 시장 편은 랩 실행기 증명이 필요합니다 — 05_edit/lab_proof.json 없음. "
+                         "video-workflow-lab: python -m orchestration.market_episode <작업폴더> 의 out/proof.json (docs/market-episode.md)")
+    proof = json.loads(proof_p.read_text(encoding="utf-8"))
+    video = pr.dir("edit") / "final.mp4"
+    if video.exists():
+        h = hashlib.sha256()
+        with open(video, "rb") as f:
+            for b in iter(lambda: f.read(1 << 20), b""):
+                h.update(b)
+        if h.hexdigest() != proof.get("final_sha256"):
+            raise SystemExit("[yt-publish] 05_edit/final.mp4 가 랩 증명(lab_proof.json final_sha256)과 다릅니다 — 랩 실행기 결과를 그대로 옮기세요")
+    if proof.get("engine") != "langgraph" or not (proof.get("review") or {}).get("verdict") == "pass":
+        raise SystemExit("[yt-publish] lab_proof.json 이 랩 그래프 통과 기록이 아닙니다 (engine·review.verdict)")
+
+
 def run(project: str, at: str | None = None, privacy: str | None = None, dry_run: bool = False, thumb: str = "auto", resume: bool = False,
         update_meta: bool = False, delete: str | None = None) -> dict:
     pr = Project.open(project)
@@ -290,6 +320,7 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
         if not resume:
             raise SystemExit(f"[yt-publish] 이미 올림: {rec_p} (못 한 단계만 다시: --resume / 새로 올리려면 이 파일을 지우세요)")
         return _resume(pr, old, rec_p, thumb)
+    lab_gate(pr)
     meta, s = build_meta(pr, at, privacy)
     video = edir / "final.mp4"
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
@@ -413,6 +444,8 @@ def request_github(project: str, at: str | None = None, privacy: str | None = No
     import tempfile
     root = config.ROOT
     pr = Project.open(project)
+    if not (resume or update_meta or delete):
+        lab_gate(pr)
     thumb = auto_thumb(pr, thumb)   # 요청 파일에 실제로 올릴 썸네일 글자를 남김
     name = pr.path.name
     if not (pr.dir("edit") / "youtube.md").exists():

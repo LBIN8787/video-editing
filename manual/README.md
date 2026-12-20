@@ -3,6 +3,8 @@
 > **사용자가 직접 한 말만 규칙으로 남겼습니다**(2026-12-11 사용자: "사용자가 직접 말한 규칙만 남겨 주세요"). 규칙마다 날짜와 사용자 말을 붙였고, 말의 근거가 없거나 나중 말과 부딪히던 규칙은 지웠습니다.
 > 원문 전체는 `feedback.yaml`·`reviews.md`, 옛 매뉴얼은 스냅샷 브랜치 `manual/vN`(버전은 `manual/VERSION` 한 곳에서만 알림). 시장 영상은 [시장 포맷](templates/market-analysis.md). 화면 색·글꼴·장면 종류는 [`DESIGN.md`](../DESIGN.md), 일하는 순서는 `skills/`. 렌더 전 `python -m ytflow check <프로젝트>` 가 아래 규칙 일부를 막습니다.
 
+> **시장 편 실행은 하나(2026-12-20 사용자: "세개로 갈라지지 않도록 통합하세요 워크플로우 랩으로요")**: 시장 편은 `video-workflow-lab` 의 `python -m orchestration.market_episode <작업폴더>`(LangGraph, 계약 `docs/market-episode.md`)로만 만들고, 이 저장소는 그 결과(`05_edit/lab_proof.json`)를 받아 제목·썸네일·업로드만 합니다. `hybrid`·회차 폴더 손 스크립트로 시장 편을 만들지 않습니다 — `yt-publish` 가 12/21 이후 시장 편에서 증명 없으면 거절. 시장 편 기준이 이 저장소 문서와 다르면 랩이 이깁니다.
+
 ## 1. 화면 (모든 채널)
 
 - 정적인 슬라이드가 아니라 말하는 내용이 화면에서 생기고 움직입니다. 카메라는 억지로 움직이지 않습니다. 

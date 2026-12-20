@@ -100,6 +100,8 @@ def run(path: Path, upto: str = "G8") -> Report:
     last = GATES.index(upto) if upto in GATES else len(GATES) - 1
     brand, ch, ed = _brand(path)
     res, scr, edt = path / "01_research", path / "02_script", path / "05_edit"
+    # 랩 실행기 편(2026-12-20 통합): hybrid 전용 측정(layout_qa·sync_qa·guards)은 랩 그래프의 verify·proof 가 맡음
+    lab_ep = (edt / "lab_proof.json").exists()
     spec = _load(scr / "hybrid.json") or _load(scr / "scenes.json") or {}
     longform = (ed.get("format") or "longform") == "longform"
     tl = _load(edt / "hybrid_timeline.json") or []
@@ -507,6 +509,10 @@ def run(path: Path, upto: str = "G8") -> Report:
               "python -m ytflow edit-plan <프로젝트> → 02_script/EDIT_CONTEXT.md")
 
     if last >= 5:  # G6 완성본
+        if lab_ep:
+            _lp = _load(edt / "lab_proof.json") or {}
+            R.add("G6", "MUST", "랩 실행기 증명 (05_edit/lab_proof.json — 그래프 통과·검수 pass·final.mp4 해시는 yt-publish 가 확인)",
+                  _lp.get("engine") == "langgraph" and (_lp.get("review") or {}).get("verdict") == "pass", (_lp.get("lab") or {}).get("commit", "")[:10])
         R.add("G6", "MUST", "final.mp4", (edt / "final.mp4").exists(), "")
         lq = _load(path / "04_assets" / "layout_qa.json")
         _soft = ("stage/crowded", "stage/text", "stage/static")   # v38: 숫자로 감지하는 '붐빔·글자 수·정지'는 참고 — 판단은 D3 화면 확인
@@ -527,7 +533,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         # overlap_qa(renderer: canvas)가 그 자리를 맡음 (2026-11-26 포모 편, 사용자: "해결하시고 검수하고 오늘 업로드하세요")
         _oqc = _load(edt / "overlap_qa.json") or {}
         _canvas = lq is None and _oqc.get("renderer") == "canvas"
-        R.add("G6", "MUST", "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)", (lq is not None or _canvas) and not hard,
+        R.add("G6", "참고" if lab_ep else "MUST", "레이아웃 결함 없음 (겹침·잘림·대비·장면 의도 goal/why)", (lq is not None or _canvas) and not hard,
               hard if not _canvas else "캔버스 렌더러 — overlap_qa 로 대신 잼")
         # 2026-11-20 사용자: "자막이랑 영상 글씨가 겹치거나 전체적으로 글씨들이 겹치는 경우가 잦습니다"
         # → 렌더된 장면을 박자 끝마다 멈춰 실제 글자 상자로 잰 결과 (hybrid 렌더 끝에 자동, ytflow/stages/overlapqa.py)
@@ -545,7 +551,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         w5 = sq.get("within_0_5s")
         w5_ok = w5 >= 0.95 if w5 is not None else (sq.get("p95_abs_offset") or 9) <= 0.5  # 예전 기록은 p95 로 판정
         ok = w5_ok and abs(sq.get("video_minus_audio_s", 9)) <= 0.1 and (sq.get("median_abs_offset") or 9) <= 0.2
-        R.add("G6", "MUST", "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)", ok,
+        R.add("G6", "참고" if lab_ep else "MUST", "싱크 (0.5초 안 ≥95%, 화면−소리 ≤0.1초, 중앙값 ≤0.2초)", ok,
               {k: sq.get(k) for k in ("within_0_5s", "p95_abs_offset", "median_abs_offset", "video_minus_audio_s")})
         dc = _load(edt / "delivery_check.json") or {}
         R.add("G6", "SHOULD", "납품 점검(음량 등)", dc.get("status") == "completed", dc.get("status"))
@@ -574,7 +580,7 @@ def run(path: Path, upto: str = "G8") -> Report:
 
     # 피드백 성적표 (시장 포맷 §9, 2026-12-04 사용자: "매 영상 결과물이 들쭉날쭉 이전 피드백들도 들어갔다 안 들어갔다 하는 게 제일 문제")
     # 시장 분석 편(매일 브리핑·주간 제외)의 대본 단계에서 — 첫 장면 결론 발언, 장마다 발언, 문장마다 화면, 체크리스트 그림 하나, 끝은 답 한 줄
-    if brand == "market" and last >= 3 and spec.get("scenes") and "-market-daily" not in path.name and "-weekly" not in path.name:
+    if brand == "market" and not lab_ep and last >= 3 and spec.get("scenes") and "-market-daily" not in path.name and "-weekly" not in path.name:
         try:
             from . import guards as _gd
             for r_ in _gd.scorecard(path)["rows"]:
