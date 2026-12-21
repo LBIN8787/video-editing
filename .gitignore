@@ -19,6 +19,12 @@ projects/**/*.vtt
 projects/**/*.dl
 projects/**/work/
 projects/**/work_subs/
+# 시장 편 랩 작업 폴더(projects/<p>/episode): 입력 json·md 는 올리고, 그래프 산출물은 증명·검수·측정·시간표만 (2026-12-21)
+projects/*/episode/out/**
+!projects/*/episode/out/proof.json
+!projects/*/episode/out/review.json
+!projects/*/episode/out/verify.json
+!projects/*/episode/out/timeline.json
 __pycache__/
 *.pyc
 .llm/

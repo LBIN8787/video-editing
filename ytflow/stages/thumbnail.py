@@ -920,10 +920,17 @@ def _rethumbs() -> dict:
     return out
 
 
+def _package_file(project: Project) -> Path:
+    """제목·썸네일 묶음이 든 파일. 시장 편(랩 실행기, hybrid.json 없음)은 02_script/package.json 에 hybrid.json 의 "package" 와 같은 모양으로 쓴다 (2026-12-21)."""
+    hy = project.dir("script") / "hybrid.json"
+    pk = project.dir("script") / "package.json"
+    return hy if hy.exists() or not pk.exists() else pk
+
+
 def packaging_issues(project: Project) -> list[str]:
     """업로드 전 종합 검수(preflight)용 — 올릴 썸네일이 바로 앞 편과 같은 사진이거나, 제목·썸네일의 '혼자' 주장이 팩트시트와 어긋나면."""
     f = project.dir("edit") / "thumbnail_pick.json"
-    hy = project.dir("script") / "hybrid.json"
+    hy = _package_file(project)
     if not (f.exists() and hy.exists()):
         return []
     pk = json.loads(f.read_text(encoding="utf-8"))
@@ -943,7 +950,7 @@ def packaging_issues(project: Project) -> list[str]:
 
 def packaging_notes(project: Project) -> list[str]:
     """막지는 않고 알리기만 (스타일 기본값은 MUST 검사로 만들지 않음): 브리핑에 인물 썸네일."""
-    f, hy = project.dir("edit") / "thumbnail_pick.json", project.dir("script") / "hybrid.json"
+    f, hy = project.dir("edit") / "thumbnail_pick.json", _package_file(project)
     if series(project) != "brief" or not (f.exists() and hy.exists()):
         return []
     pick_id = json.loads(f.read_text(encoding="utf-8")).get("pick")
@@ -1108,7 +1115,7 @@ def pick(project: Project, pkg: dict, qa: dict) -> dict:
 
 
 def run(project: Project) -> dict:
-    raw = (project.dir("script") / "hybrid.json").read_text(encoding="utf-8")
+    raw = _package_file(project).read_text(encoding="utf-8")
     spec = json.loads(raw)
     pkg = spec["package"]
     for v in pkg["thumbnails"]:  # 글자 기호 정리

@@ -230,7 +230,7 @@ def cmd_run(p: Project, a) -> None:
 
 # 최신 main 이 아니면 멈추는 명령 (제작·포장·업로드). 읽기·기록 명령은 제외
 FRESH_CMDS = {"make", "run", "stage", "rebuild", "hybrid", "check", "preflight", "thumbnail", "upload", "yt-publish", "yt-pack", "cut",
-              "voice-import", "clip-order", "clip-fetch", "sync-qa", "review-packet", "short", "hookshort", "presenter"}
+              "voice-import", "clip-order", "clip-fetch", "lab-episode", "sync-qa", "review-packet", "short", "hookshort", "presenter"}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -418,6 +418,16 @@ def main(argv: list[str] | None = None) -> None:
     oa.add_argument("--to", default=None, help="retitle: youtube.md 제목 후보 번호(2·3) 또는 새 제목 / rethumb: B·C")
     oa.add_argument("--dry-run", action="store_true")
     oa.add_argument("--force", action="store_true")
+    le = sub.add_parser("lab-episode", help="시장 편: 랩 실행기(orchestration.market_episode)를 projects/<p>/episode 로 돌림, --handoff 로 05_edit 에 옮김")
+    le.add_argument("project")
+    le.add_argument("--start", choices=["brief", "script", "scenes", "voice", "render", "verify", "package", "handoff"])
+    le.add_argument("--until", default="verify", choices=["brief", "script", "scenes", "voice", "render", "verify", "package", "handoff"])
+    le.add_argument("--engine", default="edge", choices=["edge", "el"])
+    le.add_argument("--redo", help="다시 렌더할 장면 id, 쉼표")
+    le.add_argument("--route", choices=["brief", "script", "scenes", "voice", "render", "verify", "package", "handoff"],
+                    help="실행하지 않고 그 단계의 블록·스킬 안내서만")
+    le.add_argument("--handoff", action="store_true", help="out/proof.json 을 확인하고 final.mp4·lab_proof.json·subs.ass 를 05_edit 로")
+    le.add_argument("--chapters", action="store_true", help="설명란 챕터 줄(out/timeline.json) 출력")
     yp = sub.add_parser("yt-pack", help="유튜브 업로드 묶음: 설명란(챕터 타임코드·출처·면책)·제목 후보·태그 → 05_edit/youtube.md")
     yp.add_argument("project")
     ec = sub.add_parser("earnings-call", help="어닝콜 녹취록 정리: 준비 발언 핵심 문장·애널리스트 질문표·질문 주제 → 01_research/earnings/<TICKER>_call.md")
@@ -742,6 +752,15 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "ops-act":
         from .stages import channelops
         channelops.act(a.channel, a.what, a.video, a.to, a.dry_run, a.force)
+    elif a.cmd == "lab-episode":
+        from .stages import labepisode
+        p = Project.open(a.project)
+        if a.handoff:
+            labepisode.handoff(p)
+        elif a.chapters:
+            print("\n".join(labepisode.chapters(p)))
+        else:
+            sys.exit(labepisode.run(p, a.start, a.until, a.engine, a.redo, a.route))
     elif a.cmd == "yt-pack":
         from .stages import ytpack
         ytpack.run(a.project)

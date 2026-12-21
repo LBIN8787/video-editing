@@ -2,6 +2,12 @@
 
 
 
+## 실행기 편 검수 (2026-12-21 — 시장 심층은 랩 실행기 `lab-episode` 로 만듦, 아래와 다르면 이 절이 우선)
+- **증명:** `05_edit/lab_proof.json` 이 있고 `engine: langgraph`·`review.verdict: pass`·`lab.dirty: false`·`lab.check_ok: true`, `final_sha256` 이 `05_edit/final.mp4` 와 같아야 합니다(`yt-publish` 도 다시 봄). 없거나 다르면 보류 — 고치려면 2단계의 `lab-episode --handoff`.
+- **눈 검수 기록:** `projects/<p>/episode/out/review.json` 의 `by` 가 대본을 쓴 세션이 아니고, `looked_at` 이 `episode/out/verify.json` 의 `sheets` 와 같은지. 그 시트 `episode/out/qa/contact_*.jpg` 를 너(Fable)도 직접 봅니다.
+- **아래 항목의 바뀐 대상:** 1의 `layout_qa`·`overlap_qa`·`sync_qa` → `episode/out/verify.json`(길이 차·음량·봉우리 ok). 3·8의 `hybrid.json` → `episode/scenes.json`(say·params·bite). 8-1·9 의 장면표 확인은 그대로(`02_script/shotlist_kst.md`), 프레임은 `episode/out/qa/` 시트로. 사용자 지시 "이미지 적극, 그래프 자제" — 사진·문서·원음 없이 그래프만 이어지는 구간이 있으면 보류.
+- **종합 검수(7):** `python -m ytflow preflight <프로젝트>` 는 아직 hybrid 시간표(`05_edit/hybrid_timeline.json`)를 전제로 해 실행기 편에서 멈춥니다. 랩 증명으로 대신하게 고치는 변경은 업로드 검사를 바꾸는 일이라 사용자 승인 대기(2026-12-21)입니다 — 그 전에는 preflight 가 없어 `yt-publish` 가 거절하므로, 다른 검수가 모두 통과해도 **보류**로 적고 이유를 `preflight 실행기 편 미지원(사용자 승인 대기)` 로 씁니다. 검사를 끄거나 preflight.json 을 손으로 쓰지 않습니다.
+
 ## 0. 준비
 - `DEEP_WATCH.json`(판단 단계가 정한 질문·각도)과 2단계 보고를 봅니다. 프로젝트는 `projects/<DEEP_WATCH.json 의 project>`.
 - 기준: 근거 검수가 있으면 따릅니다.
