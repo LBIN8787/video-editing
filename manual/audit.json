@@ -1,11 +1,11 @@
 {
- "date": "2026-12-20T13:23",
+ "date": "2026-12-21T13:22",
  "manual_version": 204,
  "counts": {
-  "fix": 0,
-  "ask": 9,
+  "fix": 1,
+  "ask": 10,
   "new": 0,
-  "resolved": 1
+  "resolved": 0
  },
  "items": [
   {
@@ -66,6 +66,17 @@
   {
    "kind": "proposal",
    "level": "ask",
+   "file": "proposals/manual/20261204-151743-local_runner.md",
+   "line": 0,
+   "text": "[feedback] 썸네일 제작기준이 이전과 다른데 뭐죠? 메뉴얼에 안적혀있마요? · 그리고 구리벽이라고 하면 직관적이지가 않아요 비전공자나 잘 모르는 사람들이 이걸보고 대체 이게 무슨소리지 할거같아요",
+   "why": "local/runner 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
+   "id": "71c2253e94",
+   "new": false,
+   "since": "2026-12-21"
+  },
+  {
+   "kind": "proposal",
+   "level": "ask",
    "file": "proposals/manual/20261207-052451-laude_chip-render-c6603b.md",
    "line": 0,
    "text": "[feedback] 어 꼭 매체 발언이 필요하지는 않아요 근거자료와 분석 해설 이 핵심이에요 속보 소식 근거자료 등이 어떤 의미를 가지는지 시장에 어떤 영향을 미치는지 분석하고 알아듣기 쉽게 설명하는게 핵심립니다",
@@ -106,9 +117,7 @@
    "id": "e81b8c8e43",
    "new": false,
    "since": "2026-12-20"
-  }
- ],
- "resolved": [
+  },
   {
    "kind": "stale",
    "level": "fix",
@@ -117,36 +126,12 @@
    "text": "매뉴얼 그래프가 옛것",
    "why": "python -m ytflow manual-graph",
    "id": "9e7e585dd5",
-   "new": true,
-   "since": "2026-12-20",
-   "resolved": "2026-12-20"
+   "new": false,
+   "since": "2026-12-21"
   }
  ],
+ "resolved": [],
  "log": [
-  {
-   "date": "2026-12-10T13:20",
-   "fix": 1,
-   "ask": 10,
-   "new": 0,
-   "resolved": 0,
-   "note": "정기 검토"
-  },
-  {
-   "date": "2026-12-10T13:21",
-   "fix": 0,
-   "ask": 10,
-   "new": 0,
-   "resolved": 1,
-   "note": ""
-  },
-  {
-   "date": "2026-12-11T13:19",
-   "fix": 8,
-   "ask": 9,
-   "new": 9,
-   "resolved": 2,
-   "note": ""
-  },
   {
    "date": "2026-12-11T13:20",
    "fix": 4,
@@ -370,11 +355,33 @@
    "new": 0,
    "resolved": 1,
    "note": "정기 검토"
+  },
+  {
+   "date": "2026-12-21T13:22",
+   "fix": 1,
+   "ask": 10,
+   "new": 2,
+   "resolved": 0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-21T13:22",
+   "fix": 1,
+   "ask": 10,
+   "new": 1,
+   "resolved": 1,
+   "note": ""
+  },
+  {
+   "date": "2026-12-21T13:22",
+   "fix": 1,
+   "ask": 10,
+   "new": 0,
+   "resolved": 0,
+   "note": "정기 검토"
   }
  ],
  "fixed_by_agent": [
-  "깨진 참조 docs/market-episode.md → 랩 경로로(README·DESIGN·시장 스킬)",
-  "의도 판정 sec:README§h39 → h41",
-  "바뀐 지침·전체 모순 점검, 장부에 시장 랩 vs hybrid 1건 open"
+  "바뀐 지침 2개(README·시장 스킬 머리말 랩 계약 경로 표기) 모순 점검 — 새 모순 없음"
  ]
 }

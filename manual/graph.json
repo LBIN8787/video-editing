@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-20T13:23:29",
- "source_hash": "b7d3f1b21c86",
+ "generated": "2026-12-21T13:23:14",
+ "source_hash": "ae2a7a92c863",
  "audit": {
-  "date": "2026-12-20T13:23",
+  "date": "2026-12-21T13:22",
   "counts": {
    "fix": 1,
-   "ask": 9,
-   "new": 2,
-   "resolved": 5
+   "ask": 10,
+   "new": 0,
+   "resolved": 0
   },
   "items": [
    {
@@ -69,6 +69,17 @@
    {
     "kind": "proposal",
     "level": "ask",
+    "file": "proposals/manual/20261204-151743-local_runner.md",
+    "line": 0,
+    "text": "[feedback] 썸네일 제작기준이 이전과 다른데 뭐죠? 메뉴얼에 안적혀있마요? · 그리고 구리벽이라고 하면 직관적이지가 않아요 비전공자나 잘 모르는 사람들이 이걸보고 대체 이게 무슨소리지 할거같아요",
+    "why": "local/runner 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
+    "id": "71c2253e94",
+    "new": false,
+    "since": "2026-12-21"
+   },
+   {
+    "kind": "proposal",
+    "level": "ask",
     "file": "proposals/manual/20261207-052451-laude_chip-render-c6603b.md",
     "line": 0,
     "text": "[feedback] 어 꼭 매체 발언이 필요하지는 않아요 근거자료와 분석 해설 이 핵심이에요 속보 소식 근거자료 등이 어떤 의미를 가지는지 시장에 어떤 영향을 미치는지 분석하고 알아듣기 쉽게 설명하는게 핵심립니다",
@@ -107,7 +118,7 @@
     "text": "c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편을 무엇으로 만드나 (랩 그래프 vs 이 저장소 hybrid)",
     "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
     "id": "e81b8c8e43",
-    "new": true,
+    "new": false,
     "since": "2026-12-20"
    },
    {
@@ -118,105 +129,12 @@
     "text": "매뉴얼 그래프가 옛것",
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
-    "new": true,
-    "since": "2026-12-20"
+    "new": false,
+    "since": "2026-12-21"
    }
   ],
-  "resolved": [
-   {
-    "kind": "coderef",
-    "level": "fix",
-    "file": "manual/intents.yaml",
-    "line": 0,
-    "text": "intent:acf6edef → sec:README§h39",
-    "why": "판정이 가리키는 절·코드 줄이 없음 (줄이 옮겨짐) — 새 위치로 다시 판정",
-    "id": "c2b04d85f4",
-    "new": true,
-    "since": "2026-12-20",
-    "resolved": "2026-12-20"
-   },
-   {
-    "kind": "ref",
-    "level": "fix",
-    "file": "manual/README.md",
-    "line": 6,
-    "text": "docs/market-episode.md",
-    "why": "파일이 없음",
-    "id": "eabe3b8b63",
-    "new": true,
-    "since": "2026-12-20",
-    "resolved": "2026-12-20"
-   },
-   {
-    "kind": "ref",
-    "level": "fix",
-    "file": "skills/market-analysis-video/SKILL.md",
-    "line": 6,
-    "text": "docs/market-episode.md",
-    "why": "파일이 없음",
-    "id": "03391c3bde",
-    "new": true,
-    "since": "2026-12-20",
-    "resolved": "2026-12-20"
-   },
-   {
-    "kind": "sweep",
-    "level": "fix",
-    "file": "manual/contradictions.yaml",
-    "line": 0,
-    "text": "전체 모순 점검 차례 (지난 점검 2026-12-13)",
-    "why": "skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full",
-    "id": "45d466f895",
-    "new": true,
-    "since": "2026-12-20",
-    "resolved": "2026-12-20"
-   },
-   {
-    "kind": "sweep",
-    "level": "fix",
-    "file": "manual/contradictions.yaml",
-    "line": 0,
-    "text": "바뀐 지침 3개 모순 점검: AGENTS.md, manual/README.md, skills/market-analysis-video/SKILL.md",
-    "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
-    "id": "69b6eeb4aa",
-    "new": true,
-    "since": "2026-12-20",
-    "resolved": "2026-12-20"
-   }
-  ],
+  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-17T13:22",
-    "fix": 1,
-    "ask": 7,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-17T13:22",
-    "fix": 1,
-    "ask": 7,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-18T13:22",
-    "fix": 1,
-    "ask": 8,
-    "new": 2,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-18T13:22",
-    "fix": 1,
-    "ask": 8,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-18T13:22",
     "fix": 1,
@@ -264,9 +182,43 @@
     "new": 2,
     "resolved": 5,
     "note": ""
+   },
+   {
+    "date": "2026-12-20T13:23",
+    "fix": 0,
+    "ask": 9,
+    "new": 0,
+    "resolved": 1,
+    "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-21T13:22",
+    "fix": 1,
+    "ask": 10,
+    "new": 2,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-21T13:22",
+    "fix": 1,
+    "ask": 10,
+    "new": 1,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-21T13:22",
+    "fix": 1,
+    "ask": 10,
+    "new": 0,
+    "resolved": 0,
+    "note": "정기 검토"
    }
   ],
-  "fixed": []
+  "fixed": [
+   "바뀐 지침 2개(README·시장 스킬 머리말 랩 계약 경로 표기) 모순 점검 — 새 모순 없음"
+  ]
  },
  "stats": {
   "manual_version": 204,
@@ -5124,13 +5076,7 @@
    "applied": [],
    "themes": [
     "script"
-   ],
-   "commit": {
-    "sha": "e0ae742c3d9aabd905b2c21f6e61ba17ce5a8103",
-    "subject": "youtube: 20261218-market-deep-oracle-rpo-v3 올림·수정 기록",
-    "date": "2026-12-18",
-    "other_files": []
-   }
+   ]
   },
   {
    "id": "ver:202",
@@ -5140,15 +5086,7 @@
    "label": "v202",
    "summary": "시장 포맷: 12-18 사용자 결정은 공통 원본(video-workflow-lab shared/editorial/index.md, docs/market-lines.md)에만 적고 여기선 가리키기만(중복 방지). docs/89 의 15분 하한에 폐지 표시. 사용자 원문 5건 기록",
    "applied": [],
-   "themes": [],
-   "commit": {
-    "sha": "5217029af0c664742833b0c25412d0fa063698bf",
-    "subject": "매뉴얼 v202: 시장 포맷은 공통 원본을 가리키기만(12-18 결정 중복 방지), docs/89 15분 하한 폐지 표시, 사용자 원문 기록",
-    "date": "2026-12-18",
-    "other_files": [
-     "docs/89-market-interview-first-format.md"
-    ]
-   }
+   "themes": []
   },
   {
    "id": "ver:203",
@@ -5160,13 +5098,7 @@
    "applied": [],
    "themes": [
     "variety"
-   ],
-   "commit": {
-    "sha": "5ca026c1b4555c3cfe908bfdc66add6a72eb4172",
-    "subject": "매뉴얼 v203: 시장 포맷은 공통 워크플로를 가리키기만 — 목적·완료 조건(랩 requirements.json), §1~7 원문(랩 docs/market-format.md), 생태계 지도, 사용자 원문 2건",
-    "date": "2026-12-18",
-    "other_files": []
-   }
+   ]
   },
   {
    "id": "ver:204",
@@ -5178,9 +5110,9 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "080586ffa36b768e4c38df9c7287bdbb5ea5999b",
-    "subject": "매뉴얼 v204: 시장 포맷 옛 원문은 manual/v202 를 가리킴, 지침은 완료 조건 중심(사용자 원문 1건)",
-    "date": "2026-12-18",
+    "sha": "bd92a1af0865760251e8eeade467e95089e9c387",
+    "subject": "매일 브리핑 삭제: daily 단계·ch-issues-daily·지난 daily_brief 파일 전부 제거",
+    "date": "2026-12-19",
     "other_files": []
    }
   },
@@ -6711,10 +6643,10 @@
    "label": "길이·운영"
   },
   {
-   "id": "code:ytflow/cli.py:476",
+   "id": "code:ytflow/cli.py:488",
    "kind": "code",
    "file": "ytflow/cli.py",
-   "line": 476,
+   "line": 488,
    "versions": [
     34
    ],
@@ -8924,7 +8856,7 @@
      "by": ""
     },
     {
-     "ref": "code:ytflow/cli.py:476",
+     "ref": "code:ytflow/cli.py:488",
      "status": "unreviewed",
      "note": "",
      "by": ""
@@ -89884,7 +89816,7 @@
   },
   {
    "s": "ver:34",
-   "t": "code:ytflow/cli.py:476",
+   "t": "code:ytflow/cli.py:488",
    "kind": "implemented_by"
   },
   {
