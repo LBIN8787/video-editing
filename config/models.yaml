@@ -1,5 +1,9 @@
 # 제공사별 배정표. 작업의 판단 난이도에 따라 선택하며 구독·API 권한은 바꾸지 않는다.
-checked: '2026-12-12'
+checked: '2026-12-17'
+# 2026-12-17 사용자: 쉬운 일·어려운 일에 따라 작업마다 모델을 오케스트레이션 라우팅.
+#   시장 단계: collect(수집) light · judge(만들지·무엇을) frontier · structure(질문·뼈대·장면 종류 설계) frontier
+#   · make(대본·제작) main · review(상세 대조) main · final_review(업로드 직전 종합) frontier.
+#   단계 안 하위 작업: 수집·전사·클립·형식 변환·렌더 light, 근거 판단·번역 검수 main.
 tiers:
   frontier: {label: 최난도 판단과 오케스트레이션, effort: high}
   main: {label: 일반 판단과 제작, effort: high}
@@ -18,7 +22,8 @@ tasks:
   orchestration: frontier
   hardest: frontier
   final_review: frontier
-  judge: main
+  judge: frontier
+  structure: frontier
   review: main
   complex: main
   make: main
@@ -28,7 +33,7 @@ tasks:
   transcription: light
   format: light
   render: light
-  topic_select: main
+  topic_select: frontier
   insights: main
   scout: main
   shorts_pick: main

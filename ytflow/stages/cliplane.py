@@ -45,7 +45,16 @@ def _sec(t) -> float:
 
 
 def _spec(project) -> dict:
-    return json.loads((project.dir("script") / "hybrid.json").read_text(encoding="utf-8"))
+    """hybrid.json, 없으면 랩 실행기 편 episode/scenes.json (footage 는 같은 모양, bite 장면은 bite.src 로 가리킴)."""
+    hp = project.dir("script") / "hybrid.json"
+    ep = project.path / "episode" / "scenes.json"
+    if not hp.exists() and ep.exists():
+        doc = json.loads(ep.read_text(encoding="utf-8"))
+        scenes = [{"id": sc.get("id"), "type": "bite", "clip": {"src": (sc.get("bite") or {}).get("src")}}
+                  if (sc.get("bite") or {}).get("src") else {"id": sc.get("id"), "type": sc.get("kind", "")}
+                  for sc in doc.get("scenes", [])]
+        return {"footage": doc.get("footage") or {}, "scenes": scenes}
+    return json.loads(hp.read_text(encoding="utf-8"))
 
 
 def _drive_dir(project) -> Path | None:

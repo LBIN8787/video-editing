@@ -24,6 +24,27 @@ jobs:
     time: "22:10"               # 시장 08:30·호기심 18:00 공개 뒤 수치가 쌓인 시각. 2026-11-23 사용자: "앞으로 내 채널은 네가 운영하고 네가 분석하길 바래"
     prompt: config/local_routines/channel-ops.md
     timeout_min: 90
+    # 2026-12-20 사용자: "필요한 것만 허용" — 안쪽 claude 는 --permission-mode default 라 목록 밖 명령은 거부됨.
+    #   12-13~12-20 목록이 없어 ops·파일 쓰기가 모두 거부돼 매번 '보고 없음'. 지시문(channel-ops.md)에 명령을 더하면 여기도 더한다.
+    allowed_tools:
+      - Read
+      - Glob
+      - Grep
+      - Edit(./**)                                   # 이 작업 폴더 안 파일만 (LOCAL_RESULT.md·ops·next.md·장부)
+      - WebSearch
+      - WebFetch
+      - Bash(python -m ytflow ops)
+      - Bash(python -m ytflow ops *)
+      - Bash(python -m ytflow yt-publish * --update-meta)   # 설명란·태그 고치기만 — 업로드·공개는 허용 안 함
+      - Bash(python -m ytflow ops-act *)                    # 재생목록 점검 등 manual/11 §8 허용 범위
+      - Bash(python -m ytflow manual-propose *)
+      - Bash(git status)
+      - Bash(git diff *)
+      - Bash(git log *)
+      - Bash(git add *)
+      - Bash(git commit *)
+      - Bash(git pull --rebase origin main)
+      - Bash(git push origin HEAD:main)
   market-deep-watch:
     # 2026-11-26 사용자: "4시간 간격으로 설정하고 클라우드에서 탐색해주세요 영상 제작만 로컬에서 진행하시구요"
     #   → 훑기(Sonnet)·판단(Opus)은 클라우드 루틴(config/cloud_routines/deep-watch-scan-judge.md, 02:40부터 4시간마다)이

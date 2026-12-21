@@ -99,6 +99,51 @@ def handoff(project: Project) -> dict:
     return res
 
 
+def words(project: Project, force: bool = False) -> dict:
+    """원음 받아쓰기(faster-whisper, 파일마다 캐시) → episode/src/bite_words.json 과 transcript_<파일>.txt.
+
+    transcript 는 긴 원본(청문회·콜)에서 녹취 문장의 초를 찾는 용도. bite.from·to 가 정해진 장면만
+    bite_words.json 에 그 구간 단어를 넣고, 이미 있는 장면(사람이 오인식을 고쳤을 수 있음)은 --force 일 때만 다시 쓴다."""
+    from . import align
+    from .clips import to_sec
+    w = workdir(project)
+    doc = json.loads((w / "scenes.json").read_text(encoding="utf-8"))
+    foot = doc.get("footage") or {}
+    src = w / "src"
+    src.mkdir(parents=True, exist_ok=True)
+    out_p = src / "bite_words.json"
+    have = json.loads(out_p.read_text(encoding="utf-8")) if out_p.exists() else {}
+    cache: dict[Path, list[dict]] = {}
+    for sc in doc.get("scenes", []):
+        b = sc.get("bite") or {}
+        if not b.get("file"):
+            continue
+        f = (w / b["file"]).resolve()
+        if not f.is_file():
+            print(f"[lab-episode] {sc.get('id')} 원음 파일 없음: {b['file']} — 먼저 clip-fetch")
+            continue
+        if f not in cache:
+            lang = b.get("lang") or (foot.get(b.get("src")) or {}).get("lang") or "en"
+            print(f"[lab-episode] 받아쓰기 {f.name} ({lang})")
+            cache[f] = align.transcribe(f, lang)
+            lines, cur = [], []
+            for x in cache[f]:
+                cur.append(x)
+                if len(cur) >= 14 or x["word"].endswith((".", "?", "!")):
+                    lines.append(f"[{cur[0]['start']:9.2f}~{cur[-1]['end']:9.2f}] " + " ".join(y["word"] for y in cur))
+                    cur = []
+            if cur:
+                lines.append(f"[{cur[0]['start']:9.2f}~{cur[-1]['end']:9.2f}] " + " ".join(y["word"] for y in cur))
+            (src / f"transcript_{f.stem}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        if b.get("from") is None or b.get("to") is None or (sc["id"] in have and not force):
+            continue
+        lo, hi = to_sec(b["from"]), to_sec(b["to"])
+        have[sc["id"]] = [[x["start"], x["end"], x["word"]] for x in cache[f] if x["end"] > lo and x["start"] < hi]
+    out_p.write_text(json.dumps(have, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[lab-episode] 받아쓰기 {len(cache)}개 파일 · bite_words {len(have)}장면 → {out_p}")
+    return have
+
+
 def chapters(project: Project) -> list[str]:
     """설명란 챕터 줄(분:초 제목) — out/timeline.json 시각으로, 첫 장면·질문 장면·장(chapter 값)이 바뀌는 첫 장면."""
     w = workdir(project)

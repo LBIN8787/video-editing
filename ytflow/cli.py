@@ -428,6 +428,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="실행하지 않고 그 단계의 블록·스킬 안내서만")
     le.add_argument("--handoff", action="store_true", help="out/proof.json 을 확인하고 final.mp4·lab_proof.json·subs.ass 를 05_edit 로")
     le.add_argument("--chapters", action="store_true", help="설명란 챕터 줄(out/timeline.json) 출력")
+    le.add_argument("--words", action="store_true", help="원음 받아쓰기 → episode/src/bite_words.json·transcript_<파일>.txt (긴 원본에서 녹취 문장의 초 찾기)")
+    le.add_argument("--force", action="store_true", help="--words: 이미 있는 장면 단어도 다시 씀")
     yp = sub.add_parser("yt-pack", help="유튜브 업로드 묶음: 설명란(챕터 타임코드·출처·면책)·제목 후보·태그 → 05_edit/youtube.md")
     yp.add_argument("project")
     ec = sub.add_parser("earnings-call", help="어닝콜 녹취록 정리: 준비 발언 핵심 문장·애널리스트 질문표·질문 주제 → 01_research/earnings/<TICKER>_call.md")
@@ -759,6 +761,8 @@ def main(argv: list[str] | None = None) -> None:
             labepisode.handoff(p)
         elif a.chapters:
             print("\n".join(labepisode.chapters(p)))
+        elif a.words:
+            labepisode.words(p, a.force)
         else:
             sys.exit(labepisode.run(p, a.start, a.until, a.engine, a.redo, a.route))
     elif a.cmd == "yt-pack":
