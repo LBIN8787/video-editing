@@ -91,6 +91,31 @@ def worktree(job: str) -> tuple[Path, str]:
     return wt, branch
 
 
+def resume_worktree(job: str, stamp: str, log) -> tuple[Path, str]:
+    """멈춘 시장 회차의 작업 폴더를 다시 쓴다. 원격 main 으로 빨리 감기만(충돌·갈라짐이면 멈춤), ROUTINE_STOP 은 보관."""
+    found = [p for p in WORK.glob(f"routine-{job}*") if (p / f"MARKET_PLAN_{stamp}.json").is_file()]
+    if len(found) != 1:
+        raise RuntimeError(f"회차 {stamp} 작업 폴더를 하나로 찾지 못함 ({len(found)}개)")
+    wt = found[0]
+    branch = git(wt, "branch", "--show-current").strip()
+    git(wt, "fetch", "origin", "main")
+    if git(wt, "rev-list", "origin/main..HEAD").strip():
+        raise RuntimeError("작업 폴더에 원격에 없는 커밋 — 이어 가지 않음")
+    r = subprocess.run(["git", "merge", "--ff-only", "origin/main"], cwd=wt, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    head = git(wt, "rev-parse", "HEAD").strip()
+    rem = (git(wt, "ls-remote", "origin", "refs/heads/main").split() or [""])[0]
+    if r.returncode or head != rem:
+        raise RuntimeError(f"작업 폴더를 원격 main 으로 빨리 감지 못함 (HEAD {head[:8]} · 원격 {rem[:8]})")
+    stop = wt / "ROUTINE_STOP"
+    if stop.exists():
+        hist = WORK / "_local" / "markers"
+        hist.mkdir(parents=True, exist_ok=True)
+        stop.rename(hist / f"{time.time_ns()}-{job}-ROUTINE_STOP")
+    log(f"이어 가기 {stamp} · 작업 폴더 {wt} · HEAD = 원격 main {head[:12]}")
+    return wt, branch
+
+
 def market_worktree(job: str, log) -> tuple[Path, str]:
     """Keep the local scheduler checkout intact. worktree() checks remote HEAD."""
     def local():
@@ -293,6 +318,9 @@ def main() -> None:
     ap.add_argument("job", nargs="?")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--list", action="store_true")
+    # 시장 회차 이어 가기: make 가 ROUTINE_STOP 으로 멈췄지만 05_edit 인계까지 끝난 회차를 같은 작업 폴더에서
+    # make 확인 → 독립 검수 → 최종 검수로. 회차 기록 이름(예: 20261221-205347-856549)을 준다.
+    ap.add_argument("--resume", metavar="STAMP")
     a = ap.parse_args()
     if a.list:   # 설치 스크립트가 읽음 — 영문만 (콘솔 인코딩과 무관하게)
         for k, v in load_jobs(ROOT).items():
@@ -340,9 +368,14 @@ def main() -> None:
             run.log("다른 시장 제작 진행 중 · 중복 제작과 더빙을 보류")
             return
     lock.write_text(f"{os.getpid()} {dt.datetime.now():%Y-%m-%d %H:%M}", encoding="utf-8")
-    stamp = f"{dt.datetime.now():%Y%m%d-%H%M%S-%f}"
+    stamp = a.resume or f"{dt.datetime.now():%Y%m%d-%H%M%S-%f}"
     try:
-        wt, branch = market_worktree(a.job, run.log) if a.job in MARKET_JOBS else worktree(a.job)
+        if a.resume:
+            if not use_bridge:
+                raise SystemExit("--resume 은 시장 회차만")
+            wt, branch = resume_worktree(a.job, a.resume, run.log)
+        else:
+            wt, branch = market_worktree(a.job, run.log) if a.job in MARKET_JOBS else worktree(a.job)
         jobs = load_jobs(wt)
         if a.job not in jobs:
             raise SystemExit(f"config/local_routines.yaml 에 '{a.job}' 작업이 없습니다")
@@ -350,7 +383,7 @@ def main() -> None:
         # queue: 클라우드 판단이 올린 일감이 있을 때만 에이전트를 띄움 (2026-11-26 — 탐색은 클라우드, 제작만 PC)
         if a.job in MARKET_JOBS and not job.get("queue"):
             run.log("자체 자료 수집 · 외부 대기열 미사용")
-        if job.get("queue"):
+        if job.get("queue") and not a.resume:
             q = sorted(p for p in (wt / job["queue"]).glob("*.json"))
             if use_bridge:
                 queued = len(q)
@@ -376,9 +409,9 @@ def main() -> None:
         # 어느 단계든 작업 폴더에 ROUTINE_STOP 을 만들면 거기서 끝 (예: 판단 단계가 '안 만듦').
         steps = job.get("steps") or [{"name": a.job, "prompt": job["prompt"], "timeout_min": job.get("timeout_min", 180)}]
         handoff = run.home / "handoff" / f"{stamp}-{a.job}-opus-review.md"
-        bridge = Bridge(wt, run.home, stamp, a.job) if use_bridge else None
+        bridge = Bridge(wt, run.home, stamp, a.job, resume=bool(a.resume)) if use_bridge else None
         if bridge:
-            if job.get("queue"):
+            if job.get("queue") and not a.resume:
                 bridge.enqueue(q)
                 run.log(f"심층 대기열 {len(q)}건 · 구성 검수에서 시장 소재 우선순위 대조")
             handoff = bridge.handoff
@@ -395,6 +428,14 @@ def main() -> None:
             handoff.parent.mkdir(parents=True, exist_ok=True)
         stop_f = wt / "ROUTINE_STOP"
         results, outs, who, rc, t0, stopped_at = [], [], "", 0, time.time(), None
+        if a.resume:
+            names = [st.get("name") for st in steps]
+            if "make" not in names:
+                raise SystemExit("이어 갈 make 단계가 없는 작업")
+            bridge.restore()
+            bridge.after("make", env, "", results)   # 인계물·전망 대조·랩 증명을 다시 확인 (안 맞으면 여기서 멈춤)
+            run.log(f"이어 가기 · make 인계 확인 통과 · {bridge.slug}")
+            steps = steps[names.index("make") + 1:]
         for i, st in enumerate(steps):
             prompt = COMMON.format(title=job.get("title", a.job), wt=wt, branch=branch, root=ROOT,
                                    today=f"{dt.datetime.now():%Y-%m-%d (%a) %H:%M}", prompt=st.get("prompt") or f"러너 내장 ({st.get('name')})") + \

@@ -17,6 +17,10 @@ from pathlib import Path
 from .. import config
 
 RULE_PATHS = ["manual", "skills", "ytflow", "styles", "channels", "skins"]
+# 매일 밤 정기 검토가 쓰는 기록 파일 — 기준이 아니라 장부라 뒤처짐으로 세지 않음
+# (2026-12-21: 심층 제작 도중 정기 검토 커밋 하나로 렌더가 끝난 편이 인계 전에 멈춤)
+BOOKKEEPING = [":(exclude)manual/audit.json", ":(exclude)manual/audit.md",
+               ":(exclude)manual/graph.json", ":(exclude)manual/contradictions.yaml"]
 
 
 def _git(*a: str, timeout: int = 30) -> tuple[int, str]:
@@ -35,10 +39,10 @@ def ensure_fresh(what: str) -> None:
     if _git("rev-parse", "--is-inside-work-tree")[0] != 0:
         return
     _git("fetch", "-q", "origin", "main", timeout=60)   # 네트워크가 막혀도 마지막으로 받은 origin/main 으로 판단
-    code, out = _git("rev-list", "--count", "HEAD..origin/main", "--", *RULE_PATHS)
+    code, out = _git("rev-list", "--count", "HEAD..origin/main", "--", *RULE_PATHS, *BOOKKEEPING)
     if code != 0 or not out.isdigit() or int(out) == 0:
         return
-    _, files = _git("diff", "--stat=100", "HEAD...origin/main", "--", *RULE_PATHS)
+    _, files = _git("diff", "--stat=100", "HEAD...origin/main", "--", *RULE_PATHS, *BOOKKEEPING)
     last = files.splitlines()[-1] if files else ""
     raise SystemExit(
         f"[gate] {what} 멈춤: 이 브랜치가 main 의 기준(매뉴얼·스킬·엔진)보다 {out}개 커밋 뒤처져 있습니다 ({last}).\n"

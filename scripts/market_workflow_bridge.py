@@ -420,10 +420,12 @@ def prepare_chapter(wt, base, design=None, edition=None):
     return True
 
 class Bridge:
-    def __init__(self, wt, home, stamp, job):
+    def __init__(self, wt, home, stamp, job, resume=False):
         self.wt, self.home, self.stamp = wt, home, stamp
         self.base = home/"market-workflow"/(stamp+"-"+job)
-        self.base.mkdir(parents=True, exist_ok=False)
+        if resume and not (self.base/"graph.json").is_file():
+            raise RuntimeError(f"이어 갈 회차 기록 없음 {self.base}")
+        self.base.mkdir(parents=True, exist_ok=resume)
         self.handoff = wt/f"MARKET_OPUS_{stamp}.md"
         self.plan = wt/f"MARKET_PLAN_{stamp}.json"
         self.scope = wt/f"MARKET_SCOPE_{stamp}.json"
@@ -447,6 +449,26 @@ class Bridge:
         self.shared_revision = shared_version()
         self.guides = "\n".join(f"[{p.name}]\n{read(p)}" for p in GUIDES)
         self.log("guides", shared=self.shared_revision, hashes={str(p): digest(p) for p in GUIDES})
+
+    def restore(self):
+        """중단된 회차 이어 가기 (2026-12-21): 구성 단계가 통과시켜 남긴 기록만 다시 읽는다. 구성을 새로 판정하지 않는다."""
+        self.bind()
+        for p in (self.scope, self.outlook, self.plan):
+            copy = self.base/p.name
+            if p.name != self.plan.name and copy.is_file() and (not p.is_file() or digest(copy) != digest(p)):
+                raise RuntimeError(f"구성 통과 뒤 {p.name} 이 바뀜 — 이어 가지 않음")
+        doc = json.loads(read(self.base/"graph.json"))
+        report = doc.get("report") or {}
+        if (doc.get("status") != "complete" or doc.get("selected") != self.profile["workflow"]
+                or not report.get("complete") or report.get("engine") != "langgraph"):
+            raise RuntimeError("이어 갈 구성 판정이 통과 기록이 아님")
+        out = report["steps"]["market-structure"]["output"]
+        self.route, self.direction = out["mode"], json.dumps(out, ensure_ascii=False)
+        scope = json.loads(read(self.base/self.scope.name))
+        self.outlook_scope = scope
+        if scope.get("purpose") == "outlook":
+            self.outlook_data = json.loads(read(self.base/self.outlook.name))
+        self.log("resume", stamp=self.stamp, route=self.route)
 
     def log(self, event, **data):
         with (self.base/"events.jsonl").open("a", encoding="utf-8") as f:

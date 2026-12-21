@@ -138,7 +138,8 @@ def words(project: Project, force: bool = False) -> dict:
         if b.get("from") is None or b.get("to") is None or (sc["id"] in have and not force):
             continue
         lo, hi = to_sec(b["from"]), to_sec(b["to"])
-        have[sc["id"]] = [[x["start"], x["end"], x["word"]] for x in cache[f] if x["end"] > lo and x["start"] < hi]
+        # 랩 bilingual 은 단어를 그대로 이어 붙인다(''.join) — faster-whisper 원래 모양처럼 앞에 공백을 둔다
+        have[sc["id"]] = [[x["start"], x["end"], " " + x["word"]] for x in cache[f] if x["end"] > lo and x["start"] < hi]
     out_p.write_text(json.dumps(have, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"[lab-episode] 받아쓰기 {len(cache)}개 파일 · bite_words {len(have)}장면 → {out_p}")
     return have

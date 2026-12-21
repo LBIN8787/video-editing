@@ -27,7 +27,9 @@ def main() -> int:
         return 1 if strict else 0
     _, local = git("show", "HEAD:manual/VERSION")
     _, remote = git("show", "origin/main:manual/VERSION")
-    _, behind = git("rev-list", "--count", "HEAD..origin/main", "--", "manual", "skills", "ytflow", "styles", "channels", "skins", "config", "prompts")
+    _, behind = git("rev-list", "--count", "HEAD..origin/main", "--", "manual", "skills", "ytflow", "styles", "channels", "skins", "config", "prompts",
+                    # 정기 검토 장부는 기준이 아님 (ytflow/stages/gate.py BOOKKEEPING 과 같게)
+                    ":(exclude)manual/audit.json", ":(exclude)manual/audit.md", ":(exclude)manual/graph.json", ":(exclude)manual/contradictions.yaml")
     if local.strip() != remote.strip() or (behind.isdigit() and int(behind) > 0):
         print(f"⚠️ 낡은 기준입니다: 이 폴더 매뉴얼 v{local.strip()} · origin/main v{remote.strip()} (기준 파일 {behind}커밋 뒤처짐).\n"
               "   제작·판단·편집을 시작하지 말고 먼저:  git merge origin/main   (사용자가 허락한 경우만 YTFLOW_ALLOW_STALE=1)")
