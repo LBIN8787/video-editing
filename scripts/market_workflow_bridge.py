@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -579,7 +580,15 @@ speech는 발언(speech), primary는 문건·측정(document 또는 measurement)
 임의 HTML이나 직접 만든 화면으로 대체하거나 증명·영상·review.json을 직접 고치지 않는다. 불일치는 HOLD로 보고한다.
 """
         self.log("start", stage=name, permissions=rules, profile=self.profile["profile"], route=self.route)
-        return prompt + "\n".join(rules), permit(cmd, rules)
+        cmd = permit(cmd, rules)
+        if name in ("make", "review_opus", "review"):
+            # 랩 실행기 계약(docs/market-episode.md)·블록 목록·예시는 작업 폴더 밖 랩 복제본에 있다 — 읽기만 열어 준다
+            lab = Path(os.environ.get("YTFLOW_LAB", "E:/CodexWork/video-workflow-lab-episode"))
+            if lab.is_dir():
+                pos = cmd.index("--model")
+                cmd[pos:pos] = ["--add-dir", str(lab)]
+                prompt += f"\n랩 실행기 계약은 {lab}/docs/market-episode.md, 블록 params 는 {lab}/shared/visual/mkt-vis-making/hf-blocks.md 와 {lab}/orchestration/market_episode/examples/ 에서 읽는다(읽기만, 고치지 않는다).\n"
+        return prompt + "\n".join(rules), cmd
 
     def compose(self, env):
         try:
