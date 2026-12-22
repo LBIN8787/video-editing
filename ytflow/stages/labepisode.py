@@ -123,7 +123,7 @@ def handoff(project: Project) -> dict:
     out = workdir(project) / "out"
     proof_p, final = out / "proof.json", out / "final.mp4"
     if not (proof_p.is_file() and final.is_file()):
-        raise SystemExit("[lab-episode] out/proof.json·final.mp4 가 없습니다 — 그래프를 handoff 까지 (--start package --until handoff)")
+        raise SystemExit("[lab-episode] out/proof.json·final.mp4 가 없습니다 — 그래프를 handoff 까지 (--start verify --until handoff)")
     proof = json.loads(proof_p.read_text(encoding="utf-8"))
     lab = proof.get("lab") or {}
     bad = proof_problems(proof, final)

@@ -81,18 +81,18 @@
 3-0. **논리·자료 검수** — `02_script/script_review.md` 에 장면마다 적고, 하나라도 걸리면 대사를 고친 뒤 렌더한다.
    ① 가설 계산의 가정: 실제 값이 1차 자료(10-Q·8-K·실적 발표)에 있으면 그 값으로, 가정을 바꿔도 결론 문장이 서나 ② 일반화 문장의 반례 ③ '공개 안 됨·없다·처음' 같은 부재 주장은 원문을 찾아본 뒤에만 ④ 기사 숫자는 원본 공시와 대조, 기준이 다르면 섞지 않음.
 
-3-1. **기승전결 검수 (Opus)** — 스스로 일곱 물음을 확인한 뒤, 대본을 쓰지 않은 Agent `opus` 에 `02_script/intent.md`, 내레이션(`episode/scenes.json` 의 say·bite 자막 문장만), 전(轉) 근거의 팩트시트 줄만 넘겨 일곱 물음의 판정을 받는다. `02_script/script_review.md` 의 `## 기승전결 검수 (Opus)` 에 판정과 이유를 적는다. '고침'이면 고쳐 다시 묻고 통과 전에는 렌더하지 않는다. 두 번 고쳐도 통과하지 못하면 만들지 않고 보류 이유를 보고한다.
+3-1. **기승전결 검수 (Opus)** — 스스로 일곱 물음을 확인한 뒤, 대본을 쓰지 않은 Agent `senior` 에 `02_script/intent.md`, 내레이션(`episode/scenes.json` 의 say·bite 자막 문장만), 전(轉) 근거의 팩트시트 줄만 넘겨 일곱 물음의 판정을 받는다. `02_script/script_review.md` 의 `## 기승전결 검수 (Opus)` 에 판정과 이유를 적는다. '고침'이면 고쳐 다시 묻고 통과 전에는 렌더하지 않는다. 두 번 고쳐도 통과하지 못하면 만들지 않고 보류 이유를 보고한다.
 
 3-2. **화면 — 장면표와 블록** — `02_script/shotlist_kst.md`(템플릿 `manual/templates/kishotenketsu-shotlist.md`)에 장면마다 의도·근거·블록(`V:*`)·체크를 적는다. 장면표 없이 렌더하지 않는다. 말이 몇 문장 넘어가는 동안 화면이 그대로면 `params` 의 `k`·`off`(문장 번호·초)로 요소를 나눠 등장시키거나 장면을 나눈다. 원문 확대는 `V:doc`(`marks[].box` 원본 px), 사진 위 숫자는 `V:photo` `chips`. 풀이 과정 기록(`manual/templates/process-notes.md`)도 채운다.
 
-4. **초안(무료 목소리 edge)** — D2 통과 뒤 `python -m ytflow lab-episode <프로젝트> --until verify`. 멈추면 `episode/out/repair.json`·`out/route/<단계>.md` 의 스킬을 읽고 고쳐 한 번만 다시. 원음은 `clip-fetch` 로 받은 파일을 `bite.file` 에 작업 폴더 기준 상대 경로(`../04_assets/footage/…`)로 적는다.
+4. **초안(무료 목소리 edge)** — D2 통과 뒤 `python -m ytflow lab-episode <프로젝트> --until verify`. 시트를 만들고 `review.json` 을 기다리며 멈추면 5로 간다. 다른 이유로 멈추면 `episode/out/repair.json`·`out/route/<단계>.md` 의 스킬을 읽고 고쳐 한 번만 다시. 원음은 `clip-fetch` 로 받은 파일을 `bite.file` 에 작업 폴더 기준 상대 경로(`../04_assets/footage/…`)로 적는다.
 5. **눈 검수** — 시트 `episode/out/qa/contact_*.jpg` 를 **대본을 쓰지 않은 Agent(senior)** 에게 넘겨 겹침·잘림·화면 숫자=자막 숫자·그래프만 남는 장면을 보게 하고, 그 판정으로 `episode/out/review.json` 을 쓴다: `{"by": "<검수자>", "looked_at": {시트 경로: sha256 — out/verify.json 의 sheets 와 같게}, "findings": [...], "verdict": "pass"}`. 불합격이면 고쳐 4부터.
-6. **목소리는 무료 초안 그대로 넘긴다.** ElevenLabs 최종본은 사용자가 비공개 초안을 통과시켜 `python -m ytflow review <프로젝트> --pass` 가 기록된 뒤에만 `lab-episode --start voice --engine el --until verify` → 5 → 8 로 만든다.
+6. **목소리는 무료 초안 그대로 넘긴다.** ElevenLabs 최종본은 사용자가 비공개 초안을 통과시켜 `python -m ytflow review <프로젝트> --pass` 가 기록된 뒤에만 `lab-episode --start voice --engine el --until verify` → 5 → 8 로 만들고, 길이가 달라지므로 챕터(7)와 영어 자막(`intl`)을 새로 만든 뒤 `check` → `preflight --looked` 를 다시 한다.
 7. **제목·썸네일·설명란**
-   - `02_script/package.json` 에 `{"package": {...}}`(hybrid.json 의 package 와 같은 모양: title·titles·thumbnails A/B/C·tags 15~20) → `python -m ytflow thumbnail <프로젝트>` → `05_edit/thumbnail_pick.json`.
+   - `02_script/package.json` 에 `{"package": {...}}`(hybrid.json 의 package 와 같은 모양: title·title_options 3개·title_why 3개·thumbnails A/B/C·tags 15~20) → `python -m ytflow thumbnail <프로젝트>` → `05_edit/thumbnail_pick.json`.
    - 설명란 `05_edit/youtube.md` 는 `yt-pack` 없이 직접 쓴다: 챕터(`python -m ytflow lab-episode <프로젝트> --chapters` 의 줄), **원본 번호 목록과 날짜**(①②③… 사람·매체·원본 제목·공개 날짜·주소), 사진 출처·라이선스, 면책.
    - 랩 블록 `pr-title`·`pr-thumbnail`·`pr-description` 기록을 `episode/ledger.json` 에 남긴다.
-8. **인계** — `python -m ytflow lab-episode <프로젝트> --start package --until handoff` → `episode/out/proof.json`(랩 판본 깨끗함·검수 pass·final 해시) → `python -m ytflow lab-episode <프로젝트> --handoff`(증명과 다르면 거절). 완성본은 로컬에 보존하고 기획 문서(작업 폴더의 json·md 포함, `episode/out` 은 proof·review·verify·timeline 만)만 커밋한다. Drive 보관은 사용자가 요청한 경우에만.
+8. **인계** — `python -m ytflow lab-episode <프로젝트> --start verify --until handoff` → `episode/out/proof.json`(랩 판본 깨끗함·검수 pass·final 해시) → `python -m ytflow lab-episode <프로젝트> --handoff`(증명과 다르면 거절) → `python -m ytflow check <프로젝트>` MUST 실패 0(주제 기록 `01_research/topic_brief.json` 포함, 형식 `schemas/topic_brief.schema.json`). 완성본은 로컬에 보존하고 기획 문서(작업 폴더의 json·md 포함, `episode/out` 은 proof·review·verify·timeline 만)만 커밋한다. Drive 보관은 사용자가 요청한 경우에만.
 
 ## 보고 (LOCAL_RESULT.md)
 첫 줄: `심층 제작 <프로젝트>: 렌더 끝 — <제목 후보 1>`. 못 끝냈으면 `심층 제작 <프로젝트>: 못 끝냄 — <이유>` 로 쓰고 작업 폴더 맨 위에 `ROUTINE_STOP` 을 만든다(3단계로 넘어가지 않음).

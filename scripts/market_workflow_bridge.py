@@ -555,7 +555,7 @@ speech는 발언(speech), primary는 문건·측정(document 또는 measurement)
             # 2026-12-21 사용자: 시장 편은 랩 실행기 하나로(manual/README 맨 위) — hybrid·yt-pack 대신 lab-episode
             commands = [f"{tool} {s}" for tool in ("clip-fetch", "lab-episode", "thumbnail", "check")]
             commands += [f"clip-fetch {s} --force", f"lab-episode {s} *", f"check {s} --upto G5"]
-            tools += ["Agent(senior)", "Agent(opus)", "Bash(python scripts/fresh_check.py --strict)"]
+            tools += ["Agent(senior)", "Bash(python scripts/fresh_check.py --strict)"]
             files += [f"inbox/decisions/{day[:4]}-{day[4:6]}-{day[6:]}-{s}-D2.md"]
             commands += [f"user-ok {s} D2 --quote *"]
             prompt += f"""

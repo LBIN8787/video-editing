@@ -118,3 +118,49 @@ def test_checklist_reads_lab_script(ep):
     (ep.root / "episode/scenes.json").write_text(json.dumps({"scenes": [{"id": "S1", "say": [checklist.INVEST[0]]}]}), encoding="utf-8")
     bad = [r for r in checklist.run(ep.root).rows if "투자 권유 표현 0개" in json.dumps(r, ensure_ascii=False)]
     assert not bad[0]["ok"] and bad[0]["level"] == "MUST"
+
+
+def _complete(ep):
+    """지시문(deep-watch-make.md 2절)대로 채운 랩 편."""
+    def w(p, v):
+        (ep.root / p).write_text(v if isinstance(v, str) else json.dumps(v, ensure_ascii=False), encoding="utf-8")
+    w("episode/scenes.json", {"footage": {"k": {"url": "https://youtube.com/x", "credit": "CNBC"}},
+                              "scenes": [{"id": "S1", "bite": {"src": "k", "subs": [[0, "수요가 강합니다"]]}}, {"id": "Q", "say": ["수요는 계속될까요?"]}]})
+    w("01_research/topic_brief.json", {"desire": "a", "viewer_question": "b", "trigger": "c", "why_now": "d",
+                                       "score": {"desire": 3, "visuals": 3}, "demand_evidence": ["x"]})
+    w("01_research/save_check.md", "상태: 확인 못 함: 알림 없음\n")
+    w("01_research/factsheet.md", "실적 ET KST ✅ https://a.b/1 https://a.b/2 https://a.b/3\n## 해석\n- x\n## 인사이트\n| 이름 | 입장 |\n|---|---|\n| A | 낙관 |\n## 영상 소스\n없음: x\n")
+    w("02_script/script_review.md", "근거 검수 구성요소\n")
+    w("02_script/package.json", {"package": {"title": "A 수요 계속될까?", "title_options": ["a", "b", "c"], "title_why": ["a", "b", "c"]}})
+    for k in "ABC":
+        (ep.root / f"05_edit/thumbnail_{k}.png").write_bytes(b"x")
+    w("05_edit/thumbnail_qa.json", {k: {"ok": True} for k in "ABC"})
+
+
+def _must(ep):
+    return [r["item"] for r in checklist.run(ep.root).must_fail() if not r["gate"] == "G0"]
+
+
+def test_complete_lab_episode_has_no_must_failure(ep):
+    _complete(ep)
+    assert _must(ep) == []
+    (ep.root / "05_edit/youtube_publish.json").write_text("{}", encoding="utf-8")   # 올린 뒤에는 기록이 있어야
+    assert _must(ep) == ["episodes.md 기록"]
+
+
+def test_bite_without_credit_blocks(ep):
+    _complete(ep)
+    for foot in ({}, {"k": {"url": "https://youtube.com/x"}}):
+        doc = json.loads((ep.root / "episode/scenes.json").read_text(encoding="utf-8"))
+        (ep.root / "episode/scenes.json").write_text(json.dumps({**doc, "footage": foot}), encoding="utf-8")
+        assert _must(ep) == ["자료 화면마다 credit·url"]
+
+
+def test_reject_closes_elevenlabs_again(ep, monkeypatch, tmp_path):
+    monkeypatch.setattr(checklist, "MANUAL", tmp_path / "manual")
+    (tmp_path / "manual").mkdir()
+    (tmp_path / "manual/CHANGELOG.md").write_text("## 반영 대기\n", encoding="utf-8")
+    checklist.review(ep.root, True)
+    assert labepisode.user_passed(ep.project)
+    checklist.review(ep.root, False, "다시")
+    assert not labepisode.user_passed(ep.project)

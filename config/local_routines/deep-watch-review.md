@@ -50,7 +50,7 @@
 0-1. **해외 시청자:** `python -m ytflow intl <프로젝트>` 로 영어 제목·설명(`05_edit/youtube_en.json`)과 자막(`subs_en.srt`)을 만들고, 숫자·이름·날짜가 한국어판과 같고 조건부가 단정으로 바뀌지 않았는지 확인한다. yt-publish 가 함께 붙인다(이미 올린 영상은 `intl --apply`).
 1. `python -m ytflow yt-publish <프로젝트> --dry-run --at none --privacy private` 로 제목·재생목록('심층 분석'), privacy = private, publishAt = null 을 확인한다.
 2. `python -m ytflow yt-publish <프로젝트> --at none --privacy private`
-2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적는다. 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적는다. 사용자가 통과시키면 `review <프로젝트> --pass` 로 기록하고 ElevenLabs 판을 만들어 1·2 를 다시 한다(무료 목소리 초안은 공개·예약이 거절된다). 그 판의 예약은 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"`(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침).
+2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적는다. 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적는다. 사용자가 통과시키면 `review <프로젝트> --pass` 로 기록하고 ElevenLabs 판을 만들어(`deep-watch-make.md` 2절 6번) 이 지시문 1절과 0-1·1·2 를 다시 한다(무료 목소리 초안은 공개·예약이 거절된다). 그 판의 예약은 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"`(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침).
 3. 몇 분 뒤 `git pull` 로 `05_edit/youtube_publish.json`(영상 주소·경고)을 확인한다.
 4. 기록 → 커밋해 main 에 push:
    - 인사이트형: 판단을 가져온 원본마다 `python -m ytflow insights --mark <원본 영상id> made --our <우리 유튜브 id>`

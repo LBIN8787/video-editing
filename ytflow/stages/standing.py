@@ -146,5 +146,5 @@ def require_d2(path: Path, what: str = "렌더") -> None:
     if enforced(path) and not approvals(path).get("D2"):
         raise SystemExit(
             f"[standing] {what} 멈춤: D2(대본) 승인 기록이 없습니다 ({_appr_file(path).relative_to(config.ROOT)}).\n"
-            "        D2 에 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 보이고, 대본을 쓰지 않은 Opus 5.5 가 통과시킨 뒤:\n"
-            f'        python -m ytflow user-ok {path.name} D2 --quote "<Opus 5.5 의 판정 원문>"  (대본을 쓴 세션은 자기 대본을 승인하지 않고, 별도 Opus 5.5 검수가 판정합니다)')
+            "        D2 에 발언 구간 목록·발언/설명 시간·옛 발언과 달라진 점을 보이고, 대본을 쓰지 않은 Opus 5.6 가 통과시킨 뒤:\n"
+            f'        python -m ytflow user-ok {path.name} D2 --quote "<Opus 5.6 의 판정 원문>"  (대본을 쓴 세션은 자기 대본을 승인하지 않고, 별도 Opus 5.6 검수가 판정합니다)')

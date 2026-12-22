@@ -69,9 +69,11 @@ def _load(p: Path):
 def _lab_spec(path: Path) -> dict:
     """랩 실행기 편의 대본(episode/scenes.json)과 포장(02_script/package.json)을 글 검사가 읽는 모양으로.
     장면 종류·박자·화면 규칙은 랩 그래프가 보므로 말(say)·원음 자막만 옮긴다."""
-    sc = (_load(path / "episode" / "scenes.json") or {}).get("scenes") or []
+    doc = _load(path / "episode" / "scenes.json") or {}
+    sc = doc.get("scenes") or []
     says = lambda s: list(s.get("say") or []) + [x[1] for x in (s.get("bite") or {}).get("subs") or [] if len(x) > 1]
-    return {"scenes": [{"id": s.get("id"), "type": "lab", "beats": [{"say": t} for t in says(s)]} for s in sc],
+    return {"footage": doc.get("footage") or {}, "bites": [(s.get("id"), s["bite"].get("src")) for s in sc if s.get("bite")],
+            "scenes": [{"id": s.get("id"), "type": "lab", "beats": [{"say": t} for t in says(s)]} for s in sc],
             "package": (_load(path / "02_script" / "package.json") or {}).get("package") or {}}
 
 
@@ -162,7 +164,10 @@ def run(path: Path, upto: str = "G8") -> Report:
         foot = spec.get("footage") or {}
         miss = [k for k, v in foot.items() if not (v.get("credit") and v.get("url"))]
         drawn = not foot and any(x.get("type") in ("story", "stage") for x in spec.get("scenes", []))   # 그림판(story)만으로 그린 영상: 자료 화면 없음 (manual/04 §0-4)
-        R.add("G2", "MUST", "자료 화면마다 credit·url", bool(foot and not miss) or drawn, f"{len(foot)}개, 빠짐 {miss}" + (" · 직접 그린 그림판" if drawn else ""))
+        if lab_ep:   # 원음 장면은 footage 의 출처를 가리켜야 한다. 원음 없이 사진·문서만 쓴 편의 출처는 랩 pr-description 블록이 본다
+            miss += [f"{i}(bite.src)" for i, src in spec.get("bites") or [] if src not in foot]
+            drawn = not foot and not spec.get("bites") and bool(spec.get("scenes"))
+        R.add("G2", "MUST", "자료 화면마다 credit·url", bool(foot and not miss) or drawn, f"{len(foot)}개, 빠짐 {miss}" + ((" · 원음 없음" if lab_ep else " · 직접 그린 그림판") if drawn else ""))
         bad = [k for k, v in foot.items() if any(b.lower() in (v.get("credit", "")).lower() for b in BAD_LICENSE)]
         R.add("G2", "MUST", "금지 라이선스(NC·ND) 없음", not bad, bad)
         srcs = {v.get("url") for v in foot.values()}
@@ -605,7 +610,8 @@ def run(path: Path, upto: str = "G8") -> Report:
         R.add("G8", "MUST", "로컬 완성본이 보존되었다",
               final.is_file() and final.stat().st_size > 0, str(final))
         epi = config.CHANNELS_DIR / ch / "episodes.md"
-        R.add("G8", "MUST", "episodes.md 기록", epi.exists() and path.name in epi.read_text(encoding="utf-8"), ch)
+        # 랩 편은 올린 뒤에 적는다(deep-watch-review.md 2절 4번) — 올리기 전 preflight 가 이것 때문에 막히지 않게
+        R.add("G8", "SHOULD" if lab_ep and not (edt / "youtube_publish.json").exists() else "MUST", "episodes.md 기록", epi.exists() and path.name in epi.read_text(encoding="utf-8"), ch)
 
     return R
 
@@ -640,6 +646,10 @@ def review(path: Path, passed: bool, reason: str = "") -> None:
     ver = manual_version()
     with rv.open("a", encoding="utf-8") as f:
         f.write(f"| {today} | {path.name} | v{ver} | {'통과' if passed else '기각'} | {reason.replace('|', '/')} |\n")
+    st = path / "state.json"   # 마지막 판정만 유효 — 통과 뒤 기각하면 ElevenLabs 도 다시 닫힌다
+    d = json.loads(st.read_text(encoding="utf-8")) if st.exists() else {}
+    d["reviewed"] = {"result": "pass" if passed else "reject", "date": today, "manual_version": ver}
+    st.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
     if not passed:
         cl = MANUAL / "CHANGELOG.md"
         s = cl.read_text(encoding="utf-8")
@@ -648,10 +658,6 @@ def review(path: Path, passed: bool, reason: str = "") -> None:
         cl.write_text(s, encoding="utf-8")
         print(f"[review] 기각 기록 → manual/CHANGELOG.md '반영 대기'. 매뉴얼을 고친 뒤 python -m ytflow manual-bump \"요약\"")
     else:
-        st = path / "state.json"
-        d = json.loads(st.read_text(encoding="utf-8")) if st.exists() else {}
-        d["reviewed"] = {"result": "pass", "date": today, "manual_version": ver}
-        st.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[review] 통과 기록 (매뉴얼 v{ver} 그대로 유지)")
 
 
