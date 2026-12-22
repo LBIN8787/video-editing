@@ -5,10 +5,10 @@
 
 | 채널 | 욕망 | 매뉴얼 |
 |---|---|---|
-| ai | AI 를 더 잘 다루고 싶다 | `manual/02-ai.md` |
-| market | 돈의 흐름을 알아 이기고 싶다 | `manual/03-market.md`, 매일 운영 `manual/09-market-daily.md` |
-| curiosity | 궁금증을 풀고 싶다 | `manual/04-curiosity.md` |
-| issues | 세상이 어떻게 돌아가는지 알고 싶다 | `manual/08-issues.md` |
+| ai | AI 를 더 잘 다루고 싶다 | `manual/README.md` |
+| market | 돈의 흐름을 알아 이기고 싶다 | `manual/templates/market-analysis.md` (제작 기준은 랩 [market-episode](https://github.com/LBIN8787/video-workflow-lab/blob/main/docs/market-episode.md)) |
+| curiosity | 궁금증을 풀고 싶다 | `manual/README.md` (2026-11-29부터 중지) |
+| issues | 세상이 어떻게 돌아가는지 알고 싶다 | `manual/README.md` |
 .
 
 ```
@@ -16,7 +16,7 @@
 ```
 
 > **에이전트(Claude Code · Codex)라면 [`AGENTS.md`](AGENTS.md) → [`manual/README.md`](manual/README.md) 순서로 읽으세요.**
-> 단계별 절차는 [`skills/`](skills), 편집 스타일은 [`styles/`](styles), 업무 체계(단계·결정 지점)는 [`manual/11-workflow.md`](manual/11-workflow.md) 에 있습니다.
+> 단계별 절차는 [`skills/`](skills), 편집 스타일은 [`styles/`](styles), 업무 체계(단계·완료 조건)는 [`skills/video-done`](skills/video-done/SKILL.md) 에 있습니다.
 
 ## 설치
 
@@ -45,7 +45,7 @@ python -m ytflow yt-publish <프로젝트>     # 업로드·예약 공개·썸�
 ## 어디에 무엇을 두나
 
 - **Git:** 코드·매뉴얼·설정·기획 문서(md/json/csv/yaml). `projects/<영상>/` 의 기획 문서도 커밋합니다.
-- **Google Drive:** 완성 영상·음성·원자료처럼 큰 파일. Git 에는 위치·판본만 남깁니다 (`docs/09-storage.md` §0).
+- **기존 D·E 프로젝트 또는 E 드라이브 작업 폴더:** 완성 영상·음성·원자료처럼 큰 파일. Google Drive 보관은 사용자가 요청할 때만 합니다.
 - 미디어(mp4/wav/png/jpg)와 `.llm/` 은 커밋하지 않습니다 (`.gitignore`).
 
 ## 클라우드에서 안 되는 일

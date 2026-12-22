@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-22T08:19:45",
- "source_hash": "4f6806243833",
+ "generated": "2026-12-22T13:25:39",
+ "source_hash": "3db4e444f797",
  "audit": {
-  "date": "2026-12-22T08:19",
+  "date": "2026-12-22T13:25",
   "counts": {
-   "fix": 0,
-   "ask": 11,
-   "new": 0,
-   "resolved": 1
+   "fix": 2,
+   "ask": 12,
+   "new": 3,
+   "resolved": 0
   },
   "items": [
    {
@@ -122,6 +122,28 @@
     "since": "2026-12-22"
    },
    {
+    "kind": "ref",
+    "level": "fix",
+    "file": "README.md",
+    "line": 9,
+    "text": "docs/market-episode.md",
+    "why": "파일이 없음",
+    "id": "6687144348",
+    "new": true,
+    "since": "2026-12-22"
+   },
+   {
+    "kind": "contra",
+    "level": "ask",
+    "file": "config/local_routines/curiosity.md",
+    "line": "2절 D2 통과",
+    "text": "c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "9544c08823",
+    "new": true,
+    "since": "2026-12-22"
+   },
+   {
     "kind": "contra",
     "level": "ask",
     "file": "manual/README.md",
@@ -131,9 +153,7 @@
     "id": "e81b8c8e43",
     "new": false,
     "since": "2026-12-20"
-   }
-  ],
-  "resolved": [
+   },
    {
     "kind": "stale",
     "level": "fix",
@@ -143,27 +163,11 @@
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
     "new": true,
-    "since": "2026-12-22",
-    "resolved": "2026-12-22"
+    "since": "2026-12-22"
    }
   ],
+  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-19T13:23",
-    "fix": 1,
-    "ask": 8,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-20T13:22",
-    "fix": 5,
-    "ask": 8,
-    "new": 5,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-20T13:23",
     "fix": 1,
@@ -227,12 +231,28 @@
     "new": 0,
     "resolved": 1,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-22T13:23",
+    "fix": 0,
+    "ask": 11,
+    "new": 0,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-22T13:25",
+    "fix": 2,
+    "ask": 12,
+    "new": 3,
+    "resolved": 0,
+    "note": "정기 검토"
    }
   ],
   "fixed": [
-   "AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로",
-   "없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)",
-   "시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')"
+   "루트 README.md 의 지워진 매뉴얼 문서 참조 5곳(02·03·04·08·09·11)을 지금 문서로",
+   "루트 README.md 의 큰 파일 보관 위치를 D·E 드라이브로 (Drive 는 요청 때만)",
+   "정기 검토 스킬의 없어진 README 표 참조, channel_ops.yaml 의 옛 절 번호"
   ]
  },
  "stats": {
@@ -5106,8 +5126,8 @@
    "applied": [],
    "themes": [],
    "commit": {
-    "sha": "f6830cf67655729f221c5c8e503d9534ab4b2d62",
-    "subject": "마이크론 일감: 공식 웹캐스트 다시보기 주소(본 콜·사후 콜) + 사용자 지시(이미지 적극, 그래프만 남는 장면 자제)",
+    "sha": "c6e1d1ae6aaa8df1981d6a66cf15256b134d899a",
+    "subject": "youtube: 20261218-market-deep-micron-call-2028 올림·수정 기록",
     "date": "2026-12-20",
     "other_files": []
    }

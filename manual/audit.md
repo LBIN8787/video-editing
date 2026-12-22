@@ -1,8 +1,8 @@
-# 매뉴얼 정기 검토 — 2026-12-22T08:19 (매뉴얼 v204)
+# 매뉴얼 정기 검토 — 2026-12-22T13:26 (매뉴얼 v204)
 
 > 자동 생성 (`python -m ytflow manual-audit`, docs/34). **fix** = 판단 없이 고칠 수 있음 → 정기 검토가 고침 · **ask** = 사용자 판단 필요 → 질문으로 남김.
 
-**고칠 것 0 · 물어볼 것 11 · 새로 생김 0 · 지난번 뒤 해결됨 1**
+**고칠 것 0 · 물어볼 것 12 · 새로 생김 0 · 지난번 뒤 해결됨 0**
 
 ## 물어볼 것 (사용자 판단)
 
@@ -18,6 +18,7 @@
 | 제안함 | proposals/manual/20261208-084359-aude_stoic-jepsen-ace54b.md | [review] 통과: | claude/stoic-jepsen-ace54b 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-08 |
 | 제안함 | proposals/manual/20261218-205614-HEAD.md | [rule] 모든 채널 대본: 주장 먼저, 설명은 그다음. 사용자 말: '오라클 컨퍼런스콜 내용이 뭔지 알려주고 나서 설명이나 확장을 이어가야', '앞으로 모든 대본 포함', '주장이 뭔지 명확히하 | HEAD 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-18 |
 | 제안함 | proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md | [tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀· | claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-22 |
+| 모순 | config/local_routines/curiosity.md:2절 D2 통과 | c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-22 |
 | 모순 | manual/README.md:머리말 '시장 편 실행은 하나' | c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-20 |
 
 ## 고칠 것 (판단 불필요)
@@ -26,22 +27,14 @@
 
 ## 이번 검토에서 고친 것
 
-- AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로
-- 없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)
-- 시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')
-
-## 지난 검토 뒤 해결됨
-
-- 옛 그래프: 매뉴얼 그래프가 옛것
+- 루트 README.md 의 지워진 매뉴얼 문서 참조(02·03·04·08·09·11)를 지금 문서로
+- 루트 README.md 의 큰 파일 보관 위치를 D·E 드라이브로 (Drive 는 요청 때만)
+- 정기 검토 스킬의 없어진 README 표 참조, channel_ops.yaml 의 옛 절 번호
 
 ## 검토 기록
 
 | 날짜 | 고칠 것 | 물어볼 것 | 새로 | 해결 | 메모 |
 |---|---|---|---|---|---|
-| 2026-12-18T13:22 | 1 | 8 | 1 | 1 |  |
-| 2026-12-18T13:22 | 1 | 8 | 0 | 0 | 정기 검토 |
-| 2026-12-19T13:22 | 1 | 8 | 1 | 1 |  |
-| 2026-12-19T13:22 | 1 | 8 | 1 | 1 |  |
 | 2026-12-19T13:23 | 1 | 8 | 0 | 0 | 정기 검토 |
 | 2026-12-20T13:22 | 5 | 8 | 5 | 1 |  |
 | 2026-12-20T13:23 | 1 | 9 | 2 | 5 |  |
@@ -52,3 +45,7 @@
 | 2026-12-22T08:17 | 2 | 11 | 3 | 1 |  |
 | 2026-12-22T08:18 | 1 | 11 | 1 | 2 |  |
 | 2026-12-22T08:19 | 0 | 11 | 0 | 1 | 정기 검토 |
+| 2026-12-22T13:23 | 0 | 11 | 0 | 0 |  |
+| 2026-12-22T13:25 | 2 | 12 | 3 | 0 | 정기 검토 |
+| 2026-12-22T13:26 | 0 | 12 | 0 | 2 |  |
+| 2026-12-22T13:26 | 0 | 12 | 0 | 0 | 정기 검토 |

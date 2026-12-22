@@ -1,11 +1,11 @@
 {
- "date": "2026-12-22T08:19",
+ "date": "2026-12-22T13:26",
  "manual_version": 204,
  "counts": {
   "fix": 0,
-  "ask": 11,
+  "ask": 12,
   "new": 0,
-  "resolved": 1
+  "resolved": 0
  },
  "items": [
   {
@@ -121,6 +121,17 @@
   {
    "kind": "contra",
    "level": "ask",
+   "file": "config/local_routines/curiosity.md",
+   "line": "2절 D2 통과",
+   "text": "c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "9544c08823",
+   "new": false,
+   "since": "2026-12-22"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
    "file": "manual/README.md",
    "line": "머리말 '시장 편 실행은 하나'",
    "text": "c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편을 무엇으로 만드나 (랩 그래프 vs 이 저장소 hybrid)",
@@ -130,53 +141,8 @@
    "since": "2026-12-20"
   }
  ],
- "resolved": [
-  {
-   "kind": "stale",
-   "level": "fix",
-   "file": "manual/graph.json",
-   "line": 0,
-   "text": "매뉴얼 그래프가 옛것",
-   "why": "python -m ytflow manual-graph",
-   "id": "9e7e585dd5",
-   "new": true,
-   "since": "2026-12-22",
-   "resolved": "2026-12-22"
-  }
- ],
+ "resolved": [],
  "log": [
-  {
-   "date": "2026-12-13T13:19",
-   "fix": 4,
-   "ask": 7,
-   "new": 1,
-   "resolved": 0,
-   "note": ""
-  },
-  {
-   "date": "2026-12-13T13:21",
-   "fix": 1,
-   "ask": 7,
-   "new": 1,
-   "resolved": 4,
-   "note": ""
-  },
-  {
-   "date": "2026-12-13T13:21",
-   "fix": 0,
-   "ask": 7,
-   "new": 0,
-   "resolved": 1,
-   "note": "정기 검토"
-  },
-  {
-   "date": "2026-12-14T13:18",
-   "fix": 0,
-   "ask": 7,
-   "new": 0,
-   "resolved": 0,
-   "note": ""
-  },
   {
    "date": "2026-12-14T13:19",
    "fix": 1,
@@ -392,11 +358,43 @@
    "new": 0,
    "resolved": 1,
    "note": "정기 검토"
+  },
+  {
+   "date": "2026-12-22T13:23",
+   "fix": 0,
+   "ask": 11,
+   "new": 0,
+   "resolved": 0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-22T13:25",
+   "fix": 2,
+   "ask": 12,
+   "new": 3,
+   "resolved": 0,
+   "note": "정기 검토"
+  },
+  {
+   "date": "2026-12-22T13:26",
+   "fix": 0,
+   "ask": 12,
+   "new": 0,
+   "resolved": 2,
+   "note": ""
+  },
+  {
+   "date": "2026-12-22T13:26",
+   "fix": 0,
+   "ask": 12,
+   "new": 0,
+   "resolved": 0,
+   "note": "정기 검토"
   }
  ],
  "fixed_by_agent": [
-  "AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로",
-  "없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)",
-  "시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')"
+  "루트 README.md 의 지워진 매뉴얼 문서 참조(02·03·04·08·09·11)를 지금 문서로",
+  "루트 README.md 의 큰 파일 보관 위치를 D·E 드라이브로 (Drive 는 요청 때만)",
+  "정기 검토 스킬의 없어진 README 표 참조, channel_ops.yaml 의 옛 절 번호"
  ]
 }

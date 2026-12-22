@@ -9,8 +9,23 @@
 # v184 (2026-12-04): 매뉴얼을 README 한 장으로 압축하며 v183까지의 모순 90건을 닫음 — 결론은 manual/README.md §10 표,
 # 옛 장부는 git show origin/manual/v183:manual/contradictions.yaml
 last_sweep: '2026-12-20'
-last_commit: 71d785b9e784f3083f2a758f223707315f22561a
+last_commit: 2bfdcf4b40a78cb80d5d1e8ea6745cd8bd836bd9
 items:
+- id: c-20261222-curiosity-build-missing
+  found: '2026-12-22'
+  topic: 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)
+  a:
+    file: config/local_routines/curiosity.md
+    line: 2절 D2 통과
+    text: python scripts/curiosity_build.py projects/<프로젝트> 로 완성 영상까지
+  b:
+    file: AGENTS.md
+    line: 화면 디자인
+    text: 화면은 엔진(python -m ytflow hybrid)으로만 그림
+  current: b
+  why: scripts/curiosity_build.py 가 main 에 없고 흰 곰 작업 브랜치에만 있었음(projects/20261122-curiosity-pick/REPORT.md). 채널이 중지 중이라 지금 막히는 일은 없음
+  fix: 재개할 때 지시문을 엔진(hybrid)으로 바꿀지, 작업 브랜치의 스크립트를 main 에 올릴지 사용자 확인
+  status: open
 - id: c-20261222-deepdive-auto-schedule
   found: '2026-12-22'
   topic: 시장 심층 편을 올릴 때 비공개인가 자동 예약인가
