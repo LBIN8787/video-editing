@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-22T13:28:34",
- "source_hash": "3db4e444f797",
+ "generated": "2026-12-22T13:31:44",
+ "source_hash": "668b9618a7bc",
  "audit": {
-  "date": "2026-12-22T13:28",
+  "date": "2026-12-22T13:31",
   "counts": {
-   "fix": 1,
+   "fix": 0,
    "ask": 12,
-   "new": 1,
-   "resolved": 0
+   "new": 0,
+   "resolved": 1
   },
   "items": [
    {
@@ -142,45 +142,23 @@
     "id": "e81b8c8e43",
     "new": false,
     "since": "2026-12-20"
-   },
-   {
-    "kind": "sweep",
-    "level": "fix",
-    "file": "manual/contradictions.yaml",
-    "line": 0,
-    "text": "바뀐 지침 1개 모순 점검: README.md",
-    "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
-    "id": "051a7a0b43",
-    "new": true,
-    "since": "2026-12-22"
    }
   ],
-  "resolved": [],
+  "resolved": [
+   {
+    "kind": "stale",
+    "level": "fix",
+    "file": "manual/graph.json",
+    "line": 0,
+    "text": "매뉴얼 그래프가 옛것",
+    "why": "python -m ytflow manual-graph",
+    "id": "9e7e585dd5",
+    "new": true,
+    "since": "2026-12-22",
+    "resolved": "2026-12-22"
+   }
+  ],
   "log": [
-   {
-    "date": "2026-12-21T13:22",
-    "fix": 1,
-    "ask": 10,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-21T13:22",
-    "fix": 1,
-    "ask": 10,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-22T08:17",
-    "fix": 2,
-    "ask": 11,
-    "new": 3,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-22T08:18",
     "fix": 1,
@@ -235,6 +213,30 @@
     "ask": 12,
     "new": 1,
     "resolved": 0,
+    "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-22T13:29",
+    "fix": 1,
+    "ask": 12,
+    "new": 0,
+    "resolved": 0,
+    "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-22T13:30",
+    "fix": 1,
+    "ask": 12,
+    "new": 1,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-22T13:31",
+    "fix": 0,
+    "ask": 12,
+    "new": 0,
+    "resolved": 1,
     "note": "정기 검토"
    }
   ],
