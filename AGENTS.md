@@ -20,6 +20,7 @@ Claude Code, Codex 등 어떤 코딩 에이전트든 이 파일과 `manual/READM
 | 옛 매뉴얼 | 브랜치 `manual/v183` | 효력 없음. 코드·스타일 문서의 옛 절 번호(`manual/README.md` 등)는 옛 근거를 가리킬 뿐 |
 
 현재 사용자 지시가 스킬·이전 기억보다 우선합니다. 제작·제출 전에는 최신 기준과 로컬 변경을 확인합니다. 보호된 작업은 최신성 검사와 편집 잠금을 지키고, 충돌 시 기존 작업을 보존합니다. 대본은 시장 포맷, 화면은 디자인, 렌더·업로드는 해당 완료 조건을 확인합니다. 모델은 판단 난이도와 역할에 따라 config/models.yaml에서 고릅니다.
+**반복 작업:** 랩 `operations/README.md`에서 작업을 찾아 완료 조건을 채우고, 결과가 양식 검사를 통과하면 끝납니다.
 스킬은 `skills/` 가 원본입니다. `.claude/skills/`(Claude Code)와 `.agents/skills/`(Codex)는 `python scripts/sync_skills.py` 로 만든 복사본이므로 **원본만 고치고 동기화**합니다.
 
 ## 환경
