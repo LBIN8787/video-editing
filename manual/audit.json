@@ -1,11 +1,11 @@
 {
- "date": "2026-12-21T13:22",
+ "date": "2026-12-22T08:17",
  "manual_version": 204,
  "counts": {
-  "fix": 1,
-  "ask": 10,
-  "new": 0,
-  "resolved": 0
+  "fix": 2,
+  "ask": 11,
+  "new": 3,
+  "resolved": 1
  },
  "items": [
   {
@@ -108,6 +108,28 @@
    "since": "2026-12-18"
   },
   {
+   "kind": "proposal",
+   "level": "ask",
+   "file": "proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md",
+   "line": 0,
+   "text": "[tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀·짧은 이름표가 찍혀 경과가 선 위에 차례로 쌓임. use_when:",
+   "why": "claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
+   "id": "21eb1dd846",
+   "new": true,
+   "since": "2026-12-22"
+  },
+  {
+   "kind": "ref",
+   "level": "fix",
+   "file": "AGENTS.md",
+   "line": 16,
+   "text": "docs/market-episode.md",
+   "why": "파일이 없음",
+   "id": "c78a8c865e",
+   "new": true,
+   "since": "2026-12-22"
+  },
+  {
    "kind": "contra",
    "level": "ask",
    "file": "manual/README.md",
@@ -119,6 +141,19 @@
    "since": "2026-12-20"
   },
   {
+   "kind": "sweep",
+   "level": "fix",
+   "file": "manual/contradictions.yaml",
+   "line": 0,
+   "text": "바뀐 지침 5개 모순 점검: AGENTS.md, channels/ch-market-daily/channel.yaml, manual/README.md, skills/edit-style-hybrid/SKILL.md, skills/market-analysis-video/SKILL.md",
+   "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
+   "id": "10df2e96fd",
+   "new": true,
+   "since": "2026-12-22"
+  }
+ ],
+ "resolved": [
+  {
    "kind": "stale",
    "level": "fix",
    "file": "manual/graph.json",
@@ -127,19 +162,11 @@
    "why": "python -m ytflow manual-graph",
    "id": "9e7e585dd5",
    "new": false,
-   "since": "2026-12-21"
+   "since": "2026-12-21",
+   "resolved": "2026-12-22"
   }
  ],
- "resolved": [],
  "log": [
-  {
-   "date": "2026-12-11T13:20",
-   "fix": 4,
-   "ask": 8,
-   "new": 1,
-   "resolved": 6,
-   "note": ""
-  },
   {
    "date": "2026-12-11T13:20",
    "fix": 3,
@@ -379,9 +406,15 @@
    "new": 0,
    "resolved": 0,
    "note": "정기 검토"
+  },
+  {
+   "date": "2026-12-22T08:17",
+   "fix": 2,
+   "ask": 11,
+   "new": 3,
+   "resolved": 1,
+   "note": ""
   }
  ],
- "fixed_by_agent": [
-  "바뀐 지침 2개(README·시장 스킬 머리말 랩 계약 경로 표기) 모순 점검 — 새 모순 없음"
- ]
+ "fixed_by_agent": []
 }

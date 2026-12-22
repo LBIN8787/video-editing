@@ -13,7 +13,7 @@ Claude Code, Codex 등 어떤 코딩 에이전트든 이 파일과 `manual/READM
 | 무엇 | 어디 | 효력 |
 |---|---|---|
 | **제작 매뉴얼 — 한 장** | `manual/README.md` | 지금 효력 있는 기준 전부(시장 채널은 아래 줄이 먼저). 다른 문서와 부딪히면 이것이 이김 |
-| **시장 채널** | 랩 `docs/market-episode.md` · `shared/` | 시장 채널은 랩이 기준. 이 저장소 문서와 다르면 랩이 이김 |
+| **시장 채널** | 랩 [docs/market-episode.md](https://github.com/LBIN8787/video-workflow-lab/blob/main/docs/market-episode.md) · `shared/` | 시장 채널은 랩이 기준. 이 저장소 문서와 다르면 랩이 이김 |
 | 시장 분석 영상 화면 | `manual/templates/market-analysis.md` | 고정 템플릿(랩에 없는 것만). 세션이 바꾸지 않음 |
 | **화면 디자인 (색·글꼴·자막·장면 종류·3D)** | `DESIGN.md` | 시장 밖 채널에 고정. **화면은 엔진(`python -m ytflow hybrid`)으로만 그림** — PIL·자체 HTML·three.js·ffmpeg 덧대기 금지, `preflight` 가 막음 |
 | 작업별 안내 | `skills/` (video-make · video-script · video-edit · channel-run · market-analysis-video · **video-done**) | 절차와 명령 |

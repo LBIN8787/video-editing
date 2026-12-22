@@ -11,6 +11,22 @@
 last_sweep: '2026-12-20'
 last_commit: b423136777e4cc9fb3ee0e016b3cd8209cc4f517
 items:
+- id: c-20261222-deepdive-auto-schedule
+  found: '2026-12-22'
+  topic: 시장 심층 편을 올릴 때 비공개인가 자동 예약인가
+  a:
+    file: channels/ch-market-daily/channel.yaml
+    line: schedule.deep_dive.publish
+    text: 'publish: scheduled_0700 (11-26 자동 예약)'
+  b:
+    file: manual/README.md
+    line: 4절 목소리·권리·운영
+    text: 먼저 비공개로 올리고, 예약은 사용자가 보고 말한 뒤
+  current: b
+  why: 같은 줄의 when 도 12-22 사용자 지시로 '비공개 업로드'라고 적힘. 이 값을 읽는 코드는 없음
+  fix: 'publish: private'
+  status: resolved
+  resolved: 2026-12-22 정기 검토
 - id: c-20261220-market-lab-vs-hybrid
   found: '2026-12-20'
   topic: 시장 편을 무엇으로 만드나 (랩 그래프 vs 이 저장소 hybrid)
