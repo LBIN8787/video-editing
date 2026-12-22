@@ -1,11 +1,14 @@
 import importlib.util, sys, types, unittest, tempfile
 from pathlib import Path
 from unittest.mock import patch
+_real={k:v for k,v in sys.modules.items() if k.split('.')[0]=='ytflow'}
 for name in ('ytflow','ytflow.stages'):
     m=types.ModuleType(name);m.__path__=[];sys.modules[name]=m
 c=types.ModuleType('ytflow.config');c.ROOT=Path('.');sys.modules['ytflow.config']=c
 spec=importlib.util.spec_from_file_location('ytflow.stages.newsletters',Path(__file__).resolve().parents[1] / 'ytflow' / 'stages' / 'newsletters.py')
 n=importlib.util.module_from_spec(spec);spec.loader.exec_module(n)
+for k in [k for k in sys.modules if k.split('.')[0]=='ytflow']: del sys.modules[k]
+sys.modules.update(_real)   # 다른 시험이 진짜 모듈을 쓰게 되돌림
 class Schedule(unittest.TestCase):
  def test_boundaries(self):
   for t,want in [('05:59:59','20261118'),('06:00:00','20261118'),('07:00:00','20261118'),('07:59:59','20261118'),('08:00:00','20261119'),('10:00:00','20261119')]:

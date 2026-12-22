@@ -268,31 +268,34 @@ def auto_thumb(pr: Project, thumb: str) -> str:
 def lab_gate(pr) -> None:
     """시장 편은 워크플로 랩 실행기(orchestration.market_episode)의 증명이 있어야 올린다 (2026-12-20 사용자:
     "세개로 갈라지지 않도록 통합하세요 워크플로우 랩으로요"). 05_edit/lab_proof.json 의 final_sha256 = 05_edit/final.mp4.
-    12/21 이후 시장 편에만 — 그 전 편(ytflow hybrid·회차 스크립트)은 그대로."""
-    import hashlib
-    try:
-        import yaml
-        ch = (yaml.safe_load((pr.path / "edit.yaml").read_text(encoding="utf-8")) or {}).get("channel", "")
-    except Exception:
-        ch = ""
-    name = pr.path.name
-    if ch != "ch-market-daily" or not name[:8].isdigit() or name[:8] < "20261221":
+    12/21 이후 시장 편에만 — 그 전 편(ytflow hybrid·회차 스크립트)은 그대로. 단계마다 통과 기록이 있어야 한다."""
+    from . import labepisode
+    if not labepisode.required(pr):
         return
-    proof_p = pr.dir("edit") / "lab_proof.json"
-    if not proof_p.exists():
+    proof = labepisode.load_proof(pr)
+    if proof is None:
         raise SystemExit("[yt-publish] 시장 편은 랩 실행기 증명이 필요합니다 — 05_edit/lab_proof.json 없음. "
                          "video-workflow-lab: python -m orchestration.market_episode <작업폴더> 의 out/proof.json (docs/market-episode.md)")
-    proof = json.loads(proof_p.read_text(encoding="utf-8"))
     video = pr.dir("edit") / "final.mp4"
-    if video.exists():
-        h = hashlib.sha256()
-        with open(video, "rb") as f:
-            for b in iter(lambda: f.read(1 << 20), b""):
-                h.update(b)
-        if h.hexdigest() != proof.get("final_sha256"):
-            raise SystemExit("[yt-publish] 05_edit/final.mp4 가 랩 증명(lab_proof.json final_sha256)과 다릅니다 — 랩 실행기 결과를 그대로 옮기세요")
-    if proof.get("engine") != "langgraph" or not (proof.get("review") or {}).get("verdict") == "pass":
-        raise SystemExit("[yt-publish] lab_proof.json 이 랩 그래프 통과 기록이 아닙니다 (engine·review.verdict)")
+    bad = labepisode.proof_problems(proof, video if video.exists() else None)
+    if bad:
+        raise SystemExit("[yt-publish] 랩 증명(05_edit/lab_proof.json)이 모자랍니다 — " + " · ".join(bad))
+
+
+def draft_gate(voice: str | None, privacy: str | None, when: str | None) -> None:
+    """무료 목소리(edge) 초안은 비공개로만. 공개·일부공개·예약은 사용자가 통과시킨 뒤 만든 ElevenLabs 판만 (2026-12-22 사용자)."""
+    if voice == "edge" and (when or privacy not in (None, "private")):
+        raise SystemExit("[yt-publish] 무료 목소리 초안은 비공개로만 올립니다 — 사용자 통과(review --pass) 뒤 "
+                         "lab-episode --start voice --engine el 로 최종본을 만들어 올리세요")
+
+
+def _retire_draft(old: dict, voice: str | None, rec_p: Path, dry_run: bool) -> dict:
+    """올려 둔 무료 목소리 초안을 ElevenLabs 최종본으로 바꿀 때: 초안 기록을 따로 남기고 새로 올린다 (초안 영상은 지우지 않음)."""
+    if not (old.get("video_id") and old.get("voice") == "edge" and voice == "el"):
+        return old
+    if not dry_run:
+        rec_p.replace(rec_p.with_name("youtube_publish_draft.json"))
+    return {}
 
 
 def run(project: str, at: str | None = None, privacy: str | None = None, dry_run: bool = False, thumb: str = "auto", resume: bool = False,
@@ -316,12 +319,18 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
         if not old.get("video_id"):
             raise SystemExit("[yt-publish] --update-meta: 아직 올린 영상이 없습니다 (youtube_publish.json 의 video_id)")
         return _update_meta(pr, old, rec_p, dry_run, privacy, at)
+    from . import labepisode
+    voice = labepisode.voice(labepisode.load_proof(pr))
+    if not resume and old.get("voice") == "edge" and voice == "el":
+        lab_gate(pr)   # 새 판의 증명이 맞을 때만 초안 기록을 옮김
+        old = _retire_draft(old, voice, rec_p, dry_run)
     if old.get("video_id") and not dry_run:
         if not resume:
             raise SystemExit(f"[yt-publish] 이미 올림: {rec_p} (못 한 단계만 다시: --resume / 새로 올리려면 이 파일을 지우세요)")
         return _resume(pr, old, rec_p, thumb)
     lab_gate(pr)
     meta, s = build_meta(pr, at, privacy)
+    draft_gate(voice, meta["status"]["privacyStatus"], meta["status"].get("publishAt"))
     video = edir / "final.mp4"
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
             "category": meta["snippet"]["categoryId"], "tags": len(meta["snippet"]["tags"]),
@@ -335,7 +344,7 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     if not video.exists():
         raise SystemExit(f"[yt-publish] 영상 없음: {video}")
     tok = _token(s.get("credentials"))
-    rec = {"project": pr.path.name, **plan, "steps": []}
+    rec = {"project": pr.path.name, **plan, **({"voice": voice} if voice else {}), "steps": []}
     want = s.get("expected_channel")
     if want:   # 권한이 가리키는 채널 확인 — 다른 채널에 잘못 올리지 않게 (2026-11-20: 호기심 편은 '한겹 더 보면')
         me, _ = _req(tok, "GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true")
@@ -375,6 +384,7 @@ def _update_meta(pr: Project, rec: dict, rec_p: Path, dry_run: bool = False, pri
     when = publish_at({}, at) if at and str(at).lower() != "none" else None
     if at and str(at).lower() != "none" and not when:
         raise SystemExit(f"[yt-publish] 예약 시각이 지났거나 5분 안입니다: {at}")
+    draft_gate(rec.get("voice"), privacy, when)
     if dry_run:
         print(f"[yt-publish] 제목·설명란·태그 바꾸기 미리 보기 (바꾸지 않음): {vid} → {p['title']}"
               + (f" · 공개 상태 → {privacy}" if privacy else "") + (f" · 예약 공개 → {when}" if when else ""))
@@ -450,6 +460,10 @@ def request_github(project: str, at: str | None = None, privacy: str | None = No
     name = pr.path.name
     if not (pr.dir("edit") / "youtube.md").exists():
         raise SystemExit("[yt-publish] 05_edit/youtube.md 가 없습니다 — 먼저 python -m ytflow yt-pack " + name)
+    if not (resume or update_meta or delete):
+        from . import labepisode
+        st = build_meta(pr, at, privacy)[0]["status"]
+        draft_gate(labepisode.voice(labepisode.load_proof(pr)), st["privacyStatus"], st.get("publishAt"))
     resume = resume or update_meta or bool(delete)   # 이미 올린 영상: 영상 파일은 다시 받지 않음
     if not resume and not (pr.dir("edit") / "release.json").exists():
         raise SystemExit("[yt-publish] 영상이 GitHub Release 에 없습니다 — 먼저 보존: python -m ytflow upload " + name + " --to github (Drive 에 보존했으면 yt-publish --via here)")

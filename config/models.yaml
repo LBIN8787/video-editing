@@ -1,16 +1,17 @@
 # 제공사별 배정표. 작업의 판단 난이도에 따라 선택하며 구독·API 권한은 바꾸지 않는다.
-checked: '2026-12-17'
+checked: '2026-12-22'
 # 2026-12-17 사용자: 쉬운 일·어려운 일에 따라 작업마다 모델을 오케스트레이션 라우팅.
 #   시장 단계: collect(수집) light · judge(만들지·무엇을) frontier · structure(질문·뼈대·장면 종류 설계) frontier
-#   · make(대본·제작) main · review(상세 대조) main · final_review(업로드 직전 종합) frontier.
-#   단계 안 하위 작업: 수집·전사·클립·형식 변환·렌더 light, 근거 판단·번역 검수 main.
+#   · make(대본·제작) main · review(상세 대조) frontier · final_review(업로드 직전 종합) frontier.
+#   단계 안 하위 작업: 수집·전사·클립·형식 변환·렌더 light, 근거 판단·번역 검수 frontier.
+# 2026-12-22 사용자: 검수는 최종까지 모두 Opus 5.6 — 시장 편에 Fable 을 쓰지 않는다.
 tiers:
   frontier: {label: 최난도 판단과 오케스트레이션, effort: high}
   main: {label: 일반 판단과 제작, effort: high}
   light: {label: 판단이 적은 반복 작업, effort: medium}
 providers:
   anthropic:
-    frontier: {model: claude-fable-5-2, cli: fable}
+    frontier: {model: claude-opus-5-6, cli: claude-opus-5-6}
     main: {model: claude-opus-5-5, cli: opus}
     light: {model: claude-sonnet-5-5, cli: sonnet}
   openai:
@@ -24,7 +25,7 @@ tasks:
   final_review: frontier
   judge: frontier
   structure: frontier
-  review: main
+  review: frontier
   complex: main
   make: main
   simple: light

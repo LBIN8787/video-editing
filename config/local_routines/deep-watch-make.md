@@ -1,6 +1,6 @@
 '이어 읽는 시장' 심층(분석) 영상의 **2단계: 제작**이다.
 
-**목표:** 1단계(판단, Opus)가 "만든다"고 정한 소재 하나를, 3단계(검수, Fable)가 바로 확인할 수 있는 완성본 한 편으로 만든다.
+**목표:** 1단계(판단, Opus)가 "만든다"고 정한 소재 하나를, 3단계(검수)가 바로 확인할 수 있는 완성본 한 편으로 만든다.
 
 **완료**
 - 독립 D2 판정이 렌더 전에 기록돼 있고, 독립 눈 검수가 `pass` 다.
@@ -31,8 +31,8 @@
 1. **맨 먼저 `python scripts/fresh_check.py --strict`.** 실패하면 아무것도 만들지 않고 `ROUTINE_STOP`, `LOCAL_RESULT.md` 첫 줄 `심층 제작: 멈춤 — 최신 main 아님`.
 2. **사람을 기다리지 않고 이어 간다.** `python -m ytflow user-ok` 의 `--quote` 에는 판정 원문을 그대로 적는다.
    - **D1(주제)** = 1단계 Opus 의 "만든다" 판정(`DEEP_WATCH.json` 의 질문·각도·고른 이유). 질문·각도·자료(최신 자료 날짜 포함)를 `inbox/decisions/<날짜>-<project>-D1.md` 에 남기고 `user-ok <프로젝트> D1 --quote "<판단 원문>"`.
-   - **D2(대본)** = 대본을 쓰지 않은 Opus 5.5 검수(별도 세션·에이전트). 팩트시트·대본·팩트체크 뒤 **렌더 전에** `inbox/decisions/<날짜>-<project>-D2.md` 를 대본·대본 검수 기록과 함께 넘긴다. 카드 내용: ① 원본 발언 구간 목록(누가·언제·어디서·첫 구절·길이) ② 발언 시간과 설명 시간 ③ 새 자료와 옛 발언이 달라진 점(어긋나면 대본 전에 알림). 통과면 `user-ok <프로젝트> D2 --quote "<판정 원문>"`, 기각이면 사유대로 대본·자료를 고쳐 다시 받는다. 기록이 없으면 `gate.check_before_render` 가 렌더를 막는다.
-   - **D3·D4** = 3단계 Fable 최종 검수 한 번.
+   - **D2(대본)** = 대본을 쓰지 않은 Agent(senior) 검수. 팩트시트·대본·팩트체크 뒤 **렌더 전에** `inbox/decisions/<날짜>-<project>-D2.md` 를 대본·대본 검수 기록과 함께 넘긴다. 카드 내용: ① 원본 발언 구간 목록(누가·언제·어디서·첫 구절·길이) ② 발언 시간과 설명 시간 ③ 새 자료와 옛 발언이 달라진 점(어긋나면 대본 전에 알림). 통과면 `user-ok <프로젝트> D2 --quote "<판정 원문>"`, 기각이면 사유대로 대본·자료를 고쳐 다시 받는다. 기록이 없으면 `gate.check_before_render` 가 렌더를 막는다.
+   - **D3·D4** = 3단계 최종 검수 한 번.
 3. 렌더 전 검사 MUST(`hypothesis-wording`·`no-speech-cap`·`latest-axis`)에 걸리면 대본·자료를 고친다.
 
 ## 0. 준비
@@ -87,7 +87,7 @@
 
 4. **초안(무료 목소리 edge)** — D2 통과 뒤 `python -m ytflow lab-episode <프로젝트> --until verify`. 멈추면 `episode/out/repair.json`·`out/route/<단계>.md` 의 스킬을 읽고 고쳐 한 번만 다시. 원음은 `clip-fetch` 로 받은 파일을 `bite.file` 에 작업 폴더 기준 상대 경로(`../04_assets/footage/…`)로 적는다.
 5. **눈 검수** — 시트 `episode/out/qa/contact_*.jpg` 를 **대본을 쓰지 않은 Agent(senior)** 에게 넘겨 겹침·잘림·화면 숫자=자막 숫자·그래프만 남는 장면을 보게 하고, 그 판정으로 `episode/out/review.json` 을 쓴다: `{"by": "<검수자>", "looked_at": {시트 경로: sha256 — out/verify.json 의 sheets 와 같게}, "findings": [...], "verdict": "pass"}`. 불합격이면 고쳐 4부터.
-6. **최종 목소리** — `python -m ytflow lab-episode <프로젝트> --start voice --engine el --until verify`(ElevenLabs, 바뀐 문장만 과금) → 새 시트로 5를 한 번 더. ElevenLabs 가 실패하면 초안으로 올리지 않고 `못 끝냄` 으로 보고한다.
+6. **목소리는 무료 초안 그대로 넘긴다.** ElevenLabs 최종본은 사용자가 비공개 초안을 통과시켜 `python -m ytflow review <프로젝트> --pass` 가 기록된 뒤에만 `lab-episode --start voice --engine el --until verify` → 5 → 8 로 만든다.
 7. **제목·썸네일·설명란**
    - `02_script/package.json` 에 `{"package": {...}}`(hybrid.json 의 package 와 같은 모양: title·titles·thumbnails A/B/C·tags 15~20) → `python -m ytflow thumbnail <프로젝트>` → `05_edit/thumbnail_pick.json`.
    - 설명란 `05_edit/youtube.md` 는 `yt-pack` 없이 직접 쓴다: 챕터(`python -m ytflow lab-episode <프로젝트> --chapters` 의 줄), **원본 번호 목록과 날짜**(①②③… 사람·매체·원본 제목·공개 날짜·주소), 사진 출처·라이선스, 면책.

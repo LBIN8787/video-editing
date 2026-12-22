@@ -66,6 +66,15 @@ def _load(p: Path):
     return json.loads(p.read_text(encoding="utf-8")) if p.suffix == ".json" else p.read_text(encoding="utf-8")
 
 
+def _lab_spec(path: Path) -> dict:
+    """랩 실행기 편의 대본(episode/scenes.json)과 포장(02_script/package.json)을 글 검사가 읽는 모양으로.
+    장면 종류·박자·화면 규칙은 랩 그래프가 보므로 말(say)·원음 자막만 옮긴다."""
+    sc = (_load(path / "episode" / "scenes.json") or {}).get("scenes") or []
+    says = lambda s: list(s.get("say") or []) + [x[1] for x in (s.get("bite") or {}).get("subs") or [] if len(x) > 1]
+    return {"scenes": [{"id": s.get("id"), "type": "lab", "beats": [{"say": t} for t in says(s)]} for s in sc],
+            "package": (_load(path / "02_script" / "package.json") or {}).get("package") or {}}
+
+
 def _opening(spec: dict) -> list:
     """여는 부분: 첫 장 표지(chapter) 앞의 장면들. 장 표지가 없으면 앞 3장면 (v38 — '첫 N장면' 같은 숫자 대신 이야기 구조로)."""
     sc = spec.get("scenes", [])
@@ -101,8 +110,10 @@ def run(path: Path, upto: str = "G8") -> Report:
     brand, ch, ed = _brand(path)
     res, scr, edt = path / "01_research", path / "02_script", path / "05_edit"
     # 랩 실행기 편(2026-12-20 통합): hybrid 전용 측정(layout_qa·sync_qa·guards)은 랩 그래프의 verify·proof 가 맡음
-    lab_ep = (edt / "lab_proof.json").exists()
-    spec = _load(scr / "hybrid.json") or _load(scr / "scenes.json") or {}
+    lab_ep = (edt / "lab_proof.json").exists() or (path / "episode" / "scenes.json").exists()
+    lab_proof = _load(edt / "lab_proof.json") or {}
+    H = "참고" if lab_ep else "MUST"   # hybrid.json 칸을 읽는 검사 — 랩 편은 그래프의 script·scenes 관문이 같은 것을 본다
+    spec = _lab_spec(path) if lab_ep else _load(scr / "hybrid.json") or _load(scr / "scenes.json") or {}
     longform = (ed.get("format") or "longform") == "longform"
     tl = _load(edt / "hybrid_timeline.json") or []
 
@@ -170,7 +181,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         if _it.exists():   # 목적 분간 (11 §2-4, 2026-11-18 사용자) — 있는지만 봄, 어느 쪽인지는 D2 에서 사람이
             R.add("G4", "SHOULD", "목적 분간: intent.md 에 '목적:' 정보 습득형/즐길거리형 + 세 질문 (11 §2-4)",
                   bool(re.search(r"^\s*목적\s*:", _it.read_text(encoding="utf-8"), re.M)), "")
-        R.add("G4", "MUST", "core_message·question·logic", all(spec.get(k) for k in ("core_message", "question", "logic")), "")
+        R.add("G4", H, "core_message·question·logic", all(spec.get(k) for k in ("core_message", "question", "logic")), "")
         _rv = Path(path) / "02_script" / "script_review.md"   # 검토의 중심은 대본 (06 머리말·13 §7, 2026-11-21 사용자)
         R.add("G4", "MUST", "근거 검수표: 모든 주장에 근거·비약·괴리·착각 확인 (02_script/script_review.md '근거 검수', 13 §4-1, 2026-11-22 사용자)",
               _rv.exists() and "근거 검수" in _rv.read_text(encoding="utf-8"), "")
@@ -180,7 +191,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         if brand == "curiosity":   # v38: 호기심은 사실이 이야기 속에 (04 §0-6) — 비유와 대비 숫자만, SHOULD
             R.add("G4", "SHOULD", "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)", cnt["analogies"] >= 1 and cnt["compare_to"] >= 1, cnt)
         else:
-            R.add("G4", "MUST", "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3", cnt["glossary"] >= 1, cnt)
+            R.add("G4", H, "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3", cnt["glossary"] >= 1, cnt)
             R.add("G4", "참고", "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (README §4-3, v184)", True, cnt)
         inv = [w for w in INVEST if w in txt]
         R.add("G4", "MUST", "투자 권유 표현 0개", not inv, inv)
@@ -307,7 +318,7 @@ def run(path: Path, upto: str = "G8") -> Report:
                     R.add("G3", "SHOULD", "v42: 팩트시트 '## CEO 소식' — 오늘 이야기와 이어지는 경영진의 말·행동 1줄+, 원문·공시 출처 (09 §3-4-2)", len(ceo) >= 1, f"{len(ceo)}줄")
                     if spec.get("scenes"):
                         n_ins = sum(1 for s_ in spec["scenes"] if s_.get("insight"))
-                        R.add("G4", "MUST", "v36: 대본에 인사이트 장면 (\"insight\": true — 사람의 판단과 사실을 나눔, 화면에 '의견' 배지는 붙이지 않음)", n_ins >= 1, f"{n_ins}개")
+                        R.add("G4", H, "v36: 대본에 인사이트 장면 (\"insight\": true — 사람의 판단과 사실을 나눔, 화면에 '의견' 배지는 붙이지 않음)", n_ins >= 1, f"{n_ins}개")
                         R.add("G4", "참고", "v36·v52: 인사이트 분량 — 유명인(이름난 투자자·경영자·당국자·석학)의 분석을 넉넉히 다뤘나 (국내 증권사는 필수 아님)", n_ins >= 2 and abroad, f"장면 {n_ins} · 팩트시트 {len(ins)}줄 · 국내 {'✓' if dom else '✗'} 해외 {'✓' if abroad else '✗'}")
                         R.add("G4", "SHOULD", "v36: 매체·인물의 원본 발언 장면(bite) 1개+ — 원본이 없으면 인용 카드로 그려짐 (09 §3-5)",
                               any(s_.get("type") == "bite" for s_ in spec["scenes"]), "")
@@ -325,7 +336,7 @@ def run(path: Path, upto: str = "G8") -> Report:
                     extra = _nums(b_.get("say", "")) - shown
                     if len(extra) >= 2:
                         bare.append(f"{s_.get('id')}-{k_ + 1}")
-            R.add("G4", "MUST", "v27: 말로 숫자를 늘어놓는 순간 화면이 따라 바뀜 — 말은 많은데 화면이 멈춘 박자 없음 (manual/09 §6)", not bare, bare[:8])
+            R.add("G4", H, "v27: 말로 숫자를 늘어놓는 순간 화면이 따라 바뀜 — 말은 많은데 화면이 멈춘 박자 없음 (manual/09 §6)", not bare, bare[:8])
         if ch == "ch-market-daily":   # 2026-11-15 사용자: 제목·썸네일에 채널 이름 붙이지 않음, 날짜만 (manual/09 §7)
             pk_ = spec.get("package") or {}
             txts_ = [pk_.get("title", "")] + list(pk_.get("title_options") or []) + [" ".join([th.get("top", ""), *th.get("lines", []), th.get("sub", ""), th.get("headline", "")]) for th in pk_.get("thumbnails") or []]
@@ -385,7 +396,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         tl_ = Path(path) / "05_edit" / "hybrid_timeline.json"
         tot_ = sum(x.get("dur", 0) for x in json.loads(tl_.read_text(encoding="utf-8"))) if tl_.exists() else 0
         R.add("G6", "참고", "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §4-6)", True, f"{tot_ / 60:.1f}분")
-    if last >= 4:  # G5 연출
+    if last >= 4 and not lab_ep:  # G5 연출 (랩 편은 그래프 scenes·render 관문이 맡음)
         from . import backdrop
         bgs = backdrop.plan(spec)
         kinds = set(bgs)
@@ -510,9 +521,9 @@ def run(path: Path, upto: str = "G8") -> Report:
 
     if last >= 5:  # G6 완성본
         if lab_ep:
-            _lp = _load(edt / "lab_proof.json") or {}
-            R.add("G6", "MUST", "랩 실행기 증명 (05_edit/lab_proof.json — 그래프 통과·검수 pass·final.mp4 해시는 yt-publish 가 확인)",
-                  _lp.get("engine") == "langgraph" and (_lp.get("review") or {}).get("verdict") == "pass", (_lp.get("lab") or {}).get("commit", "")[:10])
+            from . import labepisode as _le
+            _bad = _le.proof_problems(lab_proof, edt / "final.mp4")
+            R.add("G6", "MUST", "랩 실행기 증명 (05_edit/lab_proof.json — 단계마다 통과 기록·검수 pass·final.mp4 해시)", not _bad, _bad)
         R.add("G6", "MUST", "final.mp4", (edt / "final.mp4").exists(), "")
         lq = _load(path / "04_assets" / "layout_qa.json")
         _soft = ("stage/crowded", "stage/text", "stage/static")   # v38: 숫자로 감지하는 '붐빔·글자 수·정지'는 참고 — 판단은 D3 화면 확인
@@ -562,7 +573,8 @@ def run(path: Path, upto: str = "G8") -> Report:
                   f"변화 {mo.get('change_events_per_min')}/분 · 정지 {mo.get('static_ratio')}")
             if brand == "curiosity":   # v25 (2026-11-14 사용자: "사진을 잘 뽑은 정적인 동영상 같다 — 동적인 움직임을 살려라", README §2-5)
                 R.add("G6", "참고", "curiosity 움직임: 정지 화면 몫 (사진 슬라이드처럼 멈춰 보이지 않는지 — 숫자를 맞추려 화면을 흔들지 않음)", mo.get("static_ratio", 1) <= 0.3, f"정지 {mo.get('static_ratio')}")
-        el = any((path / "03_voice").glob("el*")) or any((path / "03_voice").glob("*eleven*"))
+        el = any((path / "03_voice").glob("el*")) or any((path / "03_voice").glob("*eleven*")) \
+            or ((lab_proof.get("stages") or {}).get("voice") or {}).get("engine") == "el"
         user_pass = ((_load(path / "state.json") or {}).get("reviewed") or {}).get("result") == "pass"
         # 2026-11-26 "일레븐랩스 입히지 말고 일단 무료음성부터", 12-05 "처음은 일레븐랩스가 아니라 무료더빙이라 하엿는데 왜 일레븐랩스가 되어잇죠?"
         R.add("G6", "MUST", "초안은 무료 더빙 — ElevenLabs 는 사용자가 통과시킨 뒤에만", (not el) or user_pass,

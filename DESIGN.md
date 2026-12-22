@@ -3,7 +3,7 @@
 > **어떤 AI(Claude·Codex·그 밖)가 만들어도 같은 화면이 나오게** 하는 한 장입니다. 무엇을·왜는 `manual/README.md`, 시장 구성은 `manual/templates/market-analysis.md`, 만드는 방법은 `skills/`. 이 문서는 **어떻게 보이나**만 다룹니다.
 > 계기(2026-12-05): Codex 가 크리도 편을 고치며 엔진을 거치지 않고 PIL·맑은 고딕·임의 색·자체 three.js HTML 로 완성본 위에 그림을 덧대 — 사용자 "첫장면이 너무 기존 디자인과 다릅니다 codex가 수정한 부분만 유독 그래픽이 괴리감이 느껴져요", "Gpu그래픽 부분도 기존 그래픽이랑 약간 다른거같아요".
 
-> **시장 편 실행은 하나(2026-12-20 사용자: "세개로 갈라지지 않도록 통합하세요 워크플로우 랩으로요")**: 시장 편은 `video-workflow-lab` 의 `python -m orchestration.market_episode <작업폴더>`(LangGraph, 계약은 랩의 `video-workflow-lab/docs/market-episode.md`)로만 만들고, 이 저장소는 그 결과(`05_edit/lab_proof.json`)를 받아 제목·썸네일·업로드만 합니다. `hybrid`·회차 폴더 손 스크립트로 시장 편을 만들지 않습니다 — `yt-publish` 가 12/21 이후 시장 편에서 증명 없으면 거절. 시장 편 기준이 이 저장소 문서와 다르면 랩이 이깁니다.
+> **시장 편 실행은 하나(2026-12-20 사용자: "세개로 갈라지지 않도록 통합하세요 워크플로우 랩으로요")**: **시장 채널은 랩이 기준입니다.** `video-workflow-lab` 의 [docs/market-episode.md](https://github.com/LBIN8787/video-workflow-lab/blob/main/docs/market-episode.md) 와 `shared/` 를 따르고, 이 저장소 문서와 다르면 랩이 이깁니다. 이 저장소는 랩 결과(`05_edit/lab_proof.json`)를 받아 제목·썸네일·업로드만 합니다. `hybrid`·손 스크립트로 시장 편을 만들지 않으며, 단계마다 통과한 증명이 없으면 `preflight` 와 `yt-publish` 가 업로드를 막습니다.
 >
 > **시장 영상 (2026-12-17 사용자: "그래픽 디자인과 애니메이션 연출은 Codex로 제작한 CPU 편을 기준")**: 새 시장 편의 장면 판단·그래픽 디자인·3D 기준은 공통 워크플로 `E:/CodexWork/video-workflow-lab/shared/visual` (스킬 `market-workflow`)이 원본입니다. 화면은 그 워크플로의 공통 디자인 실행기(`market_design_gate` plan → render → verify, 판본·기준 화면 해시 고정)로 만듭니다. 아래 §2 토큰(먹색 `#262931`·빨강 `#E5533F` 등)과 §3 장면 사전은 이전 시장 편과 다른 채널용이며, 시장 편에서 공통 워크플로와 다르면 공통 워크플로를 따릅니다. "한 엔진으로만, 모델이 색·좌표를 덧대지 않는다"는 철칙은 그대로입니다.
 

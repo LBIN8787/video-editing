@@ -1,6 +1,6 @@
 '이어 읽는 시장' 분석 영상의 **3단계: 검수와 비공개 업로드**다(심층 감시·아침 작업 공통).
 
-**목표:** 2단계가 만든 영상을 **너(Fable)가 직접 한 번 검수**해, 통과한 편만 즉시 비공개로 올리고 사용자가 보고 예약을 정할 수 있게 알린다.
+**목표:** 2단계가 만든 영상을 **네가 직접 한 번 검수**해, 통과한 편만 즉시 비공개로 올리고 사용자가 보고 예약을 정할 수 있게 알린다.
 
 **완료:** 아래 둘 중 하나.
 - 통과: 1절을 모두 만족하고, 비공개·예약 없음으로 올라가 `05_edit/youtube_publish.json` 에 영상 주소가 있고, 기록과 보고를 남겼다.
@@ -16,25 +16,25 @@
 - **증명:** `05_edit/lab_proof.json` 이 있고 `engine: langgraph`·`review.verdict: pass`·`lab.dirty: false`·`lab.check_ok: true`, `final_sha256` 이 `05_edit/final.mp4` 와 같다. 없거나 다르면 보류하고, 고치는 길은 2단계의 `lab-episode --handoff`.
 - **눈 검수 기록:** `projects/<p>/episode/out/review.json` 의 `by` 가 대본을 쓴 세션이 아니고 `looked_at` 이 `episode/out/verify.json` 의 `sheets` 와 같다. 그 시트 `episode/out/qa/contact_*.jpg` 를 너도 직접 본다.
 - **이미지 적극, 그래프 자제:** 사진·문서·원음 없이 그래프만 이어지는 구간이 있으면 보류.
-- **종합 검수(7):** `python -m ytflow preflight <프로젝트>` 는 hybrid 시간표(`05_edit/hybrid_timeline.json`)를 전제로 해 실행기 편에서 멈춘다. 랩 증명으로 대신하는 변경은 사용자 승인 대기(2026-12-21)다. 그 전에는 `yt-publish` 가 거절하므로, 다른 검수가 모두 통과해도 **보류**로 적고 이유를 `preflight 실행기 편 미지원(사용자 승인 대기)` 로 쓴다.
+- **종합 검수(7):** `python -m ytflow preflight <프로젝트>` 가 랩 증명·단계별 통과 기록·시트 해시를 함께 확인한다. 하나라도 빠지면 업로드가 막힌다.
 
 ## 0. 준비
 `DEEP_WATCH.json`(판단 단계의 질문·각도)과 2단계 보고를 본다. 프로젝트는 `projects/<DEEP_WATCH.json 의 project>`. 근거 검수가 있으면 따른다.
 
 ## 1. 검수 — 모두 통과해야 올린다
-0-1. **되풀이 목록:** `manual/templates/market-analysis.md` 표를 줄마다 이 편의 프레임(`05_edit/preflight_frames.jpg`·원문 확대·끝 화면)과 대본으로 확인한다. 한 줄이라도 다시 나왔으면 보류하고 어느 줄인지 보고 첫 줄에 적는다.
+0-1. **되풀이 목록:** `manual/templates/market-analysis.md` 표를 줄마다 이 편의 프레임(`episode/out/qa/contact_*.jpg`·원문 확대·끝 화면)과 대본으로 확인한다. 한 줄이라도 다시 나왔으면 보류하고 어느 줄인지 보고 첫 줄에 적는다.
 1. **자동 검사:** `python -m ytflow check <프로젝트>` MUST 실패 0, `episode/out/verify.json` 의 길이 차·음량·봉우리 ok.
 2. **목소리:** 렌더 로그에 오류가 없고 자막과 싱크가 맞는다. 초안의 무료 더빙(edge)은 보류 사유가 아니다. ElevenLabs 판은 사용자가 비공개 초안을 보고 통과시킨 뒤에만 만든다.
 3. **사실 — 문장마다:** `episode/scenes.json`(say·params·bite)의 숫자·발언·날짜가 `01_research/factsheet.md` 와 하나씩 맞는다. 찾을 것: ✅ 출처 없는 숫자, '재확인 필요'를 단정한 문장, 마감처럼 쓴 장중 값, 미국·한국 날짜 혼동, 원문과 다른 번역. 의심 가는 핵심 숫자 2~3개는 1차 출처를 다시 연다.
-3-1. **기승전결:** `02_script/script_review.md` 에 `## 기승전결 검수 (Opus)` 통과가 있다. 없거나 그 뒤 내레이션이 바뀌었으면 이 최종 검수 안에서 네가 일곱 물음으로 판정하고, 통과하지 못하면 보류. Fable 검수는 이 한 번뿐이다.
+3-1. **기승전결:** `02_script/script_review.md` 에 `## 기승전결 검수 (Opus)` 통과가 있다. 없거나 그 뒤 내레이션이 바뀌었으면 이 최종 검수 안에서 네가 일곱 물음으로 판정하고, 통과하지 못하면 보류.
 4. **심층다운가:** 질문 하나 · 이름 있는 주장 3~4개를 장마다 해부(논리 사슬 → 받치는/어긋나는 데이터 → 판정) · 반대 주장도 같은 무게 · 직접 계산 장 · 판가름 숫자·날짜 · '만약에' 변수. 소식 나열이면 통과가 아니다.
 5. **법·권리·안전:** 투자 권유 표현 없음, 사인(私人) 이름·사생활 없음, 설명란(`05_edit/youtube.md`)에 원본 주소·사진 출처.
 6. **제목·썸네일:** 영상 안 숫자와 같음, 심층에 날짜·'심층'·지수 띠 없음, 없는 공포·과장 없음, `thumbnail_qa.json` ok. **이름 + 따옴표 발언** 제목이면 그 말을 원본에서 실제로 했는지(번역이면 뜻이 같은지) 확인.
 6-1. **이 편의 모양 (docs/63-source-radar.md):** 사람의 말에서 출발하고, 끝이 권유 없이 한국 투자자의 종목으로 묶이고, 설명란에 원본 번호 목록과 날짜가 있다. `DEEP_WATCH.json` 의 deadline 을 넘겼으면 보고에 적는다(올리기는 함).
-7. **눈으로:** `python -m ytflow preflight <프로젝트>` → `05_edit/preflight_frames.jpg` 를 직접 보고 → 문제 없으면 `--looked`.
+7. **눈으로:** `python -m ytflow preflight <프로젝트>` → 출력에 나온 시트(`episode/out/qa/contact_*.jpg`)를 직접 보고 → 문제 없으면 `--looked`.
 7-9. **풀이 과정 기록:** topic_decision · assumptions · script_plan · cuts_notes · intent · shotlist_kst · elements · verification · revision_log · packaging 이 다 있다. 빠진 단계는 판정할 수 없음(✗)이므로 넘기기 전에 채운다.
 8. **'고칠 것' 해소:** `02_script/script_review.md` 의 `### 고칠 것` 항목마다 `episode/scenes.json` 에서 고쳐졌다. 남은 것이 작으면 직접 고치고, 주장의 주어·근거가 틀린 것이면 **보류**.
-8-0. **종합 검수:** `02_script/fable_review.md` 에 ✓/△/✗ + 근거로 적는다. ✗ 하나면 보류.
+8-0. **종합 검수:** `02_script/final_review.md` 에 ✓/△/✗ + 근거로 적는다. ✗ 하나면 보류.
    - A. 제작 축 열 개(주제·장르·구성·시의성·화자·시간 구조·재료·포맷·깊이·확실성)마다 선택(베이스 대비 타당)·구현(대본·장면·프레임에 드러남)·품질
    - B. 모든 축에 걸친 점검(기획↔구현 일치·개선 타당성·남은 개선·모순·사실·자체 검수 정직성)
    - C. 편집의 기승전결
@@ -50,7 +50,7 @@
 0-1. **해외 시청자:** `python -m ytflow intl <프로젝트>` 로 영어 제목·설명(`05_edit/youtube_en.json`)과 자막(`subs_en.srt`)을 만들고, 숫자·이름·날짜가 한국어판과 같고 조건부가 단정으로 바뀌지 않았는지 확인한다. yt-publish 가 함께 붙인다(이미 올린 영상은 `intl --apply`).
 1. `python -m ytflow yt-publish <프로젝트> --dry-run --at none --privacy private` 로 제목·재생목록('심층 분석'), privacy = private, publishAt = null 을 확인한다.
 2. `python -m ytflow yt-publish <프로젝트> --at none --privacy private`
-2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적는다. 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적는다. 사용자가 예약을 요청하면 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"`(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침).
+2-1. 보고 첫 줄과 휴대폰 알림에 '비공개로 올림 — 보시고 예약 시각 알려 주세요', 영상 주소·Studio 주소, 추천 예약 시각, 제목 후보 3개·썸네일 A/B/C(`05_edit/thumbnail_preview.png`)를 적는다. 1부·2부로 이어지는 편이면 서로 카드(Studio 에서만 됨)를 달 할 일도 적는다. 사용자가 통과시키면 `review <프로젝트> --pass` 로 기록하고 ElevenLabs 판을 만들어 1·2 를 다시 한다(무료 목소리 초안은 공개·예약이 거절된다). 그 판의 예약은 `python -m ytflow yt-publish <프로젝트> --update-meta --at "<YYYY-MM-DDTHH:MM>"`(제목을 바꾸라 했으면 youtube.md 제목 1번을 먼저 고침).
 3. 몇 분 뒤 `git pull` 로 `05_edit/youtube_publish.json`(영상 주소·경고)을 확인한다.
 4. 기록 → 커밋해 main 에 push:
    - 인사이트형: 판단을 가져온 원본마다 `python -m ytflow insights --mark <원본 영상id> made --our <우리 유튜브 id>`

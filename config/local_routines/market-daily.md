@@ -22,7 +22,7 @@
 3-1. **인사이트** (방식은 `docs/70-insight-collection.md`): `python -m ytflow insights` → `inbox/insights/<오늘>.md`, 장부 `inbox/insights/ledger.json`. 장부의 판단이 deep-topics 주제와 같은 질문이면 그 주제의 `## 쌓인 단서` 에 `💭 이름 — 판단 한 줄 (영상 주소?t=초)` 를 더합니다. 결과는 단서이며 대본에 쓸 말은 원본에서 다시 확인합니다.
 3-2. **시청자 질문:** `python -m ytflow viewer-q --search "<오늘 쌓은 주제 검색어>"`(가장 많이 쌓인 주제 2~3개, 주제마다 `--search` 반복) → `inbox/viewer-questions/<오늘>.md`. 댓글을 🔀 오해 / 🌀 헷갈림 / ❓ 의문 / 기타로 나눠 `inbox/viewer-questions/ledger.md` 에 우리 말 한 줄씩 적습니다(형식은 그 파일 머리말, 작성자·감정·조롱 제외).
    - 쌓던 주제의 빠진 고리면 그 주제의 `## 쌓인 단서` 에 `❓ 시청자 질문 — 한 줄`, 크고 1차 출처로 답할 수 있으면 deep-topics 표에 질문형 새 줄. 답은 1차 출처로 확인한 뒤에만 단정합니다.
-3-3. **이어 뻗기:** 최근 7일 `projects/*-market-deep-*/02_script/hybrid.json` 중 `inbox/research/branches.md` 에 없는 편을 읽습니다. '중요·병목·모자람·지켜봐야'라고 말했지만 근거를 파지 않은 주장을, 지난 편과 다른 축의 후보로 장부에 적습니다(축·형식은 장부 머리말). 오늘 소식이 장부의 후보에 숫자·발언을 붙이면 날짜와 한 줄을 더합니다.
+3-3. **이어 뻗기:** 최근 7일 `projects/*-market-deep-*` 의 대본(`episode/scenes.json`, 옛 편은 `02_script/hybrid.json`) 중 `inbox/research/branches.md` 에 없는 편을 읽습니다. '중요·병목·모자람·지켜봐야'라고 말했지만 근거를 파지 않은 주장을, 지난 편과 다른 축의 후보로 장부에 적습니다(축·형식은 장부 머리말). 오늘 소식이 장부의 후보에 숫자·발언을 붙이면 날짜와 한 줄을 더합니다.
 4. 아래 '공통 조사 기준'의 신호 점검과 소재 단서를 확인하고, 월요일에는 태그 성적도 조사합니다.
 5. **커밋:** `projects/<YYYYMMDD>-market-daily/01_research/`·`inbox/research/deep-topics.md`·`inbox/signals/log.md`·`inbox/insights/`·`inbox/viewer-questions/ledger.md`·`inbox/research/branches.md`, 월요일에는 변경된 `data/tag_stats.json` 도.
 6. **보고 (LOCAL_RESULT.md)** 첫 줄: `시장 <날짜>: 쌓음 — <주제 n개에 더함, 새 주제 m개>`. 그 아래 가장 많이 쌓인 주제 3개(번호·질문·쌓인 날 수)와 인사이트 ① 영상 후보 상위 2개(주제 질문·누가). 셋째 줄에 '분석 후보: <가장 강한 후보>'.
@@ -60,11 +60,11 @@
 
 ## 일요일에만 적용하는 주간 종합 제작·비공개 제출 기준
 1. **팩트시트:** 1차 출처(SEC 8-K·DART·실적 자료·공식 녹취록·연준 성명)로 원인을 확인한 `01_research/factsheet.md`, `## 해석` 절 포함.
-2. **대본:** `02_script/hybrid.json`. 장면표와 고정 오프닝·마무리를 지킵니다. D2 는 작성자와 다른 `senior` 가 질문·답변의 맥락과 해설이 더한 분석 근거를 검수합니다(인터뷰 시간 비중은 참고용). 판정 주체와 원문이 담긴 통과 기록이 있어야 렌더합니다.
-3. **검사·렌더:** `python -m ytflow check <프로젝트> --upto G5`(MUST 실패 0) → `python -m ytflow hybrid <프로젝트>`. 렌더 뒤 확인할 것:
-   - 로그에 "ElevenLabs 실패 → edge" 가 있으면 초안 목소리이므로 유튜브에 올리지 않고 4단계까지만 합니다.
+2. **대본:** `episode/scenes.json`. 작업 폴더와 단계 기록은 `config/local_routines/deep-watch-make.md` 의 '실행기' 절과 같습니다. 장면표와 고정 오프닝·마무리를 지킵니다. D2 는 작성자와 다른 `senior` 가 질문·답변의 맥락과 해설이 더한 분석 근거를 검수합니다(인터뷰 시간 비중은 참고용). 판정 주체와 원문이 담긴 통과 기록이 있어야 렌더합니다.
+3. **검사·렌더:** `python -m ytflow check <프로젝트> --upto G5`(MUST 실패 0) → `python -m ytflow lab-episode <프로젝트> --until verify`(무료 목소리). 렌더 뒤 확인할 것:
+   - 대본을 쓰지 않은 `senior` 가 `episode/out/qa/contact_*.jpg` 를 보고 `episode/out/review.json` 을 씁니다(형식은 `deep-watch-make.md` 2절 5번).
    - 오프닝 "이어 읽는, 이어 읽는 시장입니다"가 들립니다. 빠졌으면 그 구간만 보완합니다.
-   - `04_assets/layout_qa.json` 오류 없음, `05_edit/overlap_qa.json` 0건, 모바일에서도 핵심 그래픽·수치와 자막이 읽힘.
+   - 겹침·잘림이 없고 모바일에서도 핵심 그래픽·수치와 자막이 읽힘.
 3-1. **제목·썸네일** (근거 `docs/55-celebrity-effect.md`):
    - 중심 사건의 **당사자인 이름 있는 사람**(CEO·창업자·투자 대가·중앙은행 수장)이 있으면 제목 후보 1번은 앞 20자 안에 그 이름 + 그 사람의 결정·말 + 숨은 계산(또는 내 계좌로 번역), 썸네일 A 는 `layout: person`(얼굴 크게 + 이름표 + 큰 두 줄 숫자, 따옴표는 영상 속 원본 발언과 같은 말). 정치인 이름을 배경으로 붙이지 않습니다.
    - 사진은 `python -m ytflow archive commons "영문 이름"` 의 PD·CC0·CC BY·CC BY-SA 또는 회사·기관 보도자료 사진만 `04_assets/footage/raw/` 에 두고 `credit` 에 출처를 적습니다. 없으면 숫자 대비(versus)로 만듭니다. 사생활·소문은 쓰지 않습니다.
@@ -74,8 +74,8 @@
    - 주간 종합과 심층 영상에는 일일 브리핑 전용 지수 띠를 넣지 않습니다.
    - `thumbnail_qa.json` 의 `face_area` ≥ 0.06·`ok` 를 확인합니다.
    - 올릴 썸네일은 `05_edit/thumbnail_pick.json` 의 자동 선택을 쓰고, 이 파일도 커밋합니다. 보고에 고른 썸네일과 점수 이유 한 줄, '테스트 및 비교'에 넣을 나머지 둘을 적습니다.
-4. **묶음·보관:** `yt-pack`, `channels/ch-market-daily/episodes.md` 기록, `check <프로젝트>`. 기획 문서만 커밋해 main 에 반영하고 큰 파일은 로컬 작업 폴더에 보존합니다. Drive 자동 보관은 하지 않습니다.
-5. **업로드 전 검수:** `python -m ytflow preflight <프로젝트>`. 주장의 근거·반대 근거, 화면과 음성을 실제로 검수한 뒤에만 `--looked` 를 기록합니다. `fable` 에이전트가 업로드 직전 최종 종합 검수를 한 번 맡습니다. 독립 검수나 최종 판정이 없거나 보류면 업로드하지 않고 사유를 보고합니다.
+4. **묶음·인계:** 제목·썸네일·설명란은 `deep-watch-make.md` 2절 7번, `lab-episode <프로젝트> --start package --until handoff` → `lab-episode <프로젝트> --handoff`, `channels/ch-market-daily/episodes.md` 기록, `check <프로젝트>`. 기획 문서만 커밋해 main 에 반영하고 큰 파일은 로컬 작업 폴더에 보존합니다. Drive 자동 보관은 하지 않습니다.
+5. **업로드 전 검수:** `python -m ytflow preflight <프로젝트>`. 주장의 근거·반대 근거, 화면과 음성을 실제로 검수한 뒤에만 `--looked` 를 기록합니다. 제작에 참여하지 않은 `senior` 가 업로드 직전 최종 종합 검수를 한 번 맡습니다. 독립 검수나 최종 판정이 없거나 보류면 업로드하지 않고 사유를 보고합니다.
 6. **비공개 제출:** 통과한 완성본만. `yt-publish <프로젝트> --dry-run --at none --privacy private` 에서 제목·재생목록과 private·publishAt null 을 확인한 뒤 `yt-publish <프로젝트> --at none --privacy private`. `05_edit/youtube_publish.json` 에서 주소와 결과를 확인합니다. 공개와 예약은 별도 사용자 요청이 있을 때만 합니다. 실패하면 원인과 미완료 범위를 보고합니다.
 
 ## 지킬 것

@@ -9,6 +9,7 @@ import argparse
 import datetime as dt
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -178,15 +179,15 @@ def model_for(task: str, provider: str = "anthropic") -> str:
 
 
 MARKET_PRIORITY = """[모델 정책]
-- 담당 모델은 {model}이다. 수집은 경량, 대본 제작·판단·상세 검수는 주력, 가장 어려운 판단과 오케스트레이션은 최상위 모델이 맡는다.
-- 이 단계 안에서 하위 에이전트(Agent)를 띄울 때도 난이도로 모델을 고른다: 자료 수집·전사·클립 자르기·형식 변환·렌더 확인은 sonnet, 근거 판단·번역·대본 검수는 opus, 주제 채택·구성 설계·최종 종합 판정만 fable. 쉬운 일을 상위 모델에 맡기지 않는다.
+- 담당 모델은 {model}이다. 수집은 경량, 대본 제작은 주력, 소재 판단·구성·검수는 Opus 5.6 이 맡는다. Fable 은 쓰지 않는다.
+- 이 단계 안에서 하위 에이전트(Agent)를 띄울 때도 난이도로 모델을 고른다: 자료 수집·전사·클립 자르기·형식 변환·렌더 확인은 sonnet, 근거 판단·번역은 opus, 대본·화면 검수는 senior(Opus 5.6). 쉬운 일을 상위 모델에 맡기지 않는다.
 - 시장 제작에서 D2 및 구성 검수는 대본 작성과 독립된 senior가 맡는다. 실제 판정과 근거를 기록하고 통과 전에는 렌더하지 않는다.
 - 최종 종합 검수는 업로드 직전에 한 번 수행한다. 별도 review 단계가 있으면 그 단계에 맡긴다. 일요일 주간 종합처럼 단계 안에서 끝나는 경우에도 같은 검수가 필요하다.
 - 원음이 회사 IR 공식 웹캐스트에만 있고 등록이 필요하면 묻지 않고 등록해 원음을 받는다(2026-12-18 사용자 상시 승인). 입력값은 E:/ytflow-local/_local/secrets/webcast-identity.json 의 필수 항목만, 필수 약관만 동의하고 마케팅·선택 동의는 하지 않는다. 비밀번호·결제·인증 코드·CAPTCHA 가 나오면 멈추고 보고한다.
 - 검수자의 판정과 사용자 승인을 구분한다. 비공개 업로드 외에 공개·예약·삭제를 하지 않는다.
 """
 
-OPUS_REVIEW_PROMPT = """'이어 읽는 시장' 분석 영상의 **상세 검수 (Opus)** 단계다. 바로 다음 단계가 Fable 최종 검수이며 너의 근거 자료를 받는다.
+OPUS_REVIEW_PROMPT = """'이어 읽는 시장' 분석 영상의 **상세 검수 (Opus)** 단계다. 바로 다음 단계가 최종 검수이며 너의 근거 자료를 받는다.
 - 일감: 작업 폴더의 이번 영상 프로젝트(DEEP_WATCH.json 또는 오늘 만든 projects/ 폴더). 만든 것이 없으면 그렇게 적고 끝낸다.
 - 범위: 대본·자막·장면표·프레임·근거 검수표·sync_qa·layout_qa·풀이 과정 기록(topic_decision·assumptions·script_plan·elements·verification·packaging)을 읽고, 숫자·발언·출처·구성(기승전결)·화면 겹침·자막 싱크를 직접 확인한다. 프레임 추출 외에 렌더를 다시 하지 않는다.
 - 금지: 유튜브 업로드·예약·공개, git commit·push, 원격 쓰기, 다른 프로젝트 수정. 프로젝트 파일은 고치지 않고 '고칠 것'으로 적기만 한다.
@@ -195,12 +196,11 @@ OPUS_REVIEW_PROMPT = """'이어 읽는 시장' 분석 영상의 **상세 검수 
 - 약 150줄 이내. LOCAL_RESULT.md·ROUTINE_STOP 은 만들지 않는다.
 """
 
-FABLE_ADDENDUM = """
+FINAL_ADDENDUM = """
 
 [최종 검수 보강 — 위 지시문보다 우선]
-- 너(Fable)는 이번 실행의 유일한 Fable 검수다. `fable` 에이전트를 또 부르지 않는다.
 - 앞선 Opus 상세 검수 근거 {handoff} 를 먼저 읽고 사용한다. 전체 검수를 처음부터 되풀이하지 않고, 근거가 부족하거나 ✗·△ 인 항목과 판단이 필요한 종합 항목(기승전결·축·모순·사실)만 직접 확인한다.
-- 지시문의 '8-0a 나눠 보기'로 Opus 검수자를 또 띄우지 않는다(이미 했다).
+- 상세 검수자를 또 띄우지 않는다(이미 했다).
 - 기존 안전장치 그대로: 비공개 업로드만(예약·공개 금지), 제목·썸네일 A/B/C 는 사용자 통과 대기, 최종 승인은 사용자, 자동 승인 금지.
 """
 
@@ -218,12 +218,12 @@ EARNINGS_FOCUS = """
 
 
 def require_opus_agent(wt: Path) -> None:
-    """3-1 관문 대체용 Opus 에이전트(.claude/agents/senior.md, model: opus)가 없으면 시작하지 않음 (fail closed)."""
+    """3-1 관문 대체용 Opus 에이전트(.claude/agents/senior.md)가 없으면 시작하지 않음 (fail closed)."""
     f = wt / ".claude" / "agents" / "senior.md"
     text = f.read_text(encoding="utf-8", errors="replace") if f.exists() else ""
     head = text.split("---")[1] if text.startswith("---") and text.count("---") >= 2 else ""
-    if not any(ln.strip().lower() == "model: opus" for ln in head.splitlines()):
-        raise RuntimeError("렌더 전 3-1 관문용 Opus 에이전트(.claude/agents/senior.md, model: opus) 없음 — 시작하지 않음")
+    if not any(re.fullmatch(r"model:\s*(opus|claude-opus-[\w-]+)", ln.strip().lower()) for ln in head.splitlines()):
+        raise RuntimeError("렌더 전 3-1 관문용 Opus 에이전트(.claude/agents/senior.md) 없음 — 시작하지 않음")
 
 
 def market_steps(job_name: str, steps: list[dict], handoff: Path, *, weekly: bool = False) -> list[dict]:
@@ -249,7 +249,7 @@ def market_steps(job_name: str, steps: list[dict], handoff: Path, *, weekly: boo
         if st.get("name") == "review":
             out.append({"name": "review_opus", "inline": OPUS_REVIEW_PROMPT.format(handoff=handoff),
                         "model": model_for("review"), "timeout_min": 60, "market_policy": True})
-            st["suffix"] = FABLE_ADDENDUM.format(handoff=handoff)
+            st["suffix"] = FINAL_ADDENDUM.format(handoff=handoff)
         out.append(st)
     return out
 
@@ -451,6 +451,10 @@ def main() -> None:
                 cmd = permit(cmd, [str(r) for r in allowed])
             if bridge:
                 prompt, cmd = bridge.prepare(st["name"], prompt, cmd)
+            elif strict:   # 일요일 주간 종합도 랩 실행기로 만든다 — 계약·블록 문서를 읽을 수 있게
+                lab = Path(os.environ.get("YTFLOW_LAB", "E:/CodexWork/video-workflow-lab-episode"))
+                if lab.is_dir():
+                    cmd[1:1] = ["--add-dir", str(lab)]
             run.log(f"시작: {a.job}/{st.get('name', i)} ({who}) · 작업 폴더 {wt}")
             try:
                 r = subprocess.run(cmd, cwd=wt, input=prompt, text=True, encoding="utf-8", errors="replace",
@@ -468,7 +472,7 @@ def main() -> None:
                 res_f.unlink()
             if strict and st.get("name") == "review_opus" and not rc and \
                     (not handoff.exists() or not handoff.read_text(encoding="utf-8", errors="replace").strip()):
-                rc = 3   # 인계 파일 없음 — Fable 단계로 넘어가지 않음 (fail closed)
+                rc = 3   # 인계 파일 없음 — 최종 검수 단계로 넘어가지 않음 (fail closed)
                 outs.append("Opus 상세 검수 인계 파일 없음 — 최종 검수·업로드 단계로 가지 않음")
             reason = ""
             if bridge:

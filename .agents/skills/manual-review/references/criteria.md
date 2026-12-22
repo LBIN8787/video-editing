@@ -9,7 +9,7 @@
 3. **과적합 점검 (매일):** README 의 각 줄에 대해
    - 한 편·한 주제·한 채널의 반응인데 공통 규칙처럼 적혔나 → 그 채널·템플릿으로 내리거나 지울 것으로 남김.
    - 사용자가 정하지 않은 임의 수치로 합격을 판정하는가 → 목적과 넘치거나 모자랄 때 무엇이 무너지는지로 고쳐 씀(뜻이 같을 때만 바로 고침).
-   - 확인하는 쪽이 문장뿐인가 → `skills/video-done` 의 같은 줄에 끝났을 때 보이는 상태와 확인하는 쪽(검사·Opus·Fable)이 적혀 있는지 확인.
+   - 확인하는 쪽이 문장뿐인가 → `skills/video-done` 의 같은 줄에 끝났을 때 보이는 상태와 확인하는 쪽(검사·Opus 검수)이 적혀 있는지 확인.
 4. **모순 점검:** 장부 `manual/contradictions.yaml`.
    - 매일: 지난 검토 뒤 바뀐 지침(`git diff <장부 last_commit>..HEAD`)을 README 와 맞댑니다. 대상: README, `manual/templates/market-analysis.md`, AGENTS.md, `skills/*/SKILL.md`, `prompts/`, `styles/*/STYLE.md`·recipes, `channels/*/channel.yaml`, 검사 코드(`ytflow/stages/checklist.py`).
    - **README 표(다시 틀리기 쉬운 해석)의 '옛 해석'이 어디에든 다시 나타나면** 그것은 판단할 것 없이 낡은 쪽입니다 → 바로 고침. 예: MC 인사 오프닝, 카메라 계속 움직임, 롱폼 10분 MUST, 스타일 40% 이하, 해요체, 인사이트 4명 이상, 자동 예약 공개, 매일 시장 브리핑 영상, 큰 숫자 카운트, 두 사람 분할 썸네일.

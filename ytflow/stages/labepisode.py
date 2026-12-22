@@ -36,6 +36,54 @@ def _sha(p: Path) -> str:
     return h.hexdigest()
 
 
+def required(project: Project) -> bool:
+    """랩 증명이 있어야 올릴 수 있는 편: 2026-12-21 이후 시장 편. 그 전 편은 그대로."""
+    try:
+        import yaml
+        ch = (yaml.safe_load((project.path / "edit.yaml").read_text(encoding="utf-8")) or {}).get("channel", "")
+    except Exception:  # noqa: BLE001
+        ch = ""
+    name = project.path.name
+    return ch == "ch-market-daily" and name[:8].isdigit() and name[:8] >= "20261221"
+
+
+def proof_problems(proof: dict, final: Path | None = None) -> list[str]:
+    """랩 증명에서 모자란 것 — 인계·preflight·업로드가 같은 기준을 쓴다. final 이 있으면 해시까지."""
+    lab, review, stages = proof.get("lab") or {}, proof.get("review") or {}, proof.get("stages") or {}
+    bad = []
+    if proof.get("engine") != "langgraph":
+        bad.append("engine 이 langgraph 아님")
+    if review.get("verdict") != "pass" or not review.get("by"):
+        bad.append("검수 verdict pass·검수자 기록 없음")
+    if lab.get("dirty") is not False or not lab.get("check_ok"):
+        bad.append(f"랩 판본 dirty={lab.get('dirty')} check_ok={lab.get('check_ok')}")
+    missing = [s for s in STAGES[:-1] if (stages.get(s) or {}).get("ok") is not True]
+    if missing:
+        bad.append("단계 통과 기록 없음: " + ", ".join(missing))
+    if voice(proof) not in ("edge", "el"):
+        bad.append("목소리 종류 기록 없음")
+    if final is not None and (not final.is_file() or _sha(final) != proof.get("final_sha256")):
+        bad.append("final.mp4 해시가 증명과 다름")
+    return bad
+
+
+def load_proof(project: Project) -> dict | None:
+    f = project.path / "05_edit" / "lab_proof.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+
+
+def voice(proof: dict | None) -> str | None:
+    """이 편의 목소리: edge(무료 초안) | el(ElevenLabs 최종)."""
+    return (((proof or {}).get("stages") or {}).get("voice") or {}).get("engine")
+
+
+def user_passed(project: Project) -> bool:
+    """사용자가 통과시킨 편인가 (python -m ytflow review <프로젝트> --pass)."""
+    f = project.path / "state.json"
+    d = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    return (d.get("reviewed") or {}).get("result") == "pass"
+
+
 def sync_lab() -> str:
     """랩 복제본을 원격 main 최신으로(빨리 감기만). 로컬 변경·다른 갈래면 멈춘다 — 증명(proof.lab.dirty)이 깨끗해야 올릴 수 있다."""
     git = lambda *a: subprocess.run(["git", "-C", str(LAB), *a], capture_output=True, text=True, encoding="utf-8")
@@ -53,6 +101,9 @@ def run(project: Project, start: str | None = None, until: str = "verify", engin
         raise SystemExit(f"[lab-episode] {w}/brief.json 이 없습니다 — 작업 폴더 계약: 랩 docs/market-episode.md")
     if not (LAB / "orchestration/market_episode/__main__.py").is_file():
         raise SystemExit(f"[lab-episode] 랩 실행기가 없습니다: {LAB} (YTFLOW_LAB 로 지정, 원격 main 최신 복제본)")
+    if engine == "el" and not route and not user_passed(project):
+        raise SystemExit("[lab-episode] ElevenLabs 는 사용자가 통과시킨 편만 — 비공개 초안을 본 사용자가 통과시키면 "
+                         f"python -m ytflow review {project.path.name} --pass 로 기록한 뒤 다시")
     print("[lab-episode] 랩", sync_lab())
     cmd = [str(PY), "-X", "utf8", "-m", "orchestration.market_episode", str(w)]
     if route:
@@ -75,15 +126,7 @@ def handoff(project: Project) -> dict:
         raise SystemExit("[lab-episode] out/proof.json·final.mp4 가 없습니다 — 그래프를 handoff 까지 (--start package --until handoff)")
     proof = json.loads(proof_p.read_text(encoding="utf-8"))
     lab = proof.get("lab") or {}
-    bad = []
-    if proof.get("engine") != "langgraph":
-        bad.append("engine 이 langgraph 아님")
-    if (proof.get("review") or {}).get("verdict") != "pass":
-        bad.append("검수 verdict pass 아님")
-    if lab.get("dirty") or not lab.get("check_ok"):
-        bad.append(f"랩 판본 dirty={lab.get('dirty')} check_ok={lab.get('check_ok')}")
-    if _sha(final) != proof.get("final_sha256"):
-        bad.append("final.mp4 해시가 증명과 다름")
+    bad = proof_problems(proof, final)
     if bad:
         raise SystemExit("[lab-episode] 인계 거절 — " + " · ".join(bad))
     edir = project.dir("edit")

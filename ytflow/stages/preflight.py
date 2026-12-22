@@ -14,6 +14,8 @@
 4. 렌더 전 배치 점검 layout_qa 가 비어 있나
 5. 대본 검사 check 의 MUST 실패가 없나 (화면 숫자 = 대사 숫자 같은 규칙 포함)
 6. 사람 눈: 장면마다 끝 프레임을 한 장에 모은 그림을 실제로 봤나 (--looked)
+랩 실행기 편(시장)은 1~4·엔진 표시를 랩 증명(05_edit/lab_proof.json: 단계마다 통과 기록·검수·해시)으로 대신하고,
+눈 확인은 랩이 만든 시트(episode/out/qa/contact_*.jpg)로 한다 (2026-12-22 사용자 승인).
 결과: 05_edit/preflight.json — final.mp4 가 바뀌면 다시 해야 함 (파일 크기·시각을 같이 적음).
 """
 from __future__ import annotations
@@ -111,7 +113,9 @@ _REL = _re.compile(r"(어제|그제|그저께|내일|모레|이번\s?주|지난\
 
 def relative_dates(project: Project) -> list[str]:
     """대본(내레이션·원문 번역·화면 글자)에서 만든 날 기준 상대 날짜가 든 문장."""
-    f = project.dir("script") / "hybrid.json"
+    f = project.path / "episode" / "scenes.json"   # 랩 실행기 편
+    if not f.exists():
+        f = project.dir("script") / "hybrid.json"
     if not f.exists():
         return []
     out: list[str] = []
@@ -134,14 +138,28 @@ def relative_dates(project: Project) -> list[str]:
     return out
 
 
-def run(project: Project, looked: bool = False) -> dict:
-    edir = project.dir("edit")
-    final = edir / "final.mp4"
-    if not final.exists():
-        raise SystemExit("[preflight] 05_edit/final.mp4 가 없습니다 — 먼저 렌더")
-    res = {"project": project.path.name, "final": _stamp(final), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "checks": {}}
-    C = res["checks"]
+def lab_checks(project: Project) -> tuple[dict, list[str]]:
+    """랩 실행기 편: (증명 검사, 직접 볼 시트). 시트는 랩 검수가 본 것과 같은 그림이어야 한다."""
+    from . import labepisode
+    proof = labepisode.load_proof(project)
+    if proof is None:
+        return {"pass": False, "problems": ["05_edit/lab_proof.json 없음 — lab-episode --start package --until handoff → --handoff"]}, []
+    bad = labepisode.proof_problems(proof, project.dir("edit") / "final.mp4")
+    seen = (proof.get("review") or {}).get("looked_at") or {}
+    sheets, ep = [], labepisode.workdir(project)
+    if not seen:
+        bad.append("검수가 본 시트 기록(review.looked_at) 없음")
+    for rel, sha in seen.items():
+        f = ep / rel
+        if not f.is_file() or labepisode._sha(f) != sha:
+            bad.append(f"시트가 검수 때와 다름: {rel}")
+        else:
+            sheets.append(f"episode/{rel}")
+    return {"pass": not bad, "problems": bad, "voice": labepisode.voice(proof)}, sheets
 
+
+def _hybrid_checks(project: Project, C: dict) -> None:
+    """hybrid 엔진 편: 겹침·싱크·배치를 완성본으로 새로 잰다."""
     # 1. 겹침 (완성본 장면 HTML 로 새로)
     from . import overlapqa
     ov = overlapqa.run(project.path.name)
@@ -163,6 +181,22 @@ def run(project: Project, looked: bool = False) -> dict:
     lqd = json.loads(lq.read_text(encoding="utf-8")) if lq.exists() else {}
     C["layout"] = {"pass": not lqd, "issues": len(lqd) if isinstance(lqd, (dict, list)) else 1}
 
+
+def run(project: Project, looked: bool = False) -> dict:
+    edir = project.dir("edit")
+    final = edir / "final.mp4"
+    if not final.exists():
+        raise SystemExit("[preflight] 05_edit/final.mp4 가 없습니다 — 먼저 렌더")
+    res = {"project": project.path.name, "final": _stamp(final), "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "checks": {}}
+    C = res["checks"]
+
+    from . import labepisode
+    lab = labepisode.required(project) or labepisode.load_proof(project) is not None
+    if lab:
+        C["lab_proof"], sheets = lab_checks(project)
+    else:
+        _hybrid_checks(project, C)
+
     # 5. 대본 검사 (MUST)
     r = subprocess.run([sys.executable, "-m", "ytflow", "check", str(project.path)], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"})
@@ -183,11 +217,13 @@ def run(project: Project, looked: bool = False) -> dict:
                       "note": "새 사진으로 썸네일을 다시 만들거나 제목·썸네일 글을 고친 뒤 thumbnail → preflight"}
 
     # 9. 엔진이 만든 그대로인가 (DESIGN.md §1 — 다른 AI 가 엔진 밖에서 그린 화면이 채널 디자인과 달랐음, 2026-12-05)
-    C["engine_render"] = engine_made(project)
+    if not lab:
+        C["engine_render"] = engine_made(project)
 
     # 6. 사람 눈
-    sheet = frames_sheet(project)
-    C["looked"] = {"pass": bool(looked), "sheet": str(sheet.relative_to(project.path)).replace("\\", "/"),
+    if not lab:
+        sheets = [str(frames_sheet(project).relative_to(project.path)).replace("\\", "/")]
+    C["looked"] = {"pass": bool(looked and sheets), "sheet": ", ".join(sheets),
                    "note": "프레임 모음을 직접 보고 겹침·잘림·화면 숫자=자막 숫자를 확인한 뒤 --looked 로 다시"}
 
     res["pass"] = all(v["pass"] for v in C.values())

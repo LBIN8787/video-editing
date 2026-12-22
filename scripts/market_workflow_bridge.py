@@ -564,7 +564,7 @@ speech는 발언(speech), primary는 문건·측정(document 또는 measurement)
 독립 senior만이 D2를 통과시킨 경우에 한해 그 판정 원문과 근거를 02_script/script_review.md에 남기고 python -m ytflow user-ok {s} D2 --quote "독립 판정 원문" 으로 실제 원문을 그대로 기록한다. 작성자의 자체 판정과 추정·복제 판정은 승인 근거로 인정하지 않는다. 독립 판정이 없으면 렌더 전에 보류한다.
 승인 기록은 사용자 발언과 구별한다. 구성·대본을 바꿨다면 독립 판정을 다시 받는다.
 """
-            prompt += "\n실제 장면별 선택과 근거를 02_script/script_review.md에 대조 기록한다. 렌더 전 독립 senior의 D2·구성 판정과 근거를 기록하고 통과해야 한다. 이전 Fable 사전 검수 표기는 senior로 대체한다. 05_edit/final.mp4(lab-episode --handoff)·lab_proof.json 및 youtube.md까지 완성한다."
+            prompt += "\n실제 장면별 선택과 근거를 02_script/script_review.md에 대조 기록한다. 렌더 전 독립 senior의 D2·구성 판정과 근거를 기록하고 통과해야 한다. 05_edit/final.mp4(lab-episode --handoff)·lab_proof.json 및 youtube.md까지 완성한다."
         elif name == "review_opus":
             files = [self.handoff.name]
             prompt += f"\n{self.handoff.name} 한 곳만 작성. 독립 검수 통과 시 첫 줄에 MARKET_OPUS_PASS {s} 만 쓰고 이후 줄에 상세 근거. 보류면 첫 줄 HOLD."
