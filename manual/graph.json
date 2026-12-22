@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-22T08:17:15",
- "source_hash": "848e7e900157",
+ "generated": "2026-12-22T08:19:45",
+ "source_hash": "4f6806243833",
  "audit": {
-  "date": "2026-12-21T13:22",
+  "date": "2026-12-22T08:19",
   "counts": {
-   "fix": 1,
-   "ask": 10,
+   "fix": 0,
+   "ask": 11,
    "new": 0,
-   "resolved": 0
+   "resolved": 1
   },
   "items": [
    {
@@ -111,6 +111,17 @@
     "since": "2026-12-18"
    },
    {
+    "kind": "proposal",
+    "level": "ask",
+    "file": "proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md",
+    "line": 0,
+    "text": "[tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀·짧은 이름표가 찍혀 경과가 선 위에 차례로 쌓임. use_when:",
+    "why": "claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
+    "id": "21eb1dd846",
+    "new": false,
+    "since": "2026-12-22"
+   },
+   {
     "kind": "contra",
     "level": "ask",
     "file": "manual/README.md",
@@ -120,7 +131,9 @@
     "id": "e81b8c8e43",
     "new": false,
     "since": "2026-12-20"
-   },
+   }
+  ],
+  "resolved": [
    {
     "kind": "stale",
     "level": "fix",
@@ -129,36 +142,12 @@
     "text": "매뉴얼 그래프가 옛것",
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
-    "new": false,
-    "since": "2026-12-21"
+    "new": true,
+    "since": "2026-12-22",
+    "resolved": "2026-12-22"
    }
   ],
-  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-18T13:22",
-    "fix": 1,
-    "ask": 8,
-    "new": 0,
-    "resolved": 0,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-19T13:22",
-    "fix": 1,
-    "ask": 8,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-19T13:22",
-    "fix": 1,
-    "ask": 8,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
    {
     "date": "2026-12-19T13:23",
     "fix": 1,
@@ -214,10 +203,36 @@
     "new": 0,
     "resolved": 0,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-22T08:17",
+    "fix": 2,
+    "ask": 11,
+    "new": 3,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-22T08:18",
+    "fix": 1,
+    "ask": 11,
+    "new": 1,
+    "resolved": 2,
+    "note": ""
+   },
+   {
+    "date": "2026-12-22T08:19",
+    "fix": 0,
+    "ask": 11,
+    "new": 0,
+    "resolved": 1,
+    "note": "정기 검토"
    }
   ],
   "fixed": [
-   "바뀐 지침 2개(README·시장 스킬 머리말 랩 계약 경로 표기) 모순 점검 — 새 모순 없음"
+   "AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로",
+   "없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)",
+   "시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')"
   ]
  },
  "stats": {

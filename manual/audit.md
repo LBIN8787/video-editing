@@ -1,8 +1,8 @@
-# 매뉴얼 정기 검토 — 2026-12-22T08:17 (매뉴얼 v204)
+# 매뉴얼 정기 검토 — 2026-12-22T08:19 (매뉴얼 v204)
 
 > 자동 생성 (`python -m ytflow manual-audit`, docs/34). **fix** = 판단 없이 고칠 수 있음 → 정기 검토가 고침 · **ask** = 사용자 판단 필요 → 질문으로 남김.
 
-**고칠 것 2 · 물어볼 것 11 · 새로 생김 3 · 지난번 뒤 해결됨 1**
+**고칠 것 0 · 물어볼 것 11 · 새로 생김 0 · 지난번 뒤 해결됨 1**
 
 ## 물어볼 것 (사용자 판단)
 
@@ -17,15 +17,18 @@
 | 제안함 | proposals/manual/20261207-052451-laude_chip-render-c6603b.md | [feedback] 어 꼭 매체 발언이 필요하지는 않아요 근거자료와 분석 해설 이 핵심이에요 속보 소식 근거자료 등이 어떤 의미를 가지는지 시장에 어떤 영향을 미치는지 분석하고 알아듣기 쉽게 설명하 | claude/chip-render-c6603b 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-08 |
 | 제안함 | proposals/manual/20261208-084359-aude_stoic-jepsen-ace54b.md | [review] 통과: | claude/stoic-jepsen-ace54b 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-08 |
 | 제안함 | proposals/manual/20261218-205614-HEAD.md | [rule] 모든 채널 대본: 주장 먼저, 설명은 그다음. 사용자 말: '오라클 컨퍼런스콜 내용이 뭔지 알려주고 나서 설명이나 확장을 이어가야', '앞으로 모든 대본 포함', '주장이 뭔지 명확히하 | HEAD 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-18 |
-| 제안함 🆕 | proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md | [tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀· | claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-22 |
+| 제안함 | proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md | [tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀· | claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-22 |
 | 모순 | manual/README.md:머리말 '시장 편 실행은 하나' | c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-20 |
 
 ## 고칠 것 (판단 불필요)
 
-| 종류 | 위치 | 내용 | 왜 | 처음 본 날 |
-|---|---|---|---|---|
-| 깨진 참조 🆕 | AGENTS.md:16 | docs/market-episode.md | 파일이 없음 | 2026-12-22 |
-| 모순 점검 차례 🆕 | manual/contradictions.yaml | 바뀐 지침 5개 모순 점검: AGENTS.md, channels/ch-market-daily/channel.yaml, manual/README.md, skills/edit-style-hybrid/S | 바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked | 2026-12-22 |
+없음
+
+## 이번 검토에서 고친 것
+
+- AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로
+- 없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)
+- 시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')
 
 ## 지난 검토 뒤 해결됨
 
@@ -35,8 +38,6 @@
 
 | 날짜 | 고칠 것 | 물어볼 것 | 새로 | 해결 | 메모 |
 |---|---|---|---|---|---|
-| 2026-12-17T13:22 | 1 | 7 | 0 | 0 | 정기 검토 |
-| 2026-12-18T13:22 | 1 | 8 | 2 | 1 |  |
 | 2026-12-18T13:22 | 1 | 8 | 1 | 1 |  |
 | 2026-12-18T13:22 | 1 | 8 | 0 | 0 | 정기 검토 |
 | 2026-12-19T13:22 | 1 | 8 | 1 | 1 |  |
@@ -49,3 +50,5 @@
 | 2026-12-21T13:22 | 1 | 10 | 1 | 1 |  |
 | 2026-12-21T13:22 | 1 | 10 | 0 | 0 | 정기 검토 |
 | 2026-12-22T08:17 | 2 | 11 | 3 | 1 |  |
+| 2026-12-22T08:18 | 1 | 11 | 1 | 2 |  |
+| 2026-12-22T08:19 | 0 | 11 | 0 | 1 | 정기 검토 |

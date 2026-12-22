@@ -1,10 +1,10 @@
 {
- "date": "2026-12-22T08:17",
+ "date": "2026-12-22T08:19",
  "manual_version": 204,
  "counts": {
-  "fix": 2,
+  "fix": 0,
   "ask": 11,
-  "new": 3,
+  "new": 0,
   "resolved": 1
  },
  "items": [
@@ -115,18 +115,7 @@
    "text": "[tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀·짧은 이름표가 찍혀 경과가 선 위에 차례로 쌓임. use_when:",
    "why": "claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로",
    "id": "21eb1dd846",
-   "new": true,
-   "since": "2026-12-22"
-  },
-  {
-   "kind": "ref",
-   "level": "fix",
-   "file": "AGENTS.md",
-   "line": 16,
-   "text": "docs/market-episode.md",
-   "why": "파일이 없음",
-   "id": "c78a8c865e",
-   "new": true,
+   "new": false,
    "since": "2026-12-22"
   },
   {
@@ -139,17 +128,6 @@
    "id": "e81b8c8e43",
    "new": false,
    "since": "2026-12-20"
-  },
-  {
-   "kind": "sweep",
-   "level": "fix",
-   "file": "manual/contradictions.yaml",
-   "line": 0,
-   "text": "바뀐 지침 5개 모순 점검: AGENTS.md, channels/ch-market-daily/channel.yaml, manual/README.md, skills/edit-style-hybrid/SKILL.md, skills/market-analysis-video/SKILL.md",
-   "why": "바뀐 줄이 다른 지침·정기 작업 지시문과 반대인지 확인 → 장부에 적고 manual-audit --checked",
-   "id": "10df2e96fd",
-   "new": true,
-   "since": "2026-12-22"
   }
  ],
  "resolved": [
@@ -161,28 +139,12 @@
    "text": "매뉴얼 그래프가 옛것",
    "why": "python -m ytflow manual-graph",
    "id": "9e7e585dd5",
-   "new": false,
-   "since": "2026-12-21",
+   "new": true,
+   "since": "2026-12-22",
    "resolved": "2026-12-22"
   }
  ],
  "log": [
-  {
-   "date": "2026-12-11T13:20",
-   "fix": 3,
-   "ask": 8,
-   "new": 0,
-   "resolved": 1,
-   "note": ""
-  },
-  {
-   "date": "2026-12-11T13:21",
-   "fix": 3,
-   "ask": 7,
-   "new": 0,
-   "resolved": 1,
-   "note": "정기 검토"
-  },
   {
    "date": "2026-12-13T13:19",
    "fix": 4,
@@ -414,7 +376,27 @@
    "new": 3,
    "resolved": 1,
    "note": ""
+  },
+  {
+   "date": "2026-12-22T08:18",
+   "fix": 1,
+   "ask": 11,
+   "new": 1,
+   "resolved": 2,
+   "note": ""
+  },
+  {
+   "date": "2026-12-22T08:19",
+   "fix": 0,
+   "ask": 11,
+   "new": 0,
+   "resolved": 1,
+   "note": "정기 검토"
   }
  ],
- "fixed_by_agent": []
+ "fixed_by_agent": [
+  "AGENTS.md 시장 채널 줄의 랩 문서 참조를 GitHub 주소로",
+  "없앤 편집 레이더 정기 예약(월·목)을 아직 있다고 적은 두 곳(inbox/edit-radar/README.md · docs/83)",
+  "시장 channel.yaml 심층 편의 자동 예약 공개 값을 비공개로 (README '예약은 사용자가 보고 말한 뒤')"
+ ]
 }
