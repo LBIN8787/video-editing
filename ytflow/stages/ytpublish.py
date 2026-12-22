@@ -282,11 +282,13 @@ def lab_gate(pr) -> None:
         raise SystemExit("[yt-publish] 랩 증명(05_edit/lab_proof.json)이 모자랍니다 — " + " · ".join(bad))
 
 
-def draft_gate(voice: str | None, privacy: str | None, when: str | None) -> None:
+def draft_gate(voice: str | None, privacy: str | None, when: str | None, passed: bool = False) -> None:
     """무료 목소리(edge) 초안은 비공개로만. 공개·일부공개·예약은 사용자가 통과시킨 뒤 만든 ElevenLabs 판만 (2026-12-22 사용자)."""
     if voice == "edge" and (when or privacy not in (None, "private")):
         raise SystemExit("[yt-publish] 무료 목소리 초안은 비공개로만 올립니다 — 사용자 통과(review --pass) 뒤 "
                          "lab-episode --start voice --engine el 로 최종본을 만들어 올리세요")
+    if voice == "el" and not passed:
+        raise SystemExit("[yt-publish] 사용자 통과 기록이 없는 ElevenLabs 판 — python -m ytflow review <프로젝트> --pass 로 기록된 편만 올리고 예약합니다")
 
 
 def _retire_draft(old: dict, voice: str | None, rec_p: Path, dry_run: bool) -> dict:
@@ -322,7 +324,8 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
     from . import labepisode
     voice = labepisode.voice(labepisode.load_proof(pr))
     if not resume and old.get("voice") == "edge" and voice == "el":
-        lab_gate(pr)   # 새 판의 증명이 맞을 때만 초안 기록을 옮김
+        lab_gate(pr)   # 새 판의 증명과 사용자 통과가 맞을 때만 초안 기록을 옮김
+        draft_gate(voice, "private", None, labepisode.user_passed(pr))
         old = _retire_draft(old, voice, rec_p, dry_run)
     if old.get("video_id") and not dry_run:
         if not resume:
@@ -330,7 +333,7 @@ def run(project: str, at: str | None = None, privacy: str | None = None, dry_run
         return _resume(pr, old, rec_p, thumb)
     lab_gate(pr)
     meta, s = build_meta(pr, at, privacy)
-    draft_gate(voice, meta["status"]["privacyStatus"], meta["status"].get("publishAt"))
+    draft_gate(voice, meta["status"]["privacyStatus"], meta["status"].get("publishAt"), labepisode.user_passed(pr))
     video = edir / "final.mp4"
     plan = {"title": meta["snippet"]["title"], "privacy": meta["status"]["privacyStatus"], "publishAt": meta["status"].get("publishAt"),
             "category": meta["snippet"]["categoryId"], "tags": len(meta["snippet"]["tags"]),
@@ -384,7 +387,9 @@ def _update_meta(pr: Project, rec: dict, rec_p: Path, dry_run: bool = False, pri
     when = publish_at({}, at) if at and str(at).lower() != "none" else None
     if at and str(at).lower() != "none" and not when:
         raise SystemExit(f"[yt-publish] 예약 시각이 지났거나 5분 안입니다: {at}")
-    draft_gate(rec.get("voice"), privacy, when)
+    if when or privacy not in (None, "private"):   # 제목·설명란만 고치거나 비공개로 되돌리는 것은 언제나
+        from . import labepisode
+        draft_gate(rec.get("voice"), privacy, when, labepisode.user_passed(pr))
     if dry_run:
         print(f"[yt-publish] 제목·설명란·태그 바꾸기 미리 보기 (바꾸지 않음): {vid} → {p['title']}"
               + (f" · 공개 상태 → {privacy}" if privacy else "") + (f" · 예약 공개 → {when}" if when else ""))
@@ -463,7 +468,7 @@ def request_github(project: str, at: str | None = None, privacy: str | None = No
     if not (resume or update_meta or delete):
         from . import labepisode
         st = build_meta(pr, at, privacy)[0]["status"]
-        draft_gate(labepisode.voice(labepisode.load_proof(pr)), st["privacyStatus"], st.get("publishAt"))
+        draft_gate(labepisode.voice(labepisode.load_proof(pr)), st["privacyStatus"], st.get("publishAt"), labepisode.user_passed(pr))
     resume = resume or update_meta or bool(delete)   # 이미 올린 영상: 영상 파일은 다시 받지 않음
     if not resume and not (pr.dir("edit") / "release.json").exists():
         raise SystemExit("[yt-publish] 영상이 GitHub Release 에 없습니다 — 먼저 보존: python -m ytflow upload " + name + " --to github (Drive 에 보존했으면 yt-publish --via here)")

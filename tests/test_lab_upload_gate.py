@@ -5,7 +5,7 @@ import json
 import pytest
 
 from ytflow.project import Project
-from ytflow.stages import checklist, labepisode, preflight, ytpublish
+from ytflow.stages import checklist, labepisode, preflight, standing, ytpublish
 
 STAGES = labepisode.STAGES[:-1]
 
@@ -76,7 +76,9 @@ def test_preflight_uses_lab_proof(ep, monkeypatch):
 
 def test_draft_voice_stays_private():
     ytpublish.draft_gate("edge", "private", None)
-    ytpublish.draft_gate("el", "public", None)
+    ytpublish.draft_gate("el", "public", None, passed=True)
+    with pytest.raises(SystemExit, match="통과 기록"):
+        ytpublish.draft_gate("el", "private", None)
     ytpublish.draft_gate(None, "public", None)                # 랩 이전 편은 그대로
     for privacy, when in (("public", None), ("unlisted", None), ("private", "2026-12-25T07:00")):
         with pytest.raises(SystemExit):
@@ -106,7 +108,12 @@ def test_elevenlabs_needs_user_pass(ep, monkeypatch, tmp_path):
         labepisode.run(ep.project, engine="el")
     assert not calls
     (ep.root / "state.json").write_text(json.dumps({"reviewed": {"result": "pass"}}), encoding="utf-8")
-    assert labepisode.run(ep.project, engine="el") == 0 and calls
+    monkeypatch.setattr(standing.config, "ROOT", tmp_path)
+    with pytest.raises(SystemExit, match="D2"):              # 독립 대본 검수 기록 없이는 목소리·렌더로 가지 않음
+        labepisode.run(ep.project, engine="el")
+    assert labepisode.run(ep.project, until="scenes") == 0 and len(calls) == 1
+    monkeypatch.setattr(standing, "approvals", lambda p: {"D2": {"quote": "통과"}})
+    assert labepisode.run(ep.project, engine="el") == 0 and len(calls) == 2
 
 
 def test_checklist_reads_lab_script(ep):

@@ -104,6 +104,9 @@ def run(project: Project, start: str | None = None, until: str = "verify", engin
     if engine == "el" and not route and not user_passed(project):
         raise SystemExit("[lab-episode] ElevenLabs 는 사용자가 통과시킨 편만 — 비공개 초안을 본 사용자가 통과시키면 "
                          f"python -m ytflow review {project.path.name} --pass 로 기록한 뒤 다시")
+    if not route and STAGES.index(until) >= STAGES.index("voice"):
+        from . import standing
+        standing.require_d2(project.path, "목소리·렌더")
     print("[lab-episode] 랩", sync_lab())
     cmd = [str(PY), "-X", "utf8", "-m", "orchestration.market_episode", str(w)]
     if route:

@@ -52,7 +52,7 @@
   - 1차 출처(공시·실적 자료·회사 발표·TrendForce 원문)로 움직임을 확인하면 `inbox/signals/log.md` 에 한 줄(날짜·신호·새 값·출처·어느 쪽을 가리키나)을 남기고 주간 종합이나 후속·심층 후보로 올립니다. 영상에서 말한 것과 반대면 고정 댓글·설명란 정정 후보로 사용자에게 알립니다(올리지는 않음).
   - 날짜가 있는 신호(⏰)는 그날 결과를 적고 `status: done`. 새 시장 영상을 만들면 그 영상의 '다음 소식을 읽는 …'·'틀리는 경우'를 `config/signal_watch.yaml` 에 더합니다.
   - 보고에 '신호 점검' 한 줄(움직인 신호, 없으면 '변화 없음').
-- **태그 성적 조사 — 월요일에 한 번:** `python scripts/tag_research.py`. 요청 제한이 걸리면 스스로 멈추며, 우회하지 않고 다음 주에 잇습니다. 새로 생기거나 바뀐 `data/tag_stats.json` 은 월요일 조사 결과에 포함합니다. 영상을 만들 때는 매 편 `yt-pack` 의 '태그 성적'·'검색 자동완성'을 보고 `package.tags` 를 고칩니다.
+- **태그 성적 조사 — 월요일에 한 번:** `python scripts/tag_research.py`. 요청 제한이 걸리면 스스로 멈추며, 우회하지 않고 다음 주에 잇습니다. 새로 생기거나 바뀐 `data/tag_stats.json` 은 월요일 조사 결과에 포함합니다. 영상을 만들 때는 매 편 `data/tag_stats.json` 을 보고 `package.tags` 를 고칩니다.
 
 ### 소재 단서
 - `inbox/newsletters/<오늘·어제>.md` 의 시장 소재와 `01_research/save_check.md`(save-check 가 만듦)를 봅니다. 영상에 넣을 것은 1차 출처로 다시 확인해 factsheet 에 씁니다.
@@ -70,13 +70,13 @@
    - 사진은 `python -m ytflow archive commons "영문 이름"` 의 PD·CC0·CC BY·CC BY-SA 또는 회사·기관 보도자료 사진만 `04_assets/footage/raw/` 에 두고 `credit` 에 출처를 적습니다. 없으면 숫자 대비(versus)로 만듭니다. 사생활·소문은 쓰지 않습니다.
    - 큰 글씨는 그날 매체 제목에 실제로 반복된 공포·민감 키워드(검은 금요일·블랙 ○○·폭락·쇼크·경고)와 금리·연준 낱말, 사진은 그날 이야기에 나온 핫한 인물·기업. 없는 공포·과장은 쓰지 않습니다.
    - 매체·인사이트에 실제 논쟁이 있으면 'AI 인프라 끝났나? / 반도체 대폭락' 같은 큰 질문을 B·C 중 하나로 만들어 Studio '테스트 및 비교'로 확인하고 반응으로 고칩니다.
-   - `package.tags` 는 영상에 실제로 나온 말만으로 그 편의 검색어 15~20개(사건 이름·공포·민감 키워드·기업·인물·거시·한국 고리), `package.hashtags` 는 제목의 핫 키워드 3개. 채널 공통 태그는 `yt-pack` 이 붙입니다(합계 500자 안).
+   - `package.tags` 는 영상에 실제로 나온 말만으로 그 편의 검색어 15~20개(사건 이름·공포·민감 키워드·기업·인물·거시·한국 고리), `package.hashtags` 는 제목의 핫 키워드 3개. 합계 500자 안.
    - 주간 종합과 심층 영상에는 일일 브리핑 전용 지수 띠를 넣지 않습니다.
    - `thumbnail_qa.json` 의 `face_area` ≥ 0.06·`ok` 를 확인합니다.
    - 올릴 썸네일은 `05_edit/thumbnail_pick.json` 의 자동 선택을 쓰고, 이 파일도 커밋합니다. 보고에 고른 썸네일과 점수 이유 한 줄, '테스트 및 비교'에 넣을 나머지 둘을 적습니다.
 4. **묶음·인계:** 제목·썸네일·설명란은 `deep-watch-make.md` 2절 7번, `lab-episode <프로젝트> --start verify --until handoff` → `lab-episode <프로젝트> --handoff`, `channels/ch-market-daily/episodes.md` 기록, `check <프로젝트>`. 기획 문서만 커밋해 main 에 반영하고 큰 파일은 로컬 작업 폴더에 보존합니다. Drive 자동 보관은 하지 않습니다.
 5. **업로드 전 검수:** `python -m ytflow preflight <프로젝트>`. 주장의 근거·반대 근거, 화면과 음성을 실제로 검수한 뒤에만 `--looked` 를 기록합니다. 제작에 참여하지 않은 `senior` 가 업로드 직전 최종 종합 검수를 한 번 맡습니다. 독립 검수나 최종 판정이 없거나 보류면 업로드하지 않고 사유를 보고합니다.
-6. **비공개 제출:** 통과한 완성본만. `yt-publish <프로젝트> --dry-run --at none --privacy private` 에서 제목·재생목록과 private·publishAt null 을 확인한 뒤 `yt-publish <프로젝트> --at none --privacy private`. `05_edit/youtube_publish.json` 에서 주소와 결과를 확인합니다. 공개와 예약은 별도 사용자 요청이 있을 때만 합니다. 실패하면 원인과 미완료 범위를 보고합니다.
+6. **비공개 제출:** 통과한 완성본만. `yt-publish <프로젝트> --dry-run --at none --privacy private` 에서 제목·재생목록과 private·publishAt null 을 확인한 뒤 `yt-publish <프로젝트> --at none --privacy private --via here`. `05_edit/youtube_publish.json` 에서 주소와 결과를 확인합니다. 공개와 예약은 별도 사용자 요청이 있을 때만 합니다. 실패하면 원인과 미완료 범위를 보고합니다.
 
 ## 지킬 것
 - 확인된 숫자와 발언만 씁니다. 장중 값을 마감처럼 쓰지 않습니다. 투자 권유 표현과 개인(사인)의 이름은 금지합니다.

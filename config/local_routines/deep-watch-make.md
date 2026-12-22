@@ -31,7 +31,7 @@
 1. **맨 먼저 `python scripts/fresh_check.py --strict`.** 실패하면 아무것도 만들지 않고 `ROUTINE_STOP`, `LOCAL_RESULT.md` 첫 줄 `심층 제작: 멈춤 — 최신 main 아님`.
 2. **사람을 기다리지 않고 이어 간다.** `python -m ytflow user-ok` 의 `--quote` 에는 판정 원문을 그대로 적는다.
    - **D1(주제)** = 1단계 Opus 의 "만든다" 판정(`DEEP_WATCH.json` 의 질문·각도·고른 이유). 질문·각도·자료(최신 자료 날짜 포함)를 `inbox/decisions/<날짜>-<project>-D1.md` 에 남기고 `user-ok <프로젝트> D1 --quote "<판단 원문>"`.
-   - **D2(대본)** = 대본을 쓰지 않은 Agent(senior) 검수. 팩트시트·대본·팩트체크 뒤 **렌더 전에** `inbox/decisions/<날짜>-<project>-D2.md` 를 대본·대본 검수 기록과 함께 넘긴다. 카드 내용: ① 원본 발언 구간 목록(누가·언제·어디서·첫 구절·길이) ② 발언 시간과 설명 시간 ③ 새 자료와 옛 발언이 달라진 점(어긋나면 대본 전에 알림). 통과면 `user-ok <프로젝트> D2 --quote "<판정 원문>"`, 기각이면 사유대로 대본·자료를 고쳐 다시 받는다. 기록이 없으면 `gate.check_before_render` 가 렌더를 막는다.
+   - **D2(대본)** = 대본을 쓰지 않은 Agent(senior) 검수. 팩트시트·대본·팩트체크 뒤 **렌더 전에** `inbox/decisions/<날짜>-<project>-D2.md` 를 대본·대본 검수 기록과 함께 넘긴다. 카드 내용: ① 원본 발언 구간 목록(누가·언제·어디서·첫 구절·길이) ② 발언 시간과 설명 시간 ③ 새 자료와 옛 발언이 달라진 점(어긋나면 대본 전에 알림). 통과면 `user-ok <프로젝트> D2 --quote "<판정 원문>"`, 기각이면 사유대로 대본·자료를 고쳐 다시 받는다. 기록이 없으면 `lab-episode` 가 렌더를 막는다.
    - **D3·D4** = 3단계 최종 검수 한 번.
 3. 렌더 전 검사 MUST(`hypothesis-wording`·`no-speech-cap`·`latest-axis`)에 걸리면 대본·자료를 고친다.
 
@@ -75,15 +75,15 @@
    - 안의 순서(드러켄밀러 편 틀): 주 시청자 니즈로 여는 질문 → **결론 먼저**(믿을 만한 사람의 입으로 첫 30초 안) → 원리는 궁금해진 뒤 천천히, 줄이지 않고 쉬운 말로(왜? → 이유·근거 → 틀릴 경우) → 결론으로 닫기. 장마다도 결론 한 줄 먼저.
    - 원음 장면(`role: open`, `V:bite`) 바로 뒤가 `role: question` 장면이고, 잠긴 질문과 `claim`(잠정 답 한 문장, `say` 안에 그대로)을 말한다. 아니면 그래프 script 단계가 막는다.
    - 해설 화면은 글 카드가 아니라 문장을 연기하는 모션그래픽, 시점 표현은 날짜 기준.
-   - 본보기: `projects/20261218-market-deep-micron-call-2028/05_edit/lab_proof.json` 의 질문·장면 순서, 랩 `orchestration/market_episode/examples/micron_1217_blocks.json` 의 params 모양.
+   - 본보기: 랩 `orchestration/market_episode/examples/micron_1217_blocks.json` 의 params 모양.
    - 대본 뒤 '만약에 검수'.
 
-3-0. **논리·자료 검수** — `02_script/script_review.md` 에 장면마다 적고, 하나라도 걸리면 대사를 고친 뒤 렌더한다.
+3-0. **근거 검수(논리·자료)** — `02_script/script_review.md` 의 '근거 검수' 절에 장면마다 적고, 하나라도 걸리면 대사를 고친 뒤 렌더한다.
    ① 가설 계산의 가정: 실제 값이 1차 자료(10-Q·8-K·실적 발표)에 있으면 그 값으로, 가정을 바꿔도 결론 문장이 서나 ② 일반화 문장의 반례 ③ '공개 안 됨·없다·처음' 같은 부재 주장은 원문을 찾아본 뒤에만 ④ 기사 숫자는 원본 공시와 대조, 기준이 다르면 섞지 않음.
 
 3-1. **기승전결 검수 (Opus)** — 스스로 일곱 물음을 확인한 뒤, 대본을 쓰지 않은 Agent `senior` 에 `02_script/intent.md`, 내레이션(`episode/scenes.json` 의 say·bite 자막 문장만), 전(轉) 근거의 팩트시트 줄만 넘겨 일곱 물음의 판정을 받는다. `02_script/script_review.md` 의 `## 기승전결 검수 (Opus)` 에 판정과 이유를 적는다. '고침'이면 고쳐 다시 묻고 통과 전에는 렌더하지 않는다. 두 번 고쳐도 통과하지 못하면 만들지 않고 보류 이유를 보고한다.
 
-3-2. **화면 — 장면표와 블록** — `02_script/shotlist_kst.md`(템플릿 `manual/templates/kishotenketsu-shotlist.md`)에 장면마다 의도·근거·블록(`V:*`)·체크를 적는다. 장면표 없이 렌더하지 않는다. 말이 몇 문장 넘어가는 동안 화면이 그대로면 `params` 의 `k`·`off`(문장 번호·초)로 요소를 나눠 등장시키거나 장면을 나눈다. 원문 확대는 `V:doc`(`marks[].box` 원본 px), 사진 위 숫자는 `V:photo` `chips`. 풀이 과정 기록(`manual/templates/process-notes.md`)도 채운다.
+3-2. **화면 — 장면표와 블록** — `02_script/shotlist_kst.md`에 장면마다 의도·근거·블록(`V:*`)·체크를 적는다. 장면표 없이 렌더하지 않는다. 말이 몇 문장 넘어가는 동안 화면이 그대로면 `params` 의 `k`·`off`(문장 번호·초)로 요소를 나눠 등장시키거나 장면을 나눈다. 원문 확대는 `V:doc`(`marks[].box` 원본 px), 사진 위 숫자는 `V:photo` `chips`. 풀이 과정 기록(검수 7-9의 목록)도 채운다.
 
 4. **초안(무료 목소리 edge)** — D2 통과 뒤 `python -m ytflow lab-episode <프로젝트> --until verify`. 시트를 만들고 `review.json` 을 기다리며 멈추면 5로 간다. 다른 이유로 멈추면 `episode/out/repair.json`·`out/route/<단계>.md` 의 스킬을 읽고 고쳐 한 번만 다시. 원음은 `clip-fetch` 로 받은 파일을 `bite.file` 에 작업 폴더 기준 상대 경로(`../04_assets/footage/…`)로 적는다.
 5. **눈 검수** — 시트 `episode/out/qa/contact_*.jpg` 를 **대본을 쓰지 않은 Agent(senior)** 에게 넘겨 겹침·잘림·화면 숫자=자막 숫자·그래프만 남는 장면을 보게 하고, 그 판정으로 `episode/out/review.json` 을 쓴다: `{"by": "<검수자>", "looked_at": {시트 경로: sha256 — out/verify.json 의 sheets 와 같게}, "findings": [...], "verdict": "pass"}`. 불합격이면 고쳐 4부터.

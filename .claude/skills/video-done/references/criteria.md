@@ -82,7 +82,7 @@
 ## 5. 완료
 | 성공 조건 | 확인 |
 |---|---|
-| `yt-publish <프로젝트> --at none --privacy private` 로 비공개·예약 없음으로 올라갔고, `05_edit/youtube_publish.json` 에 영상 주소가 있다 | `yt-publish` |
+| `yt-publish <프로젝트> --at none --privacy private --via here` 로 비공개·예약 없음으로 올라갔고, `05_edit/youtube_publish.json` 에 영상 주소가 있다 | `yt-publish` |
 | `LOCAL_RESULT.md` 첫 줄에 비공개로 올렸다는 결과와 영상 주소, 추천 예약 시각이 있고, 제목 후보 3개와 썸네일 A/B/C 가 함께 있다 | 보고 |
 | `episodes.md`·`deep-topics.md` 상태가 갱신됐다 | git |
 | 공개·예약은 아직 하지 않았다(사용자가 평가한 뒤에만) | `yt-publish` 기본값 |
