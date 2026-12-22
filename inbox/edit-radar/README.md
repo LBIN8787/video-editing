@@ -1,5 +1,7 @@
 # 편집 레이더 — 결과함
 
+> 2026-12-22 사용자 지시로 정기 예약은 없앴습니다. 필요할 때 아래 절차로 한 번씩 돌립니다.
+
 정기 예약 작업(월·목 14:37 KST, 클라우드)이 편집에 도움이 되는 레퍼런스 영상·연출 기법·바탕/화풍·템플릿·도구·자산·플랫폼 이슈를 조사해 여기에 쌓습니다.
 기준: [`docs/83-edit-radar.md`](../../docs/83-edit-radar.md) · 절차: [`config/cloud_routines/edit-radar.md`](../../config/cloud_routines/edit-radar.md)
 
