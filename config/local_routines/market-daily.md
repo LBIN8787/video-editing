@@ -76,7 +76,7 @@
    - 올릴 썸네일은 `05_edit/thumbnail_pick.json` 의 자동 선택을 쓰고, 이 파일도 커밋합니다. 보고에 고른 썸네일과 점수 이유 한 줄, '테스트 및 비교'에 넣을 나머지 둘을 적습니다.
 4. **묶음·인계:** 제목·썸네일·설명란은 `deep-watch-make.md` 2절 7번, `lab-episode <프로젝트> --start verify --until handoff` → `lab-episode <프로젝트> --handoff`, `channels/ch-market-daily/episodes.md` 기록, `check <프로젝트>`. 기획 문서만 커밋해 main 에 반영하고 큰 파일은 로컬 작업 폴더에 보존합니다. Drive 자동 보관은 하지 않습니다.
 5. **업로드 전 검수:** `python -m ytflow preflight <프로젝트>`. 주장의 근거·반대 근거, 화면과 음성을 실제로 검수한 뒤에만 `--looked` 를 기록합니다. 제작에 참여하지 않은 `senior` 가 업로드 직전 최종 종합 검수를 한 번 맡습니다. 독립 검수나 최종 판정이 없거나 보류면 업로드하지 않고 사유를 보고합니다.
-6. **비공개 제출:** 통과한 완성본만. `yt-publish <프로젝트> --dry-run --at none --privacy private` 에서 제목·재생목록과 private·publishAt null 을 확인한 뒤 `yt-publish <프로젝트> --at none --privacy private --via here`. `05_edit/youtube_publish.json` 에서 주소와 결과를 확인합니다. 공개와 예약은 별도 사용자 요청이 있을 때만 합니다. 실패하면 원인과 미완료 범위를 보고합니다.
+6. **비공개 제출:** 통과한 완성본만. `yt-publish <프로젝트> --dry-run --at none --privacy private` 에서 제목과 private·publishAt null 을 확인한 뒤 `yt-publish <프로젝트> --at none --privacy private --via here`. `05_edit/youtube_publish.json` 에서 주소와 결과를 확인합니다. 공개와 예약은 별도 사용자 요청이 있을 때만 합니다. 실패하면 원인과 미완료 범위를 보고합니다.
 
 ## 지킬 것
 - 확인된 숫자와 발언만 씁니다. 장중 값을 마감처럼 쓰지 않습니다. 투자 권유 표현과 개인(사인)의 이름은 금지합니다.

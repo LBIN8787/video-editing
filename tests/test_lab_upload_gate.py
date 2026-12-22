@@ -108,7 +108,6 @@ def test_elevenlabs_needs_user_pass(ep, monkeypatch, tmp_path):
         labepisode.run(ep.project, engine="el")
     assert not calls
     (ep.root / "state.json").write_text(json.dumps({"reviewed": {"result": "pass"}}), encoding="utf-8")
-    monkeypatch.setattr(standing.config, "ROOT", tmp_path)
     with pytest.raises(SystemExit, match="D2"):              # 독립 대본 검수 기록 없이는 목소리·렌더로 가지 않음
         labepisode.run(ep.project, engine="el")
     assert labepisode.run(ep.project, until="scenes") == 0 and len(calls) == 1
@@ -171,3 +170,13 @@ def test_reject_closes_elevenlabs_again(ep, monkeypatch, tmp_path):
     assert labepisode.user_passed(ep.project)
     checklist.review(ep.root, False, "다시")
     assert not labepisode.user_passed(ep.project)
+
+
+def test_refused_schedule_stops_before_github_request(ep, monkeypatch):
+    monkeypatch.setattr(ytpublish.Project, "open", lambda p: ep.project)
+    monkeypatch.setattr(ytpublish, "auto_thumb", lambda pr, t: t)
+    (ep.root / "05_edit/youtube.md").write_text("x", encoding="utf-8")
+    for voice in ("edge", "el"):
+        (ep.root / "05_edit/youtube_publish.json").write_text(json.dumps({"video_id": "x", "voice": voice}), encoding="utf-8")
+        with pytest.raises(SystemExit, match="초안은 비공개|통과 기록"):
+            ytpublish.request_github("demo", at="2026-12-25T07:00", update_meta=True)

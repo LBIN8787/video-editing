@@ -390,7 +390,7 @@ def main(argv: list[str] | None = None) -> None:
     pz.add_argument("project")
     yu = sub.add_parser("yt-publish", help="유튜브 올리기·관리: 업로드(예약 공개)·썸네일·자막·재생목록 (공식 API, docs/24-youtube-publish.md)")
     yu.add_argument("project")
-    yu.add_argument("--via", choices=["github", "here"], default="github", help="github: Actions 가 올림(기본, 키는 저장소 비밀값) / here: 이 컴퓨터에서 (YT_* 환경변수)")
+    yu.add_argument("--via", choices=["github", "here"], default=None, help="github: Actions 가 올림(기본, 키는 저장소 비밀값) / here: 이 컴퓨터에서 (YT_* 환경변수, 랩 편을 새로 올릴 때 기본 — 증명한 원본 그대로)")
     yu.add_argument("--at", default=None, help="공개 시각 (예: 2026-11-14T10:00, 한국 시간). 없으면 채널 publish_time, 지났으면 바로 공개. 'none' = 예약 없이(--privacy private 와 함께 비공개 업로드). --update-meta 와 함께 주면 올린 영상을 그 시각 예약 공개로 바꿈")
     yu.add_argument("--privacy", choices=["public", "unlisted", "private"], default=None)
     yu.add_argument("--thumb", default="auto", help="썸네일 A/B/C 또는 auto(기본: thumbnail 단계가 docs/49·55 근거 점수로 고른 것 05_edit/thumbnail_pick.json)")
@@ -731,6 +731,10 @@ def main(argv: list[str] | None = None) -> None:
                 raise SystemExit(f"[yt-publish] 올리지 않음 — {why}")
             if why:
                 print(f"[yt-publish] 종합 검수 건너뜀 (사유: {a.skip_preflight}) — {why}")
+        if a.via is None:
+            from .stages import labepisode
+            new = not (a.resume or a.update_meta or a.delete)
+            a.via = "here" if new and labepisode.required(Project.open(a.project)) else "github"
         if a.dry_run or a.via == "here":
             ytpublish.run(a.project, at=a.at, privacy=a.privacy, dry_run=a.dry_run, thumb=a.thumb, resume=a.resume, update_meta=a.update_meta, delete=a.delete)
         else:

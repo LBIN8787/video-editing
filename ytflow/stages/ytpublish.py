@@ -469,6 +469,10 @@ def request_github(project: str, at: str | None = None, privacy: str | None = No
         from . import labepisode
         st = build_meta(pr, at, privacy)[0]["status"]
         draft_gate(labepisode.voice(labepisode.load_proof(pr)), st["privacyStatus"], st.get("publishAt"), labepisode.user_passed(pr))
+    if update_meta and ((at and str(at).lower() != "none") or privacy not in (None, "private")):   # 거절될 예약을 '요청함'으로 끝내지 않게 여기서 먼저
+        from . import labepisode
+        rec_p = pr.dir("edit") / "youtube_publish.json"
+        draft_gate((json.loads(rec_p.read_text(encoding="utf-8")) if rec_p.exists() else {}).get("voice"), privacy, at, labepisode.user_passed(pr))
     resume = resume or update_meta or bool(delete)   # 이미 올린 영상: 영상 파일은 다시 받지 않음
     if not resume and not (pr.dir("edit") / "release.json").exists():
         raise SystemExit("[yt-publish] 영상이 GitHub Release 에 없습니다 — 먼저 보존: python -m ytflow upload " + name + " --to github (Drive 에 보존했으면 yt-publish --via here)")
