@@ -21,7 +21,7 @@
 - 완료: 후보가 있으면 `deep-watch-scan.md` §2 형식의 `DEEP_SCAN.md`. 없으면 `inbox/deep-watch/log.md` 에 `<YYYY-MM-DD HH:MM> | 없음 | - | 훑기(클라우드 Sonnet)` 한 줄을 쓰고 §3 으로 갑니다.
 
 ## 2. 판단 (Opus 하위 에이전트 — 후보가 있을 때만)
-- Agent 도구로 **model `opus`** 하위 에이전트 하나를 띄웁니다. 프롬프트에 넣을 것: 저장소 경로, "`DEEP_SCAN.md` 와 `config/local_routines/deep-watch-judge.md` 를 읽고 §0·§1 기준으로 판단하라. 결과는 §2 형식대로 — 기록 줄은 `inbox/deep-watch/log.md` 에 `(클라우드 Opus)` 로, 만들면 `DEEP_WATCH.json` 을 저장소 맨 위에. `ROUTINE_STOP`·`LOCAL_RESULT.md` 는 쓰지 않는다. 원본을 클라우드에서 못 열었으면 그 사실을 sources·quote 에 표시하고, 그것만으로 '안 만듦'으로 하지 말 것(원문 확인은 PC 제작 단계가 함). 결론을 한 줄로 돌려줄 것."
+- Agent 도구로 **`senior`**(Opus 5.6) 하위 에이전트 하나를 띄웁니다. 프롬프트에 넣을 것: 저장소 경로, "`DEEP_SCAN.md` 와 `config/local_routines/deep-watch-judge.md` 를 읽고 §0·§1 기준으로 판단하라. 결과는 §2 형식대로 — 기록 줄은 `inbox/deep-watch/log.md` 에 `(클라우드 Opus)` 로, 만들면 `DEEP_WATCH.json` 을 저장소 맨 위에. `ROUTINE_STOP`·`LOCAL_RESULT.md` 는 쓰지 않는다. 원본을 클라우드에서 못 열었으면 그 사실을 sources·quote 에 표시하고, 그것만으로 '안 만듦'으로 하지 말 것(원문 확인은 PC 제작 단계가 함). 결론을 한 줄로 돌려줄 것."
 - `DEEP_WATCH.json` 이 나왔으면 `"status": "pending"`, `"judged_at": "<YYYY-MM-DD HH:MM KST>"`, `"judged_by": "cloud"` 를 더해 **`inbox/deep-watch/queue/<YYYYMMDD-HHMM>-<project>.json`** 으로 옮깁니다. 같은 project 의 일감이 queue·done 에 있거나 `projects/<project>` 가 main 에 있으면 올리지 않고 log 에 '이미 있음'이라 적습니다.
 
 ## 3. 올리기

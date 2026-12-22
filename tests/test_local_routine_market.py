@@ -59,7 +59,7 @@ def test_fail_closed(monkeypatch):
 
 
 def test_general_vs_orchestration(monkeypatch):
-    assert len({light, main, frontier}) == 3
+    assert (light, main, frontier) == ("claude-sonnet-5-6", "claude-opus-5-6", "claude-opus-5-6")
     assert lr.model_for("unknown") == lr.model_for("script") == main
     assert lr.model_for("review") == lr.model_for("judge") == lr.model_for("orchestration") == lr.model_for("hardest") == frontier
     assert lr.model_for("simple") == light

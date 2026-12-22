@@ -33,7 +33,7 @@ def test_interview_share_is_diagnostic(tmp_path, seconds, clip, monkeypatch):
 
 def test_pipeline_model_resolution():
     expected = {"openai": ("gpt-6.3-astra", "gpt-6.2-sol", "gpt-6-luna"),
-                "anthropic": ("claude-opus-5-6", "claude-opus-5-5", "claude-sonnet-5-5")}
+                "anthropic": ("claude-opus-5-6", "claude-opus-5-6", "claude-sonnet-5-6")}
     for task, tier in [("hardest", 0), ("orchestration", 0), ("final_review", 0),
                        ("script", 1), ("review", 0), ("", 1), ("transcription", 2), ("render", 2)]:
         token = llm._TASK.set(task)

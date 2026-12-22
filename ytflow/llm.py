@@ -63,7 +63,7 @@ def _common() -> dict:
     cfg = _cfg()
     r = _role()
     kw: dict = {
-        "model": r.get("model") or cfg.get("model", "claude-opus-5-5"),
+        "model": r.get("model") or cfg.get("model", "claude-opus-5-6"),
         "thinking": {"type": "adaptive"},
         "output_config": {"effort": r.get("effort") or cfg.get("effort", "high")},
     }
@@ -78,6 +78,8 @@ def _check(msg) -> None:
     if msg.stop_reason == "refusal":
         detail = getattr(msg, "stop_details", None)
         raise RuntimeError(f"모델이 요청을 거절했습니다: {detail}")
+    if msg.stop_reason == "schema_enforcement_failed":   # 5.6: 200 으로 오지만 스키마에 안 맞는 출력
+        raise RuntimeError("출력이 스키마에 맞지 않아 버렸습니다. 다시 실행해 주세요.")
     if msg.stop_reason == "max_tokens":
         raise RuntimeError("출력이 max_tokens 에서 잘렸습니다. 입력을 줄이거나 단계를 나눠 주세요.")
 
@@ -101,7 +103,7 @@ def _cli(system: str, user: str, schema: dict | None = None, tools: list[str] | 
         raise SystemExit("claude CLI 가 없습니다. `npm install -g @anthropic-ai/claude-code` 후 `claude` 로 로그인하세요.")
     cfg = _cfg()
     cmd = [exe, "-p", "--output-format", "json", "--system-prompt", system,
-           "--tools", ",".join(tools or []), "--no-session-persistence", "--model", _role().get("cli") or cfg.get("cli_model", "opus")]
+           "--tools", ",".join(tools or []), "--no-session-persistence", "--model", _role().get("cli") or cfg.get("cli_model", "claude-opus-5-6")]
     if tools:  # 비대화 실행이므로 지정한 도구(웹 검색 등)만 미리 허용
         cmd += ["--allowedTools", ",".join(tools)]
     if schema is not None:
@@ -283,12 +285,15 @@ def structured(system: str, user: str, schema: Type[T], max_tokens: int = 16000,
         content = [{"type": "image", "source": {"type": "base64", "media_type": "image/png",
                                                  "data": base64.standard_b64encode(open(p, "rb").read()).decode()}}
                    for p in images] + [{"type": "text", "text": user}]
-    resp = client().messages.parse(
-        max_tokens=max_tokens,
-        system=system,
-        messages=[{"role": "user", "content": content}],
-        output_format=schema,
-        **_common(),
-    )
+    try:
+        resp = client().messages.parse(
+            max_tokens=max_tokens,
+            system=system,
+            messages=[{"role": "user", "content": content}],
+            output_format=schema,
+            **_common(),
+        )
+    except ValueError as e:   # 잘렸거나 스키마에 안 맞는 출력은 parse 가 JSON 오류로 먼저 멈춘다 (pydantic·json 오류 모두 ValueError)
+        raise RuntimeError(f"출력이 스키마에 맞지 않아 버렸습니다. 다시 실행해 주세요: {e}") from e
     _check(resp)
     return resp.parsed_output
