@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-23T13:22:33",
- "source_hash": "668b9618a7bc",
+ "generated": "2026-12-23T13:24:15",
+ "source_hash": "ee666827467a",
  "audit": {
-  "date": "2026-12-22T13:31",
+  "date": "2026-12-23T13:23",
   "counts": {
-   "fix": 0,
-   "ask": 12,
-   "new": 0,
-   "resolved": 1
+   "fix": 1,
+   "ask": 13,
+   "new": 2,
+   "resolved": 0
   },
   "items": [
    {
@@ -124,6 +124,17 @@
    {
     "kind": "contra",
     "level": "ask",
+    "file": "config/cloud_routines/edit-radar.md",
+    "line": "1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md)",
+    "text": "c-20261223-edit-radar-axes: config/cloud_routines/edit-radar.md ↔ manual/README.md — 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "5fa52eeefa",
+    "new": true,
+    "since": "2026-12-23"
+   },
+   {
+    "kind": "contra",
+    "level": "ask",
     "file": "config/local_routines/curiosity.md",
     "line": "2절 D2 통과",
     "text": "c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)",
@@ -142,9 +153,7 @@
     "id": "e81b8c8e43",
     "new": false,
     "since": "2026-12-20"
-   }
-  ],
-  "resolved": [
+   },
    {
     "kind": "stale",
     "level": "fix",
@@ -154,27 +163,11 @@
     "why": "python -m ytflow manual-graph",
     "id": "9e7e585dd5",
     "new": true,
-    "since": "2026-12-22",
-    "resolved": "2026-12-22"
+    "since": "2026-12-23"
    }
   ],
+  "resolved": [],
   "log": [
-   {
-    "date": "2026-12-22T08:18",
-    "fix": 1,
-    "ask": 11,
-    "new": 1,
-    "resolved": 2,
-    "note": ""
-   },
-   {
-    "date": "2026-12-22T08:19",
-    "fix": 0,
-    "ask": 11,
-    "new": 0,
-    "resolved": 1,
-    "note": "정기 검토"
-   },
    {
     "date": "2026-12-22T13:23",
     "fix": 0,
@@ -238,14 +231,25 @@
     "new": 0,
     "resolved": 1,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-23T13:22",
+    "fix": 0,
+    "ask": 12,
+    "new": 0,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-23T13:23",
+    "fix": 1,
+    "ask": 13,
+    "new": 2,
+    "resolved": 0,
+    "note": ""
    }
   ],
-  "fixed": [
-   "루트 README.md 의 지워진 매뉴얼 문서 참조(02·03·04·08·09·11)를 지금 문서로",
-   "루트 README.md 의 큰 파일 보관 위치를 D·E 드라이브로 (Drive 는 요청 때만)",
-   "정기 검토 스킬의 없어진 README 표 참조, channel_ops.yaml 의 옛 절 번호",
-   "공유 그래프가 12-19 데이터에 멈춰 있던 것 — 데이터가 박힌 템플릿(ytflow/assets/manual_graph.html)을 되돌림"
-  ]
+  "fixed": []
  },
  "stats": {
   "manual_version": 204,
@@ -609,7 +613,7 @@
    "kind": "doc",
    "key": "README",
    "file": "manual/README.md",
-   "label": "README",
+   "label": "제작 매뉴얼",
    "lines": 86,
    "versions": [
     21,

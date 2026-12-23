@@ -1,11 +1,11 @@
 {
- "date": "2026-12-23T13:22",
+ "date": "2026-12-23T13:24",
  "manual_version": 204,
  "counts": {
   "fix": 0,
-  "ask": 12,
+  "ask": 13,
   "new": 0,
-  "resolved": 0
+  "resolved": 1
  },
  "items": [
   {
@@ -121,6 +121,17 @@
   {
    "kind": "contra",
    "level": "ask",
+   "file": "config/cloud_routines/edit-radar.md",
+   "line": "1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md)",
+   "text": "c-20261223-edit-radar-axes: config/cloud_routines/edit-radar.md ↔ manual/README.md — 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "5fa52eeefa",
+   "new": false,
+   "since": "2026-12-23"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
    "file": "config/local_routines/curiosity.md",
    "line": "2절 D2 통과",
    "text": "c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)",
@@ -141,24 +152,21 @@
    "since": "2026-12-20"
   }
  ],
- "resolved": [],
+ "resolved": [
+  {
+   "kind": "stale",
+   "level": "fix",
+   "file": "manual/graph.json",
+   "line": 0,
+   "text": "매뉴얼 그래프가 옛것",
+   "why": "python -m ytflow manual-graph",
+   "id": "9e7e585dd5",
+   "new": true,
+   "since": "2026-12-23",
+   "resolved": "2026-12-23"
+  }
+ ],
  "log": [
-  {
-   "date": "2026-12-15T13:19",
-   "fix": 1,
-   "ask": 7,
-   "new": 0,
-   "resolved": 0,
-   "note": "정기 검토"
-  },
-  {
-   "date": "2026-12-16T13:18",
-   "fix": 0,
-   "ask": 7,
-   "new": 0,
-   "resolved": 1,
-   "note": ""
-  },
   {
    "date": "2026-12-16T13:18",
    "fix": 1,
@@ -390,7 +398,25 @@
    "new": 0,
    "resolved": 0,
    "note": ""
+  },
+  {
+   "date": "2026-12-23T13:23",
+   "fix": 1,
+   "ask": 13,
+   "new": 2,
+   "resolved": 0,
+   "note": ""
+  },
+  {
+   "date": "2026-12-23T13:24",
+   "fix": 0,
+   "ask": 13,
+   "new": 0,
+   "resolved": 1,
+   "note": "정기 검토"
   }
  ],
- "fixed_by_agent": []
+ "fixed_by_agent": [
+  "매뉴얼 README 제목 앞에 잘못 붙은 글자(424) 삭제"
+ ]
 }
