@@ -11,6 +11,21 @@
 last_sweep: '2026-12-20'
 last_commit: f7bc9866450d1a4474e8e4a908bdafebdaa6eaf4
 items:
+- id: c-20261223-edit-radar-axes
+  found: '2026-12-23'
+  topic: 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)
+  a:
+    file: config/cloud_routines/edit-radar.md
+    line: 1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md)
+    text: manual/17 §4·§5 조합표와 manual/18 §5 맞지 않는 짝으로 조합을 검사
+  b:
+    file: manual/README.md
+    line: 머리말
+    text: 효력 있는 매뉴얼은 README 한 장, 옛 문서는 스냅샷 브랜치에만
+  current: b
+  why: 두 문서가 main 에 없어 절차대로 조합 검사를 할 수 없음. 요청할 때만 도는 작업이라 지금 막히는 일은 없음
+  fix: 조합 검사를 빼고 덜 본 값 순으로만 고를지, 조합표를 config/edit_radar.yaml 로 옮길지 사용자 확인
+  status: open
 - id: c-20261222-curiosity-build-missing
   found: '2026-12-22'
   topic: 호기심 편을 무엇으로 렌더하나 (지시문이 부르는 스크립트가 main 에 없음)

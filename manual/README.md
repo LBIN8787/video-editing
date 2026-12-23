@@ -1,4 +1,4 @@
-424# 제작 매뉴얼
+# 제작 매뉴얼
 
 > **사용자가 직접 한 말만 규칙으로 남겼습니다**(2026-12-11 사용자: "사용자가 직접 말한 규칙만 남겨 주세요"). 규칙마다 날짜와 사용자 말을 붙였고, 말의 근거가 없거나 나중 말과 부딪히던 규칙은 지웠습니다.
 > 원문 전체는 `feedback.yaml`·`reviews.md`, 옛 매뉴얼은 스냅샷 브랜치 `manual/vN`(버전은 `manual/VERSION` 한 곳에서만 알림). 시장 영상은 [시장 포맷](templates/market-analysis.md). 화면 색·글꼴·장면 종류는 [`DESIGN.md`](../DESIGN.md), 일하는 순서는 `skills/`. 렌더 전 `python -m ytflow check <프로젝트>` 가 아래 규칙 일부를 막습니다.
