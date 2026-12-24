@@ -8,6 +8,7 @@ jobs:
     # 2026-11-25 사용자: 일일 브리핑 영상 중단 → 매일 아침은 주제·사실·인사이트를 쌓기만, 분석은 쌓이면 (manual/09 §0-00)
     title: "이어 읽는 시장 — 아침: 주제·인사이트 쌓기 → 인사이트 분석 영상 1편 (즉시 비공개 업로드)"
     time: "08:00"               # 전날 미국 장 마감 뒤 실적·어닝콜까지 보려고 08:00 시작
+    queue: inbox/deep-watch/hold   # 2026-12-24 사용자: 시장 작업 당분간 보류 — 빈 폴더라 차례가 와도 건너뜀. 재개하면 이 줄을 지운다
     prompt: config/local_routines/market-daily.md
     steps:
       - {name: collect, prompt: config/local_routines/market-daily.md,     timeout_min: 120}   # 일요일은 주간 종합 영상까지 만들고 ROUTINE_STOP
@@ -52,7 +53,8 @@ jobs:
     title: "이어 읽는 시장 — 심층 제작 (클라우드 일감 → PC, 4시간마다)"
     time: "00:10"               # 첫 차례. repeat_hours 마다 다시 (앱 예약 cron '10 0-23/4 * * *')
     repeat_hours: 4
-    queue: inbox/deep-watch/queue   # 일감(*.json)이 없으면 에이전트를 띄우지 않고 로그 한 줄로 끝. 있으면 가장 오래된 것 → DEEP_WATCH.json
+    queue: inbox/deep-watch/hold   # 2026-12-24 사용자: 시장 작업 당분간 보류. 재개하면 아래 줄로 되돌린다
+    # queue: inbox/deep-watch/queue   # 일감(*.json)이 없으면 에이전트를 띄우지 않고 로그 한 줄로 끝. 있으면 가장 오래된 것 → DEEP_WATCH.json
     wait_for: [market-daily]    # 아침 작업이 도는 동안은 건너뜀 (PC·목소리 크레딧을 나눠 쓰지 않음) — 일감은 다음 차례로
     steps:
       - {name: make,   prompt: config/local_routines/deep-watch-make.md,   timeout_min: 200}
