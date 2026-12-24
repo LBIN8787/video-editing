@@ -6,7 +6,7 @@
 
 | 작업 | 시각 (한국) | 하는 일 | 지시문 |
 |---|---|---|---|
-| 📈 시장 (앱 예약 `ytflow-market-daily`) | 매일 08:00 | 이어 읽는 시장 오늘 영상: 조사 → 대본 → 렌더 → 유튜브 예약 공개(10:00) | `config/local_routines/market-daily.md` |
+| 📈 시장 (앱 예약 `ytflow-market-daily`) | 매일 08:00 | 이어 읽는 시장: 월~토는 주제·근거 쌓기 → 분석 후보가 있으면 제작·검수, 일요일은 주간 종합 → 비공개 업로드 | `config/local_routines/market-daily.md` |
 | 🔍 호기심 (앱 예약 `ytflow-curiosity`) | 매일 07:00 | 호기심 채널 진행 중인 편을 다음 사용자 결정(D1~D4)까지 진행하고, 진행 중인 편이 없고 7일이 지났으면 새 주제 카드 | `config/local_routines/curiosity.md` |
 | 🛰️ 시장 심층 제작 (앱 예약 `ytflow-market-deep-watch`) | 4시간마다 (00:10·04:10·…·20:10) | **탐색은 클라우드, 제작만 PC (2026-11-26 사용자: "4시간 간격으로 설정하고 클라우드에서 탐색해주세요 영상 제작만 로컬에서 진행하시구요")**: 클라우드 루틴 '🛰️ 심층 소재 감시'(02:40부터 4시간마다)가 ⓪ 훑기(Sonnet) → ① 판단(Opus 하위 에이전트, 2026-11-27) 후 만들 소재면 `inbox/deep-watch/queue/` 에 일감을 올림 → 이 PC 가 1시간 반 뒤 가장 오래된 일감을 집어 ② 제작 → ③ 검수(Opus 5.6)·비공개 업로드. 일감이 없으면 에이전트를 띄우지 않고 로그 한 줄. 판단 기록은 git `inbox/deep-watch/log.md`. 아침 작업이 도는 동안은 다음 차례로 | `config/cloud_routines/deep-watch-scan-judge.md` · `config/local_routines/deep-watch-{make,review}.md` · `inbox/deep-watch/README.md` |
 
