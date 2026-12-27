@@ -11,6 +11,51 @@
 last_sweep: '2026-12-20'
 last_commit: 8e9daffeafbbbcc646de16886ef11722ab2719e0
 items:
+- id: c-20261227-market-template-refs
+  found: '2026-12-27'
+  topic: 시장 지시문이 따르라는 표·절이 시장 포맷 파일에 없음
+  a:
+    file: config/local_routines/deep-watch-review.md
+    line: 1절 0-1 되풀이 목록 (+ deep-watch-make 0절, deep-watch-scan·judge 머리말, skills/video-done·video-script 의 시장 줄)
+    text: 시장 포맷의 '되풀이 목록' 표를 줄마다 확인, '중심 영상과 검증 자료 고르기'·'인터뷰 기반 시장 분석 대본의 완료 기준'을 적용
+  b:
+    file: manual/templates/market-analysis.md
+    line: 머리말
+    text: 기준은 공통 워크플로(랩) 한 곳에만 있고 이 파일에는 규칙을 옮겨 적지 않음 (2026-12-18 사용자)
+  current: b
+  why: 이름으로 부르는 표와 절이 랩으로 옮겨져 이 저장소에서는 찾을 수 없음. 이 세션은 랩 저장소를 볼 수 없어 새 위치를 확인하지 못함
+  fix: 랩의 해당 블록 이름으로 바꿀지, 이 확인 줄들을 지우고 랩 검사(lab_proof.json)에 맡길지 사용자 확인
+  status: open
+- id: c-20261227-analogy-count
+  found: '2026-12-27'
+  topic: 옛 make 대본의 비유·과거 사례 개수 강제
+  a:
+    file: ytflow/scriptcheck.py
+    line: 비유·과거 사례·반론 (+ prompts/script.md beat 표, styles/README.md 일반인용 대본)
+    text: 비유 2개 이상·과거 사례 1개 이상이 없으면 validate 오류
+  b:
+    file: ytflow/stages/checklist.py
+    line: G4 참고
+    text: 비유는 필요할 때만, 개수를 채우지 않음 (v184) — prompts/script_hybrid.md 도 같음
+  current: b
+  why: 사용자가 정하지 않은 개수로 합격을 막음. 다만 막는 검사를 푸는 일이라 정기 검토가 바꾸지 않음. hybrid 대본에는 걸리지 않음
+  fix: validate 의 두 오류를 참고 표시로 낮추고 프롬프트의 개수를 '필요할 때만'으로 바꿈
+  status: open
+- id: c-20261227-market-channel-concept
+  found: '2026-12-27'
+  topic: 시장 채널 소개가 아직 매일 아침 시황
+  a:
+    file: channels/ch-market-daily/channel.yaml
+    line: concept·niche·tone
+    text: 매일 아침 전날 시장을 설명, 전날 마감 해설, 아침 시황 진행자
+  b:
+    file: AGENTS.md
+    line: 채널
+    text: 분석 주력, 일요일 주간 종합(매일 브리핑 영상 없음)
+  current: b
+  why: 같은 파일의 cadence 도 분석 주력. 채널 소개 문구는 사용자가 정한 것이라 새 문장을 지어 넣지 않음
+  fix: concept·niche·tone 을 '돈의 흐름 분석 + 주간 종합'으로 다시 씀
+  status: open
 - id: c-20261223-edit-radar-axes
   found: '2026-12-23'
   topic: 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)

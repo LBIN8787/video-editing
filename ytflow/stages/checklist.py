@@ -196,8 +196,8 @@ def run(path: Path, upto: str = "G8") -> Report:
         if brand == "curiosity":   # v38: 호기심은 사실이 이야기 속에 (04 §0-6) — 비유와 대비 숫자만, SHOULD
             R.add("G4", "SHOULD", "curiosity: 비유와 대비가 되는 숫자 — 사실은 이야기 속에서 (04 §0-6)", cnt["analogies"] >= 1 and cnt["compare_to"] >= 1, cnt)
         else:
-            R.add("G4", H, "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3", cnt["glossary"] >= 1, cnt)
-            R.add("G4", "참고", "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (README §4-3, v184)", True, cnt)
+            R.add("G4", H, "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README 대본", cnt["glossary"] >= 1, cnt)
+            R.add("G4", "참고", "비교 기준·비유·과거 사례 개수 — 비유는 필요할 때만, 개수를 채우지 않음 (v184)", True, cnt)
         inv = [w for w in INVEST if w in txt]
         R.add("G4", "MUST", "투자 권유 표현 0개", not inv, inv)
         ref = [w for w in REF_NAMES if w in txt]
@@ -209,7 +209,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         import re as _re2   # v16 진행 말투: 연결어미로 문장을 끝내지 않기 (README §2-2)
         _says = [b.get("say", "") for s in spec.get("scenes", []) for b in s.get("beats", [])]
         awk = [m.group(0) for t in _says for m in _re2.finditer(r"[^.?!]{0,14}(?:였|이었|했|었|았|였었)고요[.!]", t)]
-        R.add("G4", "SHOULD", "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (README §2-2, 2026-11-20 사용자: 필수 아님)", not awk, awk[:3])
+        R.add("G4", "SHOULD", "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (2026-11-20 사용자: 필수 아님)", not awk, awk[:3])
         first = " ".join(b.get("say", "") for s in _opening(spec) for b in s.get("beats", []))
         R.add("G4", "SHOULD", "여는 부분에 이 영상의 질문 하나 (시청자가 무엇을 따라가는지 알게)", "?" in first or "까요" in first or "일까" in first, "")
         if brand == "curiosity" and longform and spec.get("scenes"):   # v17 호기심 먼저 (04 §0)
@@ -387,10 +387,10 @@ def run(path: Path, upto: str = "G8") -> Report:
         sc0 = spec.get("scenes", [])[:1]
         _all = [b.get("say", "") for s in spec.get("scenes", []) for b in s.get("beats", [])]
         greet = [t for t in _all if re.search(r"안녕하세요|구독과 좋아요|구독 ?좋아요|이런 순서로|순서로 (가|따라가) 보겠습니다|시작해 보겠습니다", t)]
-        R.add("G4", "MUST", "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음 (README §2-1)",
+        R.add("G4", "MUST", "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음",
               not any(x.get("type") == "intro" for x in sc0) and not greet, [g[:30] for g in greet[:2]])
         bad = [m.group(0) for t in _all for m in re.finditer(r"헐|대박|미쳤|ㅋ|계시죠\?|손을 (한번 )?펴 보세요|부를게요|여러분!", t)]
-        R.add("G4", "SHOULD", "말투: 말 걸기·감탄 표현 없음 (README §2-3, 참고용)", not bad, bad[:3])
+        R.add("G4", "SHOULD", "말투: 말 걸기·감탄 표현 없음 (참고용)", not bad, bad[:3])
         sents = [x for t in _all for x in re.split(r"(?<=[.?!])\s+", t) if len(x.strip()) > 3]
         formal = sum(1 for x in sents if re.search(r"(습니다|니다|까요)[.?!]?$", x.strip()))
         avg = sum(len(x) for x in sents) / max(len(sents), 1)
@@ -400,7 +400,7 @@ def run(path: Path, upto: str = "G8") -> Report:
     if last >= 6 and longform:  # 길이: 측정값만 — 시간 기준 없음 (README §4-6, 2026-11-21 사용자 "타임기준은 없애주세요")
         tl_ = Path(path) / "05_edit" / "hybrid_timeline.json"
         tot_ = sum(x.get("dur", 0) for x in json.loads(tl_.read_text(encoding="utf-8"))) if tl_.exists() else 0
-        R.add("G6", "참고", "길이(측정값만 — 시간 기준 없음, 구성요소가 정함, README §4-6)", True, f"{tot_ / 60:.1f}분")
+        R.add("G6", "참고", "길이(측정값만 — 시간 기준 없음, 구성요소가 정함)", True, f"{tot_ / 60:.1f}분")
     if last >= 4 and not lab_ep:  # G5 연출 (랩 편은 그래프 scenes·render 관문이 맡음)
         from . import backdrop
         bgs = backdrop.plan(spec)
@@ -573,7 +573,7 @@ def run(path: Path, upto: str = "G8") -> Report:
         R.add("G6", "SHOULD", "납품 점검(음량 등)", dc.get("status") == "completed", dc.get("status"))
         mo = _load(edt / "motion.json") or {}
         if mo:  # 완성본을 실제로 잰 움직임 (docs/19 A4) — 대본에 효과를 적은 것만으로는 통과 못 함
-            R.add("G6", "참고", "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로, README §2-5)",
+            R.add("G6", "참고", "움직임: 화면 변화·정지 화면 몫 (완성본 측정 — 정신없지도 멈춰 있지도 않은지 눈으로)",
                   mo.get("change_events_per_min", 0) >= 8 and mo.get("static_ratio", 1) <= 0.5,
                   f"변화 {mo.get('change_events_per_min')}/분 · 정지 {mo.get('static_ratio')}")
             if brand == "curiosity":   # v25 (2026-11-14 사용자: "사진을 잘 뽑은 정적인 동영상 같다 — 동적인 움직임을 살려라", README §2-5)

@@ -216,9 +216,9 @@ def context_md(eff: dict, p: dict | None = None) -> str:
          f"주제 레포(topics/{eff['id']}/topic.yaml)를 고친 뒤 다시 만드세요.", "",
          f"**층:** 메인 → 주제 `{eff['id']}` ({eff['name']})" + (f" → 영상 `{p['project']}`" if p else ""), ""]
     L += ["## 1. 메인에서 물려받는 것 (모든 영상)",
-          "- 영구 원칙 = `manual/README.md` §3 (진짜 금지) · 규칙의 네 층 = §3-1 (스타일 기본값·실험 기록은 금지 아님)",
-          "- 작업 절차 8단계 + check 게이트 G0~G8 = `manual/README.md` §2",
-          "- 인트로 없음·미주일기 문법·길이는 종류·대본이 정함 = README §2-1·§2-3·§2-4 · 말하는 것이 화면에 생긴다 (작업 기준)", ""]
+          "- 규칙 = `manual/README.md` (스타일 기본값·실험 기록은 금지 아님)",
+          "- 작업 절차 = `skills/video-make` · 검사 = `python -m ytflow check`",
+          "- 인트로 없음·길이는 종류·대본이 정함 · 말하는 것이 화면에 생긴다 (작업 기준)", ""]
     try:
         g = mg.build()
         bans = [b for b in g["bans"] if b.get("tier") == "principle"]
@@ -277,7 +277,7 @@ def write_plan(path: Path) -> Path:
     d = path / "02_script"
     d.mkdir(parents=True, exist_ok=True)
     md = context_md(eff, p)
-    visual_guide = "[표현 방식과 인포그래픽 레퍼런스](../../../manual/12-visual-storytelling.md)"
+    visual_guide = "[표현 방식과 인포그래픽 레퍼런스](../../../docs/39-visual-references.md)"
     guide = "[대본별 화풍과 움직임](../../../docs/42-script-to-motion.md)"
     pinned = d / "motion_edition.json"
     if pinned.is_file():
