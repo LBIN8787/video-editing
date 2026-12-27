@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27T13:22",
+ "date": "2026-12-27T13:25",
  "manual_version": 204,
  "counts": {
-  "fix": 1,
-  "ask": 13,
-  "new": 1,
-  "resolved": 0
+  "fix": 0,
+  "ask": 16,
+  "new": 0,
+  "resolved": 1
  },
  "items": [
   {
@@ -121,6 +121,39 @@
   {
    "kind": "contra",
    "level": "ask",
+   "file": "config/local_routines/deep-watch-review.md",
+   "line": "1절 0-1 되풀이 목록 (+ deep-watch-make 0절, deep-watch-scan·judge 머리말, skills/video-done·video-script 의 시장 줄)",
+   "text": "c-20261227-market-template-refs: config/local_routines/deep-watch-review.md ↔ manual/templates/market-analysis.md — 시장 지시문이 따르라는 표·절이 시장 포맷 파일에 없음",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "5db0827cf0",
+   "new": false,
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "ytflow/scriptcheck.py",
+   "line": "비유·과거 사례·반론 (+ prompts/script.md beat 표, styles/README.md 일반인용 대본)",
+   "text": "c-20261227-analogy-count: ytflow/scriptcheck.py ↔ ytflow/stages/checklist.py — 옛 make 대본의 비유·과거 사례 개수 강제",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "f2756f4586",
+   "new": false,
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
+   "file": "channels/ch-market-daily/channel.yaml",
+   "line": "concept·niche·tone",
+   "text": "c-20261227-market-channel-concept: channels/ch-market-daily/channel.yaml ↔ AGENTS.md — 시장 채널 소개가 아직 매일 아침 시황",
+   "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+   "id": "e64c2086a2",
+   "new": false,
+   "since": "2026-12-27"
+  },
+  {
+   "kind": "contra",
+   "level": "ask",
    "file": "config/cloud_routines/edit-radar.md",
    "line": "1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md)",
    "text": "c-20261223-edit-radar-axes: config/cloud_routines/edit-radar.md ↔ manual/README.md — 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)",
@@ -150,37 +183,23 @@
    "id": "e81b8c8e43",
    "new": false,
    "since": "2026-12-20"
-  },
-  {
-   "kind": "sweep",
-   "level": "fix",
-   "file": "manual/contradictions.yaml",
-   "line": 0,
-   "text": "전체 모순 점검 차례 (지난 점검 2026-12-20)",
-   "why": "skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full",
-   "id": "3092244978",
-   "new": true,
-   "since": "2026-12-27"
   }
  ],
- "resolved": [],
+ "resolved": [
+  {
+   "kind": "stale",
+   "level": "fix",
+   "file": "manual/graph.json",
+   "line": 0,
+   "text": "매뉴얼 그래프가 옛것",
+   "why": "python -m ytflow manual-graph",
+   "id": "9e7e585dd5",
+   "new": true,
+   "since": "2026-12-27",
+   "resolved": "2026-12-27"
+  }
+ ],
  "log": [
-  {
-   "date": "2026-12-18T13:22",
-   "fix": 1,
-   "ask": 8,
-   "new": 1,
-   "resolved": 1,
-   "note": ""
-  },
-  {
-   "date": "2026-12-18T13:22",
-   "fix": 1,
-   "ask": 8,
-   "new": 0,
-   "resolved": 0,
-   "note": "정기 검토"
-  },
   {
    "date": "2026-12-19T13:22",
    "fix": 1,
@@ -412,7 +431,27 @@
    "new": 1,
    "resolved": 0,
    "note": ""
+  },
+  {
+   "date": "2026-12-27T13:25",
+   "fix": 1,
+   "ask": 16,
+   "new": 4,
+   "resolved": 1,
+   "note": ""
+  },
+  {
+   "date": "2026-12-27T13:25",
+   "fix": 0,
+   "ask": 16,
+   "new": 0,
+   "resolved": 1,
+   "note": "정기 검토"
   }
  ],
- "fixed_by_agent": []
+ "fixed_by_agent": [
+  "없어진 README 절 번호·지운 문서 링크 정리 (제작 지시문·검사 문구·상황표)",
+  "매일 브리핑·즉시 공개 잔재 정리 (news-desk 레시피·presets·시장 채널 주석)",
+  "source-cut 레시피의 발언 25초 상한 잔재 삭제"
+ ]
 }

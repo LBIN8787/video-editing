@@ -1,8 +1,8 @@
-# 매뉴얼 정기 검토 — 2026-12-27T13:22 (매뉴얼 v204)
+# 매뉴얼 정기 검토 — 2026-12-27T13:25 (매뉴얼 v204)
 
 > 자동 생성 (`python -m ytflow manual-audit`, docs/34). **fix** = 판단 없이 고칠 수 있음 → 정기 검토가 고침 · **ask** = 사용자 판단 필요 → 질문으로 남김.
 
-**고칠 것 1 · 물어볼 것 13 · 새로 생김 1 · 지난번 뒤 해결됨 0**
+**고칠 것 0 · 물어볼 것 16 · 새로 생김 0 · 지난번 뒤 해결됨 1**
 
 ## 물어볼 것 (사용자 판단)
 
@@ -18,22 +18,31 @@
 | 제안함 | proposals/manual/20261208-084359-aude_stoic-jepsen-ace54b.md | [review] 통과: | claude/stoic-jepsen-ace54b 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-08 |
 | 제안함 | proposals/manual/20261218-205614-HEAD.md | [rule] 모든 채널 대본: 주장 먼저, 설명은 그다음. 사용자 말: '오라클 컨퍼런스콜 내용이 뭔지 알려주고 나서 설명이나 확장을 이어가야', '앞으로 모든 대본 포함', '주장이 뭔지 명확히하 | HEAD 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-18 |
 | 제안함 | proposals/manual/20261222-081542-erful-brahmagupta-ufxm23.md | [tool] techniques.yaml 후보: event-pin '시세 선 위 사건 핀' — group 그래프, status candidate. plain: 시세 선이 그려지다 날짜에 닿으면 핀· | claude/wonderful-brahmagupta-ufxm23 의 제안 — 잠금을 잡은 쪽이 반영(feedback·review·매뉴얼 수정) 뒤 제안 파일의 status 를 done 으로 | 2026-12-22 |
+| 모순 | config/local_routines/deep-watch-review.md:1절 0-1 되풀이 목록 (+ deep-watch-make 0절, deep-watch-scan·judge 머리말, skills/video-done·video-script 의 시장 줄) | c-20261227-market-template-refs: config/local_routines/deep-watch-review.md ↔ manual/templates/market-analysis | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-27 |
+| 모순 | ytflow/scriptcheck.py:비유·과거 사례·반론 (+ prompts/script.md beat 표, styles/README.md 일반인용 대본) | c-20261227-analogy-count: ytflow/scriptcheck.py ↔ ytflow/stages/checklist.py — 옛 make 대본의 비유·과거 사례 개수 강제 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-27 |
+| 모순 | channels/ch-market-daily/channel.yaml:concept·niche·tone | c-20261227-market-channel-concept: channels/ch-market-daily/channel.yaml ↔ AGENTS.md — 시장 채널 소개가 아직 매일 아침 시황 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-27 |
 | 모순 | config/cloud_routines/edit-radar.md:1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md) | c-20261223-edit-radar-axes: config/cloud_routines/edit-radar.md ↔ manual/README.md — 편집 레이더의 조합 검사표 (절차가 읽으라는  | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-23 |
 | 모순 | config/local_routines/curiosity.md:2절 D2 통과 | c-20261222-curiosity-build-missing: config/local_routines/curiosity.md ↔ AGENTS.md — 호기심 편을 무엇으로 렌더하나 (지시문이 부르 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-22 |
 | 모순 | manual/README.md:머리말 '시장 편 실행은 하나' | c-20261220-market-lab-vs-hybrid: manual/README.md ↔ skills/market-analysis-video/references/criteria.md — 시장 편 | 어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided | 2026-12-20 |
 
 ## 고칠 것 (판단 불필요)
 
-| 종류 | 위치 | 내용 | 왜 | 처음 본 날 |
-|---|---|---|---|---|
-| 모순 점검 차례 🆕 | manual/contradictions.yaml | 전체 모순 점검 차례 (지난 점검 2026-12-20) | skills/manual-review §모순 점검 — 주제별(대본·화면·운영·정기 작업)로 지침 전체를 맞대고 장부에 적은 뒤 manual-audit --checked --full | 2026-12-27 |
+없음
+
+## 이번 검토에서 고친 것
+
+- 없어진 README 절 번호·지운 문서 링크 정리 (제작 지시문·검사 문구·상황표)
+- 매일 브리핑·즉시 공개 잔재 정리 (news-desk 레시피·presets·시장 채널 주석)
+- source-cut 레시피의 발언 25초 상한 잔재 삭제
+
+## 지난 검토 뒤 해결됨
+
+- 옛 그래프: 매뉴얼 그래프가 옛것
 
 ## 검토 기록
 
 | 날짜 | 고칠 것 | 물어볼 것 | 새로 | 해결 | 메모 |
 |---|---|---|---|---|---|
-| 2026-12-22T13:26 | 0 | 12 | 0 | 0 | 정기 검토 |
-| 2026-12-22T13:28 | 1 | 12 | 1 | 0 | 정기 검토 |
 | 2026-12-22T13:29 | 1 | 12 | 0 | 0 | 정기 검토 |
 | 2026-12-22T13:30 | 1 | 12 | 1 | 1 |  |
 | 2026-12-22T13:31 | 0 | 12 | 0 | 1 | 정기 검토 |
@@ -46,3 +55,5 @@
 | 2026-12-24T13:24 | 0 | 13 | 0 | 1 |  |
 | 2026-12-24T13:24 | 0 | 13 | 0 | 0 | 정기 검토 |
 | 2026-12-27T13:22 | 1 | 13 | 1 | 0 |  |
+| 2026-12-27T13:25 | 1 | 16 | 4 | 1 |  |
+| 2026-12-27T13:25 | 0 | 16 | 0 | 1 | 정기 검토 |

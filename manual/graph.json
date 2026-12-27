@@ -1,14 +1,14 @@
 {
  "schema": 1,
- "generated": "2026-12-27T13:22:22",
- "source_hash": "3f9df6168389",
+ "generated": "2026-12-27T13:26:06",
+ "source_hash": "04fa7f5862be",
  "audit": {
-  "date": "2026-12-24T13:24",
+  "date": "2026-12-27T13:25",
   "counts": {
    "fix": 0,
-   "ask": 13,
+   "ask": 16,
    "new": 0,
-   "resolved": 0
+   "resolved": 1
   },
   "items": [
    {
@@ -124,6 +124,39 @@
    {
     "kind": "contra",
     "level": "ask",
+    "file": "config/local_routines/deep-watch-review.md",
+    "line": "1절 0-1 되풀이 목록 (+ deep-watch-make 0절, deep-watch-scan·judge 머리말, skills/video-done·video-script 의 시장 줄)",
+    "text": "c-20261227-market-template-refs: config/local_routines/deep-watch-review.md ↔ manual/templates/market-analysis.md — 시장 지시문이 따르라는 표·절이 시장 포맷 파일에 없음",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "5db0827cf0",
+    "new": false,
+    "since": "2026-12-27"
+   },
+   {
+    "kind": "contra",
+    "level": "ask",
+    "file": "ytflow/scriptcheck.py",
+    "line": "비유·과거 사례·반론 (+ prompts/script.md beat 표, styles/README.md 일반인용 대본)",
+    "text": "c-20261227-analogy-count: ytflow/scriptcheck.py ↔ ytflow/stages/checklist.py — 옛 make 대본의 비유·과거 사례 개수 강제",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "f2756f4586",
+    "new": false,
+    "since": "2026-12-27"
+   },
+   {
+    "kind": "contra",
+    "level": "ask",
+    "file": "channels/ch-market-daily/channel.yaml",
+    "line": "concept·niche·tone",
+    "text": "c-20261227-market-channel-concept: channels/ch-market-daily/channel.yaml ↔ AGENTS.md — 시장 채널 소개가 아직 매일 아침 시황",
+    "why": "어느 쪽이 맞는지 사용자 판단 — 답을 decision 에 적고 status: decided",
+    "id": "e64c2086a2",
+    "new": false,
+    "since": "2026-12-27"
+   },
+   {
+    "kind": "contra",
+    "level": "ask",
     "file": "config/cloud_routines/edit-radar.md",
     "line": "1절 이번 조합 정하기 (+ config/edit_radar.yaml compatibility, docs/83-edit-radar.md)",
     "text": "c-20261223-edit-radar-axes: config/cloud_routines/edit-radar.md ↔ manual/README.md — 편집 레이더의 조합 검사표 (절차가 읽으라는 문서가 main 에 없음)",
@@ -155,32 +188,21 @@
     "since": "2026-12-20"
    }
   ],
-  "resolved": [],
+  "resolved": [
+   {
+    "kind": "stale",
+    "level": "fix",
+    "file": "manual/graph.json",
+    "line": 0,
+    "text": "매뉴얼 그래프가 옛것",
+    "why": "python -m ytflow manual-graph",
+    "id": "9e7e585dd5",
+    "new": true,
+    "since": "2026-12-27",
+    "resolved": "2026-12-27"
+   }
+  ],
   "log": [
-   {
-    "date": "2026-12-22T13:30",
-    "fix": 1,
-    "ask": 12,
-    "new": 1,
-    "resolved": 1,
-    "note": ""
-   },
-   {
-    "date": "2026-12-22T13:31",
-    "fix": 0,
-    "ask": 12,
-    "new": 0,
-    "resolved": 1,
-    "note": "정기 검토"
-   },
-   {
-    "date": "2026-12-23T13:22",
-    "fix": 0,
-    "ask": 12,
-    "new": 0,
-    "resolved": 0,
-    "note": ""
-   },
    {
     "date": "2026-12-23T13:23",
     "fix": 1,
@@ -236,10 +258,36 @@
     "new": 0,
     "resolved": 0,
     "note": "정기 검토"
+   },
+   {
+    "date": "2026-12-27T13:22",
+    "fix": 1,
+    "ask": 13,
+    "new": 1,
+    "resolved": 0,
+    "note": ""
+   },
+   {
+    "date": "2026-12-27T13:25",
+    "fix": 1,
+    "ask": 16,
+    "new": 4,
+    "resolved": 1,
+    "note": ""
+   },
+   {
+    "date": "2026-12-27T13:25",
+    "fix": 0,
+    "ask": 16,
+    "new": 0,
+    "resolved": 1,
+    "note": "정기 검토"
    }
   ],
   "fixed": [
-   "docs/56 시장 작업 설명의 '예약 공개(10:00)' 잔재를 비공개 업로드로 맞춤"
+   "없어진 README 절 번호·지운 문서 링크 정리 (제작 지시문·검사 문구·상황표)",
+   "매일 브리핑·즉시 공개 잔재 정리 (news-desk 레시피·presets·시장 채널 주석)",
+   "source-cut 레시피의 발언 25초 상한 잔재 삭제"
   ]
  },
  "stats": {
@@ -1103,10 +1151,10 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST/SHOULD",
-   "label": "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README §4-3",
+   "label": "쉬운 대본: 어려운 말은 뜻 먼저 풀이(glossary) — README 대본",
    "file": "ytflow/stages/checklist.py",
    "line": 199,
-   "tier_key": "check:77c07967",
+   "tier_key": "check:37899b4b",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1198,10 +1246,10 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
-   "label": "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (README §2-2, 2026-11-20 사용자: 필수 아님)",
+   "label": "진행 말투: '~였고요.' 같은 이어 붙인 끝맺음 없음 (2026-11-20 사용자: 필수 아님)",
    "file": "ytflow/stages/checklist.py",
    "line": 212,
-   "tier_key": "check:8d806552",
+   "tier_key": "check:c0186539",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1970,13 +2018,13 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "MUST",
-   "label": "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음 (README §2-1)",
+   "label": "인트로 없음: 첫 장면이 intro 가 아니고 인사·채널 소개·순서 예고·구독 부탁 없음",
    "file": "ytflow/stages/checklist.py",
    "line": 390,
    "terms": [
     "term:intro"
    ],
-   "tier_key": "check:9c004a95",
+   "tier_key": "check:97a41706",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -1992,10 +2040,10 @@
    "kind": "check",
    "gate": "gate:G4",
    "level": "SHOULD",
-   "label": "말투: 말 걸기·감탄 표현 없음 (README §2-3, 참고용)",
+   "label": "말투: 말 걸기·감탄 표현 없음 (참고용)",
    "file": "ytflow/stages/checklist.py",
    "line": 393,
-   "tier_key": "check:9f786482",
+   "tier_key": "check:84233adc",
    "tier_auto": "standard",
    "why": "제작 방법·품질 기준",
    "overfit": false,
@@ -22501,7 +22549,7 @@
    "anim": null,
    "group": "질문·정리·장 구분",
    "group_key": "frame",
-   "use_when": "쓰지 않음 (README §2-1 v24 — 첫 장면은 본론)",
+   "use_when": "쓰지 않음 (첫 장면은 본론)",
    "not_when": "모든 롱폼",
    "usage_situations": [],
    "does": "인사·채널 소개·순서 예고 오프닝",
@@ -22963,7 +23011,7 @@
    "group": "질문·정리·장 구분",
    "group_key": "frame",
    "use_when": "장이 바뀔 때 — 앞 장 결론 → 다음 질문",
-   "not_when": "장 번호를 말로 세는 진행 멘트 (README §2-1)",
+   "not_when": "장 번호를 말로 세는 진행 멘트",
    "usage_situations": [],
    "does": "장 표지 (대시보드·칠판·증거판·사진 듀오톤)",
    "label": "chapter",
@@ -25365,7 +25413,7 @@
    "name": "뉴스 데스크 카드 (한 소식 = 한 장: 순번·꼬리표·강조 제목·숫자 3칸·증거 패널)",
    "short": "뉴스 데스크 카드",
    "cat": "style",
-   "plain": "여러 소식을 차례로 — 주간 정리, 매일 브리핑의 소식 2~3개, AI 업계 위클리. 소식마다 '그래서 무엇(꼬리표)'·숫자·증거 하나",
+   "plain": "여러 소식을 차례로 — 주간 정리, AI 업계 위클리. 소식마다 '그래서 무엇(꼬리표)'·숫자·증거 하나",
    "look": "뉴스 데스크 카드 (한 소식 = 한 장: 순번·꼬리표·강조 제목·숫자 3칸·증거 패널)",
    "status": "demo",
    "renderer": "hybrid",
@@ -25379,7 +25427,7 @@
    "how": "렌더러 hybrid · 장면 종류 newsdesk · 그래픽 팩 midnight",
    "enable": "style-pick 이 추천하거나 hybrid.json 장면의 \"recipe\": \"news-desk\"",
    "anim": "layers",
-   "use_when": "여러 소식을 차례로 — 주간 정리, 매일 브리핑의 소식 2~3개, AI 업계 위클리. 소식마다 '그래서 무엇(꼬리표)'·숫자·증거 하나",
+   "use_when": "여러 소식을 차례로 — 주간 정리, AI 업계 위클리. 소식마다 '그래서 무엇(꼬리표)'·숫자·증거 하나",
    "not_when": "인과·연결이 주인공인 장면(→ 인과 지도) / 한 영상 전체를 이 틀만으로 (화면 변화 4.6회/분 — 지루함) / 소식 하나뿐인 영상",
    "group": "편집 스타일 (장면 묶음)",
    "label": "뉴스 데스크 카드 (한 소식 = 한 장: 순번·꼬리표·강조 제목·숫자 3칸·증거 패널)",
@@ -25716,7 +25764,7 @@
    "status": "demo",
    "renderer": "hybrid",
    "skin": "clean-flat",
-   "avoid": "라이선스가 확인 안 된 원본(뉴스 채널 화면 등) / 한 번에 25초 넘게 (요점만) / 발언 앞뒤를 잘라 뜻을 바꾸는 편집 / 사인(私人)의 발언",
+   "avoid": "라이선스가 확인 안 된 원본(뉴스 채널 화면 등) / 발언 앞뒤를 잘라 뜻을 바꾸는 편집 / 사인(私人)의 발언",
    "fits": "brands: market·issues·ai, questions: 약속·원인·전망·발언 확인·누가 무엇을 말했나, moods: 긴장·차분·실용, needs: footage·statement",
    "demo": "20261113-style-cut",
    "skill": "edit-style-source-cut",
@@ -25726,7 +25774,7 @@
    "enable": "style-pick 이 추천하거나 hybrid.json 장면의 \"recipe\": \"source-cut\"",
    "anim": "cut",
    "use_when": "어닝콜 경영진의 약속·답변, 연준·정부 기자회견, 청문회, CEO 인터뷰 — 내레이션이 '이렇게 말했다'고 전하는 대신 그 사람의 목소리로 생각이 끝나는 자리까지(길이 상한 없음)",
-   "not_when": "라이선스가 확인 안 된 원본(뉴스 채널 화면 등) / 한 번에 25초 넘게 (요점만) / 발언 앞뒤를 잘라 뜻을 바꾸는 편집 / 사인(私人)의 발언",
+   "not_when": "라이선스가 확인 안 된 원본(뉴스 채널 화면 등) / 발언 앞뒤를 잘라 뜻을 바꾸는 편집 / 사인(私人)의 발언",
    "group": "편집 스타일 (장면 묶음)",
    "label": "원본 발언 컷편집 (그 사람이 직접 말하는 부분만 잘라 넣기)",
    "cat_label": "편집 스타일",
@@ -40813,7 +40861,7 @@
     "draw-on"
    ],
    "avoid": "글자 카드로 열기",
-   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)",
+   "why": "인트로 없이 첫 문장부터 장면",
    "signals": [
     "\\d{4}년",
     "그날",
@@ -41025,7 +41073,7 @@
     "motion-path"
    ],
    "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)",
+   "why": "한 줄기 이야기를 시간 순서로",
    "signals": [
     "\\d{4}년.{0,40}\\d{4}년",
     "그 뒤",
@@ -42072,7 +42120,7 @@
    "blocked": [],
    "base_scenes": null,
    "avoid": "글자 카드로 열기",
-   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)",
+   "why": "인트로 없이 첫 문장부터 장면",
    "signals": [
     "\\d{4}년",
     "그날",
@@ -42390,7 +42438,7 @@
    "blocked": [],
    "base_scenes": null,
    "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)",
+   "why": "한 줄기 이야기를 시간 순서로",
    "signals": [
     "\\d{4}년.{0,40}\\d{4}년",
     "그 뒤",
@@ -45584,7 +45632,7 @@
    "blocked": [],
    "base_scenes": null,
    "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)",
+   "why": "한 줄기 이야기를 시간 순서로",
    "signals": [
     "\\d{4}년.{0,40}\\d{4}년",
     "그 뒤",
@@ -49323,7 +49371,7 @@
    "blocked": [],
    "base_scenes": null,
    "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)",
+   "why": "한 줄기 이야기를 시간 순서로",
    "signals": [
     "\\d{4}년.{0,40}\\d{4}년",
     "그 뒤",
@@ -68632,7 +68680,7 @@
    ],
    "base_scenes": null,
    "avoid": "글자 카드로 열기",
-   "why": "인트로 없이 첫 문장부터 장면 (README §2-1·§2-3)",
+   "why": "인트로 없이 첫 문장부터 장면",
    "signals": [
     "\\d{4}년",
     "그날",
@@ -69064,7 +69112,7 @@
    "blocked": [],
    "base_scenes": null,
    "avoid": "연도만 나열",
-   "why": "한 줄기 이야기를 시간 순서로 (README §2-3)",
+   "why": "한 줄기 이야기를 시간 순서로",
    "signals": [
     "\\d{4}년.{0,40}\\d{4}년",
     "그 뒤",
